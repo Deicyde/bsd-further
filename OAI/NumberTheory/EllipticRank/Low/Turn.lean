@@ -37,6 +37,10 @@ def back (U : Film h a) (X : r.G.R) : Film h a :=
 theorem frame_roll (U : Film h a) (X j) :
     (U.roll X).frame j = (U.frame j).roll X ⊔ h.d.get a j := rfl
 
+theorem frame_inf_back (U V : Film h a) (X j) :
+    (U ⊓ V.back X).frame j = (U.frame j).rollPre X (V.frame j) :=
+  Sub.zone_inf_back (U.still j) (V.still j) X
+
 @[simp] theorem montage_roll (U : Film h a) (X) :
     (U.roll X).montage = U.montage.roll X := (Sub.roll_pi (V := U.still) (t := X)).symm
 

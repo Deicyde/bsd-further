@@ -27,3 +27,8 @@ theorem Screens.roll {U : Film h a} {u : (q.fire t).Zone a} (e : Screens U u)
     {X x} (k : t.Fix X x) :
     Screens (U.roll X) (u.roll x) :=
   turns e k
+
+theorem Screens.rollPre {U V : Film h a} {u v : (q.fire t).Zone a}
+    (e : Screens U u) (k : Screens V v) {X x} (d : t.Fix X x) :
+    Screens (U ⊓ V.back X) (u.rollPre x v) :=
+  e.inf (returns k d)
