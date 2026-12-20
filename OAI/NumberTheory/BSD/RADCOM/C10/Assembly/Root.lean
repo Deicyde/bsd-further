@@ -56,10 +56,6 @@ def cyl (i : C ↪ D) (t : r.Tpl C Y) : r.Tpl D Y :=
   ((t.lift (r.geo.P.repeatEmb i)).amp (r.Cf.letter (Rest i) 1)).map _
     (r.Cf.extract i Y).inv
 
-/-- External direct image. -/
-def image (Z : s.N.Ob) (f : s.N.Arr) (t : r.Tpl C Y) : r.Tpl C Z :=
-  t.map _ (r.Cf.withCoeff C f)
-
 /-- Amplification on the right. -/
 def amp (Z : s.N.Ob) (t : r.Tpl C Y) : r.Tpl C (Y * Z) :=
   (t.amp Z).cast (r.Cf.letter_mul C Y Z).symm

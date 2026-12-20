@@ -72,8 +72,6 @@ structure Lens (ext : Φ.Link → Pack F L) (M : Rig F L ρ) where
   table {d q e f B P} : Shot d q e f B P → d.Table s e.src f
   form {d q e f B P} : Shot d q e f B P → D.Form B e.tgt
   neutral {d q e f B P} : Shot d q e f B P → D.Neutral B
-  pack_tgt {d q e f B P} : Shot d q e f B P →
-    (∀ i, (q i).IsH) → P.tgt = B
   unary (d : Desk) (hd : d.P.base.PosDef) (v h : d.I) :
     ∃ (e : Φ.Link) (f : s.N.Arr) (r : Realize G F L ℍ),
       r.blank.Same (ext e) ∧

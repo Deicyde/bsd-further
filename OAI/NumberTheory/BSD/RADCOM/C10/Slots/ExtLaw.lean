@@ -19,7 +19,6 @@ structure ExtLaw (ext : Φ.Link → Pack F L) : Prop where
     (f :ₒ y.src ⟶ z.src) → (ext y).Graph (ext z) (y.arr z f)
   zero : (ext 0).Same 0
   one : (ext 1).Same 1
-  plus (y z) : (ext (y ⊞ z)).Same (ext y + ext z)
   mul (y z) : (ext (y * z)).Same (ext y * ext z)
 
 end OAI.NumberTheory.BSD.RADCOM.C10

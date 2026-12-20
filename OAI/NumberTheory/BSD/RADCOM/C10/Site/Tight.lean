@@ -27,7 +27,6 @@ structure Noise.Hit (n : Noise) (T : Term s (P Bool) Y) (η ε : ℝ) (q : Mat) 
   pos : 0 < n.mass T η 0
   helm : n.helm T η 0 = n.mass T η 0 • q
   nonneg : 0 ≤ q
-  le : q ≤ (s.a : ℝ) • 1
   off : (s.a : ℝ) / 55 ≤ ‖q false true‖
   second (i j : Bool) :
     |n.tone (T.swell η) (n.second i j) (base Bool) / n.mass T η 0 - corr s.a i j q| ≤ ε
@@ -166,12 +165,7 @@ private theorem hit [s.FirstVar] (hf : 0 < f.W.rk) :
     rw [helm, mass, HMat.diagonal_smul, add_zero, tone, mul_right_comm] at he
     exact mul_right_cancel₀ cp.ne' he.symm
   obtain ⟨hlo,hoff,hsecond⟩ := h.control q cap first
-  refine ⟨q, mp, helm, kn, ?_, hoff, ?_, ?_⟩
-  · have hb : n.helm T d.η 0 ≤ (m * (s.a : ℝ)) • 1 :=
-      e.M_bound hz (Term.erode_le _ _)
-    rw [mul_smul] at hb
-    simpa only [inv_smul_smul₀ mp.ne'] using
-      smul_le_smul_of_nonneg_left hb (inv_nonneg.mpr mp.le)
+  refine ⟨q, mp, helm, kn, hoff, ?_, ?_⟩
   · intro i j
     rw [mass, tone, mul_div_mul_right _ _ cp.ne']
     exact hsecond i j

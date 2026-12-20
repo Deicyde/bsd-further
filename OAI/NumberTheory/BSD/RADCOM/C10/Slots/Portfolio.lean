@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C10.Slots.Prog
 
@@ -62,8 +63,6 @@ structure Portfolio (s : Kit) (Ω : Samples) (Idx : Type 1) [LE Idx] where
 
 structure Portfolio.Law {Idx : Type 1} [Preorder Idx] (p : Portfolio s Ω Idx) : Prop where
   natural {i j : Idx} (h : i ≤ j) : (p.step h).Natural
-  refl {C D : Type} [Fintype C] [Fintype D] (a : D ↪ C) (Y) (i : Idx) :
-    ((p.step (le_refl i)).ext a Y).Sim (.refl _)
   trans {C D : Type} [Fintype C] [Fintype D] (a : D ↪ C) (Y)
       {i j k : Idx} (h : i ≤ j) (h' : j ≤ k) :
     (((p.step h).ext a Y).trans ((p.step h').ext a Y)).Sim ((p.step (h.trans h')).ext a Y)

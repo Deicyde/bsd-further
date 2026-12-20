@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.C.RF.Across
 public import OAI.NumberTheory.BSD.RADCOM.C07.C.Unary.Coupon
@@ -120,7 +121,6 @@ theorem commute (j i) {d} (hm : d ∈ c.D) :
 
 theorem valid : (c.carry r f).Valid ζ w where
   fine := p.coupon.fine
-  card := p.coupon.card
   axes := p.coupon.axes
   grid := p.right.grid
   nonempty := p.coupon.nonempty

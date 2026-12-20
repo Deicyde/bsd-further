@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C05.Grid.Laws
 public import OAI.NumberTheory.BSD.RADCOM.C05.Grid.Split
@@ -14,7 +15,6 @@ variable {k : Kinds} {T : Tower} {C : Sheet} [C.Length] [C.Tensor]
 
 /-- Properties of a kernel-length functional. -/
 structure Grid.KernelLaw (D : GridDom) (L : Grid T C → ℝ) : Prop where
-  nonneg {W} : W.Typed D → 0 ≤ L W
   iso {W Z f} : W.Typed D → Z.Typed D → W.Iso D Z f → L W = L Z
   sum {ι : Type} [Fintype ι] {Z : ι → Grid T C} {W : Grid T C} {f : ι → Face → HMat ℕ → C.Arr} :
     (∀ i, (Z i).Typed D) → W.Typed D → (∀ i, (Z i).Hom D W (f i)) →

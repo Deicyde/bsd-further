@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C07.D.Local
@@ -56,7 +57,6 @@ private theorem buildLocal (h : F.Valid) {p : Nat.Primes} {d} (hp : p ∈ P) (hd
     exact (h.specializes hp hd B w hm.compl).spec_ker_le e
   exact {
     masks := masks
-    im_spec := im
     ker_spec := fun B w m hm => by
       rw [← (masks B w).im_compl hm, ← (h.toBase.masks B w).im_compl hm]
       exact im B w hm.compl
@@ -71,8 +71,6 @@ private theorem buildLocal (h : F.Valid) {p : Nat.Primes} {d} (hp : p ∈ P) (hd
       exact ω.len_spec hd (e.dom ⟨(h.specializes hp hd B w hm).left, by wt⟩)
     res := fun B A w m hm => square (h.specializes hp hd B w hm) (h.specializes hp hd A w hm)
       (h.rf.valid.res B A w) (h.proj_res B A w hm)
-    rad := fun B q u v m hm => square (h.specializes hp hd B u hm) (h.specializes hp hd B v hm)
-      ((h.rf.valid.slot B).rad q u v) (h.proj_rad B q u v hm)
     down := fun hk le B w m hm =>
       (h.specializes hp hd B w hm).down (h.specializes hp hk B w hm) e le
     hom := fun h' _ hf B w m hm =>

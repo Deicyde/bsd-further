@@ -139,7 +139,6 @@ variable {r : Recipe}
 
 structure Loose (c : Coupon T G) (η : N.Map G) (v : Voter T N r) : Prop where
   stage : c.Stage (v.pen.push η)
-  card : c.Z.supp.card ≤ 1
   axes {z} : z ∈ c.Z.supp → color z = .E ∧ z ≠ r.x ∧ z ≠ r.a ∧ z ≠ r.b
   flat : c.Flat (v.pen.push η)
 
@@ -149,7 +148,7 @@ lemma Valid.loose [N.Linear KB] {η : N.Map G} [η.Linear KB] [η.Total] [η.Exa
   ⟨⟨hc.fine, hv.toFine.pushT η, Finset.disjoint_left.mpr fun _ hz hz' =>
      (hc.axes hz).2.1 (Finset.mem_singleton.mp (hv.supp ▸ hz')),
      hc.grid, hc.nonempty, hc.subset⟩,
-   hc.card, hc.axes, hc.flat⟩
+   hc.axes, hc.flat⟩
 
 omit [G.Tensor] in
 lemma Stage.change {F' : Pen T G} (h : c.Stage F) (hf : F'.Fine)

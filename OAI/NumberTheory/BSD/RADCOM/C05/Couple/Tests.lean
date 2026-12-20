@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C05.Couple.Runs
 public import OAI.NumberTheory.BSD.RADCOM.C05.Couple.Response
@@ -20,9 +21,6 @@ slots' separate responses. -/
 class SplitTheory : Prop where
   response {T : Tower} [T.Laws] {C : Sheet} [Ambient C] (W : Grid T C) (k : Kinds) :
     Response (fun L : Slot k => W.Runs L) (fun L R => W.response L R)
-  grid_after {T : Tower} [T.Laws] {C : Sheet} [Ambient C]
-      {W : Grid T C} {k : Kinds} {L R : Slot k} :
-    W.Sound (L+R) → (W.after L).Sound R
   pad_after {T : Tower} [T.Laws] {C : Sheet} [Ambient C]
       {W Y : PadGrid T C} {p} {k : Kinds} {L R : Slot k} :
     W.Sound p Y (L+R) → (W.after L).Sound p Y R

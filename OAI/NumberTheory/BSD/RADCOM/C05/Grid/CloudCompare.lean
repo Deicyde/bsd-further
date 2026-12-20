@@ -29,7 +29,6 @@ variable {F : Face} {τ : ResTest}
 theorem ResTest.Valid.kernelLaw [C.Length] [C.Tensor] [C.Rectangle] [C.ProductLength]
     {D : GridDom} (v : τ.Valid D.Node) (a : D.Valid A) :
     Grid.KernelLaw D (fun W : Grid T C => τ.len W A) where
-  nonneg _ := τ.len_nonneg ..
   iso _ _ i := v.len_iso i a
   sum z w h iso := by
     have s := Grid.stack_stacked StackShape.canon z

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.Batch.Engine
 public import OAI.NumberTheory.BSD.RADCOM.C07.B.VMark.Calibration
@@ -17,7 +18,6 @@ variable {T : Tower} {W : Coh} [W.Coords] {P : GoodSet} [W.RRegular P]
 /-- Strong vertical system on E-axes, normalized. -/
 structure Armed (K : ℝ) (v : VMark T .E W P) : Prop
     extends v.Strong v.y 1 K where
-  axes : ∀ i ∈ v.y, color i = .E
 
 variable {G : QGroup}
 

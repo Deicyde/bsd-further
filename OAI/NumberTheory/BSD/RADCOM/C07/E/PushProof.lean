@@ -104,15 +104,12 @@ private theorem pushLaw [KernelTheory] [EvalTheory] [MoveTheory] [f.Here]
     rw [push_ker f v, f.len_cut (v.k.host_ker ..).le, s.interpolates, push_fam, f.rho_table]
   exact {
     slotKer := push_slot f v
-    ker := push_ker f v
     charge := c
     h w P := by
       unfold PhaseRF.h
       rw [push_ker f v]
       exact push_cost f (v.k.host_ker ..)
-    regular := regular_iff c
     test := test_iff c
-    separates := separates_iff c
     seeded := seed
     prefull := pre
     ready s := ⟨pre s.toPrefull, s.isRF.map f⟩
@@ -169,15 +166,12 @@ private theorem rightLaw [KernelTheory] [EvalTheory] [MoveTheory]
       Ob.len_full, W.rk_eta, right_fam, Table.ρ_right, mul_right_comm]
   exact {
     slotKer := right_slot A v
-    ker := right_ker A v
     charge := c
     h w P := by
       unfold PhaseRF.h
       rw [right_ker A v]
       exact right_cost a p (v.k.host_ker ..)
-    regular := regular_iff c
     test := test_iff c
-    separates := separates_iff c
     seeded := seed
     prefull := pre
     ready s := ⟨pre s.toPrefull, s.isRF.right a⟩

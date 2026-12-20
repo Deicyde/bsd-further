@@ -142,7 +142,6 @@ public theorem moveTheory : MoveTheory where
     loc_right := fun hp hd _ h => loc_right hF hp hd h
     right_transport := fun hr _ h => transport_right hF hr h
     push := fun f _ => valid_push hF f
-    loc_push := fun hp hd _ _ f _ => loc_push hF f hp hd
     push_transport := fun hr _ _ f _ => transport_push hF f hr
   }
 

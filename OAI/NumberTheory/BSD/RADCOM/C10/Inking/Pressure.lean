@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C10.Slots.Platen
 import OAI.NumberTheory.BSD.RADCOM.C10.Stage.Cost
@@ -132,27 +133,3 @@ public theorem scale_P (ha : a.Nonneg) (hv : ∀ j, S.Vis C y (a.tgt j))
   symm
   let L := (p.prog i).stage (.refl C) y.src
   exact (h.exact_refl i _ hd' _).trans (L.W_scale L.zero_mem_dom x hd t hc)
-
-public theorem smul_deg {x : QCol C} {c : ℝ} (hU : S.Vis C y U)
-    (hx : (S.h C y x).Reg U) (hc : 0 < c) :
-    (S.h C y (c • x)).Reg U ∧ (S.h C y (c • x)).deg U = c^2 * (S.h C y x).deg U := by
-  have hp : Tendsto (fun t : ℝ => c^2 * t) atTop atTop :=
-    tendsto_id.const_mul_atTop (pow_pos hc _)
-  have ht := ((h.full y x).toGood.tendsto_pinCost_diag hx).const_mul (c^2)
-  have ht' : Tendsto (fun t => (S.h C y (c • x)).pinCost U (c^2 * t) (c^2 * t))
-      atTop (𝓝 (c^2 * -(S.h C y x).deg U)) := by
-    refine ht.congr' ?_
-    filter_upwards [eventually_ge_atTop 0] with t h0
-    have hscale := h.scale_P ((Pens.single_nonneg _ U).mpr (add_nonneg h0 h0))
-      (fun _ => hU) x t c hc
-    rw [Pens.scale_single, mul_add] at hscale
-    simp only [Deg.pinCost, hscale, mul_sub, mul_assoc]
-  simpa using (((h.full y (c • x)).toGood.closedLaw.tendsto_pinCost_iff hp hp).mp ht')
-
-public theorem smul_reg {x : QCol C} {c : ℝ} (hU : S.Vis C y U) (hc : 0 < c) :
-    (S.h C y (c • x)).Reg U ↔ (S.h C y x).Reg U := by
-  constructor
-  · intro hx
-    have hi := (h.smul_deg hU hx (inv_pos.mpr hc)).1
-    rwa [inv_smul_smul₀ hc.ne'] at hi
-  · exact fun hx => (h.smul_deg hU hx hc).1

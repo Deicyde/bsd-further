@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C08.Approx.Amplify
 public import OAI.NumberTheory.BSD.RADCOM.C08.Approx.Correct
@@ -21,12 +22,9 @@ structure Star (core side : Set ℕ) (A r : R) (y : ℕ) (d : R)
   finite : side.Finite
   apart : Disjoint core side
   has : y ∈ side
-  locA : On core A
   locR : On (side \ {y}) r
   locD : On (core ∪ side) d
-  idemA : IsIdempotentElem A
   idemR : IsIdempotentElem r
-  posA : 0 < rk A
   posR : 0 < rk r
   preserve : Cut.map d (im A ⊓ im r) ≤ im A ⊓ im r
   fixed : EqOn σ id core
@@ -173,7 +171,7 @@ small), while staying close to model on shared wedge. -/
 theorem Seed.star [HasCodes R] [Nonempty I] {u v : I → R} (h : F.Seed s u v)
     {n k : ℕ} (hk : 0 < k) (hn : k ≤ n)
     (large : 1 ≤ F.κ ^ 2 * n) (rate : k / (n : ℝ) = F.rate)
-    (posA : 0 < rk F.A) (posB : 0 < rk F.B)
+    (posB : 0 < rk F.B)
     {y : ℕ} (hy : y ∈ F.wing) (away : On (F.wing \ {y}) F.B)
     {η μ : ℝ}
     (sat : F.congestion + 6*F.κ ≤ η * F.rate^2)
@@ -188,8 +186,8 @@ theorem Seed.star [HasCodes R] [Nonempty I] {u v : I → R} (h : F.Seed s u v)
   have hi : im (F.B*e) = im F.B ⊓ im e := Cut.im_mul F.cutB comm
   have hp : im F.A ⊓ im (F.B*e) = F.J ⊓ im e := by rw [hi, F.J_eq, inf_assoc]
   refine ⟨F.side t, F.B*e, d, σ,
-    ⟨F.wing_fin.union b.finite, b.apart, .inl hy, F.locA, ?_, loc, F.cutA, commute_idem F.cutB b.idem comm,
-      posA, ?_, ?_, hσ.fixed, hσ.disj, ?_⟩, ?_⟩
+    ⟨F.wing_fin.union b.finite, b.apart, .inl hy, ?_, loc, commute_idem F.cutB b.idem comm,
+      ?_, ?_, hσ.fixed, hσ.disj, ?_⟩, ?_⟩
   · apply Lab.On.mul
     · exact away.mono fun _ hx => ⟨.inl hx.1, hx.2⟩
     · exact b.loc.mono fun _ hx => ⟨.inr hx,

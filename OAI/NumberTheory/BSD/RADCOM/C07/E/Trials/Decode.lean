@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C07.E.Trials.Cell
@@ -132,10 +133,7 @@ structure Decoded : Prop where
   proj_compl {M} (h : MeasurableSet M) : c.proj Mᶜ = c.host.id - c.proj M
   proj_inter {M N} (h : MeasurableSet M) (h' : MeasurableSet N) :
     c.proj (M ∩ N) = c.proj M ⊚ c.proj N
-  map_kern {M} (h : MeasurableSet M) (e : Expr) :
-    (c.proj M).map (c.kern e) ≤ c.kern e
   finite : IsFiniteMeasure c.law
-  bounded : ∃ K : Set Sample, IsCompact K ∧ ∀ᵐ s ∂c.law, s ∈ K
   base_law : MeasurePreserving base c.law (volume.restrict (rect c.box))
   len_proj {M} (h : MeasurableSet M) :
     len (c.proj M) = c.ρ * c.law.real (Prod.fst ⁻¹' M)

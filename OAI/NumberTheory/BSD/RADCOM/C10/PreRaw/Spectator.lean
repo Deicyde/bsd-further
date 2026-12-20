@@ -42,14 +42,10 @@ theorem Boxed.cyl_of_pressure {d : Chart S ℝ} {e : Chart T ℝ}
     peel := ⟨Ob.src_id _, (X.tgt_id).trans (P.eta_box _ _)⟩
     iso := X.iso_id
     left := wd l
-    left_top := hd.full l
     left_le := hd.le
-    right_bot := he.bot r
     right_top := he.full r
     right_le := he.le
     joint := wf k
-    joint_top := hf.full k
-    joint_le := hf.le
     rect hx hy := by
       rw [cid (h.reg_mul hx hy)]
       exact ⟨h.reg_mul hx hy, (h.deg_mul hx hy).trans (by rw [z hy,mul_zero,add_zero])⟩

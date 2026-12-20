@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C08.Core.OutputDefs
@@ -40,8 +41,6 @@ class ActionRules (R : Rotor W G) : Prop where
 class KernelRules [W.Strict] (R : Rotor W G) : Prop where
   amplify {T : Kernel W G} {A} : T.Input R → W.Neutral A →
     0 < W.r A → (T.amplify A).Input R
-  amplifyRight {T : Kernel W G} {A} : T.Input R → W.Neutral A →
-    0 < W.r A → (T.amplifyRight A).Input R
 
   map {T : Kernel W G} {B f} : T.Input R → W.Integral T.obj B f →
     f.Iso → W.Neutral B → (T.map B f).Input R
@@ -113,7 +112,7 @@ namespace CoreAction.Core
 export Rotor.ActionRules (collapse_tr agree_len exists_agree_thin)
 end CoreAction.Core
 namespace Kernel.Input
-export Rotor.KernelRules (amplify amplifyRight map tag core tr_ker collapse agree_zero)
+export Rotor.KernelRules (amplify map tag core tr_ker collapse agree_zero)
 end Kernel.Input
 namespace Kernel.Normal
 export Rotor.GainRules (gain_full nonpos)

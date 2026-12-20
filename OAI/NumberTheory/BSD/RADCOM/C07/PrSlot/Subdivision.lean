@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C07.PrSlot.Defs
@@ -162,13 +163,6 @@ public lemma recover (full : F.fam.IsRF S) (hp : P ≤ B.profile) (w : ℝ) :
   apply h.toKernelLaw.tendsto_h_sub full hp
   intro v
   simpa [inf_eq_left.mpr hp] using h.charge_add B P w (v-w)
-
-public lemma d_unique (full : F.fam.IsRF S) (ap : P ≤ A.profile) (bp : P ≤ B.profile)
-    (hP : F.Regular P) (w : ℝ) :
-    W.d (F.PS A P w) = W.d (F.PS B P w) := by
-  have e := tendsto_nhds_unique (h.recover full ap w) (h.recover full bp w)
-  rw [h.charge hP, h.charge hP, EReal.coe_eq_coe_iff] at e
-  exact (div_left_inj' h.pos.ne').mp e
 
 end Coarse
 end OAI.NumberTheory.BSD.RADCOM.PhaseRF

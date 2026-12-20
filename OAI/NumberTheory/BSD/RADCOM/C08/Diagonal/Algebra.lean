@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C08.Diagonal.AlgebraTask
 import OAI.NumberTheory.BSD.RADCOM.C08.Profile.RectLimit
@@ -69,7 +70,7 @@ private theorem algebra [W.Strict] : T.DiagAlgebra S := by
     rw [W.η.ob_mulT]
     exact (T.diag_le_rect S (default : P.Box).rect).trans (rect_le ..)
   refine ⟨diag_le, ?_, ?_, fun hp hm hl => continuous_diag hT hS hp hm hl,
-    ?_, ?_, ?_, ?_⟩
+    ?_, ?_⟩
   · refine le_antisymm (diag_le 0) (T.le_diag S ?_)
     intro F H r
     rw [W.η.ob_mulT, rect, Coh.cyl]
@@ -93,22 +94,6 @@ private theorem algebra [W.Strict] : T.DiagAlgebra S := by
       intro b
       rw [e]
       exact S.diag_le_rect T b.rect.rev
-  · intro T' _ f hf hk P
-    apply T'.le_diag
-    intro F H r
-    refine (map_mono _ (T.diag_le_rect S r)).trans ?_
-    have e := map_mul_cross_le (f := f) (g := (W.η.ob S.obj).id)
-      (hf.src.symm ▸ hT.ker_le F) ((src_id (W.η.ob S.obj)).symm ▸ hS.ker_le H)
-    rw [hf.src, hf.tgt, src_id, tgt_id, Ob.map_id, inf_eq_left.mpr (hS.ker_le _)] at e
-    exact e.trans (cross_mono _ _ (hk F) le_rfl)
-  · intro T' hT' f hf hk P
-    rw [diag, Arr.comap_iInf, diag]
-    apply iInf_congr
-    intro b
-    have e := comap_mul_id_cross (f := f)
-      (hf.tgt.symm ▸ hT'.ker_le b.left) (hS.ker_le b.right)
-    rw [hf.src, hf.tgt, hk] at e
-    exact e
   · intro T' S' _ _ f g hf hi hk hg hj hl P
     rw [diag, (hi.mul hj).mono.map_iInf, diag]
     apply iInf_congr

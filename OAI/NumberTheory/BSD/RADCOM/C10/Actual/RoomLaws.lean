@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.UP.Complete
 public import OAI.NumberTheory.BSD.RADCOM.C10.Actual.Room
@@ -22,10 +23,8 @@ class Atoms (r : Room W G a) : Prop where
 attribute [instance] Atoms.law
 
 class QueryLaw (r : Room W G a) : Prop extends Atoms r where
-  toll_nonneg (x p) : 0 ≤ r.toll x p
   toll_zero (x) : r.toll x 0 = 0
   toll_rt (x) (p : Pulse) (z : Z G) : r.toll x (p.rt z) = z.R * r.toll x p
-  indFee_eq (σ x) : r.fees.indFee σ x = r.toll x (σ.val x)
   query_le {I : Type} [Fintype I] (x) (t : I ↪ ℕ) (A : Atom I) (p) :
     r.query x t A p ≤ W.νη.cut ((r.kit x).atom t A)
   query_zero {I : Type} [Fintype I] (x) (t : I ↪ ℕ) (A : Atom I) :
@@ -55,7 +54,7 @@ class QueryLaw (r : Room W G a) : Prop extends Atoms r where
     r.query x t A p =
       r.query x (f₁.trans t) A₁ (p ∘ f₁) * r.query x (f₂.trans t) A₂ (p ∘ f₂)
 
-export QueryLaw (toll_nonneg toll_zero toll_rt indFee_eq
+export QueryLaw (toll_zero toll_rt
   query_le query_zero query_code query_tr query_emb query_iso query_split)
 
 variable [UPTheory]

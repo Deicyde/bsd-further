@@ -48,11 +48,8 @@ private theorem replays (y : E.Φ.Link) (a : A ↪ C) (x) (s) :
       (E.S.Vis C y) (E.packs y (0 : C → E.Mode) 0).Wit where
   full_h := E.full_whole ..
   full_v := E.full_whole ..
-  le := (E.law.read a y).visible_le
   sup := (E.law.read a y).visible_sup
   inf := (E.law.read a y).visible_inf
-  agree hp hv t := by
-    rw [E.whole_pressure (E.atH a x) hp hv, E.whole_pressure (E.atV a x) hp hv]
   replay := by
     rw [packs, Pack.shift_zero]
     exact replay_shift (E.whole_h ..) (E.whole_shift ..) (E.seated.replay y (pad a x))

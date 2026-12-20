@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 import OAI.NumberTheory.BSD.RADCOM.EC.Tower.Ren
 import OAI.NumberTheory.BSD.RADCOM.Pencil.Pull
@@ -21,13 +22,6 @@ variable {T : Tower} {C : Sheet} {F G : Frame T C}
 
 section
 variable [C.Linear KB]
-lemma anchor [T.Laws] [Pen.Laws] {a b}
-    (hf : F.Valid Ω) (hg : G.Valid Ω) (ha : F.Hom Ω G a) (hb : F.Hom Ω G b) (h : a 0 = b 0)
-    (hu : Good Ω u) : a u = b u := by
-  obtain ⟨p,hp,hu⟩ := hu
-  exact (ha.pen hp).anchor (hb.pen hp) (hf.ex hp) (hg.ex hp).toLex
-    ⟨Ok.zero, Ok.zero⟩ h ⟨hu, hu⟩
-
 section
 variable [C.Tensor] [C.Biexact] [C.Compatible KB]
 

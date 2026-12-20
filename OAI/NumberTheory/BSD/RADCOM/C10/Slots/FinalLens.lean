@@ -108,15 +108,12 @@ private theorem lens [BareTheory.{0}] [δ.toStrong.Here] [Shifted L] [r.Φ.Optim
       graph := o.graph_realize
       zero := o.same (o.nl_realize _) .zero (by rw [o.link_realize, o.link_zero])
       one := o.same (o.nl_realize _) .one (by rw [o.link_realize, o.link_one])
-      plus := fun y z => o.same (o.nl_realize _) ((o.nl_realize y).plus (o.nl_realize z))
-        (by rw [o.link_realize, o.link_plus, o.link_realize, o.link_realize])
       mul := fun y z => o.same (o.nl_realize _) ((o.nl_realize y).mul (o.nl_realize z))
         (by rw [o.link_realize, o.link_mul, o.link_realize, o.link_realize]) }
     out := fun y X => by rw [o.wit_iff (o.nl_realize _), o.link_realize]; rfl
     table := Shot.table
     form := Shot.form
     neutral := Shot.neutral
-    pack_tgt := Shot.pack_tgt
     unary := unary ν o N
     retag := fun w _ _ _ _ _ a => Shot.retag w a
     mul := fun w _ _ _ _ _ _ _ _ _ a b => Shot.mul w a b

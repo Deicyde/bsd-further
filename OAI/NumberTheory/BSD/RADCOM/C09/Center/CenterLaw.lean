@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C09.Volume.MiddleLaw
@@ -17,9 +18,6 @@ class LossLaw (S : Sky G a) : Prop extends MiddleLaw S where
       {l : Filter α} {r A} {D : HMat ι} {f : α → HMat ι} {D'}
       (h : Centering a l r A 0 D) (hf : Tendsto f l (𝓝 D')) :
     Tendsto (fun n => S.center (B + A n) (f n)) l (𝓝 (S.center B (D' + D)))
-  loss_nonneg {ι : Type} [Finite ι] (B : Edges ι Packet) (D) (x : QCol ι)
-      {t : ℝ} (ht : 0 ≤ t) :
-    0 ≤ S.loss B D x t
   loss_mono_width {ι : Type} [Finite ι] (B : Edges ι Packet) (D) (x : QCol ι)
       {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) :
     S.loss B D x s ≤ S.loss B D x t
@@ -37,7 +35,7 @@ class LossLaw (S : Sky G a) : Prop extends MiddleLaw S where
         S.loss B (D + η • HMat.diag (fun i => ‖x i ()‖)) x t +
         η * budget (widths a D)
 
-export LossLaw (tendsto_center_add loss_nonneg loss_mono_width rate_nonneg
+export LossLaw (tendsto_center_add loss_mono_width rate_nonneg
   loss_le_rate tendsto_loss rate_le_loss_add)
 
 /-- First variation and its consequences. -/
@@ -45,9 +43,6 @@ class CenterLaw (S : Sky G a) : Prop extends LossLaw S where
   center_mono {ι : Type} [Finite ι] (B : Edges ι Packet)
       {D D' : HMat ι} (h : D ≤ D') :
     S.center B D ≤ S.center B D'
-  loss_mono {ι : Type} [Finite ι] (B : Edges ι Packet)
-      {D D' : HMat ι} (h : D ≤ D') (x : QCol ι) {t : ℝ} (ht : 0 ≤ t) :
-    S.loss B D x t ≤ S.loss B D' x t
   rate_mono {ι : Type} [Finite ι] (B : Edges ι Packet)
       {D D' : HMat ι} (h : D ≤ D') (x : QCol ι) :
     S.rate B D x ≤ S.rate B D' x
@@ -74,7 +69,7 @@ class CenterLaw (S : Sky G a) : Prop extends LossLaw S where
     ∀ᶠ n in l, ∀ t, 0 ≤ t → S.probeLoss (B + A n) (k n) (p n) t ≤
       (S.center B (D + s • x.cov) - S.center B D) / s + ε
 
-export CenterLaw (center_mono loss_mono rate_mono secant_cov deriv_center
+export CenterLaw (center_mono rate_mono secant_cov deriv_center
   rate_le center_sub_le eventually_probeLoss_le)
 
 /-- Centering and first variation from the raw volume laws. -/

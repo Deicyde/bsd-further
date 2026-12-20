@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C09.Chart.PressureDefs
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Length.ProductDefs
@@ -14,11 +15,8 @@ section replay
 structure Replays (X : G.Ob) (h v : Deg G.Cut ℝ) (vis out : G.Cut → Prop) : Prop where
   full_h : h.FullOn X.full
   full_v : v.FullOn X.full
-  le {U} : vis U → U ≤ X.full
   sup {U V} : vis U → vis V → vis (U ⊔ V)
   inf {U V} : vis U → vis V → vis (U ⊓ V)
-  agree {ι : Type} [Fintype ι] {p : Pens ι G.Cut} :
-    p.Nonneg → (∀ i, vis (p.tgt i)) → ∀ t, h.P p t = v.P p t
   replay : Replay vis out h v
 
 def ReplayInside (h v : Deg G.Cut ℝ) (vis out : G.Cut → Prop) : Prop :=
@@ -38,14 +36,10 @@ structure Freezes (X Y Z : G.Ob) (f : G.Arr)
   peel : f :ₒ Z ⟶ X * Y
   iso : f.Iso
   left : d.Weak
-  left_top : d.Reg X.full
   left_le {a} : d.Reg a → a ≤ X.full
-  right_bot : r ⊥
   right_top : r Y.full
   right_le {b} : r b → b ≤ Y.full
   joint : g.Weak
-  joint_top : g.Reg Z.full
-  joint_le {c} : g.Reg c → c ≤ Z.full
   rect {a b} : d.Reg a → r b →
     g.Reg (f.comap (a * b)) ∧ g.deg (f.comap (a * b)) = d.deg a * len b
   strips {a₁ a₂ b₁ b₂} :

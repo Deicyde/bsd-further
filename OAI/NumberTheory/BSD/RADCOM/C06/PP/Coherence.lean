@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Builder.WhiskeringTask
 public import OAI.NumberTheory.BSD.RADCOM.C06.PP.Rank
@@ -249,7 +250,6 @@ end Data
 
 theorem tensor_theory [AbelTheory] [Builder.Whiskering.Available] :
     TensorTheory where
-  free := free
   tensor M _ valid zero unit co grid := by
     obtain ⟨C,_,_,c,h⟩ := raw valid zero
     obtain ⟨b,d⟩ := h.data co unit grid

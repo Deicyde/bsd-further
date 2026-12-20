@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C08.Diagonal.PriceDefs
 public import OAI.NumberTheory.BSD.RADCOM.C08.Diagonal.Defs
@@ -24,7 +25,6 @@ structure PriceSpec (R : Rotor W G) : Prop where
       {w : ℝ} (hw : T.width = max w 0) :
     T.cost P = R.price.cost w P
   basic : R.price.Basic
-  lsc (w : ℝ) : LowerSemicontinuous (R.price.cost w)
 
 end Rotor
 

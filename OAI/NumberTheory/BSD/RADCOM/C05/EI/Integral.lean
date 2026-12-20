@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.EI.Services
@@ -6,7 +7,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C05.EI.Routing
 /-!
 Integral and indicator criteria for EI, with or without closedness.
 
-* `IndicatorBound.ei`: immediate from `EGrowth.dense_indicator`.
 * `IntegralBound.ei`: single-block case with κ=1. Suppose the optimizer
   inequality at integral probes with balanced (rank-one) indicator
   coefficients with integral offset. This is exactly the formula in
@@ -25,9 +25,6 @@ open OAI.NumberTheory.HeckeWeil.AR OAI.NumberTheory.ShaFiniteness Energy Filter 
 
 variable {B : Blocks} {v : Dims B} {L : Type*} [RankLat L]
 variable {d : Deg L (Form v)} {e : Euler v}
-
-theorem IndicatorBound.ei (h : d.IndicatorBound e) (hd : d.EGrowth) (he : e.IsSymm) : d.EI e :=
-  hd.dense_indicator he fun _ _ => subset_closure (fun q {_} _ {_} hA _ _ _ c => h hA _ q c)
 
 variable {J : Type*} [Fintype J] {f : J → F L} {u : F L}
 

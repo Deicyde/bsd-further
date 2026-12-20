@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C08.Persist.Task
 public import OAI.NumberTheory.BSD.RADCOM.C08.Core.Theory
@@ -21,7 +22,7 @@ lemma Strong.PreserveCore.mk' [W.Strict] [V.Strict] {F : W.Strong V}
     F.PreserveCore Φ Ψ :=
   have core {A X} (hx : Φ.Core A X) : Ψ.Core (F.c.ob A) (F.g.cut X) :=
     ⟨_, h hx.orbit, congrArg _ hx.tr_one⟩
-  ⟨@h, core, fun hx => ⟨core hx.core, F.reg hx.reg⟩,
+  ⟨fun hx => ⟨core hx.core, F.reg hx.reg⟩,
     fun hx => (h hx.orbit).tr_eq (congrArg _ hx.tr_one)⟩
 
 variable [EvalTheory] [W.Here] [V.Here]

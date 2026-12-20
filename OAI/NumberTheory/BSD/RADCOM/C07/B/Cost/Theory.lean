@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.B.Cost.Retrofit
 public import OAI.NumberTheory.BSD.RADCOM.C07.B.Test
@@ -17,7 +18,6 @@ structure CostParams (y I z : Finset ℕ) (j : ℕ → ℕ) (B : Box)
   nonempty : I.Nonempty
   bij : Set.BijOn j I z
   axes : ∀ i ∈ z, color i = .E
-  height : 0 < B.h
   dp : A.DP y
   enlarged : A'.DP y
   horiz : C.DP z

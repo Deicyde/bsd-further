@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C08.Approx.Rig
 public import OAI.NumberTheory.BSD.RADCOM.C08.Approx.Repair
@@ -198,7 +199,7 @@ lemma Plan.solve [Nonempty I] (P : Plan W η) : Nonempty (Solution W η) := by
   obtain ⟨H⟩ := P.rig
   obtain ⟨D,hj,u,v,h⟩ := H.seed
   obtain ⟨_,_,hk,hn,large,rate⟩ := P.code
-  obtain ⟨side,r,d,σ,star,error⟩ := h.star hk hn large rate P.A.pos H.B.pos H.ym
+  obtain ⟨side,r,d,σ,star,error⟩ := h.star hk hn large rate H.B.pos H.ym
     (H.B.on.mono fun _ hm ↦
       ⟨.inl hm, fun he ↦ H.yout ((Set.mem_singleton_iff.mp he) ▸ hm)⟩)
     ((add_le_add (H.congestion D) le_rfl).trans P.sat) P.ok

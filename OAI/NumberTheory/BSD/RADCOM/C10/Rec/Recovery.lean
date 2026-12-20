@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C10.Var.Service
@@ -191,7 +192,6 @@ lemma recovery (hr : r.Law R host) : r.Recovery R host := by
     toLaw := hin
     ok := hr.ok
     deg := hr.deg
-    of_axes := fun ha ha' => ⟨ha, ((hr.model ha).complete ha').1⟩
     recover := ?_
   }
   intro A ha

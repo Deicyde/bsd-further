@@ -35,7 +35,6 @@ theorem finish (h : E.r.Ready M) (e) (s : L.display.Success L.β e) :
 
 theorem pass (h : E.r.Ready M) :
     E.S.Pass L.β (M.worldGuard L.β) L.a L.s.y L.s.s L.g L.display where
-  law := L.quat_law
   base := L.display_base
   fit := L.fit
   finish := L.finish h

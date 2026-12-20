@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C08.Diagonal.Defs
 
@@ -26,14 +27,6 @@ structure DiagAlgebra (T S : Kernel W G) : Prop where
   tendsto {p : ℕ → Profile G} {P : Profile G} (hp : ∀ n, (p n).Lsc)
       (hm : Monotone p) (hl : ∀ z, Tendsto (fun n => p n z) atTop (𝓝 (P z))) :
     Tendsto (fun n => T.diag S (p n)) atTop (𝓝 (T.diag S P))
-  map_left {T' : Kernel W G} (hT' : T'.Basic) {f : W.G.Arr}
-      (hf : f :ₒ W.η.ob T.obj ⟶ W.η.ob T'.obj)
-      (hk : ∀ P, f.map (T.ker P) ≤ T'.ker P) (P : Profile G) :
-    (f * (W.η.ob S.obj).id).map (T.diag S P) ≤ T'.diag S P
-  comap_left {T' : Kernel W G} (hT' : T'.Basic) {f : W.G.Arr}
-      (hf : f :ₒ W.η.ob T.obj ⟶ W.η.ob T'.obj)
-      (hk : ∀ P, f.comap (T'.ker P) = T.ker P) (P : Profile G) :
-    (f * (W.η.ob S.obj).id).comap (T'.diag S P) = T.diag S P
   map_iso {T' S' : Kernel W G} (hT' : T'.Basic) (hS' : S'.Basic) {f g : W.G.Arr}
       (hf : f :ₒ W.η.ob T.obj ⟶ W.η.ob T'.obj) (hi : f.Iso)
       (hk : ∀ P, f.map (T.ker P) = T'.ker P)

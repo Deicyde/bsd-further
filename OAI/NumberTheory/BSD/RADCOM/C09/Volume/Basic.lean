@@ -176,9 +176,6 @@ section
 
 variable (B : Edges ι Packet)
 
-lemma v_bound [Fintype ι] (k : ι → ℝ) : S.v B k ≤ ∏ i, max (k i) 0 :=
-  Basic.bound (B.profile_lsc G) k
-
 lemma v_zero [Fintype ι] (k : ι → ℝ) : S.v 0 k = ∏ i, max (k i) 0 := by
   unfold v; rw [Edges.profile_zero, Basic.zero]
 
@@ -210,10 +207,6 @@ lemma v_secant_sub (k : ι → ℝ) (i : ι) {s : ℝ} (hs : 0 ≤ s) :
   rw [sub_add_cancel, sub_eq_add_neg k, ← atOne_neg, verase_add, verase_atOne,
     add_zero, atOne_neg, ← sub_eq_add_neg k] at h
   exact h
-
-lemma v_convex (k : ι → ℝ) (i : ι) :
-    ConvexOn ℝ Set.univ (fun s => S.v B (k + atOne i s)) :=
-  Basic.convex (B.profile_lsc G) k i
 
 lemma v_reindex (f : κ ≃ ι) (k : ι → ℝ) :
     S.v (B.submatrix f) (k ∘ f) = S.v B k := Basic.reindex (B.profile_lsc G) f k

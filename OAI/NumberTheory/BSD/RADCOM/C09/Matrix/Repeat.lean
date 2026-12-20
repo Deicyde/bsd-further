@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C09.Matrix.Pivot
 public import OAI.NumberTheory.BSD.RADCOM.C09.Matrix.Expand
@@ -138,25 +139,6 @@ theorem center_repeat_eq (B : Edges K Packet) (D : HMat (J ⊕ K))
     unfold g D'
     rw [ih _ _ (by intro; rw [fiberSize_cutFiber, hf]) hc, pow_succ]
     ring
-
-private theorem spreadVol_as_center (B : Edges K Packet) (D : HMat (J ⊕ K)) :
-    S.spreadVol B D = S.center (Edges.block 0 B 0)
-      (D.select (Sum.map (Prod.fst : J × Fin a → J) id)) /
-      (a.factorial : ℝ) ^ Nat.card J := by
-  rw [S.center_repeat_eq _ _ _ (by simp),
-    mul_div_cancel_left₀ _ (by positivity)]
-
-theorem spreadVol_continuous (B : Edges K Packet) :
-    Continuous (S.spreadVol (J := J) B) := by
-  rw [funext (S.spreadVol_as_center B)]
-  exact ((S.continuous_center _).comp (HMat.continuous_select _)).div_const _
-
-theorem spreadVol_monotone (B : Edges K Packet) :
-    Monotone (S.spreadVol (J := J) B) := by
-  intro D D' h
-  rw [spreadVol_as_center, spreadVol_as_center]
-  exact div_le_div_of_nonneg_right (S.center_mono _ (HMat.select_mono _ h))
-    (by positivity)
 
 end Sky
 end OAI.NumberTheory.BSD.RADCOM.C09

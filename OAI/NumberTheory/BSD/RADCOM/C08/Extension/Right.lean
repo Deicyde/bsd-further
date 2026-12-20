@@ -83,7 +83,6 @@ public theorem eta_n : ∀ᶠ i in U, W.η.ob (H.src i) = W.η.ob (H.n i) :=
 
 
 public theorem Valid.right (ha : a.Valid p c) : (a.right H).Valid p c where
-  neutral := (ha.neutral.and H.termNeutral).mono fun _ r => r.1.mul r.2
   eta := by
     simp only [Arena.right]
     filter_upwards [ha.eta, eta_n H] with i e h

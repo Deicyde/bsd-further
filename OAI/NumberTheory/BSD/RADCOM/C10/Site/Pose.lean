@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C10.Site.Helm
@@ -52,7 +53,6 @@ private theorem rise_cov (a : D ↪ C) {Y} (T : p.r.Tpl C Y)
   congrArg T.rk (p.n.word_cov ..)
 
 theorem score [s.Law] : p.r.Score p.n.ξ where
-  measurable := p.n.measurable
   mem := p.n.square
   deriv {D C} _ _ a {Y} T i := by
     have h (t : ℝ) : (p.r.stage a Y).ρ (t • (QMat.unitCol i).cov) T =

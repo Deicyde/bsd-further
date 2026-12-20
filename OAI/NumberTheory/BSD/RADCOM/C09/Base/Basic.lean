@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C09.Base.Deletion
@@ -117,7 +118,6 @@ public theorem exists_sky (hG : G.Full) (ha : 0 < a) (hb : Energy.PacketBound a 
     bound := vol_bound h
     zero := vol_zero L
     secant := vol_secant h
-    convex := vol_convex h
     reindex := fun _ => vol_reindex L _
     block := fun _ _ => vol_block L _ _
     raw_le := fun _ _ hle w => by rw [sky_raw, sky_raw]; exact raw_anti L hle w

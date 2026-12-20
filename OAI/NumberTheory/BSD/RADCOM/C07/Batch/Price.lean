@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.Batch.Tasks
 public import OAI.NumberTheory.BSD.RADCOM.C07.Batch.Frame
@@ -65,7 +66,6 @@ private theorem params (ha : t.At s A) (hb : 0 < B.h) (hm : 0 < M)
     nonempty := Finset.singleton_nonempty _
     bij := by simp
     axes := fun _ => color_leg
-    height := hb
     dp := ha.dp
     enlarged := by
       simpa only [big, Finset.union_eq_left.mpr y] using

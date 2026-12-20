@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.A.Loom.Shuttle
 import OAI.NumberTheory.BSD.RADCOM.C07.A.Loom.Hem
@@ -45,7 +46,7 @@ public theorem threadTheory : ThreadTheory where
   law := by
     intro W _ _ Ps s Λ _ v z a c w rc hc
     have steady := w.steady rc hc
-    refine ⟨steady.direct,steady.rank, fun _ hA _ hp _ => steady.generate hA hp,
+    refine ⟨steady.direct,steady.rank,
       fun _ hD _ hp _ g _ => steady.tangent hD hp g, ?_⟩
     intro D hD P hp g d hd small
     obtain ⟨C,rC,le,big⟩ := enlarge steady.a_pos hc hp small

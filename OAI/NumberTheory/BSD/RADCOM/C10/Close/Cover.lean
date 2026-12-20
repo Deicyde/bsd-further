@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C10.Slots.Batch
 public import OAI.NumberTheory.BSD.RADCOM.C10.Slots.Platen
@@ -62,7 +63,6 @@ structure Good [Φ.PP] [Φ.Sym] : Prop where
   valid : R.r.Valid R.M
   rk : R.M.rk = 1
   H_zero : (R.r.H 0).Same R.r.blank
-  V_zero (z) : R.r.V 0 z = R.r.blank.tgt
   neutral (c : Cfg G ι) : D.Neutral (R.r.obj c)
   len {C : Type} [Fintype C] [Nonempty C] (i) (y) (T) :
     len (R.eval (C := C) i y T) = ((p.prog i).allStage C y.src).ρ 0 T

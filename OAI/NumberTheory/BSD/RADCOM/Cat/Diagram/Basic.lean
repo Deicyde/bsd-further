@@ -187,14 +187,6 @@ theorem IsCut.isHom_proj (hu : X.IsCut U) (hx : X.Valid) :
   on i := by rw [proj_apply, obj_quot]; wt
   comm e := ((hx e).quotMap_proj (hu.stable e)).symm
 
-theorem IsHom.quotMap (hf : X.IsHom Y f) (hx : X.Valid) (hy : Y.Valid)
-    (hu : X.IsCut U) (hv : Y.IsCut V) (h : ∀ i, (f i).map (U i) ≤ V i) :
-    (X.quot U).IsHom (Y.quot V) fun i => (f i).quotMap (U i) (V i) := by
-  refine (hu.isHom_proj hx).cancel_epi (hx.quot _) (fun _ => epi_proj ..)
-    (fun i => (hf.on i).quotMap _ _) ?_
-  simp only [proj_apply, fun i => (hf.on i).quotMap_proj (h i)]
-  exact (hv.isHom_proj hy).comp hf
-
 end
 
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Table

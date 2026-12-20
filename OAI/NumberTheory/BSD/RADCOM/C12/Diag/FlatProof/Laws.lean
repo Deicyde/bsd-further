@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C12.Diag.Flat
 public import OAI.NumberTheory.BSD.RADCOM.C12.Diag.Theory
@@ -250,7 +251,6 @@ public theorem laws_pf : Flat.Laws F ν where
   nl h := h.nl_pf
   zero := Taut.zero.flat_pf
   one := Taut.one.flat_pf
-  plus h := h.plus_pf
   mul h := h.mul_pf
   unique h k := h.same_of k (.of_forall fun _ => Same.refl _)
   congr h := h.congr_pf

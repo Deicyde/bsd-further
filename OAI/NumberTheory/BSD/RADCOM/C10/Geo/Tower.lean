@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C10.Geo.Word
 import OAI.NumberTheory.BSD.RADCOM.C10.Geo.Half
@@ -264,7 +265,6 @@ theorem towers (g : SiteGeo Ω) : ∃ T : Tower Ω, T.site ⊥ = g := by
   refine ⟨{
     site := site
     ext := fun h => ext _ _ h
-    ext_refl := fun i => (ok i i le_rfl).unique (Pres.refl _)
     ext_trans := fun h h' => ((ok _ _ h).trans (ok _ _ h')).unique (ok _ _ (h.trans h'))
     absorb := ?_
   }, root _ rfl⟩

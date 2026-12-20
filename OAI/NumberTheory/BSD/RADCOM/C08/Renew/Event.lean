@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C03.SpecArrow.Defs
@@ -60,7 +61,6 @@ structure Protect : Prop where
 
 /-- A presentation of the new slot at profile `P`, with prescribed generic. -/
 structure Layer (B : Box) (P : Profile G) (w : ℝ) (X : D.C.Ob) : Prop where
-  bundle : D.Bundle X
   eta : D.η.ob X = i.g.ob (W.η.ob (F.PS B P w)) * D.η.ob J
   quotient : ∃ q, (q :ₒ F'.fam.S B (w+t) ⟶ X) ∧ q.Epi ∧
     q.ker = F'.prKer B P (w+t) ∧

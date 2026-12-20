@@ -31,11 +31,6 @@ theorem Mono.map_meets {f : C.Arr} (h : f.Mono) (U : C.Cut) (x : ι → C.Cut) :
 
 variable [Nonempty ι]
 
-theorem comap_iInf (f : C.Arr) (x : ι → C.Cut) :
-    f.comap (⨅ i, x i) = ⨅ i, f.comap (x i) := by
-  inhabit ι
-  rw [← meets_eq_iInf x default, ← meets_eq_iInf (fun i => f.comap (x i)) default, comap_meets]
-
 theorem Mono.map_iInf {f : C.Arr} (h : f.Mono) (x : ι → C.Cut) :
     f.map (⨅ i, x i) = ⨅ i, f.map (x i) := by
   inhabit ι

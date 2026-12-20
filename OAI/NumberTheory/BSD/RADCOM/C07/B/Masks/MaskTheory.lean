@@ -158,7 +158,6 @@ lemma masked (he : e.Valid B m.s) (hu : MeasurableSet U) :
     v.MaskedCuts y z c m B e U where
   pec := h.maskedPEC he hu
   preserve := h.preserve he hu
-  ker := h.ker he hu
   stable := h.stable he hu
   piece := h.piece he hu
   comap := h.comap he hu
@@ -189,10 +188,8 @@ lemma mask_law : v.MaskLaw y z c := by
   exact {
     dp := h.dp
     dp_ker := h.dp_ker
-    hom := fun hu B w => (h.extension hu B w).1
     proj := h.proj
     compl := h.compl
-    inter := h.inter
     flat := h.flat
     masked := fun pair sig => (panel hm hv good room pair sig).masked
   }

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C10.Slots.Platen
 public import OAI.NumberTheory.BSD.RADCOM.C10.Spectator.Service
@@ -41,15 +42,6 @@ theorem input (a : D ↪ C) (y) : (S.read a y).Input (S.host C y).full where
   visible_closed := h.vis_closed C y
   full _ := h.full _ _
   deg_nonpos hU := h.deg_nonpos hU
-  deg_host _ := h.deg_host _ _
-  reg_smul hU hc x := by
-    dsimp only [Slots.read]
-    rw [QMat.mul_smul]
-    exact h.smul_reg hU hc
-  deg_smul hU hx hc := by
-    dsimp only [Slots.read]
-    rw [QMat.mul_smul]
-    exact (h.smul_deg hU hx hc).2
 
 theorem run_le (a : D ↪ C) (y) {i j : I} (hij : i ≤ j) :
     (r.run a y).Le i j :=
@@ -87,7 +79,6 @@ theorem slotsLaw [SpectatorService] [s.CostLimit] [s.Recovery]
   continuous_P := h.continuous_P
   scale_P := h.scale_P
 
-  vis_coeff := h.vis_coeff
   vis_map hf hU := h.vis_map hf hU
   vis_comap hf hV := h.vis_comap hf hV
   vis_rename e _ _ hU := h.vis_rename e hU
@@ -127,7 +118,6 @@ theorem extract_root (g : Root s) {p : Portfolio s g.Ω I} {r : p.Record Φ}
             (((T.lift (g.geo.P.repeatEmb f)).amp (g.Cf.letter (Rest f) 1)).map
               _ (g.Cf.extract f y.src).inv)) (mul_one y).symm).trans
               (he.peel (Rest.split f) y 1 T)
-        eval_image := he.image
         eval_amp := he.amp }
   · intro C D _ _ _ _ a y
     exact ⟨r.run a y, h.law a y, hc a y⟩

@@ -75,7 +75,7 @@ lemma Valid.loose_piece (hc : c.Valid η v) (hv : v.Valid) (j i) :
   have h := (hc.loose hv).stage
   have hp := h.hom_pair h rfl rfl ((hv.hom j i).pushT η)
     (fun _ hu _ hd => hc.pieceMap_add hv _ _ hu hd)
-  exact ⟨h.piece .., hc.card, hc.axes,
+  exact ⟨h.piece .., hc.axes,
     hc.flat.flatCut.comap_idem h.rawEx hp (fun _ hd => (hc.part hv j hd).idem i)
       (fun _ hd => hc.stable j i hd)⟩
 

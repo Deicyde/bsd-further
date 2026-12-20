@@ -236,7 +236,6 @@ open Grid
 
 theorem split_service [SectionsTheory] [VolumeTheory] : SplitTheory where
   response := responses
-  grid_after := Sound.after
   pad_after := PadGrid.Sound.after
   padding g _ := g.padding
   vol_zero g _ a z := g.vol_eq_zero (Shape.face_empty _) a z

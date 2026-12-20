@@ -94,8 +94,6 @@ class Laws : Prop where
 
   zero : Flat ν (0 : Packs) 0 0
   one : Flat ν (1 : Packs) 1 1
-  plus {P P' : Packs} {m m' Q Q'} :
-    Flat ν P m Q → Flat ν P' m' Q' → Flat ν (P+P') (m.plus m') (Q+Q')
   mul {P P' : Packs} {m m' Q Q'} :
     Flat ν P m Q → Flat ν P' m' Q' → Flat ν (P*P') (m*m') (Q*Q')
 
@@ -121,7 +119,7 @@ class Laws : Prop where
   arr {P P' : Packs} {m m' Q Q' f g} (h : Flat ν P m Q) (h' : Flat ν P' m' Q') :
     h.link.Arr h'.link f g → (∀ᶠ i in U, (P i).Arr (P' i) (f i)) → Q.Arr Q' g
 
-export Laws (zero one plus mul unique congr price_iff price wit nl_wit_iff graph arr)
+export Laws (zero one mul unique congr price_iff price wit nl_wit_iff graph arr)
 
 end Flat
 

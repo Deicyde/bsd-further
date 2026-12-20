@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.UP.Rectangle
 public import OAI.NumberTheory.BSD.RADCOM.Cat.UP.Diag
@@ -26,7 +27,6 @@ structure Flatten (U : Ultrafilter ℕ) (V : ℕ → Ultrafilter ℕ) where
   [total : F.Total]
   [pp : F.PP]
   [lengthPreserving : F.LengthPreserving]
-  [strictAdd : F.StrictAdd]
   [sym : F.Sym]
   [strictMul : F.StrictMul]
   [linear : F.Linear KB]
@@ -38,7 +38,7 @@ structure Flatten (U : Ultrafilter ℕ) (V : ℕ → Ultrafilter ℕ) where
 
 namespace Flatten
 
-attribute [instance] free total pp lengthPreserving strictAdd sym strictMul linear
+attribute [instance] free total pp lengthPreserving sym strictMul linear
 
 variable {C} {U V : Ultrafilter ℕ}
 variable (G : Flatten C U (fun _ => V))

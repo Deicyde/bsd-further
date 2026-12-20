@@ -161,7 +161,7 @@ theorem layer {F' : PhaseRF D S G} {a : L.Cover (l.raw F) F'.fam}
   rw [← p.slotKer] at reg r
   obtain ⟨x,q,pin,src,d,on,epi,ker,gen⟩ :=
     r (reg.d_post.symm.trans (p.d_PS hp.toTest B _))
-  refine ⟨x, ⟨x.bundle_tgt, x.eta_tgt.trans pin.tgt, ⟨q,on,epi,ker,gen⟩,
+  refine ⟨x, ⟨x.eta_tgt.trans pin.tgt, ⟨q,on,epi,ker,gen⟩,
     d.trans (h.ready.d_PS hp w l.t), ?_⟩, _, pin.thread src⟩
   intro e
   rw [e, h.ready.rack_box] at pin src

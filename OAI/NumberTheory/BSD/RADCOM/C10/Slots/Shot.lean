@@ -79,12 +79,6 @@ theorem Shot.form (h : Shot ν o r d q e f B P) : D.Form B e.tgt :=
   let ⟨_,_,_,_,_,_,rn,_⟩ := h
   ⟨rn.bundle.1, rn.bundle.2⟩
 
-omit [r.Good] in
-theorem Shot.pack_tgt (h : Shot ν o r d q e f B P) (hq : ∀ i, (q i).IsH) :
-    P.tgt = B :=
-  let ⟨_,_,_,_,_,_,_,k⟩ := h
-  (k hq).1
-
 theorem Shot.retag {d' : Desk} (w : d.Iso d') {q : d'.I → Cfg G NW}
     (h : Shot ν o r d (fun i => q (w.anc i)) e f B P) :
     Shot ν o r d' q e (w.retag r.limit ⊚ f) B P := by

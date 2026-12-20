@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C10.Slots.Slots
 public import OAI.NumberTheory.BSD.RADCOM.C10.Assembly.Root
@@ -35,10 +36,6 @@ structure Natural (S : Slots Φ) : Prop where
       (i : C ↪ J) (y : Φ.Link) (T : r.Tpl C y.src) :
     E.eval J y (r.cyl i T) =
       (S.M.extract i y.tgt).comap (E.eval C y T * (S.M.letter (Rest i) 1).full)
-  eval_image {C : Type} [Fintype C] [Nonempty C] (y z : Φ.Link) {f : s.N.Arr}
-      (hf : f :ₒ y.src ⟶ z.src) (T : r.Tpl C y.src) :
-    E.eval C z (r.image z.src f T) =
-      (S.M.withCoeff C (y.arr z f)).map (E.eval C y T)
   eval_amp {C : Type} [Fintype C] [Nonempty C] (y z : Φ.Link) (T : r.Tpl C y.src) :
     E.eval C (y * z) (r.amp z.src T) = E.eval C y T * z.tgt.full
 

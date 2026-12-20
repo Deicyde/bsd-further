@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C10.Close.Cover
 public import OAI.NumberTheory.BSD.RADCOM.C10.Close.Environment
@@ -276,7 +277,6 @@ public theorem Cover.good [s.Law] (a : Cursor A) (hp : p.Law)
     (hr : R.recd.Coherent R.M)
     (hv : R.r.Valid R.M) (hm : R.M.rk = 1)
     (hh : (R.r.H 0).Same R.r.blank)
-    (hz : ∀ z, R.r.V 0 z = R.r.blank.tgt)
     (hn : ∀ c, E.Neutral (R.r.obj c))
     {B : Schedule ext N p}
     (hl : ∀ (J : Type) [Fintype J] [Nonempty J] (y : Ψ.Link),
@@ -288,7 +288,6 @@ public theorem Cover.good [s.Law] (a : Cursor A) (hp : p.Law)
   valid := hv
   rk := hm
   H_zero := hh
-  V_zero := hz
   neutral := hn
   len {J} _ _ i y := by
     obtain ⟨_,_,h⟩ := hl J y; exact h.rank a i

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C08.Diagonal.PriceTask
 public import OAI.NumberTheory.BSD.RADCOM.C08.Diagonal.StarTask
@@ -121,35 +122,6 @@ private lemma deficit_scale (w : ℝ) (hp : P.Lsc) {r : ℝ} (hr : 0 < r) (hv : 
       ← deficit_right, Profile.rev_rt, Profile.rev_rev, ltv,
       Profile.rt_scale, Profile.rt_inv_cancel']
 
-private lemma deficit_ltv (w : ℝ) (hp : P.Lsc) (z : Z G) (hv : 0 ≤ v) :
-    deficit R w (P.ltv z) (z.R * v) = z.R * deficit R w P v := by
-  have e := deficit_scale R (z⁻¹.R * w) ((hp.rev.rt z⁻¹).rev) z.R_pos hv
-  rw [deficit_left R w hp _ hv, Profile.rev_rt, Profile.rev_rev, inv_inv,
-      Profile.scale_scale _ (Z.R_pos _).le z.R_pos.le, Z.R_inv,
-      mul_inv_cancel₀ z.R_ne_zero, Profile.scale_one,
-      mul_inv_cancel_left₀ z.R_ne_zero, sq, mul_assoc, mul_inv_cancel_left₀ z.R_ne_zero] at e
-  exact e
-
-private lemma cost_lsc (hT : T.Basic) : LowerSemicontinuous T.cost := by
-  rw [lowerSemicontinuous_iff_isClosed_preimage]
-  intro c
-  induction c with
-  | top => simp
-  | bot =>
-    convert isClosed_empty (X := Profile G) using 1
-    ext
-    simp [T.cost_ne_bot]
-  | coe c =>
-    have h := Coh.Metric.closed hT.neutral.bundle
-    convert h.preimage (hT.continuous_ker.prodMk
-      (continuous_const (y := -(c * T.ρ)))) using 1
-    ext P
-    change T.cost P ≤ c ↔ W.Reg T.obj (T.ker P) ∧ -(c * T.ρ) ≤ W.deg T.obj (T.ker P)
-    unfold Kernel.cost
-    split
-    · rw [EReal.coe_le_coe_iff, div_le_iff₀ hT.ρ_pos, neg_le, and_iff_right ‹_›]
-    · simp [*]
-
 private lemma cost_zero_of_clear {w : ℝ}
     (h : W.Clear (R.tape w).obj ((R.tape w).ker P)) : R.price.cost w P = 0 := by
   change (R.tape w).cost P = _
@@ -233,13 +205,10 @@ private lemma fin_iff : R.price.cost w P ≠ ⊤ ↔
   Kernel.cost_ne_top _
 
 private lemma basic : R.price.Basic where
-  nonneg _ w := (R.tape_normal w).cost_nonneg _
-  eq_zero _ := cost_zero _
   zero w := cost_zero_of_clear _ (by
     rw [(R.tape_normal w).ker_zero]; exact (R.tape_normal w).neutral.clear_full)
   lower := cost_lower _
   rt hp w z := h.shift hp (hp.rt z) z.R_pos fun _ => deficit_right R w _ z _
-  ltv hp w z := h.shift hp (hp.ltv z) z.R_pos fun hv => deficit_ltv R w hp z hv
   scale hp w _ hr := h.shift hp (hp.scale _) hr fun hv => deficit_scale R w hp hr hv
   regular hp := h.regular hp
   regular_sup hp hq := by
@@ -263,7 +232,6 @@ private lemma priceSpec : R.PriceSpec where
   len_diag hT hS := pair hT hS
   cost hT _ hp _ hw := tendsto_nhds_unique (h.tendsto hT hp hw) (h.limit hp _)
   basic := h.basic
-  lsc w := cost_lsc (R.tape_normal w).toBasic
 
 end DeficitLaw
 

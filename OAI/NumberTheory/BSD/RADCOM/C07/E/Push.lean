@@ -27,13 +27,9 @@ variable {W : Coh} [W.Here] {S : GoodSet} {G : QGroup} [EvalTheory]
 structure PushLaw {V : Coh} [V.Here] (f : W.Strong V) [f.Here] : Prop where
   slotKer (B w P) :
     (F.push f).slotKer B w P = f.g.cut (F.slotKer B w P)
-  ker (w P) :
-    (F.push f).ker w P = f.g.cut (F.ker w P)
   charge (B w P) : (F.push f).charge B w P = F.charge B w P
   h (w P) : (F.push f).h w P = F.h w P
-  regular (P) : (F.push f).Regular P ↔ F.Regular P
   test (P) : (F.push f).Test P ↔ F.Test P
-  separates : (F.push f).Separates ↔ F.Separates
   seeded {R} : F.Seeded R → (F.push f).Seeded (R.push f)
   prefull {R} : F.Prefull R → (F.push f).Prefull (R.push f)
   ready {R} : F.Ready R → (F.push f).Ready (R.push f)
@@ -41,13 +37,9 @@ structure PushLaw {V : Coh} [V.Here] (f : W.Strong V) [f.Here] : Prop where
 structure RightLaw (A : W.C.Ob) : Prop where
   slotKer (B w P) :
     (F.right A).slotKer B w P = F.slotKer B w P * (W.η.ob A).full
-  ker (w P) :
-    (F.right A).ker w P = F.ker w P * (W.η.ob A).full
   charge (B w P) : (F.right A).charge B w P = F.charge B w P
   h (w P) : (F.right A).h w P = F.h w P
-  regular (P) : (F.right A).Regular P ↔ F.Regular P
   test (P) : (F.right A).Test P ↔ F.Test P
-  separates : (F.right A).Separates ↔ F.Separates
   seeded {R} : F.Seeded R → (F.right A).Seeded R
   prefull {R} : F.Prefull R → (F.right A).Prefull R
   ready {R} : F.Ready R → (F.right A).Ready R

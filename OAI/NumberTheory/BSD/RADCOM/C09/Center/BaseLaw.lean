@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C09.Center.Coeff
@@ -48,8 +49,6 @@ class BaseLaw (S : Sky G a) : Prop extends Laws S where
     Continuous (S.center B)
   center_nonneg {ι : Type} [Finite ι] (B : Edges ι Packet) (D) :
     0 ≤ S.center B D
-  center_bound {ι : Type} [Fintype ι] (B : Edges ι Packet) (D) :
-    S.center B D ≤ ∏ i, max (widths a D i) 0
   center_le_budget {ι : Type} [Finite ι] (B : Edges ι Packet) (D) :
     S.center B D ≤ budget (widths a D)
   center_eq_zero {ι : Type} [Finite ι] (B : Edges ι Packet) {D} {i}
@@ -69,15 +68,13 @@ class BaseLaw (S : Sky G a) : Prop extends Laws S where
       (D : HMat ι) (i : ι) {s : ℝ} (hs : 0 ≤ s) :
     S.center B (D + wdiag a (atOne i s)) - S.center B D ∈
       Set.Icc 0 (s * S.center (B.erase i) (D.select Subtype.val))
-  center_convex {ι : Type} [Finite ι] (B : Edges ι Packet) (D : HMat ι) (i : ι) :
-    ConvexOn ℝ Set.univ (fun s => S.center B (D + wdiag a (atOne i s)))
   center_scale {ι : Type} [Fintype ι] (B : Edges ι Packet) (D : HMat ι)
       (s : ι → ℝ) (hs : 0 ≤ s) (hsupp : ∀ i, s i ≠ 1 → ∀ j, B i j = 0) :
     S.center B (D.push (HMat.diag s).mat) = (∏ i, s i ^ 2) * S.center B D
 
-export BaseLaw (isCenter continuous_center center_nonneg center_bound center_le_budget
+export BaseLaw (isCenter continuous_center center_nonneg center_le_budget
   center_eq_zero center_wdiag center_wdiag_zero center_reindex center_block
-  center_secant center_convex center_scale)
+  center_secant center_scale)
 
 end Sky
 

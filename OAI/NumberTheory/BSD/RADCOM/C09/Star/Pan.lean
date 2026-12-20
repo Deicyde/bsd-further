@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.Hub.Sat.Defs
@@ -27,10 +28,7 @@ structure Pan (W : Coh) [W.Strict] (U : Ultrafilter ℕ) where
     Rep T x X → Rep P y Y → Rep (T * P) (fun i => x i * y i) (X * Y)
   map {T P x X f} : (f :ₒ T ⟶ P) →
     Rep T x X → Rep P (fun i => f.map (x i)) ((ret.g.arr f).map X)
-  comap {T P y Y f} : (f :ₒ T ⟶ P) →
-    Rep P y Y → Rep T (fun i => f.comap (y i)) ((ret.g.arr f).comap Y)
   mono {T x X y Y} : Rep T x X → Rep T y Y → (∀ᶠ i in U, x i ≤ y i) → X ≤ Y
-  le {T x X} : Rep T x X → X ≤ (ret.g.ob T).full
   len {T x X} : Rep T x X → Tendsto (fun i => len (x i)) U (𝓝 (len X))
   cheap {A x} : W.Neutral A → W.Cheap A U x → (∀ᶠ i in U, x i ≤ (W.η.ob A).full) →
     ∃ X, Rep (W.η.ob A) x X ∧ W.Clear (ret.c.ob A) X

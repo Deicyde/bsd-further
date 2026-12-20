@@ -284,10 +284,6 @@ theorem back (hx : (K.comp F).c.ob (A.bun x) = A.bun x) :
     exact (K.deg (m.reg_lift hw)).trans (m.lift_deg hw)
   length hw := (K.len_cut (limit_reg (m.reg_lift hw))).trans (m.lift_len hw)
   sup hw hz := by unfold send; rw [m.lift_sup hw hz, K.g.cut_sup]
-  inf hw hz := by
-    unfold send
-    rw [m.lift_inf hw hz,
-      K.g.cut_infT (limit_reg (m.reg_lift hw)) (limit_reg (m.reg_lift hz))]
 
 theorem send_old (hw : W.Reg (A.bun x) w) (e : (K.comp F).g.cut w = w) :
     m.send K x (w * (gen B).full) = w := by

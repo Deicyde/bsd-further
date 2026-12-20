@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.Defs
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Length
@@ -103,7 +104,6 @@ end Rep
 structure Free {R B : Sheet} [R.Length] [B.Length]
     (e : Rep Q R) (b : Rep Q B) : Prop where
   valid : b.Valid
-  cost (t) : b.cost t = e.cost t
   spans (S : B.Ob) : ∃ X P i p,
     (i :ₒ P ⟶ b.obj X) ∧ i.Mono ∧ (p :ₒ P ⟶ S) ∧ p.Epi
   extend {D : Sheet} [D.Ab] [D.Length] [D.Ranked] {d : Rep Q D}

@@ -134,7 +134,7 @@ lemma valid_ticket (sp : p.Spare) (hm : MeasurableSet m) :
   have arm := g.arm_ok h
   have st := g.stage arm (g.stencil p.v m)
   have z : (g.ticket p.v m).Z.supp = {g.z} := g.hor_supp
-  refine ⟨st.left,by simp [z],?_,st.grid,st.nonempty,st.subset,
+  refine ⟨st.left,?_,st.grid,st.nonempty,st.subset,
     (g.exhibits h arm hm g.swapped).flat st,?_⟩
   · rw [z]; intro i hi
     obtain rfl := Finset.mem_singleton.mp hi

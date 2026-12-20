@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.B.VMark.Mask
 public import OAI.NumberTheory.BSD.RADCOM.C07.B.VMark.PEC
@@ -38,9 +39,6 @@ structure MaskedCuts (m : Pairing T.E.dyadic) (B : Box) (e : Event)
     (v.slot z B w).PEC (e.tail (v.y ∪ z) B m) (v.maskedKer z B w m e U)
   preserve {D : HMat ℕ} : D.PD (y ∪ z) → ∀ w,
     (v.mask z B w U D).map (v.eventKer z B w m e D) ≤ v.eventKer z B w m e D
-  ker {D : HMat ℕ} : D.PD (y ∪ z) → ∀ w,
-    v.maskedKer z B w m e U D =
-      (v.mask z B w U D).comap (v.eventKer z B w m e D)
   stable {S} {D : HMat ℕ} : MeasurableSet S → D.PD (y ∪ z) → ∀ w,
     (v.mask z B w S D).map (v.maskedKer z B w m e U D) ≤ v.maskedKer z B w m e U D
   piece {S} {D : HMat ℕ} : MeasurableSet S → D.PD (y ∪ z) → ∀ w,
@@ -65,15 +63,10 @@ structure MaskLaw : Prop where
     v.mask z B w U (A+C) = v.proj A B w U * (W.η.ob (W.horiz T.E C)).id
   dp_ker {A C : HMat ℕ} {U} : A.DP y → C.DP z → MeasurableSet U → ∀ B w,
     v.maskKer z B w U (A+C) = (v.proj A B w U).ker * (W.η.ob (W.horiz T.E C)).full
-  hom {U} : MeasurableSet U → ∀ B w,
-    (v.slot z B w).gen.Hom (v.slot z B w).gen (v.mask z B w U)
   proj {D : HMat ℕ} {U} : MeasurableSet U → D.PD (y ∪ z) → ∀ B w,
     (v.mask z B w U D).Proj ((v.slot z B w).gen.obj D)
   compl {D : HMat ℕ} {U} : MeasurableSet U → D.PD (y ∪ z) → ∀ B w,
     v.mask z B w Uᶜ D = ((v.slot z B w).gen.obj D).id - v.mask z B w U D
-  inter {D : HMat ℕ} {U S} :
-    MeasurableSet U → MeasurableSet S → D.PD (y ∪ z) → ∀ B w,
-    v.mask z B w (U ∩ S) D = v.mask z B w U D ⊚ v.mask z B w S D
   flat {U} : MeasurableSet U → ∀ B w,
     (v.slot z B w).gen.FlatCut (v.maskKer z B w U)
   masked {m : Pairing T.E.dyadic} {B} {e : Event} {U} :
