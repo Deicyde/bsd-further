@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.G.Scene
 public import OAI.NumberTheory.HeckeWeil.G.Recode
@@ -19,7 +20,6 @@ variable {r : Recode F G} (f : Flips r) (s : Recode G H)
 
 def push : Flips (r.trans s) where
   gate n A := s.map (f.gate n A)
-  sq n A := by rw [← s.map_seq, f.sq, s.map_id]; rfl
   natural n _ _ g := by
     exact (s.map_seq _ _).symm.trans
       ((congrArg s.map (f.natural n g)).trans (s.map_seq _ _))

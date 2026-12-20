@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.EN.Registers
 public import OAI.NumberTheory.HeckeWeil.AR.GeometryDefs
@@ -95,10 +96,7 @@ class ProjLaw (G : Geo s) : Prop where
     split ((Gate.assoc _ _ _).act (x ⊗ₑ y)) =
       ((split x).1, (split x).2 ⊗ₑ y)
 
-class GroupLaw (G : Geo s) : Prop extends ProjLaw G where
-  split_prod {A B C D : Reg s} (x : G (A ×ₑ B)) (y : G (C ×ₑ D)) :
-    split ((Gate.inter _ _ _ _).act (x ⊗ₑ y)) =
-      ((split x).1 ⊗ₑ (split y).1, (split x).2 ⊗ₑ (split y).2)
+class GroupLaw (G : Geo s) : Prop extends ProjLaw G
 
 class EA (G : Geo s) : Prop where
   bound {A B C : Reg s} (x : G A) (f : Value A B)

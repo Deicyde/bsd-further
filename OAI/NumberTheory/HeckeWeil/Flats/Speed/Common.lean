@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Speed.Run
 public import OAI.NumberTheory.HeckeWeil.Flats.Speed.Twin
@@ -31,14 +32,13 @@ attribute [oom_hint] Focus.d_low Focus.d_top Focus.b_eq Focus.w_eq Focus.v_eq
 structure Layout (c : Scale) where
   M : ℕ
   factor : ℕ
-  M_pos : M ≥ 1
   M_le : M ≤ c.r0
   factor_pos : factor ≥ 1
   factor_le : factor ≤ c.r0
   bits : ℕ
   binary : factor = 2 ^ bits
 
-attribute [oom_hint] Layout.M_pos Layout.M_le Layout.factor_pos Layout.factor_le
+attribute [oom_hint] Layout.M_le Layout.factor_pos Layout.factor_le
 
 attribute [oom_hint] Layout.binary Focus.binary
 

@@ -114,9 +114,6 @@ lemma heat_add (ht : 0 ≤ t) (hu : 0 ≤ u) : heat x (t + u) = heat (heat x t) 
   simp only [heat_eq_flow]
   exact flow_add _ _ ht hu
 
-lemma heat_shift (a t : ℝ) : heat (shift x a) t = shift (heat x t) a := by
-  rw [heat_eq_flow, heat_eq_flow, flow_shift]
-
 lemma len_heat (ht : 0 ≤ t) : len (heat x t) = len x + A.rate * t := by
   apply tendsto_nhds_unique ((axialLen_lipschitz.continuous.tendsto _).comp (tendsto_heat x t))
   have h : Tendsto (fun d => (1 - (fraction t d : ℝ)) * len x) atTop (𝓝 (len x)) := by

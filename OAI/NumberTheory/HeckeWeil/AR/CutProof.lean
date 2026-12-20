@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.AR.CutLaw
@@ -230,7 +231,6 @@ lemma theory : CutTheory X where
   size_sq_ind := ind_size_sq
   pair_ind U V := by rw [(indicator U).pair_len (indicator V), ← ind_meet, ind_len]
   dist_sq_ind := dist_eq
-  gap_ind := gap_eq
   continuous_ind := continuous
   isInd_ind := indicator
   ind_cut_one h := by rw [← agrees, h.break_one]

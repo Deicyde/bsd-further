@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.AR.CallLaw
@@ -176,10 +177,6 @@ lemma area_runaway (x y : X) :
     area x y = dist x y ^ 2 - (runaway x y ^ 2 + runaway y x ^ 2) := by
   rw [area_cost, cost_runaway, cost_runaway, ← excesses]
   ring
-
-lemma area_bound (x y : X) : area x y ≤ dist x y ^ 2 := by
-  rw [area_runaway]
-  exact sub_le_self _ (by positivity)
 
 lemma area_exact_iff (hx : Tight x) : area x y = dist x y ^ 2 ↔ Tight y := by
   rw [area_runaway, sub_eq_self, add_eq_zero_iff_of_nonneg (sq_nonneg _) (sq_nonneg _),

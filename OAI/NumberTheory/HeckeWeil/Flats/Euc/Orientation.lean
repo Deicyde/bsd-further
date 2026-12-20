@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Euc.Beacon
 public import OAI.NumberTheory.HeckeWeil.Flats.Euc.Cycle
@@ -43,7 +44,6 @@ instance [Laws] : FrameAPI where
     let L := 4 * m ^ 3
     have lp : 0 < L := by unfold L; positivity
     obtain ⟨c, works⟩ := beacon k0 short L pos
-    have M_pos := lp.trans_le c.le
     choose cap cp cap_lo cap_hi round using
       fun x y : c.t => cover (dist x.val y.val) _ dist_nonneg c.pos
     obtain ⟨h, hh⟩ := exists_nat_gt ((1 + (k : ℝ) * L) / c.ε)
@@ -53,7 +53,6 @@ instance [Laws] : FrameAPI where
       L
       h
       m
-      M_pos
       L_pos := lp
       h_pos := by exact_mod_cast hp
       m_pos := mp

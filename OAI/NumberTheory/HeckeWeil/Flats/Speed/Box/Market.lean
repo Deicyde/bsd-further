@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Speed.BoxSpec
 public import OAI.NumberTheory.HeckeWeil.Flats.StampSpec
@@ -235,7 +236,6 @@ see `capacity`. -/
 def layout : Layout c where
   M := g.F.M
   factor := 2 * (g.h + g.F.m * g.F.h) * (4 * radixD c.M)
-  M_pos := g.F.M_pos
   M_le := by oom
   factor_pos := by oom
   factor_le := by oom [g.P_small, g.P_radix]

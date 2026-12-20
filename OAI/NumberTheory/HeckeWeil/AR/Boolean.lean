@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
@@ -124,25 +125,6 @@ omit h in
 
 variable [LawTheory X] [StrikeAPI] [CutTheory X]
 
-/-- Coordinates with opposites have representable superlevel events *and* (by
-taking increasing limits of superlevel events of the opposite) representable
-complements. -/
-lemma boolean_le : booleanEvents (supported D) ≤ h.σ := by
-  refine measurable_iff_comap_le.mp (@Measurable.of_eval _ _ _ h.σ _ _ fun x => ?_)
-  rcases x with ⟨x, hx, y, hy, e⟩
-  apply measurable_of_Ici
-  intro t
-  have ma := measurableSet_le (measurable_const (a := t)) (measurable_pi_apply (X := fun _ => ℝ) x)
-  obtain ⟨s, _, ls, ts⟩ := exists_seq_strictAnti_tendsto (-t)
-  refine ⟨ma, ⟨_, hx t, h.seen_cut hx t⟩, h.limit ma.compl (fun n => {ω | s n ≤ ω y})
-    (fun n => ⟨_, hy (s n), h.seen_cut hy (s n)⟩) ?_⟩
-  filter_upwards [h.ae_cadd hx hy, h.ae_zero] with ω k z
-  rw [e, z] at k
-  change ∀ᶠ n in atTop, s n ≤ ω y ↔ ¬ t ≤ ω x
-  rcases le_or_gt (ω y) (-t) with p | p
-  · exact .of_forall fun n => iff_of_false (by linarith [ls n]) (not_not.mpr (by linarith))
-  · exact (ts.eventually (ge_mem_nhds p)).mono fun n hn => iff_of_true hn (by linarith)
-
 lemma law : ScoreLaw (supported D) μ c where
   finite := h.finite
   mass := h.total
@@ -158,7 +140,6 @@ lemma law : ScoreLaw (supported D) μ c where
   ae_shift := h.ae_shift
   ae_dil := h.ae_dil
   ae_cadd := h.ae_cadd
-  ae_chord := h.ae_chord
   seen_cut := h.seen_cut
   seen_bot := h.seen_bot
   seen_top := h.seen_top
@@ -166,9 +147,6 @@ lemma law : ScoreLaw (supported D) μ c where
   measure_seen hu := h.mass (h.ind_mem_iff.mp hu)
   seen_inf hu hv := h.seen_inf (h.ind_mem_iff.mp hu) (h.ind_mem_iff.mp hv)
   seen_sup hu hv := h.seen_sup (h.ind_mem_iff.mp hu) (h.ind_mem_iff.mp hv)
-  boolean ha := by
-    obtain ⟨U, hu, e⟩ := (h.boolean_le _ ha).2.1
-    exact ⟨U, h.ind_supported hu, e⟩
 
 end Tiles
 

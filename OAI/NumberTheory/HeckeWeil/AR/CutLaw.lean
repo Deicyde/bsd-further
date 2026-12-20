@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.AR.Cut
@@ -52,7 +53,6 @@ class CutTheory (X : Type*) [Flags X] : Prop where
   size_sq_ind (U : Obj X) : size (ind U) ^ 2 = len U
   pair_ind (U V : Obj X) : pair (ind U) (ind V) = len (U ⊓ V)
   dist_sq_ind (U V : Obj X) : dist (ind U) (ind V) ^ 2 = dist U V
-  gap_ind (U V : Obj X) : gap (ind U) (ind V) = gap U V
   continuous_ind : Continuous (ind : Obj X → X)
   isInd_ind (U : Obj X) : IsInd (ind U)
   ind_cut_one {x : X} (hx : IsInd x) : ind (cut x 1) = x
@@ -71,7 +71,7 @@ class CutTheory (X : Type*) [Flags X] : Prop where
 
 export CutTheory (isFil_bounded countable_cut measurable_cut tendsto_cut_top tendsto_cut_bot
   continuousAt_cut cut_inf cut_sup cut_clip ind_inf ind_sup len_ind size_sq_ind
-  pair_ind dist_sq_ind gap_ind continuous_ind isInd_ind ind_cut_one total_obj tail_displ
+  pair_ind dist_sq_ind continuous_ind isInd_ind ind_cut_one total_obj tail_displ
   integrable_tail integrable_gap_cut integral_gap_cut integrable_dist_cut
   integral_dist_cut tendsto_clip_cut)
 

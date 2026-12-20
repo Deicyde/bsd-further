@@ -79,11 +79,6 @@ def step [RescaleAPI.{1}] (s : Stage ν) : Step s (s.scaled (√2)⁻¹) where
 /-- Keep prior flips except at index n, where we use the replica swap. -/
 def flips (S : Scene ν F) (n : ℕ) : Flips (S.r.trans (twice _)) where
   gate m A := if m = n then S.st.F.swap _ _ else (S.f.push (twice _)).gate m A
-  sq m A := by
-    split
-    · simp only [Recode.trans, Recode.refl]
-      chase_gate
-    exact Flips.sq ..
   natural m _ _ g := by
     split
     · simp only [Recode.trans, Recode.refl]

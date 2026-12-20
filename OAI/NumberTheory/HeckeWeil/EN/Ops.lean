@@ -46,7 +46,4 @@ end Em
 /-- Tensor product on the emitter completion. -/
 scoped infixr:70 " ⊞ₑ " => Em.box
 
-/-- Action of an additive gate. -/
-def RIso.act (g : RIso A B) (x : Em G A) : Em G B := Em.ofState (g.gate.act x.val)
-
 end OAI.NumberTheory.HeckeWeil.Ent

@@ -16,10 +16,6 @@ variable {s : Scale} {G : Geo s} {A B : Reg s}
 
 variable [EmAPI] [ProjLaw G]
 
-lemma val_act (g : RIso A B) (x : Em G A) :
-    (g.act x).val = g.gate.act x.val :=
-  Em.val_ofState (member_iso x.mem _)
-
 lemma val_box (x : Em G A) (y : Em G B) :
     (x ⊞ₑ y).val = x.val ⊗ₑ y.val :=
   Em.val_ofState (member_tensor x.mem y.mem)
@@ -79,21 +75,6 @@ lemma inf_emit_iff (x y : Em G A) {f : Value A B} (hf : Linear f) (z : G B) :
   rw [val_inf]
   exact meet_out x.mem y.mem hf z
 
-lemma act_le (g : RIso A B) (x y : Em G A) :
-    g.act x ≤ g.act y ↔ x ≤ y := by
-  rw [← Em.emit_iff, val_act, val_act, emit_iso_id, Em.emit_iff]
-
-lemma act_inf (g : RIso A B) (x y : Em G A) :
-    g.act (x ⊓ y) = g.act x ⊓ g.act y := by
-  refine eq_of_forall_le_iff (fun z => ?_)
-  simp only [le_inf_iff, ← Em.emit_iff, val_act, emit_act_iff, Value.id_comp]
-  exact inf_emit_iff x y (fun _ _ _ => map_add (g _) _ _) _
-
-lemma act_sup (g : RIso A B) (x y : Em G A) :
-    g.act (x ⊔ y) = g.act x ⊔ g.act y := by
-  refine eq_of_forall_ge_iff (fun z => ?_)
-  simp only [sup_le_iff, ← Em.emit_iff, val_act, emit_iso_rev, emit_sup_iff]
-
 lemma port_emit (x : Em G (A ×ₑ B)) : Emit x.val (Value.fst _ _) x.port.val := by
   rw [val_port]; exact emit_quotient x.mem
 
@@ -149,16 +130,5 @@ lemma le_box (x : Em G A) (y : Em G B) (z : Em G (A ×ₑ B)) :
     z ≤ x ⊞ₑ y ↔ Emit x.val (Value.inl _ _) z.val ∧ Emit y.val (Value.inr _ _) z.val := by
   rw [← Em.emit_iff, val_box]
   exact tensor_out x.mem y.mem (linear_id _) _
-
-lemma box_inf (x y : Em G A) (z w : Em G B) :
-    (x ⊞ₑ z) ⊓ (y ⊞ₑ w) = (x ⊓ y) ⊞ₑ (z ⊓ w) := by
-  refine eq_of_forall_le_iff (fun _ => ?_)
-  rw [le_inf_iff, le_box, le_box, le_box, inf_emit_iff _ _ (by simp [Linear]),
-    inf_emit_iff _ _ (by simp [Linear]), and_and_and_comm]
-
-lemma box_sup (x y : Em G A) (z w : Em G B) :
-    (x ⊞ₑ z) ⊔ (y ⊞ₑ w) = (x ⊔ y) ⊞ₑ (z ⊔ w) := by
-  refine eq_of_forall_ge_iff (fun _ => ?_)
-  rw [sup_le_iff, box_le, box_le, box_le, emit_sup_iff, emit_sup_iff, and_and_and_comm]
 
 end OAI.NumberTheory.HeckeWeil.Ent.ENProof
