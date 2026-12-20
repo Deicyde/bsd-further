@@ -139,9 +139,6 @@ def fixed (Q : Subgroup G) : AddSubgroup A where
   add_mem' ha hb g h := by rw [map_add,ha g h,hb g h]
   neg_mem' ha g h := by rw [map_neg,ha g h]
 
-lemma mem_fixed (Q : Subgroup G) (a : A) :
-    a ∈ r.fixed Q ↔ ∀ g ∈ Q, r g a = a := .rfl
-
 def delta (g : G) : A →+ A := r g - .id _
 lemma delta_apply (g : G) (a : A) : r.delta g a = r g a - a := rfl
 

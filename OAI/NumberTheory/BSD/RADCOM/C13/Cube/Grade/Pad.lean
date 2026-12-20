@@ -122,10 +122,6 @@ theorem suppL (hf : s.Test f) : (p.L f).supp = {va} :=
 theorem famL (hf : s.Test f) : (p.L f).Family :=
   (p.unary hf).family
 
-theorem suppLR (hf : s.Test f) : (p.LR f).supp = s.m.free := by
-  rw [LR, Pen.prod_supp, p.suppL hf, s.suppH]
-  rfl
-
 theorem disj (hf : s.Test f) : Disjoint (p.L f).supp s.H.supp := by
   rw [p.suppL hf]
   exact p.joint.disjoint

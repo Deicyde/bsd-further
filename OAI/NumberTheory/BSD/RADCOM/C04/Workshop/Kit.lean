@@ -147,8 +147,6 @@ lemma rad (d p s w u) :
       arr S (Op.scalar K d (radix p s).val) (standard w) (standard u) := by
   rw [First.rad, E.mat, IMat.radixMat, op_scalar]
 
-lemma slot (d w B g) : E.T.slot d w B g = E.t.cut (E.req d B g) (standard w) := rfl
-
 lemma beta (d w B g v) {t} (ht : 0 ≤ t) :
     (E.T.beta d w B g v t).val = (E.t.model v).beta (E.color v g) d (standard w) B t :=
   congrArg ((E.t.model v).beta (E.color v g) d (standard w) B) (max_eq_left ht)

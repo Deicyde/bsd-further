@@ -167,18 +167,6 @@ lemma ext_prod (h : J.fst = K.fst) (k : J.snd = K.snd) : J = K :=
     (by rintro _ _ rfl; rfl) (by rintro _ _ _ _ rfl rfl; rfl)
     (fun _ ↦ by rw [h]) (fun _ ↦ by rw [k]) s
 
-lemma commute_prod {z : R}
-    (h : ∀ s, Commute z (J.fst.event s)) (k : ∀ s, Commute z (J.snd.event s))
-    (s) : Commute z (J.event s) :=
-  J.event_induction_prod (Commute z)
-    (isClosed_eq (continuous_const.mul continuous_id) (continuous_id.mul continuous_const))
-    (fun _ ih ↦ (Commute.one_right z).sub_right ih)
-    (fun _ _ ih jh ↦ ih.mul_right jh) h k s
-
-lemma commutes_prod {L : Label R γ}
-    (h : L.Commutes J.fst) (k : L.Commutes J.snd) : L.Commutes J :=
-  fun s ↦ commute_prod (h s) (k s)
-
 lemma pair_eq {L : Label R α} {M : Label R β}
     (h : J.fst = L) (k : J.snd = M) : L.pair M = J := by
   have e : (L.pair M).fst = L ∧ (L.pair M).snd = M :=

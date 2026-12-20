@@ -183,18 +183,6 @@ lemma gap_cut (hs : MeasurableSet s) (ht : MeasurableSet t) :
   rw [measure_sdiff inter_subset_left (hs.inter ht).nullMeasurableSet (measure_ne_top _ _),
     ENNReal.toReal_sub_of_le (measure_mono inter_subset_left) (measure_ne_top _ _)]
 
-lemma dist_cut (hs : MeasurableSet s) (ht : MeasurableSet t) :
-    dist (L.cut s) (L.cut t) = L.law.real (s ∆ t) := by
-  change gap _ _ + gap _ _ = L.law.real ((s \ t) ∪ (t \ s))
-  have hd : Disjoint (s \ t) (t \ s) :=
-    disjoint_left.mpr fun _ hs ht ↦ hs.2 ht.1
-  rw [gap_cut _ hs ht, gap_cut _ ht hs]
-  unfold Measure.real
-  rw [measure_union hd (ht.diff hs), ENNReal.toReal_add (measure_ne_top _ _) (measure_ne_top _ _)]
-
-lemma dist_proj (hs : MeasurableSet s) (ht : MeasurableSet t) :
-    dist (L.proj s) (L.proj t) = L.law.real (s ∆ t) := L.dist_event hs ht
-
 lemma ext_cut_le {L M : Label X.End α} (h : ∀ s, MeasurableSet s → L.cut s ≤ M.cut s) :
     L = M := by
   refine ext_proj fun s hs ↦ ((M.isProj s).uniq (L.isProj s) (h s hs) ?_).symm

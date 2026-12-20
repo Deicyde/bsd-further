@@ -109,19 +109,6 @@ variable [Cone X] {D : Tits X}
 
 attribute [local instance] longitudeTheory
 
-lemma slide_cone (a : Tra D) (s : ℝ) :
-    slide a s = cadd a (slide 0 s) := by
-  let z : Tra D := slide 0 s
-  have h (b : Tra D) : pair (slide a s) b = pair a b + pair z b := by
-    simp only [z, pair_slide, pair_zero_left, zero_add]
-  have e : size (slide a s) ^ 2 = size (cadd a z) ^ 2 := by
-    simp only [z, slide_size, size_sq_cadd, pair_comm a, pair_slide, pair_zero_left,
-      size_zero, longitude_origin]
-    ring
-  have k := pair_cadd a z (slide a s)
-  rw [← h, pair_self, pair_comm] at k
-  exact eq_of_pair k (e.ge.trans k)
-
 lemma tendsto_pair_proj {d : X} {p : ℝ → X} {a : Tra (rad d)}
     (hp : Lim p a) (x : X) :
     Tendsto (fun t => pair x (p t) - t * pair x d) atTop (𝓝 (pair (proj (rad d) x) a)) := by

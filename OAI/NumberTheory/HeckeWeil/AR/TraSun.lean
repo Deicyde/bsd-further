@@ -91,8 +91,6 @@ class TransverseAPI : Prop where
   axialSolar_sun {X Y : Type v} [AxialCone X] [Axial Y] {R : X → Y}
       (hR : AxialSolar R) {d : X} (hd : Dense {x | Lit R d x}) :
     AxialSolar (sun hR.toIsSolar d)
-  slide_eq_cadd {X : Type v} [Cone X] {D : Tits X} (a : Tra D) (s : ℝ) :
-    slide a s = cadd a (slide 0 s)
   tendsto_pair_tra {X : Type v} [Cone X] {d : X} {p : ℝ → X} {a : Tra (rad d)}
       (hp : Lim p a) (x : X) :
     Tendsto (fun t => pair x (p t) - t * pair x d) atTop (𝓝 (pair (proj (rad d) x) a))
@@ -100,7 +98,7 @@ class TransverseAPI : Prop where
 attribute [instance] TransverseAPI.longitude TransverseAPI.solar
 
 namespace Tra
-export TransverseAPI (axialSolar_sun slide_eq_cadd tendsto_pair_tra)
+export TransverseAPI (axialSolar_sun tendsto_pair_tra)
 end Tra
 
 end OAI.NumberTheory.HeckeWeil.AR

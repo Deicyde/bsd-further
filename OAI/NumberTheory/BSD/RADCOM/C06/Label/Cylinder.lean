@@ -123,12 +123,6 @@ lemma map_tensorLeft [Nonempty β] (Y : C.Ob) {f : α → β} (hf : Measurable f
 variable {L} {f g : C.Arr} {U V : C.Cut}
 open Arr
 
-lemma Commutes.tensorRight [Nonempty β] {M : Label X.End β}
-    (h : L.Commutes M) (Y : C.Ob) :
-    (L.tensorRight Y).Commutes (M.tensorRight Y) := by
-  rw [tensorRight_eq_post, tensorRight_eq_post]
-  exact h.post (Ob.continuous_whiskerEndRight _ _)
-
 lemma Intertwines.tensorRight {M : Label Z.End α} (h : L.Intertwines M f)
     (hg : g :ₒ Y ⟶ W) :
     (L.tensorRight Y).Intertwines (M.tensorRight W) (f * g) := by

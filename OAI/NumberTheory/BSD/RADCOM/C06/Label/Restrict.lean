@@ -84,12 +84,6 @@ lemma Intertwines.push_eq (h : L.Intertwines M f) (e : f.Epi) :
     L.push Y f = M :=
   (h.stable_ker.push h.on e).eq_tgt e h
 
-lemma cut_pull (h : L.Stable f.im) (hf : f :ₒ Y ⟶ X) (m : f.Mono) (s) :
-    (L.pull Y f).cut s = f.comap (L.cut s) := ((h.pull hf m).comap_cut_mono m s).symm
-
-lemma cut_push (h : L.Stable f.ker) (hf : f :ₒ X ⟶ Y) (e : f.Epi) (s) :
-    (L.push Y f).cut s = f.map (L.cut s) := ((h.push hf e).map_cut_epi e s).symm
-
 @[simp] lemma pull_id (L : Label X.End α) : L.pull X X.id = L :=
   L.intertwines_id.pull_eq (by wt)
 
@@ -128,16 +122,6 @@ variable [C.Reg]
 lemma Stable.incl (h : L.Stable U) : (L.sub U).Intertwines L (X.incl U) :=
   Stable.pull (by rwa [Ob.im_incl h.le_full]) (by wt) (by wt)
 
-lemma proj_sub (h : L.Stable U) (s) :
-    (L.sub U).proj s = (L.proj s).subMap U U := by
-  apply (X.mono_incl U).cancel (by wt) (by wt)
-  rw [h.incl.comm]
-  simpa only [src_proj,tgt_proj] using (Arr.incl_subMap (h.map_le s)).symm
-
-lemma cut_sub (h : L.Stable U) (s) :
-    (L.sub U).cut s = (X.incl U).comap (L.cut s) :=
-  (h.incl.comap_cut_mono (by wt) s).symm
-
 lemma law_sub_real (h : L.Stable U) {s} (hs : MeasurableSet s) :
     (L.sub U).law.real s = len (U ⊓ L.cut s) := by
   simpa only [Ob.im_incl h.le_full, len_cut, len_proj _ hs] using
@@ -161,48 +145,12 @@ lemma map_sub [Nonempty β] (h : L.Stable U) {k : α → β} (hk : Measurable k)
     (L.sub U).map k = (L.map k).sub U :=
   ((h.incl.map hk).pull_eq (by wt)).symm
 
-lemma Intertwines.sub (h : L.Intertwines M f)
-    (hU : L.Stable U) (hV : M.Stable V) (huv : f.map U ≤ V) :
-    (L.sub U).Intertwines (M.sub V) (f.subMap U V) := by
-  have hf := h.on
-  apply hV.incl.cancel_mono (by wt) (by wt)
-  have he := Arr.incl_subMap huv
-  rw [hf.src,hf.tgt] at he
-  rw [he]
-  exact h.comp hU.incl
-
 end Sub
 
 section Quot
 variable [C.Coker]
 
-lemma Stable.proj (h : L.Stable U) : L.Intertwines (L.quot U) (X.proj U) :=
-  Stable.push (by rwa [Ob.ker_proj h.le_full]) (by wt) (by wt)
-
-lemma Intertwines.quot (h : L.Intertwines M f)
-    (hU : L.Stable U) (hV : M.Stable V) (huv : f.map U ≤ V) :
-    (L.quot U).Intertwines (M.quot V) (f.quotMap U V) := by
-  have hf := h.on
-  apply hU.proj.cancel_epi (by wt) (by wt)
-  have he := Arr.quotMap_proj huv
-  rw [hf.src,hf.tgt] at he
-  rw [he]
-  exact hV.proj.comp h
-
 end Quot
-
-section Cell
-variable [C.Ab]
-
-lemma Stable.cls (hV : L.Stable V) (hU : L.Stable U) :
-    (L.sub V).Intertwines (L.cell U V) (X.cls U V) :=
-  (hV.incl.comap_stable hU).proj
-
-lemma cut_cell (hU : L.Stable U) (hV : L.Stable V) (s) :
-    (L.cell U V).cut s = (X.cls U V).map ((X.incl V).comap (L.cut s)) := by
-  rw [← (hV.cls hU).map_cut_epi (by wt), cut_sub hV]
-
-end Cell
 
 section Commutes
 variable {A : Label X.End β} {B : Label Y.End β}
@@ -222,14 +170,6 @@ lemma commutes_of_epi (h : L.Intertwines M f) (k : A.Intertwines B f)
   exact h.map_stable (hc.stable_cut _)
 
 variable [Nonempty β]
-
-lemma Commutes.sub [C.Reg] (hc : L.Commutes A) (h : L.Stable U) (k : A.Stable U) :
-    (L.sub U).Commutes (A.sub U) :=
-  commutes_of_mono h.incl k.incl (by wt) hc
-
-lemma Commutes.quot [C.Coker] (hc : L.Commutes A) (h : L.Stable U) (k : A.Stable U) :
-    (L.quot U).Commutes (A.quot U) :=
-  commutes_of_epi h.proj k.proj (by wt) hc
 
 lemma Commutes.push_iso (hc : L.Commutes A) (hf : f :ₒ X ⟶ Y) (hi : f.Iso) :
     (L.push Y f).Commutes (A.push Y f) :=

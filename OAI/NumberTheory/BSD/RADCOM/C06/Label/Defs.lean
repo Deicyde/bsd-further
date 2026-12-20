@@ -196,9 +196,6 @@ lemma event_prod {s : Set α} {t : Set β} (hs : MeasurableSet s) (ht : Measurab
   rw [J.event_fst hs, J.event_snd ht]
   exact J.event_inter (measurable_fst hs) (measurable_snd ht)
 
-@[simp] lemma law_fst : J.fst.law = J.law.map Prod.fst := J.law_map measurable_fst
-@[simp] lemma law_snd : J.snd.law = J.law.map Prod.snd := J.law_map measurable_snd
-
 end Prod
 
 variable (R) in

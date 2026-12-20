@@ -22,23 +22,7 @@ namespace Link.MapsLabel
 
 variable {J : Label X.End (α × β)} {J' : Label Y.End (α × β)}
 
-lemma fst (h : l.MapsLabel J J') : l.MapsLabel J.fst J'.fst := h.map measurable_fst
-
-lemma snd (h : l.MapsLabel J J') : l.MapsLabel J.snd J'.snd := h.map measurable_snd
-
 variable [F.PP] [F.LengthPreserving]
-
-lemma pair_right (h : l.MapsLabel J.fst M) (h' : l.MapsLabel J.snd N) :
-    l.MapsLabel J (M.pair N) := by
-  obtain rfl := h.src; obtain rfl := h.tgt
-  have hj := l.mapsLabel_post J
-  rw [Label.pair_eq (hj.fst.same h).eq (hj.snd.same h').eq]
-  exact hj
-
-lemma pair [CompleteSpace X.End] [StandardBorelSpace α] [StandardBorelSpace β]
-    (h : l.MapsLabel L M) (h' : l.MapsLabel K N) (hc : L.Commutes K) :
-    l.MapsLabel (L.pair K) (M.pair N) :=
-  pair_right (by rwa [Label.fst_pair hc]) (by rwa [Label.snd_pair hc])
 
 end Link.MapsLabel
 
@@ -61,12 +45,6 @@ lemma tensorLeft (h : l.MapsLabel L M) (hx : l'.src = X') (hy : l'.tgt = Y') :
   subst X'; subst Y'; obtain rfl := h.src; obtain rfl := h.tgt
   exact ⟨rfl, rfl, fun s ↦ by rwₒ [Label.proj_tensorLeft, Label.proj_tensorLeft,
     l'.arr_mul _ _ _ (by wt) (L.on_proj _), h.proj, arr_id]⟩
-
-lemma tensor [F.PP] [F.LengthPreserving] [CompleteSpace (X * X').End] [Nonempty β]
-    [StandardBorelSpace α] [StandardBorelSpace β]
-    (h : l.MapsLabel L M) (h' : l'.MapsLabel K' N') :
-    (l * l').MapsLabel (L.tensor K') (M.tensor N') :=
-  (h.tensorRight h'.src h'.tgt).pair (h'.tensorLeft h.src h.tgt) (L.commutes_cylinders K')
 
 end Link.MapsLabel
 

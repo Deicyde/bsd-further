@@ -212,7 +212,6 @@ theorem transverseAPI : TransverseAPI where
   longitude := Tra.longitudeTheory
   solar := Tra.sunTheory
   axialSolar_sun := fun hR => fun hd => Tra.Spot.axial hR hd
-  slide_eq_cadd := Tra.slide_cone
   tendsto_pair_tra := Tra.tendsto_pair_proj
 
 end OAI.NumberTheory.HeckeWeil.AR

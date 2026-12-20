@@ -95,13 +95,6 @@ theorem neg_mat (s t : C.Fork) (a b c d : C.Arr) :
   rw [neg_apply, mat_apply, mat_apply, ← zip_neg, neg_add, neg_add]
   simp only [neg_apply]
 
-theorem mat_sub (h : s.Fits t a b c d) (h' : s.Fits t a' b' c' d') :
-    s.mat t a b c d - s.mat t a' b' c' d' =
-      s.mat t (a-a') (b-b') (c-c') (d-d') := by
-  change s.mat t a b c d + -_ = _
-  rwₒ [neg_mat, mat_add h]
-  rfl
-
 theorem mat_zero (s t : C.Fork) :
     s.mat t (s.left.zero t.left) (s.right.zero t.left)
       (s.left.zero t.right) (s.right.zero t.right) = s.total.zero t.total := by
