@@ -16,7 +16,7 @@ open Square Igneous NSA Growth HX HX.Obj
 set_option synthInstance.maxSize 4096
 
 private theorem nick {z : Station} {A : z.mat} {s : Slot} {g : Scale}
-    (_l : g ≤ z.G) (src : s.Good z.u) (p : z.price A ≺ₐ[g.v] s.mu) :
+    (src : s.Good z.u) (p : z.price A ≺ₐ[g.v] s.mu) :
     z.Cheap A ∧ z.price A + 1/z.n ≤ s.mu ∧
     ∀ r : z.G.R, 0 ≤ r → r ≤ z.G.res (z.price A + 1/z.n) →
       g.Tiny (r / z.G.res s.mu).val := by
@@ -39,7 +39,7 @@ theorem stamp_ver (i : h.countI) (u : (z.main.X s).Sub) :
   rw [stamp, Plates.runIn, z.main.ev_vx (h.live_tgt z) ((h.run z).pass i),
     ← Hom.image_comp,← Hom.image_comp, Hom.comp_assoc,
     ← Hom.comp_assoc (z.main.ver t A)]
-  obtain ⟨pa,pp,w⟩ := nick (z := z.main) (by trop) h.src p
+  obtain ⟨pa,pp,w⟩ := nick (z := z.main) h.src p
   rw [Params.natMat,z.main.ver_scalar_comm (h.live_tgt z) ((h.run z).pass i).cheap pa, Hom.comp_assoc,
     Hom.image_comp, Hom.image_comp (z.main.ver t _)]
   unfold Chart.Tiny Chart.rel
