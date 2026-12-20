@@ -1,0 +1,10 @@
+name = "lint"
+defaultTargets = ["DeadSteps", "Opens"]
+
+[[lean_lib]]
+name = "DeadSteps"
+defaultFacets = ["shared"]
+
+[[lean_lib]]
+name = "Opens"
+defaultFacets = ["shared"]

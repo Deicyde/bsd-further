@@ -1,0 +1,243 @@
+#!/usr/bin/env python3
+"""citry LANE [--full] [--depth N] [--wait MIN] [--message TEXT]
+   citry LANE --result [--wait MIN]     keep waiting for the lane's last run, without pushing anything
+
+Compiles the work in /home/cinna/.cache/agent-work/bsd-claude/wt/LANE on GitHub's runners and prints the result.
+No Lean runs on this machine.
+
+The worktree must be on branch claude/try/LANE (created from claude/ci-build).  The script commits everything in
+it, lists what to compile in scripts/claude/roots, pushes, waits for the "Build" workflow and prints one of
+  PASS        every module asked for compiled
+  FAIL        with the failing modules and the first lines of each error log
+  INCOMPLETE  the run ended before every module was reached (run citry again; finished work is reused)
+
+What is compiled:
+  default     the modules you changed or added, plus the modules that import them, --depth levels up (default 1)
+  --also F    and the modules listed in file F (with --depth 0: exactly your changes and that list)
+  --full      the whole import cone of weakBSD.  Slow when a widely imported module changed.  Use it once at the
+              end of a piece of work, not for every step.
+Objects of earlier runs listed in tools/base-run.txt and of your own earlier tries are reused.
+"""
+import argparse, random, collections, glob, json, os, re, subprocess, sys, tempfile, time, shutil
+
+B = '/home/cinna/.cache/agent-work/bsd-claude'
+REPO = '1337isnot1337/bsd-further'
+IMP = re.compile(r'^\s*(?:public\s+|private\s+)?(?:meta\s+)?import\s+(?:all\s+)?(OAI[A-Za-z0-9_.«»\']*)', re.M)
+
+
+def sh(*cmd, cwd=None, check=True):
+    r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    if check and r.returncode:
+        sys.exit(f'command failed: {" ".join(cmd)}\n{r.stdout[-1500:]}{r.stderr[-1500:]}')
+    return r.stdout
+
+
+def gh(*cmd):
+    """gh with patience: the API quota is shared by every lane, so a rate-limit answer means wait, not fail."""
+    for _ in range(40):
+        r = subprocess.run(('gh',) + cmd, capture_output=True, text=True)
+        if r.returncode == 0:
+            return r.stdout
+        if 'rate limit' in (r.stderr + r.stdout).lower():
+            time.sleep(60 + random.random() * 60)
+            continue
+        return ''
+    return ''
+
+
+def find_run(branch, sha):
+    for _ in range(60):
+        out = gh('run', 'list', '-R', REPO, '--branch', branch, '--limit', '5', '--json', 'databaseId,headSha,name')
+        try:
+            for r in json.loads(out or '[]'):
+                if r['headSha'] == sha and r['name'] == 'Build':
+                    return r['databaseId']
+        except ValueError:
+            pass
+        time.sleep(20)
+    return None
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('lane'); ap.add_argument('--full', action='store_true')
+    ap.add_argument('--depth', type=int, default=1); ap.add_argument('--wait', type=float, default=90)
+    ap.add_argument('--message', default=''); ap.add_argument('--result', action='store_true')
+    ap.add_argument('--also', default='', help='file with further modules to compile, one per line')
+    ap.add_argument('--base', default='', help='file listing the base runs (default tools/base-run.txt)')
+    ap.add_argument('--keep-going', action='store_true', help='write an object for a module with errors too, '
+                    'so that its importers are compiled and all failures show in one run')
+    ap.add_argument('--against', default='', help='commit whose objects the base run holds: modules that differ '
+                    'from it count as changed (default: where the branch left claude/ci-build)')
+    a = ap.parse_args()
+    if a.full and not a.result and os.environ.get('CITRY_ALLOW_FULL') != '1':
+        sys.exit('--full is switched off: the runners are shared. Use the default depth or --depth 2 and name in your '
+                 'report the importers that were not compiled; one combined full build follows later.')
+    wt = f'{B}/wt/{a.lane}'
+    branch = f'claude/try/{a.lane}'
+    if sh('git', 'rev-parse', '--abbrev-ref', 'HEAD', cwd=wt).strip() != branch:
+        sys.exit(f'{wt} is not on branch {branch}')
+    base = (sh('git', 'rev-parse', a.against, cwd=wt) if a.against else
+            sh('git', 'merge-base', 'HEAD', 'claude/ci-build', cwd=wt)).strip()
+    lane_runs = f'{B}/tools/.citry-{a.lane}.runs'
+    pending = f'{B}/tools/.citry-{a.lane}.pending'
+    if a.result:
+        if os.path.exists(pending):               # the last push never saw its run (API limit): look again
+            run = find_run(branch, open(pending).read().strip())
+            if not run:
+                print(f'INCOMPLETE: GitHub does not answer yet. Wait a few minutes, then: citry {a.lane} --result --wait 9')
+                sys.exit(2)
+            open(lane_runs, 'a').write(f'{run}\n'); os.remove(pending)
+        if not os.path.exists(lane_runs):
+            sys.exit('this lane has no run yet')
+        run = int(open(lane_runs).read().split()[-1])
+        changed = [l.split('\t') for l in sh('git', 'diff', '--name-status', base, 'HEAD', '--', 'OAI', cwd=wt).splitlines()]
+        touched = [x[-1][:-5].replace('/', '.') for x in changed if x[0][0] in 'AMR' and x[-1].endswith('.lean')]
+        return wait_and_report(a, run, touched)
+    sh('git', 'add', '-A', cwd=wt)
+    changed = [l.split('\t') for l in sh('git', 'diff', '--cached', '--name-status', base, '--', 'OAI', cwd=wt).splitlines()]
+    mods = lambda p: p[:-5].replace('/', '.')
+    touched = [mods(x[-1]) for x in changed if x[0][0] in 'AMR' and x[-1].endswith('.lean')]
+    gone = [mods(x[1]) for x in changed if x[0][0] in 'DR' and x[1].endswith('.lean')]
+    if not touched and not gone:
+        sys.exit('nothing changed under OAI/ compared with claude/ci-build')
+    roots_path = f'{wt}/scripts/claude/roots'
+    if a.full:
+        if os.path.exists(roots_path):
+            os.remove(roots_path)
+        note = 'the whole cone of weakBSD'
+    else:
+        rdeps = collections.defaultdict(set)
+        for root, _, files in os.walk(f'{wt}/OAI'):
+            for f in files:
+                if f.endswith('.lean'):
+                    p = os.path.join(root, f)
+                    m = os.path.relpath(p, wt)[:-5].replace('/', '.')
+                    head = open(p, encoding='utf-8', errors='replace').read(20000)
+                    for d in IMP.findall(head):
+                        rdeps[d].add(m)
+        roots, frontier = set(touched), set(touched) | set(gone)
+        for _ in range(a.depth):
+            frontier = set(r for m in frontier for r in rdeps[m]) - roots
+            roots |= frontier
+        if a.also:
+            extra = [l.strip() for l in open(a.also) if l.strip()]
+            roots |= set(m for m in extra if os.path.exists(f'{wt}/{m.replace(".", "/")}.lean'))
+        open(roots_path, 'w').write('\n'.join(sorted(roots)) + '\n')
+        note = f'{len(touched)} changed modules and {len(roots) - len(touched)} others'
+    # the current build files: every push carries them, so a fix reaches all lanes
+    bf = f'{B}/tools/buildfiles'
+    for root, dirs, files in os.walk(bf):
+        dirs[:] = [d for d in dirs if d != '__pycache__']
+        for f in files:
+            src = os.path.join(root, f); dst = os.path.join(wt, os.path.relpath(src, bf))
+            os.makedirs(os.path.dirname(dst), exist_ok=True); shutil.copy2(src, dst)
+    # keep going: a module with errors still gets an object (its failed proofs are sorry), so one run shows the
+    # errors of every module instead of stopping behind the first ones
+    kgf = f'{wt}/scripts/claude/keep-going'
+    if a.keep_going:
+        open(kgf, 'w').write('1\n')
+    elif os.path.exists(kgf):
+        os.remove(kgf)
+    # base runs: the shared list (RUN or RUN:ARTIFACT for a whole build in one artifact) plus this lane's last tries
+    runs = [l.strip() for l in open(a.base or f'{B}/tools/base-run.txt') if re.fullmatch(r'\d+(:\d+)?', l.strip())]
+    if os.path.exists(lane_runs):
+        mine = [l.strip() for l in open(lane_runs) if l.strip().isdigit()]
+        # each such run costs every shard a few API calls of the workflow token (1,000 an hour for all runs)
+        if not a.full:
+            runs += [r for r in mine[-1:] if r not in runs]
+    # the records of the packed base travel in the tree, so the plan step needs no API call for them
+    man = f'{wt}/scripts/claude/base-manifest.json.zst'
+    packed = [r.split(':')[0] for r in runs if ':' in r]
+    for r in packed:
+        if not os.path.exists(f'{B}/tools/bases/{r}.json.zst'):
+            sys.exit(f'no records for base {r}: run tools/newbase.py {r}')
+    if len(packed) == 1:
+        shutil.copy2(f'{B}/tools/bases/{packed[0]}.json.zst', man)
+    elif packed:
+        # several packed bases: the runners unpack them in the order listed, a later one over an earlier one, so
+        # the records are merged the same way (the last base that holds a module names its object)
+        merged = {}
+        for r in packed:
+            merged.update(json.loads(subprocess.check_output(
+                ['zstd', '-dc', f'{B}/tools/bases/{r}.json.zst'])).get('records', {}))
+        subprocess.run(['zstd', '-q', '-f', '-19', '-o', man], input=json.dumps({'records': merged}).encode(),
+                       check=True)
+    elif os.path.exists(man):
+        os.remove(man)
+    open(f'{wt}/scripts/claude/base-run', 'w').write('\n'.join(runs) + '\n')
+    sh('git', 'add', '-A', cwd=wt)
+    sh('git', '-c', 'user.name=Claude', '-c', 'user.email=noreply@anthropic.com', 'commit', '-q', '--allow-empty', '-m',
+       a.message or f'try {a.lane}', cwd=wt)
+    sha = sh('git', 'rev-parse', 'HEAD', cwd=wt).strip()
+    sh('git', 'push', '-q', '-f', 'origin', f'HEAD:{branch}', cwd=wt)
+    print(f'pushed {sha[:9]} to {branch}: compiling {note}', flush=True)
+    open(pending, 'w').write(sha)
+    time.sleep(15)
+    run = find_run(branch, sha)
+    if not run:
+        print(f'INCOMPLETE: pushed, but GitHub does not answer yet (the API quota is shared). Do not push again. '
+              f'Wait a few minutes, then: citry {a.lane} --result --wait 9')
+        sys.exit(2)
+    open(lane_runs, 'a').write(f'{run}\n'); os.remove(pending)
+    return wait_and_report(a, run, touched)
+
+
+def wait_and_report(a, run, touched):
+    print(f'run https://github.com/{REPO}/actions/runs/{run}', flush=True)
+    t0 = time.time(); status = concl = ''
+    while True:
+        out = gh('run', 'view', str(run), '-R', REPO, '--json', 'status,conclusion')
+        try:
+            j = json.loads(out); status, concl = j['status'], j.get('conclusion') or ''
+        except ValueError:
+            pass
+        if status == 'completed' or time.time() - t0 >= a.wait * 60:
+            break
+        time.sleep(75)          # the API quota is shared by every lane
+    if status != 'completed':
+        print(f'INCOMPLETE: still running after {a.wait:g} minutes. Wait for it with: citry {a.lane} --result --wait 9')
+        sys.exit(2)
+    tmp = tempfile.mkdtemp(prefix='citry-', dir=os.environ.get('TMPDIR', '/tmp'))
+    try:
+        for _ in range(6):
+            gh('run', 'download', str(run), '-R', REPO, '-p', 'man-*', '-D', tmp)
+            if glob.glob(f'{tmp}/*/*.json'):
+                break
+            time.sleep(45)
+        else:
+            print(f'INCOMPLETE: the run ended ({concl}) but its results cannot be read yet (the API quota is shared). '
+                  f'Wait a few minutes, then: citry {a.lane} --result --wait 9')
+            sys.exit(2)
+        rec, failed, logs, ncomp, behind = {}, {}, {}, 0, {}
+        for f in sorted(glob.glob(f'{tmp}/*/*.json')):
+            m = json.load(open(f))
+            rec.update(m.get('records', {})); ncomp += len(m.get('compiled', []))
+            for k, v in m.get('failed', {}).items():
+                failed[k] = v; rec.pop(k, None)
+            for k, r in m.get('records', {}).items():
+                if not r.get('bad'):
+                    failed.pop(k, None)
+            for k, v in m.get('kept', {}).items():      # keep-going: errors, but the object was written
+                failed[k] = v; behind[k] = bool(v.get('behind'))
+        for f in glob.glob(f'{tmp}/*/logs/*.log'):
+            logs[os.path.basename(f)[:-4]] = open(f, errors='replace').read()
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    print(f'run {status} {concl}; compiled {ncomp} modules in {round(time.time() - t0)} s')
+    if failed:
+        first = [m for m in failed if not behind.get(m)]
+        print(f'FAIL: {len(failed)} modules' + (f', {len(first)} of them import no module with errors' if behind else ''))
+        for m in sorted(failed, key=lambda m: (behind.get(m, False), m))[:60]:
+            print(f'--- {m}' + (' (imports a module with errors: may be a consequence)' if behind.get(m) else ''))
+            print('\n'.join(logs.get(m, '(no log)').splitlines()[:30 if not behind.get(m) else 8]))
+        sys.exit(1)
+    if concl != 'success':
+        missing = [m for m in touched if m not in rec]
+        print(f'INCOMPLETE: the run ended with "{concl}" and {len(missing)} changed modules have no object yet, e.g. {missing[:3]}')
+        sys.exit(2)
+    print('PASS')
+
+
+if __name__ == '__main__':
+    main()
