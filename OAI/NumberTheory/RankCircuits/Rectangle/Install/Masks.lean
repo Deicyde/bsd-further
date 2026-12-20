@@ -26,6 +26,7 @@ lemma masks : MaskPage z.press where
 
 abbrev air : Air z.press where
   fly₂ := z.carry₂
+  legal_fly₂ := by legal
 
 lemma wind : AirPage z.air where
   aux_spec s p e n t m l g := by

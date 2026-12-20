@@ -1,4 +1,3 @@
-/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Slot.BoxDefs
 
@@ -32,6 +31,7 @@ structure Allowed (B : Box) (depth : ℝ → Prop) (u t : ℝ)
   h_le : r.h ≤ B.h
   y_nonneg : 0 ≤ r.y
   z_nonneg : 0 ≤ r.z
+  depth_ok : depth r.y
   small : B.nuLo * (r.h - u + r.y) + r.z ≤ t ∨
     (r.g ∈ s ∧ B.nuLo * r.y ≤ t + d r.g ∧ r.z ≤ d r.g)
 

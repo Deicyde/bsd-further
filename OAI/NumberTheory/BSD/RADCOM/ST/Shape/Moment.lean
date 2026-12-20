@@ -1,4 +1,3 @@
-/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.ST.Full
 import OAI.NumberTheory.BSD.RADCOM.ST.Shape.RealParts
@@ -149,6 +148,7 @@ private def sums (G : QGroup) [Infinite G] : Submodule ℝ ℍ where
   smul_mem' a _ hx := SumRep.scale hx a
 
 public lemma full_of_moment (h : moment G ≤ 1/4) : G.Full where
+  neg_one_mem := G.neg_one_mem_of_infinite
   integral_coe := by
     have e := integral_mul_left_eq_self (μ := G.haar) (fun g : G => (g : ℍ))
       ⟨_, G.neg_one_mem_of_infinite⟩

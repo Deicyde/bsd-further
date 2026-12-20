@@ -37,6 +37,6 @@ lemma sd_of_kd [SlotAffine] (f : F.IsRF P) (g : G.IsRF P) (i : SlotV) :
     dsimp only
     rw [f.defect_rel g.toWeakRF]
     change W.d (F.S B w) * _ - W.d (G.S B w) * _ = _
-    linear_combination G.ρ * SlotAffine.slope f B v w - F.ρ * SlotAffine.slope g B v w
+    linear_combination G.ρ * SlotAffine.slope f.toSharpRF B v w - F.ρ * SlotAffine.slope g.toSharpRF B v w
 
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Table
