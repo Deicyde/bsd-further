@@ -10,8 +10,6 @@ public import OAI.NumberTheory.RankCircuits.Flags.Prox
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.Dynamo
 open NSA Arena
 variable {I : NSA.Obj} {g : Scale} {A : Arena g} {V : A.Obj}
@@ -26,7 +24,6 @@ end OAI.NumberTheory.RankCircuits.Dynamo
 
 namespace OAI.NumberTheory.RankCircuits.Dynamo
 open NSA Growth Tally Arena
-set_option synthInstance.maxSize 4096
 
 variable {I : NSA.Obj} [Testable I] [ne : Nonempty I] {g : Scale} {A : Arena g} {V : A.Obj}
 

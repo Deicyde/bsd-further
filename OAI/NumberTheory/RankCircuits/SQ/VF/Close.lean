@@ -11,8 +11,6 @@ namespace OAI.NumberTheory.RankCircuits.SQ.Setup.Trio
 
 open Growth NSA Tally HX HX.Obj Square Square.Curve Meter
 
-set_option synthInstance.maxSize 4096
-
 open scoped Square.CastFees HX.Sizes DeckSums Sweep.SumPlus
 
 variable {z : Station} {k : Setup z} (q : k.Trio)
@@ -76,8 +74,6 @@ end OAI.NumberTheory.RankCircuits.SQ.Setup.Trio
 namespace OAI.NumberTheory.RankCircuits.SQ
 
 open Square Setup Setup.Trio NSA
-
-set_option synthInstance.maxSize 4096
 
 /-- Seam discharged. -/
 theorem vfSweep [Soundness] [Tight] : VFSweep where

@@ -6,7 +6,6 @@ public import OAI.NumberTheory.EllipticRank.XTR.Lab.Metric
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XTR.Lab
 open NSA Growth Tally HX HX.Obj
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {κ : HX.Sig G} {C : HX G κ} {E : Lab C}
 

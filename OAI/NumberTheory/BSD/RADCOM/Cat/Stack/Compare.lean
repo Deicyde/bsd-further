@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Stack.Box
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Factor
@@ -5,12 +6,10 @@ public import OAI.NumberTheory.BSD.RADCOM.Cat.Factor
 /-! Comparison squares. -/
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet
 variable {C : Sheet} {ι κ : Type*}
-open scoped Classical
 
 
 namespace Stack

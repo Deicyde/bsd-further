@@ -133,7 +133,6 @@ lemma shine_mem {K : Subfield ℂ} (hx : x ∈ based K) : shine x ∈ K := by
 section
 
 variable [OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Weighted]
-variable {K : Subfield ℂ}
 
 lemma shine_diag (σ) (x) : shine (diagAct σ x) = σ (shine x) := by
   by_cases hx : x = 0

@@ -9,7 +9,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits
 open Igneous NSA Growth Arena Dynamo ScaleSeq
-set_option synthInstance.maxSize 4096
 variable {A B : Arena gS} {V : A.Obj} {W : B.Obj} {E : EC.Env}
 
 

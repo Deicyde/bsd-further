@@ -9,7 +9,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Dynamo.RP
 open NSA Growth Tally Dynamo Arena Igneous ScaleSeq Hearth Harp
-set_option synthInstance.maxSize 4096
 
 local notation "𝕜" => topS.R
 local notation "ρ" => topS.res

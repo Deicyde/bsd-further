@@ -8,7 +8,6 @@ public import OAI.NumberTheory.RankCircuits.Pas.Motion.Retie
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits
 open NSA Growth ScaleSeq Square Igneous Freeze HX Pas
-set_option synthInstance.maxSize 4096
 
 namespace Pas
 

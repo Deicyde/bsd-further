@@ -11,8 +11,6 @@ namespace OAI.NumberTheory.RankCircuits.SQ.Eng.Tableau
 
 open Growth NSA Tally HX HX.Obj Square Square.Curve Setup Meter
 
-set_option synthInstance.maxSize 4096
-
 open scoped Square.CastFees HX.Sizes DeckSums Sweep.SumPlus
 
 variable {z : Station} {k : Setup z} {I : Type} [Fintype I]

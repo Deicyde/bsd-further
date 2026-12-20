@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.SQ.Sampling.Bits
@@ -6,9 +7,6 @@ public import Mathlib.RingTheory.Artinian.Module
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.SQ.Sampling
-
-set_option autoImplicit false
-set_option synthInstance.maxSize 4096
 
 section Pi
 

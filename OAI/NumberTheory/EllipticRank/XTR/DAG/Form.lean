@@ -1,15 +1,13 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.DAG.List
 
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.XTR.Vertical
 
 open NSA Growth HX HX.Obj
-set_option synthInstance.maxSize 4096
 variable {G H D : Scale} {κ : HX.Sig G} {C : HX G κ} {κ₂ : HX.Sig H} {E : HX H κ₂}
 variable {V : E.Obj} {O : C.Obj} (v : Vertical D V O)
 
@@ -48,7 +46,6 @@ theorem le_form (n z i j) :
   exact Sector.le_join (fun k => v.gate n i (ZSeg.val k) (z k)) j
 
 theorem ready_form {n} (p : 0 ≤ n) {z} (lz : Legal z) : v.Ready n (v.form cap n z) := by
-  have := (cap.mono v.fine).seg
   let j := ZSeg.mk 0 le_rfl cap.nn
   unfold form
   exact {
@@ -70,7 +67,6 @@ theorem gate_of {a : V.Sector} (l : v.south ≤ a) (u : a ≤ v.north) (i j) (p 
 theorem Ready.form_eq (r : v.Ready n x) (p : 0 ≤ n) (s : n ≤ N) :
     v.form cap n (fun j => x (ZSeg.val j)) = x := by
   have lx : Legal x := r.leg
-  have := (cap.mono v.fine).seg
   have h := v.ready_form cap p (z := fun j => x (ZSeg.val j)) (by legal)
   funext i
   rcases le_or_gt i 0 with lo|lo

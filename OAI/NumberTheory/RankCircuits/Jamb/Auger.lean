@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank changes: sparse contracts.
 public import OAI.NumberTheory.RankCircuits.Cipher.Fold
@@ -10,7 +11,6 @@ public import OAI.NumberTheory.EllipticRank.Oscillator.Splice
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits
-set_option synthInstance.maxSize 4096
 
 namespace Cipher.Auger
 open EC Crystal.Deck
@@ -144,7 +144,6 @@ end Cipher.Auger
 namespace Cipher
 
 open Crystal.Deck NSA Growth ScaleSeq Igneous Square Harp Leaf Hearth Ramp Tunnel Arena.Pt
-open scoped Rack
 
 namespace Strip
 variable {E : EC.Env} {B : Obj.{0}} (S : Strip E B)
@@ -202,7 +201,6 @@ attribute [local instance] panelNonempty
 
 variable
   (z : Archive) [z.Ukulele] [z.Printer] [z.PrinterOK] [z.Weld]
-set_option linter.unusedSectionVars false
 
 theorem glass_meter (a : Duet) : Strip.Meter (glass z.E a) 0 := by
   refine ⟨glass_ready .., by brief, by brief, glass_info _, le_rfl, by trop, ?_⟩

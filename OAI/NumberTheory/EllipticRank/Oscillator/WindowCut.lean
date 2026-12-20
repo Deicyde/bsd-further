@@ -7,7 +7,6 @@ public import OAI.NumberTheory.RankCircuits.Jamb.Auger
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Cipher.Strip
 open Square Igneous NSA Growth HX
-set_option synthInstance.maxSize 4096
 
 open Archive Tunnel Playbill Crystal.Deck
 

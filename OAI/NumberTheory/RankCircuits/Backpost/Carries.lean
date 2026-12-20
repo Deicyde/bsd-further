@@ -9,8 +9,6 @@ namespace OAI.NumberTheory.RankCircuits.Arena.Tube
 
 open NSA Dynamo Tally
 
-set_option synthInstance.maxSize 4096
-
 variable {g : Scale} {A B : Arena g} {V : A.Obj} {W : B.Obj}
 
 structure Carries (t : Tube V W) (L : Loss V) (M : Loss W) : Prop where

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Spectral.Fee.Studio
@@ -8,8 +9,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Arena.Loss
 
 open NSA Growth Dynamo Tally
-
-set_option synthInstance.maxSize 4096
 
 variable {g G : Scale} {A : Arena G} {V : A.Obj}
   {S : Set V.Aut} {L M N : Loss V} {X Y : V.Pt}

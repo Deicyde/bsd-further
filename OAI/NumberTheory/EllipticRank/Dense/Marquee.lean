@@ -10,11 +10,8 @@ public import OAI.NumberTheory.RankCircuits.Rectangle.Routing
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.Square
 open NSA Growth HX Obj Dense
-set_option synthInstance.maxSize 4096
 
 /-- Grid-and-digits extension of the raw station data. -/
 structure Marquee (z : Plates true) where
@@ -67,7 +64,6 @@ lemma wheel_comm (a M) : (m.wheel a).comp (m.paddle.act M) = (m.paddle.act M).co
   unfold wheel; rw [← Paddle.mul,← Paddle.mul]; congr 1
   have f := z.finite
   standardize with f
-  let := @Fintype.ofFinite _ f
   classical
   rw [Matrix.smul_mul,Matrix.mul_smul,Matrix.one_mul,Matrix.mul_one]
 

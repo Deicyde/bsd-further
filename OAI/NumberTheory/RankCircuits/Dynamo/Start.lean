@@ -6,12 +6,8 @@ public import OAI.NumberTheory.RankCircuits.Dynamo.Stage
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.Dynamo
 open NSA Growth Tally Arena Igneous ScaleSeq Hearth Harp
-set_option synthInstance.maxSize 4096
 
 local notation "𝕜" => topS.R
 local notation "ρ" => topS.res
@@ -69,7 +65,6 @@ theorem at_snoc (h : Hist) (c i) :
 theorem at_pos_prev (h : Hist) (i) :
     h.atPos (h.atPos i).prev.pos = (h.atPos i).prev := by
   standardize
-  have ti := i.isLt
   simp [List.dropLast_eq_take]
   rw [List.take_take]
   congr 1
@@ -80,7 +75,6 @@ end OAI.NumberTheory.RankCircuits.Dynamo
 
 namespace OAI.NumberTheory.RankCircuits.Harp.Instrument
 open NSA Growth Tally Dynamo Arena Igneous ScaleSeq Hearth Harp
-set_option synthInstance.maxSize 4096
 
 local notation "𝕜" => topS.R
 local notation "ρ" => topS.res

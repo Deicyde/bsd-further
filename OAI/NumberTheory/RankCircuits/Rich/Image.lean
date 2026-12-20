@@ -8,11 +8,9 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.HX
 open NSA
-set_option synthInstance.maxSize 4096
 variable {G : Scale} {κ : HX.Sig G} {C : HX G κ} [C.Wealth] {I : NSA.Obj.{3}}
 
 -- Keep ambient assumptions uniform
-set_option linter.unusedSectionVars false
 variable {X Y Z : I → C.Obj} {U : ∀ i, (X i).Sub} {V : ∀ i, (Y i).Sub}
 variable (hx : Petit X) (hy : Petit Y) (hz : Petit Z) (hu : Richly U) (hv : Richly V)
 

@@ -8,7 +8,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Square.Prism
 open NSA HX Growth
-set_option synthInstance.maxSize 4096
 
 
 open HX.Obj

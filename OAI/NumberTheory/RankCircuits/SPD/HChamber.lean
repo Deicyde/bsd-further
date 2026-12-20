@@ -89,8 +89,6 @@ theorem Panel.isClosed_diagonal : IsClosed {p : Panel n | p.Diagonal} := by
 
 /-! ## Internal operations -/
 
-set_option linter.unusedSectionVars false
-
 namespace NSA
 
 @[internal] def hmap₃ {A B C D : Type*} (f : A → B → C → D) (x : Hy A) (y : Hy B) (z : Hy C) :

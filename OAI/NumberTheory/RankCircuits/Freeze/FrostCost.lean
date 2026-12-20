@@ -13,8 +13,6 @@ open NSA Growth HX HX.Obj Square
 open scoped Square.CastFees
 
 
-set_option synthInstance.maxSize 4096
-
 namespace Square
 
 open scoped Classical

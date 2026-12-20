@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Ferry.Chest
 public import OAI.NumberTheory.BSD.RADCOM.C11.Palette.Bridge
@@ -78,19 +79,16 @@ variable {w : Words X PProbe} {P : WordOps X} {e : StageE X a I} (he : e.Valid w
 include he
 
 omit [C.Biexact] in
-set_option synthInstance.maxHeartbeats 80000 in
 theorem comm_ambient : (e.U.snd.tensor e.U.snd).Commutes e.R := by
   unfold Label.snd
   rw [← Label.map_tensor _ _ measurable_snd measurable_snd]
   exact he.comm.symm.map_left _
 
-set_option synthInstance.maxHeartbeats 80000 in
 theorem comm : ((label e).tensor (label e)).Commutes e.rel := by
   have w₁ := unary_window e
   exact Label.commutes_of_mono (w₁.label.tensor w₁.label) he.intertwines
     (w₁.mono.mul w₁.mono) (comm_ambient he)
 
-set_option synthInstance.maxHeartbeats 80000 in
 theorem reduced_inter :
     (reduced e).Intertwines (e.joint.map (forget e)) (e.incl * e.incl) := by
   have w₁ := unary_window e
@@ -104,7 +102,6 @@ theorem reduced_inter :
   · rw [Label.snd_pair (comm he), Label.snd_pair (comm_ambient he)]
     exact he.intertwines
 
-set_option synthInstance.maxHeartbeats 80000 in
 theorem pair_window : Window e.pair (reduced e) (yes e) (forget e) (both e) := by
   have hgood := e.measurableSet_good
   have hmerge : e.joint.Intertwines e.pair g :=
@@ -143,7 +140,6 @@ theorem marked {α : Type*} [MeasurableSpace α] {L : Label (X.word I).End α}
 
 variable {e : StageE X a I} {b : w.PairBox I}
 
-set_option maxHeartbeats 800000 in
 /-- Load vertical chest from success windows. -/
 public theorem loaded (rich : P.Rich w.words) (he : e.Valid w.words P) (hb : w.BoxLaws b) :
     ∃ c : Chest (w.frameShell I) (w.frameShell (I ⊕ I)) a I,

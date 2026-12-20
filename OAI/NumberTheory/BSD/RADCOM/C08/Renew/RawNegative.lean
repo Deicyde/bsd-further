@@ -21,8 +21,6 @@ The bound is strong enough even when u co-varies with the index.
 
 public section
 
-set_option linter.unusedSectionVars false
-
 noncomputable section
 open OAI.NumberTheory.BSD.RADCOM Sheet OAI.NumberTheory.HeckeWeil.AR Coh Renew PhaseRF
 

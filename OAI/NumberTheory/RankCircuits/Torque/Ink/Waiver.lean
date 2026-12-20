@@ -8,14 +8,10 @@ public import OAI.NumberTheory.RankCircuits.Torque.Ink.Potential
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits
 
 open NSA Growth Square Curve Bundle HX HX.Obj
 open Tally
-set_option synthInstance.maxSize 4096
 
 
 namespace HX.Obj.Flag

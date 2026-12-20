@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Rebase.Bind
 public import OAI.NumberTheory.RankCircuits.Rectangle.Fare
@@ -8,8 +9,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Square
 
 open NSA Growth HX
-set_option synthInstance.maxSize 4096
-open ScaleSeq
 
 theorem Params.pass_power (z : Params) {x y} (hx : z.Width x) (hy : z.Width y)
     {p} {e : ℕˢ} (h : x + z.fare p e ≤ₐ[z.sharp.v] y) : z.Pass x y (z.powMat p e) :=

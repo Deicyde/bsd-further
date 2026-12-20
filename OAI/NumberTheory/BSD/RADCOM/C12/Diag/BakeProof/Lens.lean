@@ -9,7 +9,6 @@ import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.TotalTensor
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Diag
 open Sheet Coh Arr
-set_option linter.unusedSectionVars false
 
 variable [UPTheory] {ι : Type 1} {U : Ultrafilter ι} {W V D : Coh}
 variable [W.Here] [V.Here] [D.Here] {F : W.Strong V} {L : Joint U V D} [Pack.Family F L]
@@ -86,7 +85,6 @@ variable {z : Z}
 theorem see_on (_hf : f z :ₒ A z ⟶ B z) : x.see y f z :ₒ x.obj z ⟶ y.obj z := by
   have hb := b.on z
   have ha := a.on z
-  have ib := b.iso z
   unfold see; wt
 
 theorem read_on (hf : f z :ₒ A z ⟶ B z) : x.read y f z :ₒ x.pack.base ⟶ y.pack.base := by
@@ -96,7 +94,6 @@ theorem read_on (hf : f z :ₒ A z ⟶ B z) : x.read y f z :ₒ x.pack.base ⟶ 
 
 theorem square (hf : f z :ₒ A z ⟶ B z) :
     y.i z ⊚ x.see y f z = f z ⊚ x.i z := by
-  have ha := a.on z
   have hb := b.on z
   have ib := b.iso z
   rwₒ [see, ← comp_assoc, ib.comp_inv, id_comp]
@@ -144,9 +141,6 @@ theorem snd : (a.plus b).Has b (fun z => (A z).snd (B z)) := by
 theorem read_comp (e : w.Fits S c C)
     (hg : g z :ₒ B z ⟶ C z) (hf : f z :ₒ A z ⟶ B z) :
     x.read w (fun z => g z ⊚ f z) z = y.read w g z ⊚ x.read y f z := by
-  have ha := a.on z
-  have hb := b.on z
-  have he := e.on z
   have f' := a.see_on b hf
   have g' := b.see_on e hg
   unfold read

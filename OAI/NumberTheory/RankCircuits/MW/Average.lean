@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality. -/
 module
 public import OAI.NumberTheory.RankCircuits.Tally.Arithmetic
@@ -6,14 +7,9 @@ public import OAI.NumberTheory.RankCircuits.NSA.RSumMore
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.MW
 
 open NSA Growth Tally
-set_option autoImplicit false
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {I J : Obj.{0}}
 
@@ -87,8 +83,6 @@ theorem resample [Testable J] [Testable (I ⟶ᵢ J)] [HFinite I] [HFinite J] [N
       hexpect (HDist.unif _) (fun α => hexpect (HDist.unif J) (fun j => g (replace α i j))) =
       hexpect (HDist.unif _) (fun α => hexpect (HDist.unif J) (fun _ => g α)) := by
     standardize
-    let := Fintype.ofFinite (I → J)
-    let := Fintype.ofFinite J
     simp only [FProb.eval_uniform]
     simp only [div_eq_mul_inv, ← Finset.sum_mul]
     rw [std_resample]

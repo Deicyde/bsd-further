@@ -11,8 +11,6 @@ namespace OAI.NumberTheory.RankCircuits.SQ.Eng
 open Growth NSA Tally HX
 open scoped Classical
 
-set_option synthInstance.maxSize 4096
-
 
 /-- At most, allowing little-o error at given size.
 When size zero means exactly at most. -/

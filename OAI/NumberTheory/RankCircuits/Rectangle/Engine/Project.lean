@@ -11,7 +11,6 @@ namespace OAI.NumberTheory.RankCircuits.Square
 open NSA Growth
 
 open NumberField WPrism
-set_option synthInstance.maxSize 4096
 
 open HX DeskTheory
 section
@@ -40,7 +39,6 @@ end
 
 namespace Boat
 open Params
-set_option linter.unusedSectionVars false
 variable [PrismAPI] (z : Boat) [Fair z] {p : HPrime}
 variable {c : z.Cell p}
 

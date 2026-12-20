@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Wind.Reel
 
@@ -7,8 +8,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous Leaf
-
-set_option synthInstance.maxSize 4096
 
 def tickDepth : ℕˢ := ★[q := schedule,k := bits](q.depth + k)
 
@@ -43,7 +42,6 @@ theorem preview_bounds :
     0 ≤ (preview:ℝˢ) ∧ 2 * (preview:ℝˢ) * mesh ≺ cutoff := by
   have e := sched_rounds
   have d : ★[q := schedule](q.targets) = kTop := by unfold schedule; standardize; rfl
-  have a : 0 ≤ (preview:ℝˢ) := by cash
   have b : (preview:ℝˢ) ≤ endTime * ruler kTop := by
     unfold preview ruler pad
     standardize with e d

@@ -7,7 +7,6 @@ import Mathlib.Analysis.SpecificLimits.Normed
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.SAM
 open OAI.NumberTheory.RankCircuits NSA Growth
-set_option synthInstance.maxSize 4096
 
 /-- Parameters in a Fixed HX with summation scale G.
 

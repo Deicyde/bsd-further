@@ -103,7 +103,6 @@ lemma mul_apply : (w * w') i σ = w i σ * w' i σ := by standardize; rfl
 @[legal] theorem legal_Ignites : Legal (Ignites (k := k) (I := I)) := by
   legal_intro J w hw hs _hs p hp
   change Plot fun i => (w i).Ignites (p i)
-  clear _hs hs
   apply (plot_prop _).mpr
   obtain ⟨w,rfl⟩ := hw.internal
   obtain ⟨p,rfl⟩ := hp.internal

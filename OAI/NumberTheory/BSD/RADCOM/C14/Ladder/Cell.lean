@@ -8,7 +8,6 @@ import OAI.NumberTheory.BSD.RADCOM.Cat.Length.Product
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C14
 open Sheet OAI.NumberTheory.HeckeWeil.AR
-set_option linter.unusedSectionVars false
 
 variable {S : Sheet} [S.Length] [S.Tensor] [S.Rectangle]
 variable {X Y : S.Ob}

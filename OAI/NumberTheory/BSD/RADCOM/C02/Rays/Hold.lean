@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Rays.Emit
 public import OAI.NumberTheory.BSD.RADCOM.C02.Enlarge.LongHold
@@ -16,13 +17,11 @@ import OAI.NumberTheory.HeckeWeil.AR.Flow
   to sparse legs), allowing us to call printer EA.
 -/
 
-set_option autoImplicit false
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Rays
 
 open OAI.NumberTheory.RankCircuits C02
 open OAI.NumberTheory.HeckeWeil AR G Ent
-open scoped OAI.NumberTheory.BSD.RADCOM.Mark
 
 variable {s : Scale} {F : Frame} {W : Web F}
 

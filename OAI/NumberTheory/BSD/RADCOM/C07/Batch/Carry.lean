@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.Batch.Tasks
 public import OAI.NumberTheory.BSD.RADCOM.C07.Batch.Frame
@@ -16,11 +17,9 @@ import OAI.NumberTheory.BSD.RADCOM.C03.Loc.Red
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 namespace OAI.NumberTheory.BSD.RADCOM.Trials
 
 open Sheet Pen Cones Eul
-set_option linter.unusedSectionVars false
 
 namespace Kit
 

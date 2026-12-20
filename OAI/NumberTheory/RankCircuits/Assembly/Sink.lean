@@ -19,8 +19,6 @@ open NSA Growth HX HX.Obj Square Igneous Freeze VF
 
 variable [PlaceAPI] {z : Archive}
 
-set_option synthInstance.maxSize 4096
-
 open SQ Eng Collision Filter
 
 variable [Soundness] [Tight] [PassagePlus] [Engine]

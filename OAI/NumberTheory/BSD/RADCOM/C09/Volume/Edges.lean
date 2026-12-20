@@ -259,7 +259,6 @@ lemma sum_single (E : Edges ι M) (s : Finset (ι × ι))
   have step (i j : ι) (hne : i ≠ j) (hin : (i,j) ∈ s) : F i j = E i j := by
     unfold F
     rw [sum_apply, Finset.sum_eq_single_of_mem _ hin, single_self hne]
-    have hout := (h i j hne).mp hin
     rintro ⟨a,b⟩ hin' hne'
     grind [single_apply]
   change F = E

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.Exact.UI.Tape
@@ -26,8 +27,6 @@ variable (h : TestRF U P X R c)
 variable {T : V.C.Radial} (a : L.Cover (fun i => (X i).tape) T)
 
 open OAI.NumberTheory.HeckeWeil.AR
-
-set_option linter.unusedSectionVars false
 
 def K (B : Box) (w : ℝ) : V.G.Cut :=
   (a.pt w).g.cut (fun i => (X i).evalKer B w)

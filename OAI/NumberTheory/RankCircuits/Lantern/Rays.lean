@@ -7,7 +7,6 @@ public import OAI.NumberTheory.EllipticRank.Oscillator.Terse
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits
-set_option synthInstance.maxSize 4096
 
 namespace Igneous
 open NSA Growth ScaleSeq

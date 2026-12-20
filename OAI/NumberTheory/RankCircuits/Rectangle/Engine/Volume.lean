@@ -11,7 +11,6 @@ namespace OAI.NumberTheory.RankCircuits.Square
 open NSA Growth
 
 open NumberField WPrism
-set_option synthInstance.maxSize 4096
 section
 
 variable {k₀ : StationField} {p : Nat.Primes} {n : ℕ} {b : ℝ}

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Leaf.Piece
@@ -9,10 +10,8 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Leaf
 open NSA Growth ScaleSeq Igneous
-open scoped Rack
 open Ramp MatTrop
 namespace Ice
-set_option synthInstance.maxSize 4096
 variable {E : EC.Env} {n : ℕˢ} {F G H : Shape}
 
 abbrev Plane (E : EC.Env) := Marks E ×ᵢ Marks E

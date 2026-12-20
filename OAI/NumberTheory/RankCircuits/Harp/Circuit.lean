@@ -30,7 +30,6 @@ theorem Ready.make_circuit [HFinite I] (r : P.Ready g) {u} (h : P.Valid g u) :
       (∀ i, ∃ b, |(u.vec b i : ℝˢ)| = L i) := by
     have t := tileCount_pos
     standardize with t
-    let : NeZero _ := ⟨t.ne'⟩
     choose b g using fun i => Finite.exists_max (fun b => |(u.vec b i : ℝ)|)
     exact ⟨fun i => (u.vec (b i) i).natAbs,fun b i => by simpa using g i b,
       fun i => ⟨b i, by simp⟩⟩

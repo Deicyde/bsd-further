@@ -11,7 +11,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Archive
 
 open ScaleSeq Square NSA Growth Igneous Harp Arena Dynamo
-set_option synthInstance.maxSize 4096
 variable (z : Archive) [z.Ukulele]
 
 /-- Dense loss at the pen. -/

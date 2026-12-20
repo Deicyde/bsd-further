@@ -7,7 +7,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.HX.IsWeight
 open NSA
-set_option synthInstance.maxSize 4096
 attribute [local implicit_reducible] Knobs.prod
 
 variable {G : Scale} {kx : Sig G} {C : HX G kx} {A B : kx.Wire}

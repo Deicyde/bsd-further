@@ -7,13 +7,9 @@ public import OAI.NumberTheory.RankCircuits.Spectral.RackMatrix
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.Arena.Obj
 
 open NSA Growth HX
-set_option synthInstance.maxSize 4096
 variable {G g : Scale} {κ : HX.Sig G} {C : HX G κ}
   (V : (C.views g).Obj)
   (n : ℕˢ) [G.Small (HFin n)] [g.Small (HFin n)]

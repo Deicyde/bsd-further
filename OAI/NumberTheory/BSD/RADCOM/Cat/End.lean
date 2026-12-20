@@ -114,8 +114,6 @@ namespace Hom
   rw [swap_nat_on (show X.id :ₒ X ⟶ X from ⟨rfl,rfl⟩) (Y.sca_on a), ← Compatible.tensor,
       comp_sca a (src_swap X Y), sca_comp a (tgt_swap X Y)]
 
-variable (f : X.Hom X') (g : Y.Hom Y')
-
 end Hom
 
 def endRightAlg (X Y : C.Ob) (K : Type*) [Field K] [C.Linear K] [C.Compatible K] :

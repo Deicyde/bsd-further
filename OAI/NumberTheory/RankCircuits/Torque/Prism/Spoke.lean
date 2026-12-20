@@ -70,7 +70,6 @@ lemma spoke_away (h : Teeth m r) {θ} (p : 0 < θ) (i : Fin (2*m))
     rw [div_sub_one m0.ne', abs_div, abs_of_pos m0, le_div_iff₀' m0]
     exact l
   have u := abs_le.mp (h.center_error i)
-  have w : 0 ≤ 1 / (r:ℝ) := by positivity
   rw [div_right_comm] at u
   split
   next l =>

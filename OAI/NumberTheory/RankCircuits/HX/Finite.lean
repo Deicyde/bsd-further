@@ -7,7 +7,6 @@ public import OAI.NumberTheory.RankCircuits.HX.Leak
 noncomputable section
 
 open OAI.NumberTheory.RankCircuits OAI.NumberTheory.RankCircuits.NSA OAI.NumberTheory.RankCircuits.HX
-set_option synthInstance.maxSize 4096
 variable {G : Scale} {C : HX G} {X Y Z : C.Obj}
 
 /-!

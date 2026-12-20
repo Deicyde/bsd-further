@@ -26,8 +26,6 @@ variable [Fintype d] [DecidableEq d]
 
 namespace Mat
 
-set_option linter.unusedSectionVars false
-
 variable {R S : Type*} [CommRing R] [CommRing S] {F : Type*}
   [FunLike F R S] [RingHomClass F R S]
 

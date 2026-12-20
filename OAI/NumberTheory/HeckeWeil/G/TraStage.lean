@@ -201,6 +201,4 @@ lemma stage_trimmed : (f.stage hd).Trimmed := by
   change Dense {a : Tra (f.gx.D A) | (f.stage hd).h a ≠ ⊤}
   exact Tra.dense (hd A) fun x hx t => ne_top_of_le_ne_top hx (f.h_glide_project hd x t)
 
-variable {A : S.F} {x : ℝ → S.X A} {a : f.X A}
-
 end OAI.NumberTheory.HeckeWeil.G.Focus

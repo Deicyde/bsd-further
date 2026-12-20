@@ -9,8 +9,6 @@ namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth Arena.Pt
 
-set_option synthInstance.maxSize 4096
-
 variable {g : Scale} {A : Arena g} {V : A.Obj}
 variable {u v x y : V.Pt}
 

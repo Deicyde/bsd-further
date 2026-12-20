@@ -29,7 +29,6 @@ private theorem Corridor.Valid.symm [UPTheory] [C.Length] [C.Complete] {u : Ultr
     (.of_forall fun i => (h.stage i).symm _ _)
 
 
-set_option synthInstance.maxSize 1024 in
 public theorem momentTheorem
     [ProbeTheorem] [ChamberTheorem] [PassageTheorem] [CorridorTheorem] :
     MomentTheorem where

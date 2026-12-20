@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Inv.API.Slots
@@ -7,8 +8,6 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Inv.Palette
 open Gems OAI.NumberTheory.RankCircuits.Flow
-
-variable {P : Palette}
 
 variable {ι : Type*} [Fintype ι] {f g : ι → ℝ} {r : ℝ}
 

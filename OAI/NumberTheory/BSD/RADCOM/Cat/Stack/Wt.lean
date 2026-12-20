@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Stack.Plus
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Wt
@@ -5,12 +6,10 @@ public import OAI.NumberTheory.BSD.RADCOM.Cat.Wt
 /-! Typing rules for stack calculus. -/
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet
 variable {C : Sheet} {ι κ : Type*}
-open scoped Classical
 
 
 attribute [wt] Ob.src_sum Ob.tgt_sum Ob.src_sumAll Ob.tgt_sumAll

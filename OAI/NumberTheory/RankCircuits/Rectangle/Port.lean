@@ -36,7 +36,6 @@ instance Station.warm (z : Station) : z.H.Wealth := z.anchor.solvent.warm
 
 namespace Station
 open NSA
-set_option synthInstance.maxSize 4096
 
 @[rich] theorem penalty_height (z : Station) {I : NSA.Obj.{3}}
     {A : I → z.sigX.Wire} {U : ∀ i, z.C.Zone (A i)} :

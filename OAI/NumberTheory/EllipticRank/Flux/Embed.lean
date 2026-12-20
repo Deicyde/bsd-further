@@ -1,20 +1,17 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Flux.Packing
 
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.EllipticRank.Flux
 
 open Gems FQ OAI.NumberTheory.RankCircuits NSA HX Growth
-set_option synthInstance.maxSize 4096
 attribute [local implicit_reducible] HX.Knobs.prod HX.Knobs.pi
 
 variable {z : FQ.Input}
 
-open ScaleSeq
 variable [Regime z] {m : Mill z}
 namespace Job
 variable {p : Job m} {I J : NSA.Obj.{0}} [z.G.Small I] [z.G.Small J]

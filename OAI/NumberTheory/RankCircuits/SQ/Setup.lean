@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -10,9 +11,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.SQ
 
 open Growth NSA Square
-open scoped Classical
-
-set_option synthInstance.maxSize 4096
 
 /-- Data shared across setups. A ratio-prime trio. -/
 structure Fixture (z : Station) where

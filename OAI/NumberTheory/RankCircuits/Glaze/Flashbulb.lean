@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank changes: tiny row support via symmetric rank fractions.
 public import OAI.NumberTheory.RankCircuits.Glaze.Action
@@ -10,7 +11,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Square.Station
 open NSA Growth HX Glaze
-set_option synthInstance.maxSize 4096
 namespace Scope
 variable {z : Station} (p : z.Scope)
 
@@ -91,7 +91,6 @@ theorem Reads.align (r : p.Reads o)
   have b' : p.Tender o B := ⟨_,un,ut,b⟩
   have u' : p.Tender o U := ⟨_,un,ut,y⟩
   have v' : p.Tender o V := ⟨_,un,ut,v⟩
-  have nn : 0 ≤ (HFinset.card s : ℝˢ) := by standardize; positivity
   have pc : 0 < (hcard z.coords : ℝˢ) := by
     have ne := z.coords_nonempty
     zstd z with ne

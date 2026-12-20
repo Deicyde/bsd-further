@@ -10,7 +10,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Square
 
 open NSA Growth ScaleSeq Stairs HX HX.Obj
-set_option synthInstance.maxSize 4096
 
 namespace Slot
 

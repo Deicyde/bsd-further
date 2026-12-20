@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank changes: station/grid.
 public import OAI.NumberTheory.RankCircuits.Glaze.Action
@@ -9,7 +10,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Square.Station
 open Params Classical NSA Growth HX Glaze
-set_option synthInstance.maxSize 4096
 variable (z : Station)
 
 @[internal] def sunset : z.realGrid := ★[k := z.kit](forth k)
@@ -71,7 +71,6 @@ lemma tender_bottled {A} (a : p.Tender o (z.exposed A)) : p.Tender o (z.bottled 
 
 lemma tender_scalar {b} (t : z.k.home b / z.n ≺ₐ[o.q.v] p.w) :
     p.Tender o (z.bottled (z.scalar b)) := by
-  have n : 0 ≤ z.k.home b := by standardize; exact house_nonneg _
   apply p.tender_bottled
   exact ⟨z.k.home b + hlog z.k.dg, by trop [z.dglog_nn], by trop [z.fits.log_dg],
     by zstd z; exact render_scalar _⟩

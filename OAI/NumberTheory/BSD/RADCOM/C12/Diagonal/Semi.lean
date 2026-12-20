@@ -8,8 +8,6 @@ import OAI.NumberTheory.BSD.RADCOM.Pencil.Cut.Slope
 
 /-! # Semistability by diagonal comparison -/
 
-set_option linter.unusedSectionVars false
-
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C12.Desk

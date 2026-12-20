@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank changes: visible kiln.
 public import OAI.NumberTheory.RankCircuits.Tunnel.Glance
@@ -7,8 +8,6 @@ public import OAI.NumberTheory.RankCircuits.Tunnel.Hearthway
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits
-open NSA Growth
-set_option synthInstance.maxSize 4096
 
 namespace Archive
 open Igneous Square Leaf Tunnel Arena

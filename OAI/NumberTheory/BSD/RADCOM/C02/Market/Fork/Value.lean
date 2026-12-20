@@ -285,7 +285,6 @@ lemma recover (hx : W.Eval x z) (hy : W.Eval y z)
   refine le_exp_slack fun ε he => ?_
   obtain ⟨i,hi⟩ := h.bounded
   obtain ⟨T,m⟩ := mesh F i (by cash : 0 < (ε/2)/(|y-x|+1))
-  let := W.ultra y
   refine m.use (glue (W.action y) F (W.val y z) _) h.cell hi ?_
   intro j hj V hV vu vj
   have osc (k) (hk : k ∈ V) : |(y-x)*(k.fst - j.a)| ≤ ε/2 := by

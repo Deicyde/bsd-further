@@ -8,8 +8,6 @@ public import Mathlib.Analysis.Calculus.LogDeriv
 
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-
 namespace OAI.NumberTheory.RankCircuits.HW
 
 open Filter

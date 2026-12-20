@@ -42,7 +42,6 @@ end Raw
 abbrev Fuel := FuelObj.El
 
 namespace Fuel
-set_option synthInstance.maxSize 2048
 variable (f : Fuel) (r : Row) (t : ℝˢ) (s : Row) (u : ℝˢ)
 
 @[internal] def one : Fuel := ★(.one r t)

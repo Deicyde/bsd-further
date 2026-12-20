@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Payload.Trial
@@ -61,8 +62,6 @@ theorem layouts : Layouts := by
   refine ⟨C, hC, ?_⟩
   intro K _ _ _ _ ϖ B hB
   obtain ⟨H, high, highA, highB, highD, highRad, highTint, highN⟩ := high_exists ϖ A B
-  have ha : 0 < A := by linarith
-  have hh : 0 < H := by linarith
   refine ⟨overhead A H, highB.trans (le_add_of_nonneg_left (by positivity)), ?_⟩
   intro soft m L a scale g hg responses
   have hL := scale.pos.trans_le scale.lower

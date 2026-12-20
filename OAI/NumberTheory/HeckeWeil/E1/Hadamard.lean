@@ -107,7 +107,6 @@ def splitKernel (s ρ : ℂ) : ℂ :=
   (s - ρ)⁻¹ - (reflect s - ρ)⁻¹
 
 namespace splitKernel
-variable {s ρ : ℂ}
 
 end splitKernel
 

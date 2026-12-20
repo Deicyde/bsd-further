@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.North.Pole
 public import Mathlib.Analysis.Normed.Unbundled.RingSeminorm
@@ -9,8 +10,6 @@ public section
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.North.Over
 open Function Filter Topology
-
-variable (p : Nat.Primes)
 
 variable {L : Type*} [Field L] (u : AbsoluteValue L ℝ)
 

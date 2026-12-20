@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Geo.Env
@@ -12,8 +13,6 @@ namespace OAI.NumberTheory.EllipticRank.Geo
 
 open OAI.NumberTheory.RankCircuits NSA Growth ScaleSeq HX
 open OAI.NumberTheory.EllipticRank.Housing
-
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {kx : Sig G} {C : HX G kx}
 

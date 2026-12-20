@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality port. -/
 module
 public import OAI.NumberTheory.RankCircuits.Dynamo.Test
@@ -7,7 +8,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Dynamo
 open NSA Growth Tally Arena Igneous ScaleSeq Hearth Harp
-set_option synthInstance.maxSize 4096
 
 local notation "𝕜" => topS.R
 local notation "ρ" => topS.res
@@ -50,7 +50,6 @@ end OAI.NumberTheory.RankCircuits.Dynamo
 
 namespace OAI.NumberTheory.RankCircuits.Harp.Instrument
 open NSA Growth Tally Dynamo Arena Igneous ScaleSeq Hearth Harp
-set_option synthInstance.maxSize 4096
 
 local notation "𝕜" => topS.R
 local notation "ρ" => topS.res

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Engine.Clock
 
@@ -5,9 +6,7 @@ public import OAI.NumberTheory.EllipticRank.Engine.Clock
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Engine
 open OAI.NumberTheory.RankCircuits NSA Growth
-set_option synthInstance.maxSize 4096
 
-open Classical
 variable {s : AlphabetH}
 
 @[internal] def messages (s : AlphabetH) : NSA.Obj.{1} := ★(s.Message)

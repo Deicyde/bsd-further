@@ -11,7 +11,6 @@ namespace OAI.NumberTheory.RankCircuits.HX
 
 open NSA Obj
 
-set_option synthInstance.maxSize 4096
 variable {G : Scale} {κC : HX.Sig G} {C : HX G κC} {X Y : C.Obj}
 
 namespace Sizes

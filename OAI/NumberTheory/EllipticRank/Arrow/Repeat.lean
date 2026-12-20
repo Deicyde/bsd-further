@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Arrow.Legato
 public import OAI.NumberTheory.RankCircuits.HX.DescPi
@@ -7,11 +8,8 @@ public import OAI.NumberTheory.EllipticRank.Arrow.Subaction
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.HX.Hom
 open OAI.NumberTheory.RankCircuits NSA HX HX.Obj
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {kx : HX.Sig G} {C : HX G kx} {X Y : C.Obj}
 theorem Links.kernel {f : X ⟶ₕ Y} {a : X ⟶ₕ X} {b : Y ⟶ₕ Y}
@@ -112,7 +110,6 @@ end OAI.NumberTheory.RankCircuits.HX.Hom
 
 namespace OAI.NumberTheory.EllipticRank.Housing.Action
 open OAI.NumberTheory.RankCircuits NSA HX
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {kx : HX.Sig G} {C : HX G kx} {X : C.Obj}
 variable {e : ★(Env)} {S : ★(Stock e.d)} (a : Action e S X)

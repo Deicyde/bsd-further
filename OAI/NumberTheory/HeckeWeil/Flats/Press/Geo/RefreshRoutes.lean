@@ -8,8 +8,6 @@ public import OAI.NumberTheory.HeckeWeil.Flats.Press.Geo.Refresh
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-
 namespace OAI.NumberTheory.HeckeWeil.Flats.Press.Geo
 
 open scoped Classical

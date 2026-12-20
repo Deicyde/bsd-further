@@ -19,8 +19,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.Braid
 
 open Sheet Filter
 
-set_option linter.unusedSectionVars false
-
 lemma Above.dp {c} (h : Above 0 c) (s) : (diag s c).DP s where
   toWidth := width_diag ..
   diag := d_diag ..

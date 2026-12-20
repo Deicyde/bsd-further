@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- New/changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -7,13 +8,9 @@ public import OAI.NumberTheory.RankCircuits.Spectral.Fuel
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.Archive
 
 open Square NSA Growth Igneous Arena Harp Harp.Pattern Harp.Arc ScaleSeq
-set_option synthInstance.maxSize 4096
 variable (z : Archive) [z.Ukulele]
 variable {A I : NSA.Obj.{0}} {g : Scale}
   {X : z.Z.Pt}
@@ -81,7 +78,6 @@ theorem Heat.cool (h : z.Heat g X x r d)
   have size := si.mono h.scale
   have := si.finite
   let n := topS.res (hcard I) * 2
-  have hc : 0 ≤ (hcard I : ℝˢ) := by standardize; positivity
   apply cooled h.top (n:=n) (by unfold n; rtrop [si.mod,h.top])
     (by unfold n; rtrop [si.mod,h.top])
   intro ε ep em

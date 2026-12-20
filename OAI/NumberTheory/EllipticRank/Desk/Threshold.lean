@@ -7,7 +7,6 @@ public import OAI.NumberTheory.EllipticRank.Desk.Request
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Desk
 open OAI.NumberTheory.RankCircuits NSA Growth ScaleSeq HX Casting Square
-set_option synthInstance.maxSize 4096
 
 attribute [local implicit_reducible] Knobs.prod Knobs.pi
 

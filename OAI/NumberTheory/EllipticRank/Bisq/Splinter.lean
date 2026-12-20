@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Bisq.Shims
 public import OAI.NumberTheory.RankCircuits.Tunnel.Kiln
@@ -7,7 +8,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Arena.Obj
 open NSA Growth HX HX.Obj.Shim
-set_option synthInstance.maxSize 4096
 
 namespace Splinter
 
@@ -88,8 +88,6 @@ theorem kiln (K : Kiln p) (bake : ∀ t, p (V.flashFlag (X.cut t)))
     (sa : g.Mod (δ*a)) (sw : g.Mod (δ*width n))
     (box : X.Within a (a + (width n : ℝˢ))) {x}
     (proj : V.Projects (X.scale δ m) x) : p x := by
-  let A := g.res (δ*a)
-  let W := g.res (δ*width n)
   rw [← openPart X n a box δ d m (m.mul mw) (m.mul ma)] at proj
   rw [proj.uniq (((reads ..).scale (a := W) (by rtrop) (m.mul mw)).shift
     (a := A) (by rtrop) (m.mul ma))]

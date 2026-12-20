@@ -8,14 +8,9 @@ public import OAI.NumberTheory.RankCircuits.SQ.RichPenalty
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.SQ.Correction
 
 open Growth NSA Tally HX
-
-set_option synthInstance.maxSize 4096
 
 open Square Square.Curve
 open HX.Obj

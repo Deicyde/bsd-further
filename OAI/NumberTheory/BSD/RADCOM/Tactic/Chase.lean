@@ -169,8 +169,6 @@ end -- meta
 
 open OAI.NumberTheory.BSD.RADCOM Sheet
 
-variable {C : Sheet} {U V W : C.Cut} {f g h : C.Arr}
-
 -- Modularity
 -- Reasoning with elements
 -- Images in quotients

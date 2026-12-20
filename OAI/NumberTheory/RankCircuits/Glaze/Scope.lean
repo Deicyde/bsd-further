@@ -10,7 +10,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Square.Station
 open NSA Growth HX Glaze
-set_option synthInstance.maxSize 4096
 variable (z : Station)
 
 structure Scope where
@@ -22,7 +21,6 @@ end OAI.NumberTheory.RankCircuits.Square.Station
 
 namespace OAI.NumberTheory.RankCircuits.Square
 open NSA Growth HX Glaze
-set_option synthInstance.maxSize 4096
 
 lemma Params.Scoped.mono {z : Params} {A : z.realGrid} {u v : ℝˢ} (h : z.Scoped u A) (e : u ≤ v) : z.Scoped v A := by
   standardize with h e; exact h.mono e

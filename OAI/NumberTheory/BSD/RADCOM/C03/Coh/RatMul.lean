@@ -8,8 +8,6 @@ import OAI.NumberTheory.BSD.RADCOM.C03.Coh.Tensor
 # Tensoring rational maps
 -/
 
-set_option maxHeartbeats 60000
-
 public section
 namespace OAI.NumberTheory.BSD.RADCOM.Coh
 open Sheet

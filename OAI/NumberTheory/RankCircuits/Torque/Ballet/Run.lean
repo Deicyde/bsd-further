@@ -10,7 +10,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Ballet
 open NSA ScaleSeq Growth HX Square Assembly Pas Sticky St
 open Prism (lane)
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {κC : HX.Sig G} {C : HX G κC} {κH : HX.Sig G} {H : HX G κH} {t : Roof G} {w : Curve C H t}
   {V : C.Obj} {V' : HPrime → H.Obj} {a : w.Bundle V V'}
@@ -33,7 +32,6 @@ lemma room_bounds {K : ℝ} (ge : 1 ≤ K) :
   have := q.clip
   have := q.δ_pos d
   have := q.tail_pos
-  have : 0 < K := by linarith
   unfold room
   refine ⟨by positivity, le_mul_of_one_le_right (by positivity) (by cash), ?_, ?_⟩
   · gcongr <;> cash

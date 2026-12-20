@@ -6,7 +6,6 @@ public import OAI.NumberTheory.EllipticRank.Oscillator.Dial
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Square
 open NSA Growth HX Glaze
-set_option synthInstance.maxSize 4096
 
 namespace Params
 

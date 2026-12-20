@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.HX.Fares
 public import OAI.NumberTheory.EllipticRank.Oscillator.Outrigger
@@ -7,7 +8,6 @@ public import OAI.NumberTheory.EllipticRank.Oscillator.Weigh
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits
 open Square Igneous NSA Growth HX HX.Obj
-set_option synthInstance.maxSize 4096
 
 namespace Square.Station.Scope
 
@@ -33,13 +33,11 @@ theorem height_head {M} (m : z.Thin M) (U : p.tape.Sub) :
 end Square.Station.Scope
 
 namespace Archive
-open Butterfly
 
 variable (z : Archive) {s : Slot} (a : s.Good z.main.u)
 
 theorem tariff :
     (z.rigAt a).Tariff (fun U => z.main.height U.zone) := by
-  have := z.main.g_small
   exact {
     legal := by legal
     lip := ⟨z.main.Q.lip,fun u v => by simpa only [Sub.leak_zone] using z.main.Q.ht_change u.zone v.zone⟩
@@ -51,7 +49,6 @@ theorem tariff :
 /-- Paving before swap, from restrictions of fine cuts: zero height. -/
 theorem dues [z.main.C.FullStock] (F : z.craft a) (h : z.Afloat a F) :
     z.main.height (z.armada _ F).zone = 0 := by
-  have := z.main.g_small
   refine le_antisymm ((z.tariff a).bound (z.win ..) |>.trans_eq ?_) (z.main.Q.ht_isWeight.nonneg _)
   have e i : z.main.height ((z.wake a F).val i).zone = 0 := by
     let j := z.mouth (z.marina.send i)

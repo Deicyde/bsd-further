@@ -11,8 +11,6 @@ namespace OAI.NumberTheory.RankCircuits.VF
 
 open NSA Growth ScaleSeq Square HX HX.Obj Igneous
 
-set_option synthInstance.maxSize 4096
-
 lemma wick_decay : 0 < wickRatio ∧ gS.Tiny wickRatio ∧ pin.Mod wickRatio⁻¹ := by trop
 
 section

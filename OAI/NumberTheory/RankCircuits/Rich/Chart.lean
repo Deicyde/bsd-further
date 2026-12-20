@@ -28,7 +28,6 @@ end OAI.NumberTheory.RankCircuits.NSA
 namespace OAI.NumberTheory.RankCircuits.HX.Chart
 
 open NSA Growth Obj
-set_option synthInstance.maxSize 4096
 
 variable {G g : Scale} {κ : HX.Sig G} {C : HX G κ} {I : NSA.Obj.{3}}
     {v : I → C.Chart g} {p q : ∀ i, (v i).Point}

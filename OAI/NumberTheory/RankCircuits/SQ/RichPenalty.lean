@@ -6,15 +6,9 @@ public import OAI.NumberTheory.RankCircuits.Rich.Meet
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.SQ
 
 open Growth NSA Tally HX
-
-set_option synthInstance.maxSize 4096
-set_option autoImplicit false
 
 variable {G : Scale} {κH : HX.Sig G} {H : HX G κH} [H.Wealth]
   {I : NSA.Obj.{0}} {P : NSA.Obj.{3}}

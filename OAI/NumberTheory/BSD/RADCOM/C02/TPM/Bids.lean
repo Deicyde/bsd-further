@@ -423,7 +423,6 @@ lemma package (hd : DenseArch e C) {s : Finset E} (hs : s.Nonempty)
     {A B B' : ℝ}
     (h : (book H e C w).val L (e ∘ T) < ↑(A + B)) (hB : B < B') :
     ∃ Z, H.val L Z ≤ ↑A ∧ C.mass (e ∘ (T - Z)) ≤ ↑B' := by
-  let := Fintype.ofFinite X
   let u := H.width s
   let r := C.c + C.c
   have hu : 0 ≤ u := H.width_nonneg _

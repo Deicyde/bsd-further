@@ -6,11 +6,8 @@ public import OAI.NumberTheory.RankCircuits.HX.SumHom
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.EllipticRank.SAM
 open OAI.NumberTheory.RankCircuits NSA Growth HX HX.Obj
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {kx : HX.Sig G} {C : HX G kx} {V : C.Obj}
 
@@ -137,7 +134,6 @@ def eval (a : Play I D) : X ⟶ₕ Z :=
   r.shift (ifst a) (icomp (isnd a) r.y) fullP
 
 @[legal] theorem legal_eval : Legal r.eval := by
-  have := r.legal_shift
   unfold eval
   legal
 

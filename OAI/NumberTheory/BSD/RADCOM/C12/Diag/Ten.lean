@@ -51,7 +51,6 @@ lemma base_ten (s : Finset I) (P : I → Pack F L) :
 
 variable {P Q : I → Pack F L}
 variable {f : I → D.G.Arr} {a : I → D.C.Arr}
-variable {x : I → D.G.Cut} {c : I → D.G.Slice}
 
 lemma Same.list_ten (h : ∀ i ∈ l, (P i).Same (Q i)) :
     (l.ten P).Same (l.ten Q) := by

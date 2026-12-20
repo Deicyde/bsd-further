@@ -7,7 +7,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Bisque
 open Igneous NSA Growth ScaleSeq
-set_option synthInstance.maxSize 4096
 
 open Igneous.Radio Ramp
 open scoped Rack

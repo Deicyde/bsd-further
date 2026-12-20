@@ -11,8 +11,6 @@ namespace OAI.NumberTheory.RankCircuits.Harp.Pool
 
 open EC Igneous NSA Growth
 
-set_option synthInstance.maxSize 4096
-
 variable {E : Env} {I A B : Obj.{0}} {g : Scale} {P : Pool E I}
   {a : QPack E I A} {c : A ⟶ᵢ ℝˢ} {d : QPack E I B} {e : B ⟶ᵢ ℝˢ}
 

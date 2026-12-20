@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank: sparse legality, new trial order, adopt Armory.
 
@@ -13,8 +14,6 @@ namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous
 open Leaf
-open scoped Rack
-set_option synthInstance.maxSize 4096
 
 open Hearth
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank: radio parameters; change packet and cell bounds to match.
 
@@ -15,7 +16,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous
-open scoped Rack
 
 universe u v
 
@@ -150,7 +150,6 @@ private theorem ceil_add_one {x : ℝˢ} (h : 0 ≤ x) : (hnceil x : ℝˢ) ≤ 
 theorem wordLength_bound : (wordLength E : ℝˢ) ≺ Q 1401000 := by
   have p : 0 ≤ (aepBatch : ℝˢ) * (info (Feedstock E) / hlog 2) + hsqrt aepBatch := by
     trop [hlog_two,info_nonneg (Feedstock E)]
-  have n : 0 ≤ (wordLength E : ℝˢ) := by standardize; positivity
   rw [wordLength_eq] at *
   trop [hlog_two,ceil_add_one p,info_stock E]
 
@@ -169,8 +168,6 @@ theorem info_registry : info (Registry E) ≺ Q 502 := by
   rw [Registry, GridM, info_array, info_grid, master_cast]
   have axis : (hcard Axis : ℝˢ) = hcard Row * (hcard Col : ℝˢ) := by
     standardize; rw [Nat.card_prod,Nat.cast_mul]
-  have rn : 0 ≤ (hcard Row : ℝˢ) := by standardize; positivity
-  have cn : 0 ≤ (hcard Col : ℝˢ) := by standardize; positivity
   trop [row_card_bound, col_card_bound]
 
 theorem info_cell : info (Cell E) ≺ Slack 687000000 := by

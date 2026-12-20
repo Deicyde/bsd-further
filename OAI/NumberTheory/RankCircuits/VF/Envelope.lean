@@ -8,14 +8,9 @@ public import OAI.NumberTheory.RankCircuits.HX.DimPi
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.Square.Curve.Bundle
 
 open NSA Growth HX HX.Obj
-
-set_option synthInstance.maxSize 4096
 
 open scoped HX.Sizes
 
@@ -49,7 +44,6 @@ theorem nestify (s : Grain G) [g.Small s.cell] (U : s.cell → X.Sub)
   rw [Obj.Sub.leak_eq_zero.mpr (show U i ≤ V i from
     le_trans (by simp [f]) (Obj.Sub.le_join (f i) i)),add_zero]
   have : g.Tiny (Scale.sum (fun j => (f i j).leak (U i))).val := by
-    have := g.small_mod s.cell
     vfocus_sum
     intro j
     unfold f; split

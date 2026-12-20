@@ -16,8 +16,6 @@ The forms between A and B correspond to cuts of a torsion object
 `W.band A B`; its charge counts the degree rise.
 -/
 
-set_option maxHeartbeats 60000
-
 public section
 namespace OAI.NumberTheory.BSD.RADCOM.Coh
 open Sheet OAI.NumberTheory.HeckeWeil.AR

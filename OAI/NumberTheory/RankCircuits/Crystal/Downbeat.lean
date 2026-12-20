@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank changes: sparse contracts.
 public import OAI.NumberTheory.RankCircuits.Crystal.Sidelane
@@ -9,7 +10,6 @@ namespace OAI.NumberTheory.RankCircuits.Archive
 open NSA
 
 open Growth ScaleSeq Square Igneous HX
-set_option synthInstance.maxSize 4096
 
 variable (z : Archive) [z.Ukulele]
 
@@ -21,7 +21,6 @@ open Crystal.Deck Hearth Dynamo Harp
 variable [z.Printer]
 variable [z.Weld] [z.Airtime]
 open Arena.Pt Ramp
-set_option linter.unusedSectionVars false
 
 variable (l : Low s)
 

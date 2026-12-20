@@ -227,7 +227,6 @@ theorem R_link (x : QCol D) : f.d.R.mat.adj * (f.d.G.B * x) = f.c • x := by
     ((S.B.vcat ((2*f.c) • 1)) * x) = _
   hmat
 
-set_option maxHeartbeats 800000 in
 theorem after_link {Z} (h : Z ∈ f.arc) (ω) (x : QCol D) :
     f.d.R.afterLink (f.d.G.cov Z ω) (f.d.G.B * x) =
       f.J.B * ((f.H Z)⁻¹.mat * x) := by

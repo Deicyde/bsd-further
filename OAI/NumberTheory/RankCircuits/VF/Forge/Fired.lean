@@ -10,8 +10,6 @@ namespace OAI.NumberTheory.RankCircuits.VF.Forge
 
 open NSA Growth ScaleSeq Square HX HX.Obj Igneous
 
-set_option synthInstance.maxSize 4096
-
 
 variable {z : Archive} {s : Slot}
 variable [PlaceAPI]

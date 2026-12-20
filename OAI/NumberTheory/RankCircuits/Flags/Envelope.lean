@@ -8,7 +8,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Arena
 open NSA Dynamo Tally
-set_option synthInstance.maxSize 1024
 
 variable {g : Scale} {A : Arena g} {V : A.Obj}
 

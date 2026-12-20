@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Dynamo.Principle
 import OAI.Algebra.Order.MultiplicationBounds
@@ -7,7 +8,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Dynamo
 open NSA Growth Tally Arena Igneous ScaleSeq Hearth Harp
-set_option synthInstance.maxSize 4096
 
 local notation "𝕜" => topS.R
 local notation "ρ" => topS.res
@@ -64,7 +64,6 @@ theorem power_bounds (v) : 0 ≤ e.power v ∧ e.power v ≤ 1 := by
 theorem scale_bounds (r v) : 0 ≤ e.scale r v ∧ e.scale r v ≤ 1 := by
   unfold scale gain
   obtain ⟨p,q⟩ := e.power_bounds v
-  have n := (e.dist r v).spec
   constructor
   · trop
   exact OAI.OrderedMultiplication.mul_le_one_of_nonneg_right (by trop) p q

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.Sub
 
@@ -5,8 +6,6 @@ public import OAI.NumberTheory.RankCircuits.HX.Sub
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XTR
 open NSA
-
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {κ : HX.Sig G} {C : HX G κ} {V : C.Obj}
 

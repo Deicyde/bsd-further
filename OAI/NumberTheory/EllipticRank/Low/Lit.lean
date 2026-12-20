@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Low.Light
 
@@ -7,14 +8,11 @@ namespace OAI.NumberTheory.EllipticRank.Low
 
 open OAI.NumberTheory.RankCircuits OAI.NumberTheory.RankCircuits.NSA OAI.NumberTheory.RankCircuits.Growth
 open OAI.NumberTheory.RankCircuits.HX
-set_option synthInstance.maxSize 4096
 
 open Obj Cable
 namespace Lamp
 
 variable {b : Booth} {ℓ : Lamp b} {a c : b.W}
-variable {U : ℓ.H.Zone (core a)} {u : ℓ.L.Zone a}
-variable {V : ℓ.H.Zone (core c)} {v : ℓ.L.Zone c}
 variable {X : Band ℓ.H (core a)} {x : Band ℓ.L a}
 variable {Y : Band ℓ.H (core c)} {y : Band ℓ.L c}
 

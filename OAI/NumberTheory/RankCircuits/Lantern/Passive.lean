@@ -10,7 +10,6 @@ public import OAI.NumberTheory.RankCircuits.Lantern.Silent
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits
-set_option synthInstance.maxSize 4096
 
 namespace Igneous
 open NSA Leaf
@@ -41,7 +40,6 @@ end Igneous
 
 namespace Archive
 open NSA Growth ScaleSeq Igneous Square Ramp Tunnel Arena.Pt
-set_option linter.unusedSectionVars false
 
 variable (z : Archive) [z.Ukulele] [z.Printer]
 variable {B C : Obj.{0}}

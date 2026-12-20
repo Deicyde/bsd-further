@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C09.Center.BaseLaw
@@ -7,7 +8,6 @@ import OAI.NumberTheory.BSD.RADCOM.C09.Energy.Existence
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C09.Sky
 open Filter Real
-open scoped Topology
 
 lemma pigeon (f : ℕ → ℝ) {N : ℕ} (hN : 0 < N) {b : ℝ} (hb : f N - f 0 ≤ b) :
     ∃ i < N, f (i+1) - f i ≤ b / N := by
@@ -100,7 +100,6 @@ public lemma packetWindow (G : QGroup) (x : ℍ) (u v : ℝ) {s : ℝ} (hs : 1 <
       (p.profile G).support ⊆ Z.t ⁻¹' Set.Ioo u v := by
   let w : Wave := ⟨star x,8 * ‖x‖,u,v,by simp,by linarith⟩
   have hw : w.L = s := h
-  have hs' : 0 < s := by linarith
   have aux (a b : ℝ) :
       2 * (exp a - exp b) * w.b / s ≤ exp a * (16/s) * ‖x‖ :=
     calc
@@ -231,7 +230,6 @@ lemma iteration (D : HMat ι) {s : ℝ} (hs : 1 < s) (hsb : 96*b ≤ s) :
   have hm := hseq (Nat.zero_le n)
   dsimp only at hm
   rw [show r 0 = s from by simp [r]] at hm
-  have hnr := hs'.trans_le (hr n)
   have hsh : 0 ≤ shiftAtt x (r n) := fun i => by
     change 0 ≤ 96 / r n * ‖x i ()‖
     positivity

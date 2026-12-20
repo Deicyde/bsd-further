@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.EC.C11.Wide
@@ -39,14 +40,12 @@ variable [CubeLaw]
 
 lemma add (h : Degree φ L d) (k : Degree φ L' d') :
     Degree φ (L+L') (d+d') := by
-  let := Curve.aux.smooth_map φ
   obtain ⟨_,h⟩ := h
   obtain ⟨_,k⟩ := k
   exact ⟨_,h.add k⟩
 
 lemma sub (h : Degree φ L d) (k : Degree φ L' d') :
     Degree φ (L-L') (d-d') := by
-  let := Curve.aux.smooth_map φ
   obtain ⟨_,h⟩ := h
   obtain ⟨_,k⟩ := k
   exact ⟨_,h.sub k⟩
@@ -68,7 +67,6 @@ lemma pull_step (h : Degree φ L d) (y : pt F ⟶ M.base φ) (n : ℤ) :
 
 lemma step_shifted (b : Γ) (n : ℤ) (y : pt F ⟶ M.base φ) :
     Degree φ (shifted (stepM b n) y) (n^2) := by
-  let := Curve.aux.smooth_map φ
   have ht : Degree φ (theta.base φ) 1 := ⟨_,Line.HasDiv.theta⟩
   rw [shifted, stepM, add_comm (tor b), Hom.base_add, comp_translate, add_assoc,
     ← one_mul (n^2)]
@@ -86,13 +84,11 @@ variable [UnaryRR]
 
 lemma pos (h : Degree φ L d) (hd : 0 < d) :
     L.Acyclic ∧ Module.finrank F (L.H 0) = d.toNat := by
-  let := Curve.aux.smooth_map φ
   obtain ⟨_,h⟩ := h
   exact ⟨h.acyclic hd,h.finrank_H_pos hd⟩
 
 lemma neg (h : Degree φ L d) (hd : d < 0) :
     L.Concentrated 1 ∧ Module.finrank F (L.H 1) = (-d).toNat := by
-  let := Curve.aux.smooth_map φ
   obtain ⟨_,h⟩ := h
   exact ⟨h.concentrated_one hd,h.finrank_H_neg hd⟩
 

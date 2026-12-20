@@ -7,7 +7,6 @@ public import OAI.NumberTheory.EllipticRank.FQ.Good
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Press
 open FQ Gems OAI.NumberTheory.RankCircuits NSA Growth Flow
-set_option synthInstance.maxSize 4096
 
 @[internal] def sumObj (I J : Obj) : Obj := ★(I ⊕ J)
 

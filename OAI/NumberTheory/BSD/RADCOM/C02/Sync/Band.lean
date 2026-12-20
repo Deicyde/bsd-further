@@ -31,7 +31,6 @@ instance : Zero (PiPt W A) := ⟨fun _ => 0⟩
 
 open Real Finset
 
-set_option linter.unusedSectionVars false in
 lemma l2 {a b c : J → ℝ} (ha : ∀ j, 0 ≤ a j) (h : ∀ j, a j ≤ b j + c j) :
     √(𝔼 j, a j ^ 2) ≤ √(𝔼 j, b j ^ 2) + √(𝔼 j, c j ^ 2) := by
   apply sqrt_le_iff.mpr

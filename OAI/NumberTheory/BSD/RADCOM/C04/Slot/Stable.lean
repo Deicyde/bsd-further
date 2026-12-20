@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.Slot.Flow
@@ -75,7 +76,6 @@ theorem loss_eq (u v : ℝ) : W.loss (m u) = W.loss (m v) := by
 end IsHom
 
 namespace IsFlow
-open Filter
 variable (h : X.IsFlow Q)
 include h
 
@@ -106,7 +106,6 @@ theorem extend_stable {b : ℝ}
     have diff : v-u = c-a := by unfold c; ring
     have ac : a ≤ c := by linarith
     have vc : v ≤ c := by linarith
-    have yu := ry u
     have yv := ry v
     rwₒ [← (h.isogeny hp vc).generic.mono.map_inj, ← map_comp, ← W.η.arr_compT,
       h.rad_comm hq hp uv ua diff, W.η.arr_compT, map_comp, mv u a ba ua,

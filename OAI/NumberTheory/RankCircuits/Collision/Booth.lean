@@ -11,11 +11,8 @@ public import OAI.NumberTheory.RankCircuits.Echo.Diagnostic
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.Collision
 open NSA HX HX.Obj Growth
-set_option synthInstance.maxSize 4096
 
 
 open Prism Square Igneous Freeze VF ScaleSeq Por Assembly Window

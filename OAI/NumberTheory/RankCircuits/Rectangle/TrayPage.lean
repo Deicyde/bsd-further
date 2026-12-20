@@ -11,7 +11,6 @@ namespace OAI.NumberTheory.RankCircuits.Square
 open NSA Growth
 
 open HX
-set_option synthInstance.maxSize 4096
 variable {plain : Bool}
 
 namespace Params

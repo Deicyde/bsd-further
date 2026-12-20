@@ -7,17 +7,11 @@ public import OAI.NumberTheory.RankCircuits.Rectangle.Engine.Draw
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.Square
 
 open NSA Growth
 
-set_option synthInstance.maxSize 4096
-
 namespace Boat
-set_option linter.unusedSectionVars false
 variable [PrismAPI] (z : Boat) [Fair z] {p : HPrime}
 
 lemma rim_anti {j k} (l : j ≤ k) : z.rim (p := p) k ≤ z.rim j :=
@@ -31,7 +25,6 @@ open HX DeskTheory
 
 namespace Boat
 open Params
-set_option linter.unusedSectionVars false
 variable [PrismAPI] (z : Boat) [Fair z] {p : HPrime} {x : ℝˢ}
 
 variable {y w : ℝˢ} {j : ℕˢ}

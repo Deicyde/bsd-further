@@ -9,7 +9,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Arena
 
 open NSA Growth
-set_option synthInstance.maxSize 4096
 universe u
 variable {g h : Scale} {A B : Arena h} {C D : Arena g}
     {U : A.Obj} {V : B.Obj} {W : C.Obj} {T : D.Obj}

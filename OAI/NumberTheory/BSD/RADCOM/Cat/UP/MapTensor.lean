@@ -15,8 +15,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.Sheet.UP
 variable {ι : Type*} {U : Ultrafilter ι}
 variable {C : ι → Sheet} [∀ i, (C i).Length]
 variable {X Y Z : ∀ i, (C i).Ob}
-variable {A B : ∀ i, (C i).Cut}
-variable {f g : ∀ i, (C i).Arr}
 variable {D : ι → Sheet} [∀ i, (D i).Length] (F : ∀ i, (C i).Map (D i))
 variable [∀ i, (F i).Total] [∀ i, (F i).PP] [Uniform U F]
 

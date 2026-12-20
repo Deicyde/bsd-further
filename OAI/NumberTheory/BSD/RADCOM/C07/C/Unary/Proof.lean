@@ -21,8 +21,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.Rot
 open Sheet Pen Filter Topology
 open scoped Quaternion
 
-set_option maxHeartbeats 60000
-
 private theorem single [UPTheory] [Laws] [Eul.GramTheory]
     {T : Tower} {r : Recipe} {N G : Sheet} [T.Laws]
     [N.Tensor] [N.Linear KB] [N.Ab] [N.Length] [N.Rectangle] [N.Biexact]

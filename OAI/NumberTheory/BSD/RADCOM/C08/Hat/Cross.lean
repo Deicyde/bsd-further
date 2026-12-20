@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C08.Hat.Exact
 import OAI.NumberTheory.BSD.RADCOM.C04.Slot.Cross
@@ -86,7 +87,6 @@ theorem rad (B) {q : Nat.Primes} (hq : q ∈ P) (ne : p ≠ q)
 theorem cross {B A} (b : Box.Cross p d B A) (u) :
     (F.cross p d B A u).map (Y B u) = Y A u := by
   have c := h.isCross hp hd b
-  have o := c.on
   have le := h.le_y (p := p) hd
   have strict D w := ((v).tor_red hd (F.S D w)).strict
   have pos := (strict A u).d1_nonneg
@@ -98,9 +98,6 @@ theorem cross {B A} (b : Box.Cross p d B A) (u) :
   filter_upwards [eventually_ge_atTop u] with w l
   obtain ⟨q,hq,n⟩ := P.exists_mem_ne p
   have val := h.valid
-  have oa D : ((v).redArr d ((F.slot D).rad q u w)) :ₒ
-      (v).red d (F.S D u) ⟶ (v).red d (F.S D w) :=
-    (v).redArr_on d ((val.slot D).rad q u w)
   have m := h.mono_rad hp hd A hq n.symm l
   have eq : W.charge.d1 ((F.cross p d B A w).map (Y B w)) (Y A w) =
       W.charge.d1 ((F.cross p d B A u).map (Y B u)) (Y A u) := by
@@ -119,8 +116,6 @@ end OAI.NumberTheory.BSD.RADCOM.Renew
 
 namespace OAI.NumberTheory.BSD.RADCOM.PhaseRF.HatBase
 open Sheet Arr OAI.NumberTheory.HeckeWeil.AR Coh Renew Filter Topology
-
-set_option linter.unusedSectionVars false
 
 variable [EvalTheory] [ST.UpgradeService]
   [KernelTheory] [PrSlotTheory] [InputThm] [C08.CoreTheory] [C08.SectionTheory]

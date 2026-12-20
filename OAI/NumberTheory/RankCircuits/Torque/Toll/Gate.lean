@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -9,13 +10,9 @@ public import OAI.NumberTheory.RankCircuits.Torque.Rotor.Pigment
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits
 
 open NSA Growth Square HX HX.Obj
-set_option synthInstance.maxSize 4096
 open Pas Igneous Igneous.Freeze
 namespace Prism.Rotor
 

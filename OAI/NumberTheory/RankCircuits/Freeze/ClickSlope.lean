@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Freeze.Click
@@ -9,8 +10,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Igneous.Freeze
 open NSA Growth ScaleSeq
 open Arena Square HX Crystal.Deck Tunnel Harp Dynamo Hearth
-
-set_option synthInstance.maxSize 4096
 
 
 theorem Almost.same {g} {A : Arena g} {V : A.Obj} {v : ℝˢ}

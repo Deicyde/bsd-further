@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Speed.Box.Faces
 public import OAI.NumberTheory.HeckeWeil.Flats.Speed.Box.Coeff
@@ -13,11 +14,9 @@ sign plus query packet.
 noncomputable section
 
 namespace OAI.NumberTheory.HeckeWeil.Flats.Speed.Box
-open Stamp
 open scoped Classical
 
 -- Large nested data types
-set_option synthInstance.maxSize 2048
 
 namespace Data
 

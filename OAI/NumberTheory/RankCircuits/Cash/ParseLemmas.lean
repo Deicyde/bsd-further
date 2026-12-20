@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Cash.Lemmas
@@ -131,10 +132,8 @@ theorem invConst (x p q : K) (hx : x=p)
 theorem invOther (x y p q : K) (hx : x=p) (hy : y=p) (h : y⁻¹=q) :
     x⁻¹=q := by rwa [hx, ← hy]
 
-set_option linter.unusedSectionVars false in
 theorem aliasBetween (x p q : K) (h : x = p) (g : x = q) : p = q := h.symm.trans g
 
-set_option linter.unusedSectionVars false in
 theorem aliasRewrite (x p q : K) (h : x = p) (g : p = q) : x = q := h.trans g
 
 theorem aliasFact (x r : K) (h : x-x=r) : Holds .eq r := by

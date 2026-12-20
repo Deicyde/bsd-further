@@ -132,7 +132,6 @@ theorem diag_i0 : s.diag t a d ⊚ s.i0 = t.i0 ⊚ a := by
   refine Arr.ext (by wt) (by wt) fun x => ?_
   rw [comp_apply, ← zip_zero_right, diag_zip ha hd, map_zero, zip_zero_right, comp_apply]
 
-set_option linter.unusedSectionVars false in
 theorem p0_diag : t.p0 ⊚ s.diag t a d = a ⊚ s.p0 := by
   refine Arr.ext (by wt) (by wt) fun x => ?_
   rwₒ [comp_apply, diag_apply, p0_zip, id_apply, comp_apply]
@@ -141,7 +140,6 @@ theorem diag_i1 : s.diag t a d ⊚ s.i1 = t.i1 ⊚ d := by
   refine Arr.ext (by wt) (by wt) fun x => ?_
   rw [comp_apply, ← zip_zero_left, diag_zip ha hd, map_zero, zip_zero_left, comp_apply]
 
-set_option linter.unusedSectionVars false in
 theorem p1_diag : t.p1 ⊚ s.diag t a d = d ⊚ s.p1 := by
   refine Arr.ext (by wt) (by wt) fun x => ?_
   rwₒ [comp_apply, diag_apply, p1_zip, id_apply, comp_apply]

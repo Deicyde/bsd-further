@@ -5,8 +5,6 @@ public import OAI.NumberTheory.RankCircuits.NSA.Saturation
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.NSA

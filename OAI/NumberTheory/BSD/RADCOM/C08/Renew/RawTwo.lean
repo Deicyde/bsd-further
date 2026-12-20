@@ -18,8 +18,6 @@ using the put `Renew.hiLaw` of that endpoint.
 
 public section
 
-set_option linter.unusedSectionVars false
-
 noncomputable section
 open OAI.NumberTheory.BSD.RADCOM Sheet OAI.NumberTheory.HeckeWeil.AR Coh Renew PhaseRF
 

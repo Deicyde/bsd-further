@@ -8,7 +8,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Pas
 open NSA Growth Square HX
 open Igneous Igneous.Freeze
-set_option synthInstance.maxSize 4096
 
 section
 variable {G : Scale} {κC : HX.Sig G} {C : HX G κC} {X Y : C.Obj}

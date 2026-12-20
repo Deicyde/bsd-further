@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Dynamo.Cable
 
@@ -6,7 +7,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Harp.Instrument
 open NSA Growth Tally Dynamo Arena Igneous ScaleSeq Hearth Harp
-set_option synthInstance.maxSize 4096
 
 local notation "𝕜" => topS.R
 local notation "ρ" => topS.res
@@ -80,7 +80,6 @@ theorem ok (w : b.Within h) : h.OK := by
 theorem good : b.Good := by
   let t := b.root
   let n := Bay.radius
-  let c := Cmd.tap Tag.baseRow 0
   let h : Hist := ★(t ++ List.replicate n c)
   have x : t.Prefix h := by unfold h; standardize; simp
   have e : h.len = t.len + n := by unfold h; standardize; simp

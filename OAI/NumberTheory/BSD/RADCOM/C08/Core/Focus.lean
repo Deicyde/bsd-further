@@ -16,7 +16,6 @@ is explicit; the same argument includes the unmasked case *before* scaling
 is known.
 -/
 
-set_option maxHeartbeats 80000
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Kernel
 open Sheet OAI.NumberTheory.HeckeWeil.AR Filter Topology MeasureTheory Rotor
@@ -186,7 +185,6 @@ private lemma Batch.good (h : Batch T F z ε) (t : T.Normal R)
   · rw [fee8]
     apply narrow_seg hn hm nm call
     have low := t.nonpos h.lsc hn inf_le_right
-    change W.deg T.obj N + p * _ ≤ _
     linear_combination low + cash + cost
 
 private lemma Batch.full (h : Batch T F z ε) (t : T.Normal R) :

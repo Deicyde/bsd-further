@@ -17,8 +17,6 @@ of both pieces. By recovery, these are admissible and pass to links;
 degrees force the induced maps tight.
 -/
 
-set_option linter.unusedSectionVars false
-
 namespace OAI.NumberTheory.BSD.RADCOM.Diag.Pack
 open Sheet Coh Filter Topology OAI.NumberTheory.HeckeWeil.AR
 

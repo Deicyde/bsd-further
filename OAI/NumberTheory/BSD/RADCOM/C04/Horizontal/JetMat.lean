@@ -1,9 +1,8 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Horizontal.JetLaw
 public import OAI.NumberTheory.BSD.RADCOM.EC.Coord.RowAPI
 import OAI.NumberTheory.BSD.RADCOM.EC.Local.V
-
-set_option maxHeartbeats 80000
 
 public section
 noncomputable section

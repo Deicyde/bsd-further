@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Tunnel.Cast
 public import OAI.NumberTheory.RankCircuits.Tunnel.Deck
@@ -9,9 +10,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits
 open NSA Growth ScaleSeq Igneous Square HX Leaf
-open scoped Rack
-
-set_option synthInstance.maxSize 4096
 
 namespace Tunnel
 -- Legacy namespace.

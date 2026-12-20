@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -10,7 +11,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits
 
 open NSA ScaleSeq Growth Square HX HX.Obj Igneous Freeze Assembly Pas VF Prism
-set_option synthInstance.maxSize 4096
 
 namespace Ink
 
@@ -107,7 +107,6 @@ lemma dodge_step {S : NSA.Obj.{0}} (m) (k : Shift S) (i) :
     |(dodge m k i : ℝˢ) - k i| ≤ m ∧ (m : ℝˢ) ≤ |(dodge m k i : ℝˢ)| := by
   standardize
   dsimp
-  have p : 0 ≤ (m : ℝ) := by positivity
   split
   · next h =>
       have e : (k i : ℝ) < 0 := by exact_mod_cast h

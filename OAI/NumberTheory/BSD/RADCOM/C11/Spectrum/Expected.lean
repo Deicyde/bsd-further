@@ -19,7 +19,6 @@ def ones : QCol I :=
 
 namespace SVal
 -- To find Borel instances on SVal through the nested products.
-set_option synthInstance.maxSize 1024
 
 def total (x : SVal I) : GVal := ∑ i, x.2 i
 

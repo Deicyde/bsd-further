@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- New/changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -6,13 +7,9 @@ public import OAI.NumberTheory.RankCircuits.Harp.Bid
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.Archive
 
 open Square NSA Growth Igneous Arena Harp Harp.Pattern Harp.Arc ScaleSeq
-set_option synthInstance.maxSize 4096
 variable (z : Archive) [z.Ukulele]
 variable {A : NSA.Obj.{0}}
   {X Y : z.Z.Pt}

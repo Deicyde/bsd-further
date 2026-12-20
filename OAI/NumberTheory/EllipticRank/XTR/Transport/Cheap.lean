@@ -7,7 +7,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XTR.Vertical
 
 open NSA Growth HX HX.Obj
-set_option synthInstance.maxSize 4096
 variable {G H : Scale} {κ : HX.Sig G} {C : HX G κ} {κ₂ : HX.Sig H} {E : HX H κ₂}
 variable {V : E.Obj} {O : C.Obj} (v : Vertical ledgerD V O)
 
@@ -81,7 +80,6 @@ variable {v} {J : NSA.Obj.{0}} {tile : J → V.Sector} (f : v.Forest tile)
 def bill (i : f.I) := G.res (f.time i) * rent G
 
 theorem speed (i) : 0 ≤ (f.time i : ℝˢ) ∧ G.Mod (f.time i) := by
-  have p : 0 ≤ (f.time i : ℝˢ) := by norm_cast; exact zero_le
   have e : (f.time i : ℝˢ) ≤ iterCap := by exact_mod_cast f.ltCap i
   trop [ (iter_props v.coarse).1 ]
 

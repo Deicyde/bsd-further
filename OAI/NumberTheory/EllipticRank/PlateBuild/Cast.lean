@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Engine.Core
 public import OAI.NumberTheory.EllipticRank.HX.Plate
@@ -5,11 +6,8 @@ public import OAI.NumberTheory.EllipticRank.HX.Plate
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.EllipticRank.PlateBuild
 open OAI.NumberTheory.RankCircuits NSA Growth Engine HX Little
-set_option synthInstance.maxSize 4096
 
 /-- Targets are indexing types; single tag, coefficients integer vectors. Sensors for
 (serial, handle); we'll require serial standard. -/

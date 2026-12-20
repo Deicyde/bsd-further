@@ -25,8 +25,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.Rot
 open Sheet Pen Filter Topology
 open scoped Quaternion
 
-set_option maxHeartbeats 60000
-
 variable {T : Tower} {G N : Sheet}
 
 abbrev Price := HMat ℕ → ℕ → ℍ → Prop

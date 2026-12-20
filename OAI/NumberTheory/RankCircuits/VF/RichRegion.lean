@@ -10,8 +10,6 @@ namespace OAI.NumberTheory.RankCircuits.VF.Region
 
 open NSA Growth ScaleSeq Square HX HX.Obj Igneous
 
-set_option synthInstance.maxSize 4096
-
 variable {z : Archive} {a : Flank} {I : NSA.Obj.{3}} {r : I → Region z a}
   {U : ∀ i, (z.main.X (r i).slot).Sub}
 

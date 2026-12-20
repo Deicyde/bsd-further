@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.UP.Basic
 public import OAI.NumberTheory.BSD.RADCOM.Cat.FreeUl
@@ -14,9 +15,7 @@ namespace OAI.NumberTheory.BSD.RADCOM.Sheet.UP
 
 variable {ι : Type*} {U : Ultrafilter ι}
 variable {C : ι → Sheet} [∀ i, (C i).Length]
-variable {X Y Z : ∀ i, (C i).Ob}
 variable {A B : ∀ i, (C i).Cut}
-variable {f g : ∀ i, (C i).Arr}
 variable [Small.{1} ι] [UPTheory]
 
 theorem cut_gap (ha : FitsCut U A) (hb : FitsCut U B) :

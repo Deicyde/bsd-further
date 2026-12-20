@@ -9,8 +9,6 @@ namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous Leaf
 
-set_option synthInstance.maxSize 4096
-
 open Arena.Pt
 
 variable {A : Arena topS} {E : EC.Env} {V : A.Obj}

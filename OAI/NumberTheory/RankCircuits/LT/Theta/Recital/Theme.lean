@@ -12,7 +12,6 @@ open Nat (Primes)
 open scoped Classical ComplexOrder
 
 variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L]
-variable {r : Row} {p : Primes}
 
 namespace Theta.Duet.Baton
 

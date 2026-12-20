@@ -10,8 +10,6 @@ namespace OAI.NumberTheory.RankCircuits.VF
 
 open NSA Growth ScaleSeq Square HX HX.Obj Igneous
 
-set_option synthInstance.maxSize 4096
-
 
 /-- Candidate VF output for a fixed archive.
 Slot flags and section flags; also legal families of outputs.

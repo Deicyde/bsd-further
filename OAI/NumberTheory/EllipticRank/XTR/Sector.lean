@@ -7,7 +7,6 @@ public import OAI.NumberTheory.RankCircuits.HX.Sub
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.HX.Obj
 open NSA
-set_option synthInstance.maxSize 4096
 variable {G : Scale} {κ : HX.Sig G} {C : HX G κ} {V : C.Obj}
 
 /-- Subquotient hi/lo; also a cut on an identity arrow.
@@ -130,7 +129,6 @@ end OAI.NumberTheory.RankCircuits.HX.Obj
 
 namespace OAI.NumberTheory.RankCircuits.HX.Obj.Sector
 open NSA
-set_option synthInstance.maxSize 4096
 variable {G : Scale} {κ : HX.Sig G} {C : HX G κ} {V : C.Obj}
 
 instance : Lattice (Sector V) where

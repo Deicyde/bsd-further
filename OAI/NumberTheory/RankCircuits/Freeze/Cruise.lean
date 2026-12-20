@@ -15,8 +15,6 @@ open NSA Growth ScaleSeq
 open Arena Square Tunnel Dynamo Crystal.Deck
 
 
-set_option synthInstance.maxSize 4096
-
 structure Cruise (z : Archive) where
   C : Course z
   h : Hist

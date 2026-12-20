@@ -71,7 +71,6 @@ theorem play_one : play (1 : Line E) = 1 := by
 private theorem full_of_inv {k : NF} {I : Obj} [i : HFinite I] {A B : k.mat I I}
     (hab : A * B = 1) (hba : B * A = 1) : NF.Full A := by
   standardize with i hab hba
-  let := Fintype.ofFinite I
   classical
   rw [Matrix.mulVec_injective_iff_isUnit,isUnit_iff_exists]
   exact ⟨_,hab,hba⟩

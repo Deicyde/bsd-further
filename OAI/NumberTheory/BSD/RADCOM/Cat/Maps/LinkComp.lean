@@ -93,7 +93,6 @@ theorem comp_sub [C.Reg] [D.Reg] [E.Reg] (h : l.tgt = m.src)
   have e : G.Dom (m.src.sub (l.cut U)) := by
     rwₒ [← h, ← l.tgt_sub, ← comp_dom_iff, src_sub]
     exact d
-  have k := mid_sub h d
   symm
   apply eq_sub (by wt)
   rwₒ [comp_arr, arr_incl_of, arr_incl_of, tgt_comp, comp_cut]
@@ -112,7 +111,6 @@ theorem comp_quot [C.Coker] [D.Coker] [E.Coker] (h : l.tgt = m.src)
   have e : G.Dom (m.src.quot (l.cut U)) := by
     rwₒ [← h, ← l.tgt_quot, ← comp_dom_iff, src_quot]
     exact d
-  have k := mid_quot h d
   symm
   apply eq_quot (by wt)
   rwₒ [comp_arr, arr_proj_of, arr_proj_of, tgt_comp, comp_cut]

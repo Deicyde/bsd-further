@@ -26,7 +26,6 @@ lemma nullMeasurableSet_of_ae_eventually_iff {e : ℕ → Set Ω} {f : Set Ω}
   refine hlim.congr ?_
   filter_upwards [h] with r hr
   apply propext
-  change r ∈ (⋃ n, ⋂ m ≥ n, e m) ↔ r ∈ f
   simp only [mem_iUnion, mem_iInter, ← eventually_atTop]
   exact (eventually_congr hr).trans eventually_const
 

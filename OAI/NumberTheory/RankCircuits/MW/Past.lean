@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality. -/
 module
 public import OAI.NumberTheory.RankCircuits.Tally.NSA
@@ -9,8 +10,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.MW
 
 open NSA Growth IPred
-set_option autoImplicit false
-set_option synthInstance.maxSize 4096
 
 
 variable {I : Obj.{0}} {G : Scale}

@@ -13,8 +13,6 @@ namespace OAI.NumberTheory.RankCircuits.SQ.Setup
 open Growth NSA Tally HX HX.Obj Square Square.Curve
 open scoped Classical
 
-set_option synthInstance.maxSize 4096
-
 open scoped Square.CastFees HX.Sizes
 
 variable {z : Station} (k : Setup z) {s : Slot}

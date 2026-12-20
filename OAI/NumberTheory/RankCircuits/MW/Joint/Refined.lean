@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.MW.Joint.Cube
 public import OAI.NumberTheory.RankCircuits.MW.Joint.DeskPi
@@ -6,15 +7,9 @@ public import OAI.NumberTheory.RankCircuits.MW.Joint.Proxy
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.MW
 
 open NSA Growth HX HX.Obj Tally Book Label Ticket IPred
-
-set_option synthInstance.maxSize 4096
-set_option autoImplicit false
 
 variable {G : Scale} {κC : HX.Sig G} {C : HX G κC} {B : Book C} {X : C.Obj} {I : NSA.Obj.{0}}
 

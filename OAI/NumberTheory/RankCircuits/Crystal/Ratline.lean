@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank changes: sparse contracts.
 public import OAI.NumberTheory.RankCircuits.Crystal.Downbeat
@@ -7,7 +8,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Crystal.Deck
 open NSA
 
-set_option synthInstance.maxSize 4096
 open Igneous Leaf
 variable (E : EC.Env) {a b : Duet} (h : Adjacent a b) (t : CoupleAut E)
 
@@ -36,7 +36,6 @@ namespace OAI.NumberTheory.RankCircuits.Archive
 open NSA
 
 open Growth ScaleSeq Square Igneous HX
-set_option synthInstance.maxSize 4096
 
 variable (z : Archive) [z.Ukulele]
 
@@ -47,7 +46,6 @@ variable {s : Slot} {l : Low s}
 open Crystal.Deck Hearth Dynamo Harp
 variable [z.Printer]
 variable [z.Weld] [z.Airtime]
-set_option linter.unusedSectionVars false
 variable {a b : Duet} (h : Adjacent a b)
 
 /-- Pull part of climb, to be estimated with coupons and spectral calibration. -/

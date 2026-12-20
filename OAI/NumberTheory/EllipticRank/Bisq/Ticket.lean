@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Clay.Budget
 public import OAI.NumberTheory.EllipticRank.Desk.Concert
@@ -7,8 +8,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Ramp
 open NSA Growth ScaleSeq Igneous Leaf Igneous.Radio
-open scoped Rack
-set_option synthInstance.maxSize 4096
 
 variable (E : EC.Env)
 

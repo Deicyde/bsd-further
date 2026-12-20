@@ -11,8 +11,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C03.Cyl.Saturation
 Clear if fixed, code operations, rules for cylinders.
 -/
 
-set_option maxHeartbeats 60000
-
 public section
 namespace OAI.NumberTheory.BSD.RADCOM
 open Sheet OAI.NumberTheory.HeckeWeil.AR

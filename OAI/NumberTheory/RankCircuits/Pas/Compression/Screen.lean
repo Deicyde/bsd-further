@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Pas.Cockpit.Hot
 public import OAI.NumberTheory.RankCircuits.Pas.Cockpit.Depth
@@ -114,8 +115,6 @@ end
 
 private abbrev recall {α : Sort*} {x : α} (_ : x=x) := x
 
-set_option synthInstance.maxSize 4096
-
 lemma flaw_compress (ht : TestPrime z.E p)
     (x : HP z.Spect (HFin (2*m))) (t : ℤˢ) (e : ℕˢ) (h : p.nat * e ≤ m+1) :
     ∃ A B, z.main.MatchTint e
@@ -129,8 +128,6 @@ lemma flaw_compress (ht : TestPrime z.E p)
   have y := Eq.refl T.y
   have l := Eq.refl T.keys
   standardize with h ht hs f r a c y l
-  let := f
-  let := r
   exact @finite_compress _ _ _ _ _ p ht f r (Fintype.ofFinite _) x t e h
     (recall a) (recall c) (recall y) (recall l) hs
 

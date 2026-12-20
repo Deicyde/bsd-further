@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C02.TPM.Spine
@@ -14,8 +15,6 @@ open OAI.NumberTheory.Transcendence.Tensor
 open WithLp
 open Finset Filter Topology
 open scoped BigOperators
-
-set_option linter.unusedSectionVars false
 
 namespace OAI.NumberTheory.BSD.RADCOM.TPM
 

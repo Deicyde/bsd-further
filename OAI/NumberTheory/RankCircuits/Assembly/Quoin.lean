@@ -8,9 +8,6 @@ public import OAI.NumberTheory.RankCircuits.Assembly.NearFlag
 
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 @[expose] public section
 
 namespace OAI.NumberTheory.RankCircuits.Assembly
@@ -19,8 +16,6 @@ open NSA Growth HX HX.Obj Square Pas Collision
 
 variable {G g : Scale} {κC : HX.Sig G} {C : HX G κC} {κH : HX.Sig G} {H : HX G κH} {t : Roof G} {w : Curve C H t}
     {V : C.Obj} {V' : HPrime → H.Obj}
-
-set_option synthInstance.maxSize 4096
 
 lemma nudged_nd {F X : V.Flag} {k : ℝˢ} (h : F.Nudged X k) (p : 0 ≤ k) (m : G.Mod k) :
     F.nd X ≤ G.res k := by

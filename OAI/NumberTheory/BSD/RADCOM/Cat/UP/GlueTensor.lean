@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.UP.Glue
 public import OAI.NumberTheory.BSD.RADCOM.Cat.UP.FubiniTensor
@@ -11,15 +12,12 @@ public import OAI.NumberTheory.BSD.RADCOM.Cat.UP.PreStrict
 @[expose] public section
 noncomputable section
 open Filter OAI.NumberTheory.HeckeWeil.AR
-open scoped Topology
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet.UP.Glue
 
 variable {ι : Type*} {κ : ι → Type*} {Ω : Type*}
 variable {U : Ultrafilter ι} {V : ∀ i, Ultrafilter (κ i)} {z : ∀ i, κ i → Ω}
 variable {C : Ω → Sheet} [∀ w, (C w).Length]
 variable {X Y : ∀ w, (C w).Ob}
-variable {A : ∀ w, (C w).Cut}
-variable {f g : ∀ w, (C w).Arr}
 variable [UPTheory] [∀ i, Small.{1} (κ i)] [Small.{1} ι] [Small.{1} Ω]
 variable [∀ w, (C w).Reg]
 local notation "W" => fubiniOn U V z

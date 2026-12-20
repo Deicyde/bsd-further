@@ -12,8 +12,6 @@ namespace OAI.NumberTheory.RankCircuits.Igneous.Freeze
 open NSA Growth ScaleSeq
 open EC Crystal.Deck Harp Square
 
-set_option synthInstance.maxSize 4096
-
 variable {E : Env} {z : Archive}
 
 /-- Pilot cheap through all requested slots, a unit at test primes. -/
@@ -32,7 +30,6 @@ theorem cheap (h : Clearance U) : z.main.CheapB U := h.ready.cheap
 private theorem integral_pair {k : NF} {I : Obj} [f : HFinite I] {A B : k.mat I I} {p}
     (a : k.IntegralAt p A) (b : k.IntegralAt p B) : k.IntegralAt p (A*B) := by
   standardize with f a b
-  let := Fintype.ofFinite I
   intro v i j
   rw [Matrix.mul_apply,map_sum]
   apply IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one

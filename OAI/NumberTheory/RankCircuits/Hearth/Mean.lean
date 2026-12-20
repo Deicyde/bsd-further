@@ -9,7 +9,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Harp.Instrument
 open NSA Igneous Harp Growth ScaleSeq Hearth Arena
-set_option synthInstance.maxSize 4096
 
 section band
 variable {G : Scale} {A : Arena G} {E : EC.Env} {V : A.Obj}

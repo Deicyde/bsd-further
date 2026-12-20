@@ -47,8 +47,6 @@ theorem retract {i p s : C.Arr} (h : Exact i p) (m : i.Mono)
 variable [C.Ab] [C.Tensor] [C.Rectangle] [C.Length] [C.ProductLength]
   [C.Complete] [C.Biexact]
 
-set_option linter.unusedSectionVars false
-
 theorem ampMono (h : EpiLift C) (f : C.Arr) (m : f.Mono) :
     ∃ (S : C.Ob) (g : C.Arr), S.rk = 1 ∧ (g :ₒ f.tgt * S ⟶ f.src * S) ∧
       g ⊚ (f * S.id) = (f.src * S).id := by
@@ -83,7 +81,6 @@ variable [UPTheory]
   {F : (UP U (fun _ => C)).Map D} [F.Total] [F.PP] [F.LengthPreserving] [F.Sym] [F.IsEquiv]
 
 open UPLink
-set_option linter.unusedSectionVars false
 
 theorem liftMono (x : F.UPLink) {f : D.Arr} (t : f.tgt = x.tgt) (m : f.Mono) :
     ∃ (l : F.UPLink) (a : ι → C.Arr), (∀ i, a i :ₒ l.src i ⟶ x.src i) ∧ l.Arr x a f := by
@@ -112,7 +109,6 @@ theorem liftInverse (h : EpiLift C) (x y : F.UPLink) {a : ι → C.Arr}
   rw [← Ob.id_mul] at f
   have d := (f.comp (r.comp f)).unique_of f (.of_forall e)
   have hx : y.tgt = x.tgt := z.src
-  have on := r.on
   rwₒ [Arr.comp_id, Arr.id_comp] at d
   rw [d] at r
   exact ⟨s,hS,b,w,r⟩

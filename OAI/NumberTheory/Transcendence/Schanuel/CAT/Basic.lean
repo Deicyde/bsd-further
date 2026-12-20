@@ -110,7 +110,6 @@ theorem map_chord {f : X → Y} (hf : Isometry f) (a b : X) (t : I) :
 theorem dist_chord_tip (a b c : X) (t : I) :
     dist (chord a b t) (chord a c t) ≤ t * dist b c := by
   have h0 : 0 ≤ (t : ℝ) := t.2.1
-  have h1 : 0 ≤ 1 - (t : ℝ) := sub_nonneg.mpr t.2.2
   refine le_of_sq_le_sq ((cn _ _ _ _).trans ?_) (by positivity)
   rw [dist_chord_left, dist_comm _ c]
   have h := cn a b t c

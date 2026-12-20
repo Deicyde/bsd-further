@@ -8,7 +8,6 @@ public import OAI.NumberTheory.EllipticRank.Shield.Return
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Square.Shield
 open NSA Growth HX Pas
-set_option synthInstance.maxSize 4096
 
 namespace Deck
 variable {plain : Bool} {z : Plates plain} [HIdx z.L] (t : Deck z)
@@ -50,7 +49,6 @@ lemma hw_gw : (t.hw s).comp (t.gw s) = Hom.id _ := by
   have h := t.tensor
   have fin := z.finite
   standardize with h fin
-  let := @Fintype.ofFinite _ fin
   funext v σ
   simp only [Pi.mul_apply, Pi.one_apply, Matrix.diagonal_mul_diagonal, zpow_neg]
   ext i j
@@ -73,7 +71,6 @@ lemma hw_proj (c) : (t.hw s).comp (t.proj s .sep c) = (t.proj s .sep c).comp (t.
   congr 1
   have fin := z.finite
   standardize with fin
-  let := @Fintype.ofFinite _ fin
   funext v σ
   ext i j
   rw [Pi.mul_apply, Pi.mul_apply, Pi.mul_apply, Pi.mul_apply]

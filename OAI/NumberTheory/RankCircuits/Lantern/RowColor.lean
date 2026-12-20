@@ -7,7 +7,6 @@ public import OAI.NumberTheory.RankCircuits.Lantern.Still
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits
-set_option synthInstance.maxSize 4096
 
 open NSA Igneous Harp
 variable {E : EC.Env}
@@ -74,10 +73,8 @@ theorem Dyed.supports {P} {u : Line E} (d : Dyed (rowColor E P) u)
 end Harp
 
 namespace Archive
-set_option linter.unusedSectionVars false
 
 variable (z : Archive) [z.Ukulele] [z.Printer]
-variable {B C : Obj.{0}}
 open Hearth
 
 variable [z.Weld] {z} {p : Permit} {Y : z.Z.Pt}

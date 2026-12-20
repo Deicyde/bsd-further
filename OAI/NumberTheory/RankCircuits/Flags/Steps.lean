@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.Flags.Cell
@@ -10,12 +11,8 @@ public import OAI.NumberTheory.RankCircuits.Flags.Lift
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits
 open NSA Growth Tally
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {κ : HX.Sig G}
 

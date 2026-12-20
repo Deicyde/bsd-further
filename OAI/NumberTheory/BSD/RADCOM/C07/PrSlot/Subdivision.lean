@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C07.PrSlot.Defs
@@ -51,7 +52,6 @@ public lemma regular_clip (hP : F.Regular P) (B : Box) :
 end KernelLaw
 
 namespace Coarse
-open Sheet
 variable {F} (h : F.Coarse) {P Q : Profile G} {A B : Box}
 
 private lemma eq_of_affine_le {a b c d : ℝ} (hle : ∀ w : ℝ, a + w*b ≤ c + w*d) :
@@ -118,7 +118,6 @@ private lemma speed_err (a : A ≤ B) (hp : P ≤ A.profile) (hP : F.Regular P) 
     exact ⟨by linear_combination l + F.fam.ρ * r', by linear_combination r + F.fam.ρ * l'⟩
   · have e := F.intensity.m_le_mass hp
     rw [Box.mass] at e
-    have := A.dNu_pos
     linear_combination (A.dNu * F.fam.ρ) * e
 
 public lemma speed (hP : F.Regular P) (B : Box) :

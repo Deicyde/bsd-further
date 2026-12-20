@@ -7,13 +7,11 @@ public import OAI.NumberTheory.RankCircuits.Bourse.Roll
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits
-set_option synthInstance.maxSize 4096
 
 namespace Bourse
 open NSA Growth ScaleSeq Igneous Square Harp Leaf Hearth Ramp Tunnel Arena.Pt
 variable
   {z : Archive} [z.Ukulele] [z.RichHarp] [z.Printer] [z.PrinterOK] [z.Weld]
-set_option linter.unusedSectionVars false
 
 variable {X Y Z : z.Z.Pt} {f g : Fuel} {p q r : Permit} {k l w : ℝˢ}
 

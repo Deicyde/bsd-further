@@ -6,7 +6,6 @@ public import OAI.NumberTheory.EllipticRank.SAM.Balance
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.SAM
 open OAI.NumberTheory.RankCircuits NSA Growth Tally
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale}
 variable {I J K : Obj.{0}} {n : ℕˢ}

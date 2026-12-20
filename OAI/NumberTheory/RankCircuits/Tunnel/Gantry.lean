@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Tunnel.Margin
@@ -7,7 +8,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Tunnel
 open NSA Growth HX HX.Obj
-set_option synthInstance.maxSize 4096
 
 variable {G g : Scale} {κC : HX.Sig G} {C : HX G κC} {κD : HX.Sig G} {D : HX G κD} {V : C.View g} {W : D.View g}
 
@@ -61,7 +61,6 @@ structure Optimum (b : ∀ i, Bar (v i) (w i)) (f : ∀ i, (v i).Pt → (w i).Pt
     (∀ i, (b i).Minimized (f i) (x i) (y i) (c i)) →
       Penalty (fun i => c i + f i (x i) (y i))
 
-set_option maxHeartbeats 1600000 in
 theorem optimize [C.FullStock] [D.Wealth] (gap : g < G) {b : ∀ i, Bar (v i) (w i)}
     (rb : Ready b) (k : ∀ i, (b i).Good)
     (f : ∀ i, (v i).Pt → (w i).Pt → g.R)

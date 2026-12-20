@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Pas.CRT
 
@@ -13,7 +14,6 @@ def fee (K : Type) [Field K] [NumberField K] (q : Nat.Primes) (N n : ℕ) :=
 
 lemma fee_nonneg (N n : ℕ) : 0 ≤ fee K q N n := by
   have := rdLog_nonneg K
-  have := log_nonneg (by exact_mod_cast q.prop.one_lt.le : (1:ℝ) ≤ q.val)
   unfold fee adelicCost
   positivity
 
@@ -56,7 +56,6 @@ lemma hit [PlaceAPI] (N n : ℕ) (x : FinEmb K q → K) (z : K)
     · subst p; simp [targets,hx v w he]
     simp [targets,eq]
   let d := N.factorial * q.val^n
-  have Npos := N.factorial_pos
   have qpos := q.prop.pos
   have dne : (d:K) ≠ 0 := Nat.cast_ne_zero.mpr (by unfold d; positivity)
   let a : Divisor K := arch (adelicCost K) + prin (d:K)

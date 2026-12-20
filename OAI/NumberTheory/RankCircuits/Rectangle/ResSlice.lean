@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Eval
@@ -11,7 +12,6 @@ namespace OAI.NumberTheory.RankCircuits.Square
 open NSA Growth
 
 open HX
-set_option synthInstance.maxSize 4096
 
 namespace Slot
 
@@ -60,7 +60,6 @@ theorem viaSlice {f : X ⟶ₕ Y} {S : X ⟶ₕ X} {U : X.Sub} {s} {x : X.El s}
 end
 
 namespace Plates
-open Params Chassis Sheets
 variable {plain : Bool} (z : Plates plain)
 
 section

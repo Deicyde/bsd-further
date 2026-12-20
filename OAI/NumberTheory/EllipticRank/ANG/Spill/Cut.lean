@@ -137,7 +137,6 @@ lemma spill_fee {τ : E.lex.Trace} {X : Exact E.Ω}
   · rw [g.H_zero (fun u v => by
       simp only [spill,minus,plus,onPaper,L,R,Function.comp_apply,Pi.sub_apply]
       rw [d u v, j.mod_eq sm u v (c u v)])]
-    have := Real.log_nonneg b
     have := div_pos E.D_pos E.Z_pos
     unfold spillage
     positivity

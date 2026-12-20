@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Menu
@@ -18,8 +19,6 @@ namespace OAI.NumberTheory.Transcendence.Schanuel.TensorHeight
 
 open TensorPrice
 open Filter Topology
-
-set_option maxHeartbeats 50000
 
 variable {K S : Type} [Field K]
 

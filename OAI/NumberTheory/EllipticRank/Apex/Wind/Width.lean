@@ -1,10 +1,10 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Apex.Wind.Tilt
 public import OAI.NumberTheory.EllipticRank.Apex.Wind.Faces
 public import OAI.NumberTheory.RankCircuits.DeskTheory.Gaussian
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 open scoped Classical
 
@@ -75,7 +75,6 @@ theorem faceTop_mono (hU : U.Nonempty) (h : U ⊆ V) (p) : faceTop U p ≤ faceT
 
 theorem faceTop_smul (hU : U.Nonempty) (p) {r : ℝ} (hr : 0 ≤ r) :
     faceTop U (r • p) = r * faceTop U p := by
-  have : Nonempty (↥U) := hU.to_subtype
   simp [faceTop, Real.mul_iSup_of_nonneg hr]
 
 theorem faceTop_image (hU : U.Nonempty) (p : Space ι) :

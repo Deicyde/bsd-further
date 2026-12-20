@@ -12,7 +12,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.HX
 open NSA
-set_option synthInstance.maxSize 4096
 
 /-- A rolling action on an HX system. Times are residue field
 elements (clamping negatives to zero). The action on subspaces,

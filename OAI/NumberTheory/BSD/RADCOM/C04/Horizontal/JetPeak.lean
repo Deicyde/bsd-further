@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C14.Beacon.Jet
 public import OAI.NumberTheory.BSD.RADCOM.C04.Horizontal.JetLocal
@@ -5,8 +6,6 @@ public import OAI.NumberTheory.BSD.RADCOM.EC.Metric.PeakAPI
 import OAI.NumberTheory.BSD.RADCOM.C14.Sector.Jet
 import OAI.NumberTheory.BSD.RADCOM.Cat.Back.API
 import OAI.NumberTheory.BSD.RADCOM.EC.Local.Height
-
-set_option maxHeartbeats 80000
 
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.JetProof
@@ -275,8 +274,6 @@ private lemma prism : ∃ f, Prism E w R W σs x t f := by
     rwₒ [← comp_assoc, e, comp_assoc, e, ← comp_assoc,
       ← W.patch_comp_zero zero_le_two ((h j.1).loc j.2) ((h j.1).loc j.2), (h j.1).idem]
   · intro j k hne
-    have hj := hf j
-    have hk := hf k
     apply ext (by wt) (by wt)
     have hn : (j.1,j.2) ≠ (k.1,k.2) := hne
     rwₒ [← comp_assoc, e, comp_assoc, e, ← comp_assoc,
@@ -302,7 +299,6 @@ private lemma prism : ∃ f, Prism E w R W σs x t f := by
     refine ⟨_, g ⊚ untag W t w, semi_shift W none _ (plane_neutral W b), by wt, ?_, ?_⟩
     · rwₒ [W.η.arr_compT, eg, ← sprout, ker_sprout W t ∅ hp hb']
     · intro j hd
-      have := hf j
       rwₒ [Place.redArr_comp, comp_assoc, e, ← comp_assoc, hk _ _ hd, zero_comp,
         hu.src]
 

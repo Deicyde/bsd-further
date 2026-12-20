@@ -14,8 +14,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.Eul
 open GramAux Filter Topology
 open scoped Quaternion
 
-set_option maxHeartbeats 60000
-
 variable {ι : Type*} {s : Finset ℕ} {P Q : PSys}
 
 lemma GramAux.edge_spec (s c d k) : Disjoint s (edge s c d k).supp ∧

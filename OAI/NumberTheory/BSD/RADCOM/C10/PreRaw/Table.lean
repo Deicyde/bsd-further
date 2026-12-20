@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C10.PreRaw.Presentation
 public import OAI.NumberTheory.BSD.RADCOM.C09.Chart.ColumnBox
@@ -16,8 +17,6 @@ produce amplified presentations.
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C10
 open Sheet
-
-set_option linter.unusedSectionVars false
 
 variable {N G : Sheet} {Φ : N.Map G} {M : G.Ob}
     {C C' J : Type} [Fintype C] [Fintype C'] [Fintype J]

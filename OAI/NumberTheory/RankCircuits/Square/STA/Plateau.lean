@@ -11,8 +11,6 @@ namespace OAI.NumberTheory.RankCircuits.Square
 
 open NSA Growth HX HX.Obj Yard Curve Curve.Bundle
 
-set_option synthInstance.maxSize 4096
-
 namespace Station
 open Params Chassis Sheets Plates Trial Factory
 

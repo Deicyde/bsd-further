@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.LitMult.PencilEval
 public import OAI.NumberTheory.BSD.RADCOM.LogPrime
@@ -55,7 +56,6 @@ public lemma against_rect
     Key.AgainstAt v h
       [d.ellKey E i a (0.002 * n), d.ellKey E j b (0.002 * (u * n))]
       (d.brKey E i j u (0.01 * n)) := by
-  have hn' := zero_le_one.trans hn
   apply Key.AgainstAt.mini hlen
   filter_upwards [eventually_k (r := 0.002*n) (by positivity),
     eventually_k (r := 0.002*(u*n)) (by positivity), eventually_k (r := 0.01*n) (by positivity),
@@ -108,7 +108,6 @@ public lemma against_prime
         d.brKey E z j 1 (q.val * n / 100000)]
       (d.ellKey E i (basic s) (n/20) *
         (d.ellKey E j (basic t) (q.val * n/20) * d.brKey E z z q.val (n/20))) := by
-  have hn' := zero_le_one.trans hn
   apply Key.AgainstAt.mini hlen
   filter_upwards [eventually_k (r := 0.03*n) (by positivity),
     eventually_k (r := n/100000) (by positivity),
@@ -144,7 +143,6 @@ public lemma against_exclude
     Key.AgainstAt v h
       [d.ellKey E i a 2, d.brKey E i i q.val (n/20)]
       (d.ellKey E i (basic b) ((q.val + 1) * n)) := by
-  have hn' : 0 ≤ n := by linarith only [hn]
   apply Key.AgainstAt.mini hlen
   filter_upwards [eventually_k (r := 2) (by positivity),
     eventually_k (r := n/20) (by positivity),

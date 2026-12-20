@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.NumberTheory.Modular
@@ -12,7 +13,6 @@ namespace OAI.NumberTheory.RankCircuits.XL.GK
 open Nat (Primes)
 
 open OAI.NumberTheory.Transcendence.MixedTate.Elliptic.MCurve
-open scoped Manifold
 open UpperHalfPlane
 open Real (pi)
 open Metric
@@ -32,7 +32,6 @@ private lemma high_bound {N : ℕ} [NeZero N] {f : ℍ → ℂ}
   obtain ⟨g,hg,e,_⟩ := rep.normal
   let r := Real.exp (-(2*pi*(1/2))/N)
   have np := level_pos N
-  have pp := Real.pi_pos
   have rp : r < 1 := Real.exp_lt_one_iff.mpr
     (div_neg_of_neg_of_pos (neg_lt_zero.mpr (by positivity)) np)
   obtain ⟨C,hc⟩ := (isCompact_closedBall (0:ℂ) r).exists_bound_of_continuousOn

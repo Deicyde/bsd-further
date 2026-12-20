@@ -6,12 +6,9 @@ public import OAI.NumberTheory.EllipticRank.XTR.Sigma
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.EllipticRank.Desk.Music
 open OAI.NumberTheory.RankCircuits XTR HX HX.Obj
 open NSA Growth ScaleSeq
-set_option synthInstance.maxSize 4096
 
 variable {p : Concert}
 variable {G : Scale} [Big G] {k : HX.Sig G} {C : HX G k} {V : C.Obj}
@@ -31,7 +28,6 @@ theorem queue_card :
   have i := p.finite
   standardize with i
   classical
-  let := @Fintype.ofFinite _ i
   refine (Finset.card_union_le ..).trans (add_le_add le_rfl
     (Finset.card_image_le.trans ?_))
   rw [Finset.card_univ, ← Nat.card_eq_fintype_card, ← Nat.card_fun]

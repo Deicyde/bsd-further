@@ -13,8 +13,6 @@ import OAI.NumberTheory.BSD.RADCOM.C09.Chart.Tight
 # Properties of Bare families at every rotation
 -/
 
-set_option linter.unusedSectionVars false
-
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Diag.BareProof
 open Sheet Coh Filter Topology OAI.NumberTheory.HeckeWeil.AR

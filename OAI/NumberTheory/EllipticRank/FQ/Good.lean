@@ -7,7 +7,6 @@ public import OAI.NumberTheory.EllipticRank.Oracle.Eval
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.FQ
 open Gems OAI.NumberTheory.RankCircuits NSA Growth
-set_option synthInstance.maxSize 4096
 
 def Frame.smallMenu (F : Frame) : F.toPalette.Menu :=
   ⟨∅, by simp, by simp⟩

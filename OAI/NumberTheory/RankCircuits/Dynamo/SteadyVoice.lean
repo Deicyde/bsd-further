@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality port. -/
 module
 public import OAI.NumberTheory.RankCircuits.Dynamo.ShortExp
@@ -9,7 +10,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Dynamo.Zoom
 open NSA Growth Tally Dynamo Arena Igneous ScaleSeq Hearth Harp
-set_option synthInstance.maxSize 4096
 
 local notation "𝕜" => topS.R
 local notation "ρ" => topS.res
@@ -96,7 +96,6 @@ include b
 
 private theorem rise {s : ℝˢ} (l : |s-t| ≤ tick) :
     v.a s - v.a t ≤ hR*(1 + v.a t)/uR^1000 := by
-  have u : 0 < 1/uR^30000 := by trop
   have m := Polygon.step (f:=fun i => v.a (t + i*(t-s))) (by legal)
     (n:=powerN 0 22000) (by trop) (v.a t - v.a s + 1/uR^30000)
     (by

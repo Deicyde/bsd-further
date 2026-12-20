@@ -11,8 +11,6 @@ namespace OAI.NumberTheory.RankCircuits.Square.Station
 
 open NSA Growth HX HX.Obj
 
-set_option synthInstance.maxSize 4096
-
 private theorem agree_leak {G : Scale} {κC : HX.Sig G} {C : HX G κC} {W X Y : C.Obj}
     (f g : X ⟶ₕ Y) {k : W ⟶ₕ X} (h : k.Injective) (e : f.comp k = g.comp k)
     (u : X.Sub) :

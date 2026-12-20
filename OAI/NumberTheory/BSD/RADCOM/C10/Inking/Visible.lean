@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C10.Slots.Platen
 import OAI.NumberTheory.BSD.RADCOM.C10.Letter.Arrow
@@ -17,9 +18,6 @@ using coefficient-swap. Conclude by rectangle exchange.
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C10
 open Sheet
-
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 
 namespace Portfolio.Record.Presses

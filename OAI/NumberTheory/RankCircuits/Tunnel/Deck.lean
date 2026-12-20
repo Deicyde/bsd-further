@@ -11,7 +11,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Archive
 open NSA Growth Igneous Square HX
-set_option synthInstance.maxSize 4096
 variable (z : Archive)
 
 /-! ## Compactness instances -/

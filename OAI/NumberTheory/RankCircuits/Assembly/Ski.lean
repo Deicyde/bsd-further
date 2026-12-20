@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -14,8 +15,6 @@ namespace OAI.NumberTheory.RankCircuits.Assembly
 open NSA Growth HX HX.Obj Square Igneous Freeze VF
 
 variable [PlaceAPI] {z : Archive}
-
-set_option synthInstance.maxSize 4096
 
 open ScaleSeq St SQ
 
@@ -38,7 +37,6 @@ lemma ski_stable (u) :
   exact (((h.stable (by trop only [hs]) u).weaken gS_pin.le).congr c.symm).weaken
     (by trop only)
 
-set_option maxHeartbeats 500000 in
 lemma ski_cost : deskScale.Mod ((raw).dg (o.K s.mu)).val := by
   have c : Ceiling deskScale (fun U => (raw).d U) :=
     z.torque.ceiling_base (by trop only) (by trop only [hs]) deskScale.mod_zero

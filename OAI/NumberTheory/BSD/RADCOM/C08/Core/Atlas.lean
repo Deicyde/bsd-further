@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C08.Core.Internal
@@ -12,8 +13,6 @@ surjective rank cone. Apply at each germ to cuts on reduced bundles,
 using scaled length valuation at evaluations. Projection along shorter
 duration induces contraction of these lattices.
 -/
-
-set_option maxHeartbeats 60000
 
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Rotor

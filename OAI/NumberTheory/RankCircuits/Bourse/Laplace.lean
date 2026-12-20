@@ -6,7 +6,6 @@ public import OAI.NumberTheory.RankCircuits.Cipher.Gears
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits
-set_option synthInstance.maxSize 4096
 
 namespace Bourse
 open NSA Growth ScaleSeq Igneous Square Harp Leaf Hearth Ramp Tunnel Arena.Pt

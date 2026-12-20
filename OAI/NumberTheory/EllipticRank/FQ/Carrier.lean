@@ -6,11 +6,8 @@ public import OAI.NumberTheory.RankCircuits.HX.Signature
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.EllipticRank.FQ
 open Gems OAI.NumberTheory.RankCircuits OAI.NumberTheory.RankCircuits.NSA OAI.NumberTheory.RankCircuits.Growth
-set_option synthInstance.maxSize 4096
 
 namespace Input
 

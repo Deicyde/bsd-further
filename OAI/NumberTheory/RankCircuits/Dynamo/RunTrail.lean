@@ -10,7 +10,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Harp.Instrument
 open NSA Growth Tally Dynamo Arena Igneous ScaleSeq Hearth Harp
-set_option synthInstance.maxSize 4096
 
 local notation "𝕜" => topS.R
 local notation "ρ" => topS.res
@@ -85,7 +84,6 @@ end OAI.NumberTheory.RankCircuits.Dynamo.Zoom
 
 namespace OAI.NumberTheory.RankCircuits.Harp.Instrument
 open NSA Growth Tally Dynamo Arena Igneous ScaleSeq Hearth Harp
-set_option synthInstance.maxSize 4096
 
 variable {A : Arena topS} [A.BoxCompact] {E : EC.Env} {V : A.Obj} (D : Instrument E V)
 variable {D} {p : Permit} {S X : V.Pt} {f : Fuel}

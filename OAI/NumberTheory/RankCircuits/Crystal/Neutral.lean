@@ -20,7 +20,6 @@ lemma Capped.mul [fj : HFinite J] {u : ℝˢ} {C : k.mat J L}
     (h : i.Capped t A) (g : i.Capped u C) (nonneg : 0 ≤ t) (nonneg' : 0 ≤ u) :
     i.Capped (t*u) (A*C) := by
   standardize with fj h g nonneg nonneg'
-  let := Fintype.ofFinite J
   intro x y; rw [Matrix.mul_apply,map_sum]
   apply IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (by positivity)
   intro j _; rw [map_mul,norm_mul]
@@ -47,7 +46,6 @@ variable {A B : k.mat I I}
 
 lemma Full.inv_mul (h : Full A) : A⁻¹ * A = 1 := by
   standardize with fi h
-  let := Fintype.ofFinite I
   exact Matrix.nonsing_inv_mul _ ((Matrix.isUnit_iff_isUnit_det _).mp
     (Matrix.mulVec_injective_iff_isUnit.mp h))
 

@@ -222,8 +222,6 @@ theorem echo_hasse [D.IsElliptic] : (echo D)^2 ≤ 4 * (q.val : ℤ) := by
     (Set.ncard_pos (Island.minus_finite D L)).mpr ⟨0, by show Island.fr D L 0 = -0; simp⟩
   have hp : 0 < Nat.card (Pt D) := Nat.card_pos
   have hup : echo D ≤ (q.val : ℤ) := by unfold echo; omega
-  have hlo : -(q.val : ℤ) ≤ echo D := by omega
-  have h4 : (q.val : ℤ) ≤ 4 := by omega
   nlinarith
 
 end OAI.NumberTheory.RankCircuits.XL.Reef

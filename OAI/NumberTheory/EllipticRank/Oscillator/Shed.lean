@@ -7,7 +7,6 @@ public import OAI.NumberTheory.EllipticRank.Oscillator.Partition
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Square.Station.Scope
 open NSA Growth HX HX.Obj Params
-set_option synthInstance.maxSize 4096
 
 open scoped Classical
 variable {z : Station} (p : z.Scope)

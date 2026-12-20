@@ -30,7 +30,6 @@ lemma span_mul {x y ε} (X : Size x ε) {t : ℝ} (z : HasSt y t) :
 
 open Square ScaleSeq Igneous Freeze HX HX.Obj Assembly
 open Pas (Deck Across)
-set_option synthInstance.maxSize 4096
 
 variable [PlaceAPI]
   {z : Archive} {F : Cab z} {ξ ε : ℝˢ} {r : Grove}

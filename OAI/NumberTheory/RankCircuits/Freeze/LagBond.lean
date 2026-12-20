@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Dynamo.Euler
@@ -12,8 +13,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Igneous.Freeze
 open NSA Growth ScaleSeq
 open Arena Square HX Crystal.Deck Tunnel Harp Dynamo Hearth
-
-set_option synthInstance.maxSize 4096
 
 variable {g : Scale} {z : Archive} {s : Slot}
 

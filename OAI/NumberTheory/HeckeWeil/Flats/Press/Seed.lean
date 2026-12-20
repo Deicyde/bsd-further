@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Press.Block
 
@@ -7,12 +8,8 @@ For each `j` (prepared exponent index) multiply together all gates of a block, `
 varying in block index. Thus save in position count; one `L`-bit cable instead of `L` wires.
 -/
 
-set_option autoImplicit false
 @[expose] public section
 noncomputable section
-
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 
 open Finset
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -14,7 +15,6 @@ open Growth NSA St MeasureTheory Velo
 
 open Square ScaleSeq Igneous Freeze HX HX.Obj Assembly
 open Pas (Deck Across)
-set_option synthInstance.maxSize 4096
 
 variable [PlaceAPI]
   {z : Archive} {F : Cab z} {ξ ε : ℝˢ} {r : Grove}
@@ -42,7 +42,6 @@ lemma root_depth (ha : r.Tag ε i a) (e) :
     (S.root ha).deck.depth e = z.main.powY a r.p .canon e :=
   (S.land ha).deck.retag_depth ..
 
-set_option linter.unusedSectionVars false in
 include S in
 lemma width (ha : r.Tag ε i a) : Size (a.t*r.p.log) ε := by trop [r.log]
 

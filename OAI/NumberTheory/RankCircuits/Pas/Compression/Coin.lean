@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Pas.Pack.Ramp
@@ -7,11 +8,8 @@ public import OAI.NumberTheory.RankCircuits.Pas.Compression.Bite
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.Pas.Compression
 open NSA Growth ScaleSeq HX HX.Obj Arena
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale}
 

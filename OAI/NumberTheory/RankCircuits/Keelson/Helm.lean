@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.SPD.HChamber
 public import OAI.NumberTheory.RankCircuits.Keelson.Flat
@@ -6,7 +7,6 @@ public import OAI.NumberTheory.RankCircuits.Keelson.Flat
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits
-set_option synthInstance.maxSize 4096
 
 namespace SPD
 open Matrix
@@ -40,7 +40,6 @@ theorem pair_chart (p q : SPD B) :
 end SPD
 
 namespace Igneous.HighSeas
-set_option linter.unusedSectionVars false
 open NSA Growth ScaleSeq Crystal.Deck
 
 variable {n : Type} [Fintype n] [DecidableEq n]

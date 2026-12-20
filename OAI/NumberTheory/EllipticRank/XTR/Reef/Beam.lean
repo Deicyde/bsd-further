@@ -6,9 +6,6 @@ public import OAI.NumberTheory.EllipticRank.XTR.Reef.Trio
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XTR.Reef
 open NSA Growth Tally
-set_option synthInstance.maxSize 4096
-
-variable {G : Scale} {κ : HX.Sig G} {C : HX G κ} {V : C.Obj}
 
 open scoped Classical
 

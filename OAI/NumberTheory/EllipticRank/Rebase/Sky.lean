@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Rebase.Approx
 public import OAI.NumberTheory.RankCircuits.Rectangle.Fly
@@ -8,8 +9,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Square
 
 open NSA Growth HX
-set_option synthInstance.maxSize 4096
-open ScaleSeq
 
 namespace Params
 variable (z : Params)
@@ -89,7 +88,6 @@ theorem fly {m n a} (hm : z.Valid m) (hn : z.Valid n) (h : z.Flies s p m n a) :
     (z.fly s p m n a).image (z.knot U s p m) ≤ z.knot U s p n := by
   have k := z.climb hs hp h
   have hv := hn.twist (z.seat_liftBill hs hp hm hn)
-  let e := z.liftBill s p m n
   rw [← (z.verY_twist hs hp hn hv).1.preimage_image (z.knot U s p n),
     u.twist_pow hs hp hn hv, ← Hom.image_le, ← Hom.image_comp]
   have f := u.fly_sky hs hp hm hv (z.flies_mul (z.flies_twist ..) h) k

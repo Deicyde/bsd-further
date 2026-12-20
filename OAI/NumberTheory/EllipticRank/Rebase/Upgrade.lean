@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Rebase.Peer
 public import OAI.NumberTheory.EllipticRank.Rebase.Mesh
@@ -8,7 +9,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Square
 
 open NSA Growth HX
-set_option synthInstance.maxSize 4096
 open ScaleSeq
 
 namespace Params
@@ -53,7 +53,6 @@ theorem Net.fills (n : z.Net q)
   refine ⟨j, ?_⟩
   generalize hc : q.ask j = c at j' ⊢
   have lc := hc ▸ n.1 j
-  clear hc
   simp only [Quote.s_mk,Quote.x_mk,Quote.y_mk] at j'
   obtain ⟨a,b,t,u,v,dy⟩ := j'
   have i : x =ₐ[z.G.v] Quote.x c := by trop only [u,gm]

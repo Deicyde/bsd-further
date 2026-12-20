@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank: Adapt to new clock; remove unused Shows interface.
 
@@ -14,8 +15,6 @@ namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous
 open Leaf
-open scoped Rack
-set_option synthInstance.maxSize 4096
 
 variable {I P B X Y : Obj.{0}}
 

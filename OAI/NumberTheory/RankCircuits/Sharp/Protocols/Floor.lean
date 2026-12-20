@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Protocols.Flying
@@ -9,7 +10,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits
 
 open DeskTheory
-open scoped NumberField
 
 variable {F : Type} [Field F] [NumberField F] {S : Scene} {P : Setup F S}
 
@@ -17,8 +17,6 @@ open Real Module
 open Flow (Test)
 
 namespace Sharp.Protocols
-
-variable {α β γ A B : Type}
 
 variable {K : Type} [Field K] [NumberField K] {N : Type}
 

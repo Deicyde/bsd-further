@@ -12,8 +12,6 @@ namespace OAI.NumberTheory.RankCircuits.Igneous.Freeze
 open NSA Growth ScaleSeq
 open Arena Square HX Crystal.Deck Tunnel Harp Dynamo Hearth
 
-set_option synthInstance.maxSize 4096
-
 /-- Estimated Moreau solution. -/
 def Almost {g} {A : Arena g} {V : A.Obj} (v : ℝˢ) (J : Loss V) (X Y : V.Pt) : Prop :=
   ∀ Z, J Y + X.d Y ^ 2 / 2 ≤ₐ[v] J Z + X.d Z ^ 2 / 2

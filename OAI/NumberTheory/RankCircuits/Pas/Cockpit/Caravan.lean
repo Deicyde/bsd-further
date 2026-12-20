@@ -8,7 +8,6 @@ public import OAI.NumberTheory.RankCircuits.Pas.Delta.Engrave
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Pas
 open NSA Growth Square Igneous Freeze HX HX.Obj
-set_option synthInstance.maxSize 4096
 
 
 lemma Across.push {G : Scale} {κC : HX.Sig G} {C : HX G κC} {X Y : C.Obj} {f : X ⟶ₕ Y}

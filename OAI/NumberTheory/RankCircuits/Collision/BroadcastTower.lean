@@ -9,7 +9,6 @@ public import OAI.NumberTheory.RankCircuits.Collision.RefoldHot
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Collision
 open NSA HX HX.Obj Growth
-set_option synthInstance.maxSize 4096
 
 
 private lemma image_id {G : Scale} {κC : HX.Sig G} {C : HX G κC} {X : C.Obj} (U : X.Sub) :

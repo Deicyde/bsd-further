@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Kayak.Initial
 
@@ -5,10 +6,7 @@ public import OAI.NumberTheory.EllipticRank.XTR.Kayak.Initial
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XTR.Kayak
 open NSA Growth Tally
-set_option synthInstance.maxSize 4096
 
-variable {G : Scale} {κ : HX.Sig G} {C : HX G κ} {V : C.Obj}
-open HX HX.Obj ScaleSeq OAI.NumberTheory.EllipticRank.SAM
 open Current
 
 def short : ℕˢ := Current.base^3

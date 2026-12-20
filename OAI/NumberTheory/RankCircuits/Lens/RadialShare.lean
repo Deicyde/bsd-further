@@ -10,7 +10,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Square
 open NSA HX Growth
-set_option synthInstance.maxSize 4096
 
 variable {g d G : Scale} {κC : HX.Sig G} {C : HX G κC}
 

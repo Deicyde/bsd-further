@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Dynamo.Bay
 public import OAI.NumberTheory.RankCircuits.Hearth.Recycle
@@ -7,7 +8,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Dynamo
 open NSA Growth Tally Arena Igneous ScaleSeq Hearth Harp Crystal.Deck
-set_option synthInstance.maxSize 4096
 
 local notation "𝕜" => topS.R
 local notation "ρ" => topS.res
@@ -17,7 +17,6 @@ abbrev Kind := Level ×ᵢ fixed Bool
 @[internal] def kind (r : Row) : Kind := ipair (rowLevel r) (rowBit r)
 
 /- Find a fresh copy at the given type. -/
-open Classical in
 @[internal] def spareCopy (h : Hist) (k : Kind) : Copy :=
   ★[c:=rowCopy Tag.baseRow,rows:=h.rows](
     if e : ∃ x, ¬ rows (k.1,k.2,x) then e.choose else c)

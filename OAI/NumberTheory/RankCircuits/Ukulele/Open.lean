@@ -1,15 +1,14 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Ukulele.Decay
 public import OAI.NumberTheory.RankCircuits.Ukulele.Detach
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 open scoped Classical
 
 namespace OAI.NumberTheory.RankCircuits.Archive
 open Square Uke Igneous NSA Growth HX ScaleSeq
-set_option synthInstance.maxSize 4096
 variable (z : Archive)
 
 private theorem unlock {a b : (z.main.X hiSlot).End} (h : IsUnit (a*b)) :

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Play.Numbers
 
@@ -5,7 +6,6 @@ public import OAI.NumberTheory.EllipticRank.XTR.Play.Numbers
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XTR.Player
 open NSA Growth ScaleSeq HX Lab
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} [Deep G] {κ : HX.Sig G} {C : HX G κ} {E : Lab C}
 open Gain
@@ -49,7 +49,6 @@ theorem burn_beam {p : G.R} {F : Bay E p} {X Y} (e : F.Beam X Y) (b) :
 @[scoped trop_unfold] abbrev warm := Q 501000000
 @[scoped trop_unfold] abbrev wGoal (G : Scale) := G.res (Q 500000000)
 
-open Classical in
 @[internal] def markMore (r : Reads) (u : Pairing) : Reads := ★(insert u r)
 
 namespace Deck

@@ -10,8 +10,6 @@ public import OAI.NumberTheory.RankCircuits.Sharp.Protocols.World
 
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.EllipticRank.ANG
 
 open OAI.NumberTheory.RankCircuits Spectrum DeskTheory Wind

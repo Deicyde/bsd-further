@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Euc.Tools
 
@@ -8,7 +9,6 @@ vectors spanning exact directions form a subspace. One way to force exact direct
 increasingly distant anchors in a limit.
 -/
 
-set_option autoImplicit false
 @[expose] public section
 noncomputable section
 
@@ -80,10 +80,8 @@ lemma Contract.diag (c : Contract p) (hit : AxisHit p v) (x : E) {t : ℝ} (ht :
     t * ‖v‖ ≤ p.d x (x + t • v) := by
   by_cases hv : v = 0
   · simp [hv, d_self]
-  have vn := norm_pos_iff.mpr hv
   let e := t * ‖v‖ - p.d x (x + t • v)
   by_contra! bad
-  have ep : 0 < e := sub_pos.mpr bad
   obtain ⟨M, hm, large⟩ : ∃ M : ℝ, 0 ≤ M ∧ ‖x‖ ^ 2 < M * ‖v‖ * e := by
     use (‖x‖ ^ 2 + 1) / (‖v‖ * e), by positivity
     rw [mul_assoc, div_mul_cancel₀ _ (by positivity)]

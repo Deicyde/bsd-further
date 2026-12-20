@@ -19,8 +19,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.Rot
 open Sheet Pen Filter Topology
 open scoped Quaternion
 
-set_option maxHeartbeats 60000
-
 namespace Recipe
 variable (r : Recipe)
 

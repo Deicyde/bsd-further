@@ -8,7 +8,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Square
 open NSA HX Growth
-set_option synthInstance.maxSize 4096
 
 /-- Almost split at every radial projector in integrated leakage. -/
 def RadialView.Pieced {G : Scale} {κC : HX.Sig G} {C : HX G κC} {V : C.Obj} (P : RadialView V)

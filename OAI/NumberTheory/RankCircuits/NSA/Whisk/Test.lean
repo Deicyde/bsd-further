@@ -9,9 +9,6 @@ register_simp_attr whisk_ops
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.NSA
 
 open Filter Growth

@@ -12,9 +12,6 @@ public import OAI.NumberTheory.RankCircuits.NSA.RSum
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.Tally
 
 open Growth NSA NSA.HMeasure

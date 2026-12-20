@@ -93,7 +93,6 @@ theorem WeakRF.cross_freqTail (h : F.WeakRF P) (hp : p ∈ P) (hd : 0 ≤ d)
     have cc : Box.Cross p d (C D) D := (hc.right ha).shrink_left (hnd ha)
     rw [← h.cross_of_le hp hd ha, ← h.cross_of_le hp hd (cl ha),
       h.cross_comp hp hd (.of_le ha) hc, h.cross_comp hp hd cc (.of_le (cl ha))]
-  have := (h.specializes_freqTail hp hd A w t).on'
   refine PeriodRF.cut_ext A (rS A w) (fun D => rR A D w) (fun _ => by wt)
     (by rw [h.res_self, redArr_id]) (fun s => (h.iso_redRes_pair hp hd s w).mono) t
     (by wt) (by wt) ?_ ?_

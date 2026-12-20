@@ -11,7 +11,6 @@ namespace OAI.NumberTheory.RankCircuits.NSA
 
 universe u v
 open Function
-set_option synthInstance.maxSize 512
 
 variable {I J : Obj}
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Crystal.Chime
@@ -10,7 +11,6 @@ namespace OAI.NumberTheory.RankCircuits.Archive
 open NSA
 
 open Growth ScaleSeq Square Igneous HX
-set_option synthInstance.maxSize 4096
 
 variable (z : Archive)
 
@@ -44,7 +44,6 @@ lemma conjugate_pm {k : NF} {I : NSA.Obj.{0}} [h : HFinite I]
   rw [← NF.pm_flip]
   standardize with h w
   classical
-  let := Fintype.ofFinite I
   ext x y
   simp [Matrix.mul_apply,w,Equiv.eq_symm_apply]
 

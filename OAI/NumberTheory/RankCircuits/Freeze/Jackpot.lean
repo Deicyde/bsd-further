@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.FineBooth.ChildOptimum
@@ -8,14 +9,9 @@ public import OAI.NumberTheory.RankCircuits.Freeze.LagBond
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.Igneous.Freeze
 open NSA Growth ScaleSeq
 open Arena Square HX Crystal.Deck Tunnel Harp Dynamo Hearth
-
-set_option synthInstance.maxSize 4096
 
 variable {g : Scale} {z : Archive} {s : Slot}
 
@@ -25,8 +21,6 @@ variable [z.Ukulele] [z.Printer] [z.Airtime]
 
 namespace Itinerary
 variable {a : Bay} (I : Itinerary a) (l : Low s)
-
-set_option linter.unusedSectionVars false
 
 def Admit (i : ℕˢ) (C : Course z) :=
   i ≤ spanLast ∧ C.duet = I.duo i ∧ Ready z.E i C.gamma

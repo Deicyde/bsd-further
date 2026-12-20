@@ -11,16 +11,12 @@ namespace OAI.NumberTheory.RankCircuits.Igneous.Freeze
 open NSA Growth ScaleSeq
 open Arena Square HX Crystal.Deck Tunnel Harp Dynamo Hearth St
 
-set_option synthInstance.maxSize 4096
-
 variable {g : Scale} {z : Archive} {s : Slot}
 
 variable [PlaceAPI]
 variable [Rails]
 variable [z.Ukulele] [z.Printer] [z.Airtime]
 variable [z.Weld] [z.RichHarp]
-
-set_option linter.unusedSectionVars false
 
 theorem Gilt.exchange {r : Row} {c : ℕˢ} {η : ℝˢ} (n : Gilt z.E r c η)
     (v : Pole) (T : Pick z.E) {P : ℝ} (p : 0 < P) (F : z.Z.Pt) :

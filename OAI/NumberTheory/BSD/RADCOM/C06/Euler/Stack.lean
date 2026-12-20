@@ -23,8 +23,6 @@ open Sheet Eul
 
 variable {T : Tower} {C : Sheet} {ι : Type*} {P : C.Ob → Prop} {ν : C.Ob → ℝ}
 
-set_option maxHeartbeats 60000
-
 lemma AdditiveOn.eval_total [Fintype ι] (h : AdditiveOn P ν) (s : C.Stack ι)
     (hs : ∀ i, P (s.part i)) :
     ν s.total = ∑ i, ν (s.part i) := by

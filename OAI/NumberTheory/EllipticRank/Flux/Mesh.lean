@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Flux.Band
 public import OAI.NumberTheory.EllipticRank.Flux.Quiver
@@ -7,7 +8,6 @@ noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Flux
 
 open Gems FQ OAI.NumberTheory.RankCircuits NSA HX Growth
-set_option synthInstance.maxSize 4096
 attribute [local implicit_reducible] HX.Knobs.prod HX.Knobs.pi
 
 variable {z : FQ.Input}
@@ -17,7 +17,6 @@ variable [Regime z] {m : Mill z}
 namespace Job
 variable {p : Job m} {I J : NSA.Obj.{0}} [z.G.Small I] [z.G.Small J]
 
-open HX.Obj
 namespace Menu
 variable (d : Menu p)
 

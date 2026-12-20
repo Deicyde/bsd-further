@@ -1,7 +1,7 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Press.Walsh
 
-set_option autoImplicit false
 @[expose] public section
 noncomputable section
 
@@ -102,7 +102,6 @@ private lemma half {w : Lane n l} (hw : w ≠ 0) :
     ch_positive _ (by intro b hb x; simp [(mem_filter.mp hb).2]) _ (by simp [ch_add])
   exact (le_add_of_nonneg_left hp).trans ((sum_filter_add_sum_filter_not _ _ _).trans eq).le
 
-open scoped Classical in
 /-- Nonzero frequencies. -/
 def freqs (n l : ℕ) : Finset (Lane n l) := univ.erase 0
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -11,16 +12,11 @@ open NSA Growth HX HX.Obj Square Cabinet Tango
 open EmbedStd (up)
 open scoped Square.CastFees Stage.Bounds Rotor.Hints
 
-set_option synthInstance.maxSize 4096
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
-
 variable [PlaceAPI] [SQ.Passage]
   {C : Cabinet} {S : Stage C.z} {R : Rotor C S} {ι : Type} [Fintype ι] [DecidableEq ι]
   (P : Palette R ι)
 
 open Basin Assembly
-open scoped Tally
 
 namespace Order
 variable {B : Basin R} {P} (O : P.Order B)

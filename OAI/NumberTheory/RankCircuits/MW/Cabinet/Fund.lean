@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.MW.Cabinet.Sum
 public import OAI.NumberTheory.RankCircuits.Spectral.Fund
@@ -9,8 +10,6 @@ namespace OAI.NumberTheory.RankCircuits.MW.Cabinet
 
 open Square NSA Growth
 open scoped Igneous
-
-set_option synthInstance.maxSize 4096
 
 variable (C : Cabinet)
 

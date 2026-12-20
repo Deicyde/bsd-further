@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 import OAI.NumberTheory.BSD.RADCOM.HMat.Cone
 public import OAI.NumberTheory.BSD.RADCOM.C11.Variation.CellPressure
@@ -11,7 +12,6 @@ Then a boundary correction suffices regardless of the width hypothesis. -/
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Variation
 open OAI.NumberTheory.HeckeWeil.AR OAI.NumberTheory.ShaFiniteness C10 C10.DualVar Filter
-open scoped RealInnerProductSpace Topology
 
 variable {L : Type*} [RankLat L] {D : Type}
 
@@ -52,8 +52,6 @@ def global (β : Beta) (p : Loc D) :=
   P.price p + P.cap β * (P.pay ⊥ p + P.pay ⊤ p - p.2 * total L)
 
 def toll (e : QEuler D) (p : Loc D) := e p.1.cov P.Y
-
-set_option linter.unusedSectionVars false
 
 variable (hc : c.Base)
 include hc

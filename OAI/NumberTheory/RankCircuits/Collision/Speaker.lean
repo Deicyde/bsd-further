@@ -8,14 +8,10 @@ public import OAI.NumberTheory.RankCircuits.Collision.Book
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.Collision
 open NSA HX HX.Obj Growth
-set_option synthInstance.maxSize 4096
 
 variable {G g : Scale} {κC : HX.Sig G} {C : HX G κC} {V W U : C.Obj}
-variable {S : NSA.Obj.{0}}
 
 lemma moment_kernel {f : V ⟶ₕ W} (p : f.Surjective) (X : V.Flag) :
     X.moment f.ker = X.tr - (p.push X).tr := by

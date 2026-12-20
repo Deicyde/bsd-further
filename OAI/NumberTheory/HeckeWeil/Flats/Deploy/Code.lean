@@ -8,8 +8,6 @@ public import OAI.NumberTheory.HeckeWeil.Flats.Wire
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-
 namespace OAI.NumberTheory.HeckeWeil.Flats
 
 open scoped Classical

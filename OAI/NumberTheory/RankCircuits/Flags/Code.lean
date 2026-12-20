@@ -10,12 +10,8 @@ public import OAI.NumberTheory.RankCircuits.Flags.Frame
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.HX.Obj.Frame
 open NSA Growth
-set_option synthInstance.maxSize 4096
 variable {G : Scale} {κ : HX.Sig G} {C : HX G κ} {V : C.Obj}
 
 /-- Coordinates on a frame. We only use these statically, not as a legal

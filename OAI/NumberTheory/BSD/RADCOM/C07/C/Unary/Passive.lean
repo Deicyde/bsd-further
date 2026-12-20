@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.C.Unary.Turn
 import OAI.NumberTheory.BSD.RADCOM.C06.Euler.UL
@@ -12,8 +13,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.Rot
 
 open Sheet Pen Filter Topology
 open scoped Quaternion
-
-set_option maxHeartbeats 60000
 
 namespace Gear
 variable {T : Tower} {C : Sheet} {r : Recipe} [UPTheory] [C.Length] [C.Tensor]

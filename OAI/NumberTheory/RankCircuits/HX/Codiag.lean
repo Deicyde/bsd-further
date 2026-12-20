@@ -10,12 +10,8 @@ public import OAI.NumberTheory.RankCircuits.HX.Pi
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.HX
 open NSA
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {kx : Sig G} {C : HX G kx} {s : Obs G} {A B D : kx.Wire}
 
@@ -29,7 +25,6 @@ the zone does not grow when adding an index. Use the dimension
 as a potential for telescoping. -/
 theorem image_codiag_le (I : NSA.Obj.{0}) [G.Small I] (U : C.Zone A) :
     (pi (fun _ : I => U)).image (Knobs.codiag I A) ≤ U := by
-  have := G.small_hFinite I
   let P := pi (fun _ : I => U)
   let Z (p : IPred I) := U ⊔ P.image (Knobs.subtotal A p)
   have step (p : IPred I) (i : I) (hi : i ∉ p) : Z (IPred.plus i p) ≤ Z p := by

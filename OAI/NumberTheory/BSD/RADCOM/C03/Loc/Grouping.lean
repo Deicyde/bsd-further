@@ -10,8 +10,6 @@ public section
 namespace OAI.NumberTheory.BSD.RADCOM.Coh.Place
 open Sheet Arr Ob Cut
 
-set_option linter.unusedSectionVars false
-
 variable {W : Coh} [W.Strict] {v z : W.Place}
   {A : W.C.Ob} {U V : W.C.Cut} {X Y : W.G.Cut} {h : ℝ}
   {ι : Type*} {s : Finset ι} {w : ι → W.Place}

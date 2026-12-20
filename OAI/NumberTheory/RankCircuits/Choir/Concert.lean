@@ -9,7 +9,6 @@ public import OAI.NumberTheory.RankCircuits.Harp.HarpRich
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Archive
-set_option synthInstance.maxSize 4096
 open Square Igneous NSA
 variable [PlaceAPI] [SQ.Passage]
 

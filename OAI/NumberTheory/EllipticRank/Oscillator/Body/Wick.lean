@@ -10,8 +10,6 @@ namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous Leaf
 
-set_option synthInstance.maxSize 4096
-
 open Arena.Pt
 
 variable {A : Arena topS} {E : EC.Env} {V : A.Obj}
@@ -40,7 +38,6 @@ variable (w : Wick g X Y)
 
 include w in
 theorem small_type : topS.Small I := by
-  have : 0 ≤ (hcard I : ℝˢ) := by standardize; positivity
   constructor <;> first | assumption | trop [w.small]
 
 include w in

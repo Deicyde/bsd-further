@@ -215,8 +215,6 @@ end Bundle
 
 namespace Line
 
-variable (L : Line X)
-
 end Line
 
 end OAI.NumberTheory.BSD.RADCOM.AG

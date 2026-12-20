@@ -13,8 +13,6 @@ public section
 namespace OAI.NumberTheory.BSD.RADCOM.Coh.Place
 open Sheet Arr Ob OAI.NumberTheory.HeckeWeil.AR
 
-set_option linter.unusedSectionVars false
-
 variable {W : Coh} [W.Strict] {v w : W.Place}
   {A B C D : W.C.Ob} {f g i j : W.C.Arr} {d lo hi lo' hi' : ℝ}
 

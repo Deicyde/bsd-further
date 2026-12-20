@@ -9,8 +9,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Square
 
-set_option synthInstance.maxSize 4096
-
 namespace Span
 attribute [local implicit_reducible] sheets
 variable {z : Plates true} [Rooted z] (b : Span z)

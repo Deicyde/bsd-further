@@ -94,7 +94,6 @@ theorem calibrate [UPTheory] [C10.Spine] [C11.Stage]
 
 /-! ### Spine -/
 
-set_option maxHeartbeats 1000000 in
 public theorem lowerShort
     [UPTheory] [EvalTheory]
     -- stages

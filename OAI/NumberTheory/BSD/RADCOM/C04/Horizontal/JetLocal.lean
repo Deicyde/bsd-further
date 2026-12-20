@@ -17,8 +17,6 @@ This gives **exact** compatibility of the packet kernel with
 specialization, thanks to the local splitting.
 -/
 
-set_option maxHeartbeats 80000
-
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.JetProof

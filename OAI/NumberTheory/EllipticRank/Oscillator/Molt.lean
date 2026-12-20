@@ -6,7 +6,6 @@ public import OAI.NumberTheory.EllipticRank.Oscillator.Shed
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Square.Station.Scope
 open NSA Growth HX HX.Obj Params
-set_option synthInstance.maxSize 4096
 
 open scoped Classical
 variable {z : Station} (p : z.Scope)
@@ -128,7 +127,6 @@ end OAI.NumberTheory.RankCircuits.Square.Station.Scope
 
 namespace OAI.NumberTheory.RankCircuits.Square.Station.Scope
 open NSA Growth HX HX.Obj Params
-set_option synthInstance.maxSize 4096
 
 variable {z : Station} {p : z.Scope} {s : IPred z.coords}
 

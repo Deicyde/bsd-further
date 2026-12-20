@@ -10,7 +10,6 @@ namespace OAI.NumberTheory.EllipticRank.Casting
 open OAI.NumberTheory.RankCircuits Square
 
 open NSA HX Growth ScaleSeq
-set_option synthInstance.maxSize 4096
 
 attribute [local implicit_reducible] HX.Knobs.prod HX.Knobs.pi
 

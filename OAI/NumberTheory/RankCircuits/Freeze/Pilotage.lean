@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Dynamo.Bay
@@ -9,8 +10,6 @@ namespace OAI.NumberTheory.RankCircuits.Igneous.Freeze
 open NSA Growth ScaleSeq
 open Dynamo Hearth Crystal.Deck
 
-
-set_option synthInstance.maxSize 4096
 
 /-- Last scored stage (>W²). -/
 abbrev spanLast := powerN 0 3072

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.Flats.Diag.Net
@@ -92,9 +93,6 @@ lemma compile [Finite R] [Fintype G] (r : Nat.card R ≤ budget c)
   let := Fintype.ofFinite (Feed c R G)
   let V := Pin SignType ⊕ Feed c R G ⊕ Fin (budget c)
   have small : 3 * Nat.card V ≤ c.graphSize := by
-    have h₁ : Nat.card (Pin SignType) = 2 := width_sign
-    have h₂ : Nat.card (Pin c.GraphIndex) ≤ budget c := by
-      change width _ ≤ _; oom
     unfold V; oom
   obtain ⟨q, b, hq, hb⟩ := clauses (x := feed u e)
     (y := fun p s => send (f s) p) cost (.refl V)

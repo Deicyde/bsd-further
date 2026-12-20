@@ -254,7 +254,6 @@ theorem slope_le {a r b s : ℝ}
   by_contra! l
   have ab : a ≤ b := by simpa using h 0 le_rfl
   have pos := sub_pos.mpr l
-  have z : 0 < b-a+1 := by linarith
   let t := (b-a+1)/(r-s)
   have : t*(r-s) = b-a+1 := div_mul_cancel₀ _ pos.ne'
   linarith only [this, h t (by unfold t; positivity)]

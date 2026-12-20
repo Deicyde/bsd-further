@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Mail.Price
 public import OAI.NumberTheory.RankCircuits.Rectangle.Dock.Moored
@@ -10,7 +11,6 @@ namespace OAI.NumberTheory.RankCircuits.Square
 open NSA Growth
 
 open NumberField WPrism
-set_option synthInstance.maxSize 4096
 
 open DeskTheory
 
@@ -34,7 +34,6 @@ variable [PrismAPI]
 lemma lint_scale (s p) :
     z.lint s p * z.area = ★[A := z.atlas p,L := z.L,m := z.sepBill s p](A.lint L m) := by
   astd
-  have pos : (0:ℝ) < n := by positivity
   rw [Atlas.lint,Atlas.lanesSale,ell]
   push_cast; field_simp
 

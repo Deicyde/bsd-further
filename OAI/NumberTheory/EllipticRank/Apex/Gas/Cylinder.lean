@@ -1,14 +1,13 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Apex.Gas.Flash
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 open scoped Classical
 
 namespace OAI.NumberTheory.EllipticRank.Apex
 
-open MvPolynomial
 open OAI.NumberTheory.RankCircuits OAI.NumberTheory.ExtendedRiemannHypothesis OAI.NumberTheory.Transcendence.Tensor ScoreSector Chip Bose Bose.Device
 
 variable {S σ K I : Type} [Fintype σ] [Field K]

@@ -23,7 +23,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.Coh.Place
 open Sheet Arr Ob
 
 /- As elsewhere we use normal form throughout. -/
-set_option linter.unusedSectionVars false
 
 variable {W : Coh} [W.Strict] (v : W.Place)
 variable (l u : ℝ) {A B : W.C.Ob} {f g : W.C.Arr}

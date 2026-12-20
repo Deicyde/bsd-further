@@ -1,17 +1,14 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.FQ.Forge.Plan
 
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.EllipticRank.Forge
 open FQ Gems OAI.NumberTheory.RankCircuits NSA Growth Flow Press Engine
-set_option synthInstance.maxSize 4096
 
 attribute [local implicit_reducible] HX.Knobs.prod HX.Knobs.pi
-open HX.Knobs
 
 variable {z : Input} {a b : z.sig.Wire}
 

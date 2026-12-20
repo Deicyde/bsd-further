@@ -19,7 +19,6 @@ including preimages and the analogous context on the left.
 -/
 
 public section
-set_option maxHeartbeats 60000
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Coh.Place
 open Sheet OAI.NumberTheory.HeckeWeil.AR

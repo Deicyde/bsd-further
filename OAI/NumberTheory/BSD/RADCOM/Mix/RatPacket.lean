@@ -109,6 +109,5 @@ lemma dualPacket_rat (hv : b.Row v) (hr : 0 ≤ r)
 end
 
 variable [W.Zonal] [M.Action] [M.Transfer] (P : T.E.dyadic)
-variable {p : Nat.Primes} {h : ℝ}
 
 end OAI.NumberTheory.BSD.RADCOM.Mix

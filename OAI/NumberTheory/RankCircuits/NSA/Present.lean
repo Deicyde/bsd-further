@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.NSA.Legal
 
@@ -7,7 +8,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.NSA
 
 universe u v w
-open Filter
 
 section
 variable {I : Obj} {α : I → Type u} {β : I → Type v}
@@ -18,7 +18,6 @@ theorem legal_family_present (b : ∀ i, β i) (a : ∀ i, α i)
     (ha : Legal a) (h : ∀ i, R i (a i) (b i)) :
     letI : ∀ i, Law (β i) S.witness := fun i => Law.present (R i)
     Legal b := by
-  let : ∀ i, Law (β i) S.witness := fun i => Law.present (R i)
   exact legal_fun fun _ r hr =>
     (plot_present (fun j => R (r j)) _).mpr ⟨_, ha.map hr, fun j => h _⟩
 
@@ -26,7 +25,6 @@ theorem legal_family_present (b : ∀ i, β i) (a : ∀ i, α i)
 theorem legal_family_present_iff [Testable I] (b : ∀ i, β i) :
     letI : ∀ i, Law (β i) S.witness := fun i => Law.present (R i)
     Legal b ↔ ∃ a : ∀ i, α i, Legal a ∧ ∀ i, R i (a i) (b i) := by
-  let : ∀ i, Law (β i) S.witness := fun i => Law.present (R i)
   refine ⟨?_, fun ⟨_,ha,h⟩ => legal_family_present R _ _ ha h⟩
   intro hb
   obtain ⟨J,r,s,e⟩ := Testable.exists_retract (A := I)

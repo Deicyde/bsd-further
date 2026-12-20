@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Assembly.Realize
@@ -11,8 +12,6 @@ namespace OAI.NumberTheory.RankCircuits.Square.Slot
 
 open NSA Growth Assembly
 
-set_option synthInstance.maxSize 4096
-
 
 variable (s : Slot)
 
@@ -23,7 +22,6 @@ lemma cover : fence (hlog s.a) s.ell = s.I := by
   · rw [fence.b s.ell_pos]
     standardize; rw [Band.ell_eq, add_sub_cancel,Real.exp_log s.pos']
 
-open scoped Classical in
 /-- With restricted band if contained. -/
 @[internal] def scopeBand (J : HB) : Slot :=
   if h : J.b ≤ 2*J.a then mk J s.t s.t_pos h else s

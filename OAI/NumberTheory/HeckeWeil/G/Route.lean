@@ -96,7 +96,6 @@ macro_rules
        try simp))
 
 section
-variable {F : Frame} {A B : F} {W : Web F} (g : A ⟶ᵍ B) (x : W A)
 
 end
 

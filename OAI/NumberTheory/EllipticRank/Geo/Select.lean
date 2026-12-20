@@ -6,12 +6,9 @@ public import OAI.NumberTheory.EllipticRank.Geo.Codec
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.EllipticRank.Geo
 
 open OAI.NumberTheory.RankCircuits NSA Growth HX HX.Obj
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {kx : Sig G} {C : HX G kx}
 

@@ -13,8 +13,6 @@ namespace OAI.NumberTheory.RankCircuits.Square
 
 open NSA Growth HX HX.Obj
 
-set_option synthInstance.maxSize 4096
-
 variable {z : Station} {X Y Z : z.C.Obj} {X' Y' Z' : HPrime → z.H.Obj}
   {p : HPrime}
 

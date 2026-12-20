@@ -10,8 +10,6 @@ namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous Leaf
 
-set_option synthInstance.maxSize 4096
-
 variable {E : EC.Env} {A : Arena topS} {V : A.Obj}
 
 theorem tick_fit : tickDepth + snip ≤ short := by

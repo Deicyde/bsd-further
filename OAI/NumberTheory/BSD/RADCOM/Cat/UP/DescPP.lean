@@ -15,8 +15,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.Sheet.UP.PreFun
 variable {ι : Type*} {U : Ultrafilter ι}
 variable {C : ι → Sheet} [∀ i, (C i).Length]
 variable {X Y Z : ∀ i, (C i).Ob}
-variable {A B : ∀ i, (C i).Cut}
-variable {f g : ∀ i, (C i).Arr}
 variable [Small.{1} ι] [UPTheory]
 
 variable [∀ i, (C i).Reg]

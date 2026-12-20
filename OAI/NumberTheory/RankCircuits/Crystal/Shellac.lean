@@ -106,8 +106,6 @@ theorem sleek_lift (hp : TestPrime E p) (h : Poised p u)
   · rintro i rfl x y
     specialize near i.emb x y
     rw [show Focus.here i.emb = i by cases i; simp [Focus.here, *]] at near
-    let := Fintype.ofFinite ((fun {α : Type} (_ : α) => α) x)
-    let := Classical.typeDecidableEq ((fun {α : Type} (_ : α) => α) x)
     rw [Matrix.one_mul,Matrix.sub_apply,←neg_sub,map_neg,norm_neg]
     exact near
 

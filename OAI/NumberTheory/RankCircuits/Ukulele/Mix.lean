@@ -1,13 +1,12 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Ukulele.Ear
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 open scoped Classical
 
 namespace OAI.NumberTheory.RankCircuits.Square.Uke
-set_option synthInstance.maxSize 4096
 
 open NSA Growth
 variable {z : Station} {p : z.Scope}
@@ -61,7 +60,6 @@ theorem run_mul (a : z.OK A) (b : z.OK B) (w : A*s.wheel = s.wheel*A) :
     have i := z.finite
     unfold gap
     standardize with i w
-    let := @Fintype.ofFinite _ i
     exact commute_spring w _
   obtain ⟨l,m⟩ := s.issued a
   obtain ⟨u,v⟩ := s.issued b

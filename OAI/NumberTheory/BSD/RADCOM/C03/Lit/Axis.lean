@@ -69,8 +69,6 @@ lemma specializes_axis {f : W.G.Arr} (r : W.Rational 1 1 f) (ht : 0 ≤ t)
   rw [b.integral_iff r.integral, ← q.incoming_one]
   have k := q.ker_reduce t 1
   unfold power at k
-  have := r.below
-  have := r.integral
   have l : Ob.fst 1 1 :ₒ (1 : W.C.Ob) ⊞ 1 ⟶ 1 := by wt
   have r' : Ob.snd 1 1 :ₒ (1 : W.C.Ob) ⊞ 1 ⟶ 1 := by wt
   chase +typing [q.redArr_reduce t l, q.redArr_reduce t r']

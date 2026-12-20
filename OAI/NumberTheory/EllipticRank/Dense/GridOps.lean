@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Dense.Canopy
 public import OAI.NumberTheory.RankCircuits.Rectangle.Tariff
@@ -8,7 +9,6 @@ namespace OAI.NumberTheory.RankCircuits.Square
 
 open NSA Growth HX NumberField
 open scoped Classical
-set_option synthInstance.maxSize 4096
 
 namespace Kit
 
@@ -94,7 +94,6 @@ variable (z : Params)
 theorem represents_iff {M A} : z.Represents M A ↔ z.OK A ∧ z.table A = M := by
   have f := z.finite
   standardize with f
-  let := @Fintype.ofFinite _ f
   constructor
   · rintro ⟨ha,h⟩; exact ⟨ha,Kit.table_eq _ h⟩
   · rintro ⟨ha,rfl⟩; exact ⟨ha,Kit.table_coord _ _⟩
@@ -102,27 +101,23 @@ theorem represents_iff {M A} : z.Represents M A ↔ z.OK A ∧ z.table A = M := 
 theorem table_one : z.table 1 = 1 := by
   have f := z.finite
   standardize with f
-  let := @Fintype.ofFinite _ f
   exact Kit.table_one _
 
 theorem table_add {A B} (ha : z.OK A) (hb : z.OK B) :
     z.table (A+B) = z.table A + z.table B := by
   have f := z.finite
   standardize with f ha hb
-  let := @Fintype.ofFinite _ f
   exact Kit.table_add _ ha hb
 
 theorem table_mul {A B} (ha : z.OK A) (hb : z.OK B) :
     z.table (A*B) = z.table A * z.table B := by
   have f := z.finite
   standardize with f ha hb
-  let := @Fintype.ofFinite _ f
   exact Kit.table_mul _ ha hb
 
 theorem table_natMat (d : ℕˢ) : z.table (z.natMat d) = d • (1 : z.intGrid) := by
   have f := z.finite
   standardize with f
-  let := @Fintype.ofFinite _ f
   exact Kit.table_nat _
 
 end Params
@@ -156,7 +151,6 @@ theorem strut_smul (d : ℕˢ) (M) :
   congr 1
   have f := z.finite
   standardize with f
-  let := @Fintype.ofFinite _ f
   rw [Matrix.smul_mul, Matrix.one_mul]
 
 theorem strut_smul' (d : ℕˢ) (M) :
@@ -165,7 +159,6 @@ theorem strut_smul' (d : ℕˢ) (M) :
   congr 1
   have f := z.finite
   standardize with f
-  let := @Fintype.ofFinite _ f
   rw [Matrix.mul_smul, Matrix.mul_one]
 
 end GridMotor

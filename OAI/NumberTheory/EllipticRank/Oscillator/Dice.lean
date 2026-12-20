@@ -6,7 +6,6 @@ public import OAI.NumberTheory.RankCircuits.NSA.RAvg
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Butterfly
 open NSA
-set_option synthInstance.maxSize 4096
 
 @[internal] def Dice (n : ℕˢ) : Obj := ★(Fin n → Bool)
 

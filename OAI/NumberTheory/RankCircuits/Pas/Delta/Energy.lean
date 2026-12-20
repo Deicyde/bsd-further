@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Pas.Delta.Engrave
@@ -6,7 +7,6 @@ public import OAI.NumberTheory.RankCircuits.Pas.Delta.Engrave
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.HX
 open NSA Growth Obj
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {κC : HX.Sig G} {C : HX G κC} {X Y Z : C.Obj}
 
@@ -71,7 +71,6 @@ end OAI.NumberTheory.RankCircuits.HX
 
 namespace OAI.NumberTheory.RankCircuits.Square.RadialView
 open NSA Growth HX HX.Obj
-set_option synthInstance.maxSize 4096
 
 variable {G g : Scale} {κC : HX.Sig G} {C : HX G κC} {X : C.Obj} {P : RadialView X} {a b : ℝˢ}
 

@@ -134,11 +134,9 @@ theorem Cross.right (h : Cross p d B A) (h' : C ≤ A) : Cross p d B C := by
     rcases min_choice A.nuLo
       ((A.band.translate (m * logPrime p)).translate (n * logPrime p)).nuLo with H | H <;> rw [H]
     · refine (hc hm).trans ?_
-      have := sub_nonneg.mpr hab
       gcongr
       exact min_le_left ..
     · refine (hd hn).trans ?_
-      have := sub_nonneg.mpr hbc
       gcongr
       exact min_le_of_right_le (Band.nuLo_le_nuLo hac.1)
 

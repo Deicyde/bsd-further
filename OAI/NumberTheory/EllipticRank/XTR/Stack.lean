@@ -8,7 +8,6 @@ public import OAI.NumberTheory.RankCircuits.HX.Quotient
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.HX.Obj
 open NSA Growth
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {κ : HX.Sig G} {C : HX G κ} {V : C.Obj}
 
@@ -58,7 +57,6 @@ end OAI.NumberTheory.RankCircuits.HX.Obj
 namespace OAI.NumberTheory.RankCircuits.XTR
 open HX HX.Obj
 open NSA Growth
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {κ : HX.Sig G} {C : HX G κ} {V : C.Obj}
 

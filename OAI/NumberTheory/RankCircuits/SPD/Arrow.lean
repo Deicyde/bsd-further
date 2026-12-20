@@ -190,9 +190,6 @@ theorem tendsto_arrow {α : Type*} {l : Filter α} {f : α → SPD n} {p : SPD n
   rw [← tendsto_mat_iff]
   have cont : ContinuousAt (fun a : SPD n × (n → ℝ) × ℝ =>
       (a.1.arrow a.2.1 a.2.2).mat) (p,x,s) := by
-    have cont : Continuous (fun a : SPD n × (n → ℝ) × ℝ =>
-        vecMulVec (a.1.mat *ᵥ a.2.1) (a.1.mat *ᵥ a.2.1)) :=
-      continuous_matrix fun i j => by simp [vecMulVec]; fun_prop
     simp only [mat_arrow]
     apply ContinuousAt.add (by fun_prop)
     fun_prop (disch := exact (p.eval_pos hx).ne')

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Projector
 public import OAI.NumberTheory.RankCircuits.Crystal.Cymbal
@@ -6,10 +7,8 @@ public import OAI.NumberTheory.RankCircuits.Crystal.Cymbal
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Archive
 open Square Igneous NSA Growth HX
-set_option synthInstance.maxSize 4096
 
 open Tunnel Playbill Crystal.Deck
-set_option linter.unusedSectionVars false
 
 variable [PlaceAPI] [Rails] {z : Archive} [z.Ukulele] [z.Printer] [z.Weld] [z.PrinterOK]
   {s : Slot} {l : Low s} {I : NSA.Obj.{0}} {X : Packet z.E ⟶ᵢ I} {strong : Hy Bool}

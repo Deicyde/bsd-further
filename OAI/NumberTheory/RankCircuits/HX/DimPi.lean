@@ -14,10 +14,8 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.HX
 open NSA
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {kx : Sig G} {C : HX G kx} {I : NSA.Obj.{0}} [G.Small I]
-variable {s : Obs G}
 
 namespace Zone
 variable {W : I → kx.Wire}

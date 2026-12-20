@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.EC.Coord.LocalRows
@@ -13,8 +14,6 @@ is controlled thanks to adelic approximation.
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Curve.RowAux
 open Real
-open scoped Matrix
-set_option autoImplicit false
 
 variable {E : Curve} {F : NF} {P : E.Point KB} {τ : KB}
 variable {S : Finset Nat.Primes} {n i j : ℕ} {C D : ℝ}

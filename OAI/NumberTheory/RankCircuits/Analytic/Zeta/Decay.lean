@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Analytic.Zeta.Peel
@@ -50,8 +51,6 @@ lemma mass_bound : ∃ B : ℝ, 0 < B ∧ ∀ w : Spectrum K, w.mass * w.h ^ 2 �
 private lemma gap {a : ℝ} (ha : 0 < a) (ha' : a ≤ 1) :
     a ≤ 4 * (1 - (2:ℝ)^(-a)) := by
   rw [rpow_neg (by norm_num)]
-  have h₁ : (2:ℝ)^a ≤ 2 := (rpow_le_rpow_of_exponent_le (by norm_num : (1:ℝ) ≤ 2) ha').trans
-    (rpow_one _).le
   have h₂ : log 2 * a + 1 ≤ (2:ℝ)^a := by
     rw [rpow_def_of_pos (by norm_num)]
     exact add_one_le_exp _

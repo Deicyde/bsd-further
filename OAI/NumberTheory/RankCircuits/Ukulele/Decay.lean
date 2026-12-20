@@ -1,15 +1,13 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Ukulele.Box
 public import OAI.NumberTheory.RankCircuits.Freeze.Fray
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
-open scoped Classical
 
 namespace OAI.NumberTheory.RankCircuits.Archive
 open Square Uke Igneous NSA Growth HX ScaleSeq
-set_option synthInstance.maxSize 4096
 variable (z : Archive)
 
 open Pas Freeze

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Horizontal.JetLaw
 public import OAI.NumberTheory.BSD.RADCOM.C14.Sector.Defs
@@ -12,8 +13,6 @@ import OAI.NumberTheory.BSD.RADCOM.C03.Loc.Reduction
 The rank formulas for generic packets and their local specializations
 yield directness of the *dual* sectors, both generic and local.
 -/
-
-set_option maxHeartbeats 80000
 
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C14

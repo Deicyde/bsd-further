@@ -281,8 +281,6 @@ lemma antitone_hi : Antitone D.hi :=
 lemma antitone_lo : Antitone D.lo :=
   h.closedLaw.antitone_lo
 
-variable {ι : Type*} {l : Filter ι} {z : ι → ℝ} {p : ι → L}
-
 lemma hi_left (t : ℝ) : Tendsto D.hi (𝓝[<] t) (𝓝 (D.hi t)) :=
   h.closedLaw.hi_left t
 

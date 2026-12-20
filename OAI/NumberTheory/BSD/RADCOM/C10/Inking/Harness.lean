@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C10.Slots.Inking
 import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.LinkComp
@@ -17,9 +18,6 @@ existence; use strict add/mul of Δ for operation compatibility.
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C10
 open Sheet Filter
-
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 
 open Map Map.Link

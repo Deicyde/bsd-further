@@ -8,7 +8,6 @@ namespace OAI.NumberTheory.EllipticRank.Low
 
 open OAI.NumberTheory.RankCircuits OAI.NumberTheory.RankCircuits.NSA OAI.NumberTheory.RankCircuits.Growth
 open OAI.NumberTheory.RankCircuits.HX
-set_option synthInstance.maxSize 4096
 
 namespace Tune
 variable {G L : Scale} {t : Tune G L} {X Y : G.R} {x y : L.R}
@@ -26,8 +25,6 @@ theorem Span.fits (h : t.Span X x) : t.Fits X := by
 
 theorem Fits.of_le (h : t.Fits X) (p : 0 ≤ Y) (e : Y ≤ X) : t.Fits Y := by
   unfold Fits at *
-  have : Y / t.unit ≤ X / t.unit := by gcongr; exact t.pos.le
-  have : 0 ≤ Y / t.unit := div_nonneg p t.pos.le
   rtrop [t.le]
 
 theorem legal_score {P : Probe} {X : P → G.R} (h : Legal X) (k : ∀ p, t.Fits (X p)) :

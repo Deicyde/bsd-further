@@ -11,8 +11,6 @@ namespace OAI.NumberTheory.RankCircuits.VF
 
 open NSA Growth ScaleSeq Square HX HX.Obj Igneous
 
-set_option synthInstance.maxSize 4096
-
 /-- Score cap. -/
 @[trop_unfold] abbrev amplitude := Q 1100
 

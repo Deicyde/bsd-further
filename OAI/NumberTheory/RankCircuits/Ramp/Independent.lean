@@ -12,7 +12,6 @@ namespace OAI.NumberTheory.RankCircuits.Ramp.Bands
 open NSA Growth ScaleSeq Igneous
 open Leaf
 open scoped Rack
-set_option synthInstance.maxSize 4096
 
 theorem cut_indep {P X Y I : Type} [Finite P] [Nonempty P]
     [Finite I] {T : I → Type} [∀ i, Finite (T i)] [∀ i, Nonempty (T i)]

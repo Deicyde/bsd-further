@@ -11,10 +11,7 @@ namespace OAI.NumberTheory.RankCircuits.Square
 
 open NSA Growth
 
-set_option synthInstance.maxSize 4096
-
 namespace Boat
-set_option linter.unusedSectionVars false
 variable [PrismAPI] (z : Boat) [Fair z] {p : HPrime}
 
 lemma note_mask (f : IPred (z.k.fin p)) (s) :

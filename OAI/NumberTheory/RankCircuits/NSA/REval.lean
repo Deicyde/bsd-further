@@ -7,9 +7,6 @@ public import OAI.NumberTheory.RankCircuits.NSA.Extrema
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.NSA
 
 universe u v w
@@ -336,7 +333,6 @@ theorem rexpect_bind {Q : I → HDist J} {f : J → G.R} (hQ : Legal Q) (hf : Le
   have e : HDist.measure (HDist.bind P Q) =
       bind (HDist.measure P) (fun i => HDist.measure (Q i)) := by
     standardize; rfl
-  have := modMass_bind (G:=G) (HDist.measure P) (ν:=fun i => HDist.measure (Q i)) (by legal)
   simp only [rexpect, e]
   exact reval_bind _ (ν:=fun i => HDist.measure (Q i)) (by legal) hf
 

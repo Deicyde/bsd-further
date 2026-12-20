@@ -133,7 +133,6 @@ private theorem row_diag (h : G.Stacked F d) :
     G.row u v s t = ((d (u+v)).pointPlus (d (u+v))).diag (d (u+v+v))
       (fun i => (F i).row u v s t) := by
   have ht := h.total
-  have hp := h.part
   refine Stack.inc_ext _ ?_ (Stack.diag_on ..) ?_
   · wt
   · intro i

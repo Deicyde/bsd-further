@@ -164,7 +164,5 @@ theorem fanStable_rescale_iff (hk : 0 < k) (ha : k * a' = a)
   ⟨fun h => ⟨h.mem,fun q => h.splits ((fanPair_rescale_iff hk ha hp).mpr q)⟩,
     fun h => ⟨h.mem,fun q => h.splits (fanPair_rescale hk ha hp q)⟩⟩
 
-variable {k w' : ι → ℝ} {F' : ι → Λ → ℝ → L}
-
 end Rescale
 end OAI.NumberTheory.BSD.RADCOM

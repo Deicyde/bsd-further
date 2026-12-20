@@ -6,7 +6,6 @@ public import OAI.NumberTheory.EllipticRank.Apex.Radar.Charge
 public import OAI.NumberTheory.EllipticRank.Apex.Bank.API
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.EllipticRank.Apex

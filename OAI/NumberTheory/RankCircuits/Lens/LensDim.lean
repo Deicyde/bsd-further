@@ -6,12 +6,8 @@ public import OAI.NumberTheory.RankCircuits.Lens.Total
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.Square
 open NSA HX Growth
-set_option synthInstance.maxSize 4096
 
 instance {G : Scale} {n : HitSide} {L H : Slot} {S : HFinset hPrimes} [G.Light S]
     {q : ℝˢ} : G.Light (n.across L H S q) :=

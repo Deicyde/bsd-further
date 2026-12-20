@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.Obs
 
@@ -8,7 +9,6 @@ namespace OAI.NumberTheory.EllipticRank.Low
 
 open OAI.NumberTheory.RankCircuits OAI.NumberTheory.RankCircuits.NSA OAI.NumberTheory.RankCircuits.Growth
 open OAI.NumberTheory.RankCircuits.HX
-set_option synthInstance.maxSize 4096
 
 /-- Timeline, change of scale, and monetary unit for Portal. -/
 structure Tune (G L : Scale) where
@@ -46,14 +46,12 @@ theorem Span.add (h : t.Span x y) (k : t.Span x' y') :
     t.Span (x+x') (y+y') := by
   unfold Span at *
   rw [add_div]
-  have : G.Mod L.v := t.le
   rtrop
 
 theorem Span.sub (h : t.Span x y) (k : t.Span x' y') :
     t.Span (x-x') (y-y') := by
   unfold Span at *
   rw [sub_div]
-  have : G.Mod L.v := t.le
   rtrop
 
 end Tune

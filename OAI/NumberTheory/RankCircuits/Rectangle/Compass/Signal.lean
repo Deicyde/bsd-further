@@ -6,13 +6,9 @@ public import OAI.NumberTheory.RankCircuits.Rectangle.Gauges
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.Square
 
 open NumberField WPrism
-set_option synthInstance.maxSize 4096
 
 variable {K : Type} [Field K] [NumberField K] {p : Nat.Primes}
   {v : FinEmb K p} {J : ℤ} (P : WPrism v J)

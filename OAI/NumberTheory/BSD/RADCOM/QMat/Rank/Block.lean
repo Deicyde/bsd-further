@@ -139,8 +139,6 @@ variable {M : QMat κ (ι ⊕ η)}
 @[simp] theorem right_colLE (M : QMat κ (ι ⊕ η)) : M.right.ColLE M := by
   simpa using colLE_hcat_right M.left M.right
 
-variable {N : QMat δ (ι ⊕ η)}
-
 end Stack
 
 section BlockDiag

@@ -9,14 +9,9 @@ public import OAI.NumberTheory.RankCircuits.Square.WC.Budget
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.Square.Curve.Bundle
 
 open Growth NSA Tally HX
-
-set_option synthInstance.maxSize 4096
 
 open HX.Obj
 open scoped HX.Sizes
@@ -64,7 +59,6 @@ end OAI.NumberTheory.RankCircuits.Square.Curve.Bundle
 
 namespace OAI.NumberTheory.RankCircuits.SQ.Correction.Carries
 
-set_option synthInstance.maxSize 4096
 open Growth NSA HX Tally
 open Square Square.Curve
 open HX.Obj

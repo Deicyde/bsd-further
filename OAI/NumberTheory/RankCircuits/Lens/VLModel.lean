@@ -10,7 +10,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Square
 open NSA HX Growth
-set_option synthInstance.maxSize 4096
 
 /-- Local model: reduction at one prime for a slot with vertical and
 radial actions. Supports vertical lens (VL) estimates. -/

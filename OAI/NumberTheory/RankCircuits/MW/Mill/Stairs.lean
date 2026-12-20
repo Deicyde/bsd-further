@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Rich.Optimization
@@ -8,14 +9,9 @@ public import OAI.NumberTheory.RankCircuits.MW.Dial
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.MW
 
 open NSA Growth HX HX.Obj
-set_option autoImplicit false
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale}
 open Tally Book Book.Label IPred
@@ -24,7 +20,6 @@ variable {κC : HX.Sig G} {C : HX G κC} {B : Book C} {X : C.Obj}
 namespace Mill
 
 open scoped Bounds
-set_option linter.unusedSectionVars false
 
 variable (z : Mill B X)
 

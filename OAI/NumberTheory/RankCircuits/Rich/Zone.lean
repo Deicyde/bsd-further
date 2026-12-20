@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rich.Wealth
 public import OAI.NumberTheory.RankCircuits.Rich.Hoist
@@ -7,7 +8,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.HX
 open NSA
-set_option synthInstance.maxSize 4096
 variable {G : Scale} {κ : HX.Sig G} {C : HX G κ} [C.Wealth] {I : NSA.Obj.{3}}
 
 namespace Zone
@@ -44,7 +44,6 @@ theorem rich_both (hu : Richly U) (hb : Petit B) (hf : Petit f) :
   obtain ⟨ha,h⟩ := rich_zone_iff.mp hu
   rw [rich_zone_iff,rich_zone_iff]
   simp only [ha,hb,true_and]
-  clear hu
   revert U
   small_hoist A B f with P r g
   exact fun {_} h => Wealth.imageKer g (fun j => f (r j))

@@ -11,8 +11,6 @@ namespace OAI.NumberTheory.RankCircuits.Igneous.Freeze
 open NSA Growth ScaleSeq
 open Arena Square HX Crystal.Deck Tunnel Harp Dynamo Hearth St
 
-set_option synthInstance.maxSize 4096
-
 variable {g : Scale} {z : Archive} {s : Slot}
 
 variable [PlaceAPI]
@@ -21,7 +19,6 @@ variable [z.Ukulele] [z.Printer] [z.Airtime]
 variable [z.Weld] [z.RichHarp]
 
 -- Keeping broad ambient instance hypotheses on theorems; can be superfluous.
-set_option linter.unusedSectionVars false
 
 /-- Actor matrix. -/
 @[internal] def pickup {E : EC.Env} (r : Row) (v : Pole) (T : Pick E) : ActorMat E :=

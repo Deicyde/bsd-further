@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.EC.C11.Probe
@@ -66,13 +67,11 @@ lemma zero : Wide φ (I := I) 0 0 :=
   ⟨0, by simp, .zero⟩
 
 lemma add (h : Wide φ L B) (k : Wide φ L' B') : Wide φ (L+L') (B+B') := by
-  let := Curve.aux.smooth_map φ
   obtain ⟨_,e,h⟩ := h
   obtain ⟨_,f,k⟩ := k
   exact ⟨_, by simp [e, f], h.add k⟩
 
 lemma neg (h : Wide φ L B) : Wide φ (-L) (-B) := by
-  let := Curve.aux.smooth_map φ
   obtain ⟨_,e,h⟩ := h
   exact ⟨_, by simp [e], h.neg⟩
 
@@ -204,7 +203,6 @@ include h
 
 lemma pos (hp : BinPos B) :
     L.Acyclic ∧ Module.finrank F (L.H 0) = B.det.toNat := by
-  let := Curve.aux.smooth_map φ
   obtain ⟨W,he,hw⟩ := h
   refine ⟨hw.acyclic (pd he hp), ?_⟩
   have hk := hw.finrank_case (.pos (pd he hp))
@@ -213,14 +211,12 @@ lemma pos (hp : BinPos B) :
   rw [← this, Int.toNat_natCast]
 
 lemma negDef (hn : BinPos (-B)) : L.Concentrated 2 := by
-  let := Curve.aux.smooth_map φ
   obtain ⟨W,he,hw⟩ := h
   have hpd : (-W).PosDef := pd (by rw [HMat.mat_neg, he, QMat.ofInt_neg]) hn
   simpa using! hw.concentrated_case (.neg hpd)
 
 lemma indefinite (hn : B.det < 0) :
     L.Concentrated 1 ∧ Module.finrank F (L.H 1) = (-B.det).toNat := by
-  let := Curve.aux.smooth_map φ
   obtain ⟨W,he,hw⟩ := h
   have hc : Curve.RRCase W 1 := .surface (by simp) (by rw [complexDet he]; exact_mod_cast hn)
   refine ⟨hw.concentrated_case hc, ?_⟩

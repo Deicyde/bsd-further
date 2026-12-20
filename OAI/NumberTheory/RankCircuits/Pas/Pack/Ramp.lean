@@ -9,7 +9,6 @@ public import OAI.NumberTheory.RankCircuits.Pas.Pack.Flash
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Pas
 open NSA Growth ScaleSeq HX HX.Obj Arena
-set_option synthInstance.maxSize 4096
 
 variable {G g : Scale} {κC : HX.Sig G} {C : HX G κC} {V : C.Obj}
 variable {S A : NSA.Obj.{0}} [HIdx S]

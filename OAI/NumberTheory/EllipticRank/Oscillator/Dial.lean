@@ -6,7 +6,6 @@ public import OAI.NumberTheory.RankCircuits.Glaze.Spiral
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Square.Station.Scope
 open NSA Growth HX Glaze
-set_option synthInstance.maxSize 4096
 
 open scoped Classical
 

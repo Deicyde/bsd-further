@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Sampler.Booking
 public import OAI.NumberTheory.RankCircuits.Ramp.HChannel
@@ -9,8 +10,6 @@ namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous Leaf
 open scoped Rack
-
-set_option synthInstance.maxSize 4096
 
 abbrev PipeKey (E : EC.Env) := HChannel (Packet E)
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.LT.Amp.Haar
@@ -17,8 +18,6 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 variable {H : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
   [T2Space H] [LocallyCompactSpace H] [SecondCountableTopology H]
   [MeasurableSpace H] [BorelSpace H]
-
-set_option linter.unusedSectionVars false
 
 variable {A : Amp G}
 

@@ -8,9 +8,6 @@ public import OAI.NumberTheory.RankCircuits.Pas.Cockpit.Pilot
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.Igneous.Freeze
 open NSA Growth ScaleSeq
 open Square
@@ -28,8 +25,6 @@ variable (T : Torch z) {u v : Swarm z}
 theorem Safe.ready (h : Safe u) :
     z.main.ReadyPilot (T.branch u) :=
   ⟨h.price T,Signal.full T h⟩
-
-set_option synthInstance.maxSize 4096
 
 namespace Torch
 open HX.Obj.Iso

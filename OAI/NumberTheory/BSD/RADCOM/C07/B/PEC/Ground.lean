@@ -27,7 +27,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.VMark.Paint
 open Sheet Pen HMat Cones
 
 -- Throughout a fixed setup.
-set_option linter.unusedSectionVars false
 
 variable {T : Tower} [T.Laws] [T.Levels] [T.Bridge]
   {W : Coh} [W.Coords] [W.TorComplete] {P : GoodSet} [W.RRegular P]

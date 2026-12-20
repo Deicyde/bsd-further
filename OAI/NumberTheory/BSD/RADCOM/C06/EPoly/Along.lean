@@ -146,6 +146,4 @@ theorem Along.d_zero_of_nonneg (h : p.Along v) {x : E}
   rw [← mul_smul]
   exact hh _
 
-variable {ι : Type*} {s : Finset ι} {v : ι → E}
-
 end OAI.NumberTheory.BSD.RADCOM.Eul.Poly

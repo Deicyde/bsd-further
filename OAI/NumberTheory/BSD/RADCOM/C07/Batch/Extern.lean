@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.Batch.Kit
 public import OAI.NumberTheory.BSD.RADCOM.C04.Horizontal.Core
@@ -13,7 +14,6 @@ import OAI.NumberTheory.BSD.RADCOM.C03.Coh.Mul
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 namespace OAI.NumberTheory.BSD.RADCOM.Trials
 
 open Sheet Pen Cones Eul
@@ -41,7 +41,6 @@ theorem test_unit {J : PSys} (h : Test J) {S} (hs : Batch S) :
 
 namespace Kit
 
-set_option linter.unusedSectionVars false
 variable (k : Kit T W P) {D S : Finset Draw}
 
 theorem test_valid : k.Y.c.Valid := k.tests.valid_c

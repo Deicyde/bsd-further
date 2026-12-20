@@ -6,7 +6,6 @@ public import OAI.NumberTheory.EllipticRank.Arrow.Home
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Casting.Playhouse
 open OAI.NumberTheory.RankCircuits NSA Growth
-set_option synthInstance.maxSize 4096
 
 open HX Obj
 attribute [local implicit_reducible] Knobs.prod Knobs.pi
@@ -31,7 +30,6 @@ theorem beat_big (k) : z.beat v .big k = Hom.many Chorus (z.boxBeat v k) :=
 theorem ht_beat (k) :
     letI : (z.raw v).G.Light (z.raw v).primes := (z.raw v).g_small
     (z.gauge v).ht (z.beat v r k).graph.zone = 0 := by
-  have := (z.raw v).g_small
   have h : (z.gauge v).ht (z.boxBeat v k).graph.zone = 0 :=
     (z.showing v).ht_act (z.fuel v).toMill k
   cases r

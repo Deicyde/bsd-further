@@ -9,7 +9,6 @@ public import OAI.NumberTheory.RankCircuits.SQ.Eng.Board
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Assembly.Layout
 open NSA HX HX.Obj Growth
-set_option synthInstance.maxSize 4096
 
 
 open Square Igneous Freeze SQ Eng

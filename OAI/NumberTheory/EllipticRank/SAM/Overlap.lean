@@ -7,7 +7,6 @@ public import OAI.NumberTheory.EllipticRank.SAM.Fill
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.SAM
 open OAI.NumberTheory.RankCircuits NSA Growth Tally HX HX.Obj
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {kx : HX.Sig G} {C : HX G kx} {V : C.Obj}
 open Mask IPred Flag
@@ -118,7 +117,6 @@ theorem blackouts [HFinite I] [Nonempty I] (h : F.Within 0 1) (e : I ⟶ᵢ IPre
   split_ifs with ha
   · specialize cover a ha
     standardize with cover ha this n
-    let := Fintype.ofFinite I
     rw [le_div_iff₀ (by exact_mod_cast Nat.card_pos (α:=I))] at cover
     simp [ha,Fintype.card_subtype_compl] at *
     rw [Nat.cast_sub (Fintype.card_subtype_le _)]

@@ -11,7 +11,6 @@ public import OAI.NumberTheory.RankCircuits.Harp.Reprise
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits
-set_option synthInstance.maxSize 4096
 
 open Igneous NSA Harp Square Hearth
 

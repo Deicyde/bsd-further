@@ -18,7 +18,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.Coh
 open Sheet Ob Arr Cut OAI.NumberTheory.HeckeWeil.AR
 
 -- API for strict categories.
-set_option linter.unusedSectionVars false
 
 variable {W : Coh} [W.Strict] {A B : W.C.Ob} {X Y : W.G.Cut} {U : W.C.Cut} {f : W.C.Arr}
   {h k : ℝ} {v : W.Place}

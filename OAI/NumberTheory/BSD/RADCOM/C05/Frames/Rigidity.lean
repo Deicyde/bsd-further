@@ -234,7 +234,6 @@ theorem transfer (h : Spare p r e) {H : Param m → Param m → ℝ} (hH : Rigid
     (fun y hy => sub_eq_zero.mpr (hn s y (.inr hy))) hp' hr'
   have hs := h.split ((hH.left e).sub ((J_quad_left e).mul c))
     (fun x hx => sub_eq_zero.mpr (hn x e (.inl hx))) hp hr
-  beta_reduce at hs ht
   rw [hs, h.unit, one_pow, mul_one] at ht
   exact sub_eq_iff_eq_add'.mp ht
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Ukulele.Mix
 public import OAI.NumberTheory.RankCircuits.Ukulele.Finger
@@ -7,13 +8,10 @@ public import OAI.NumberTheory.RankCircuits.Harp.Drive
 public import OAI.NumberTheory.RankCircuits.Rectangle.Eval
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
-open scoped Classical
 
 namespace OAI.NumberTheory.RankCircuits.Archive
 open Square Uke Igneous NSA Growth HX ScaleSeq
-set_option synthInstance.maxSize 4096
 variable (z : Archive)
 
 def ukeSpool : Spool z.scope where

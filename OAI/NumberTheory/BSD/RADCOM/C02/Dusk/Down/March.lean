@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Dusk.BoxCopy
 public import OAI.NumberTheory.BSD.RADCOM.C02.Dusk.Pay
@@ -14,12 +15,10 @@ is controlled by the batch size. At the end send both indices to
 infinity.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Dusk.Down
 
 open Filter MeasureTheory OAI.NumberTheory.RankCircuits Spectrum Momentum Topology
-open scoped RealInnerProductSpace
 
 open NumberField Height
 

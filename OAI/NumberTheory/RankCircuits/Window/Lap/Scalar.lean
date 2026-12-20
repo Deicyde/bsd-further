@@ -40,7 +40,6 @@ private lemma sampling_error {ε : ℝ} (he : 0 < ε) :
         ((tendsto_inv_atTop_zero.comp (tendsto_pow_atTop (by decide : 2 ≠ 0))).const_mul 437400)
   filter_upwards [eventually_ge_atTop 1,decay.eventually (ge_mem_nhds he)]
     with X hX hx f hf hb h
-  have h0 := zero_lt_one.trans_le hX
   let n := ⌈X^25⌉₊
   have hn : 0 < n := Nat.ceil_pos.mpr (by positivity)
   have lo : X^25 ≤ n := Nat.le_ceil _

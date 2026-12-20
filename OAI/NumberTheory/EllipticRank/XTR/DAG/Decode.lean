@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.DAG.Merge
 
@@ -6,7 +7,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XTR.Vertical
 
 open NSA Growth HX HX.Obj
-set_option synthInstance.maxSize 4096
 variable {G H D : Scale} {κ : HX.Sig G} {C : HX G κ} {κ₂ : HX.Sig H} {E : HX H κ₂}
 variable {V : E.Obj} {O : C.Obj} (v : Vertical D V O)
 
@@ -63,7 +63,6 @@ theorem Reads.merge (r : v.Reads x m a X) (s : v.Reads y n b Y) (mx : FitsZ G m)
     v.Reads (v.merge mx x y) (m+n) (a+b) (X+Y) := by
   have lx : Legal x := r.ready.leg; have ly : Legal y := s.ready.leg
   have := mx.seg
-  have := (mx.mono v.fine).seg
   have := mx.ne
   have c : v.clean (v.merge mx x y) := fun k =>
     v.tight_join (by legal) (fun _ => v.tight_inf (r.clean _) (s.clean _))

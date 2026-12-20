@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Keelson.Breakwater
 public import OAI.NumberTheory.RankCircuits.Freeze.Cruise
@@ -6,11 +7,9 @@ public import OAI.NumberTheory.RankCircuits.Freeze.Cruise
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits
-set_option synthInstance.maxSize 4096
 
 namespace Igneous.HighSeas
 open NSA Growth ScaleSeq Crystal.Deck Arena.Pt Archive Dynamo Freeze Harp.Instrument Square Tunnel
-set_option linter.unusedSectionVars false
 
 variable [PlaceAPI] [Rails]
 variable {z : Archive} [z.Ukulele] [z.Printer] (R : Cruise z)

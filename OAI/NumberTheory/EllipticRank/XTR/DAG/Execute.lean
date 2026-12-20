@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.DAG.Braid
 public import OAI.NumberTheory.EllipticRank.XTR.DAG.Form
@@ -6,12 +7,9 @@ public import OAI.NumberTheory.EllipticRank.XTR.DAG.Merge
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.XTR.Vertical
 
 open NSA Growth HX HX.Obj
-set_option synthInstance.maxSize 4096
 variable {G H D : Scale} {κ : HX.Sig G} {C : HX G κ} {κ₂ : HX.Sig H} {E : HX H κ₂}
 variable {V : E.Obj} {O : C.Obj} (v : Vertical D V O)
 
@@ -26,7 +24,6 @@ def fetch (n : ℤˢ) (w : I ×ᵢ ZSeg 0 N → V.Sector) (i : I) :=
 theorem fetch_braid {n : P → ℤˢ} {r : P → I} {k : P → ℤˢ}
     (ln : Legal n) (lr : Legal r) (lk : Legal k) :
     Braid (fun p w => v.fetch cap (n p) w (r p) (k p)) := by
-  have := (cap.mono v.fine).seg
   unfold fetch form gate
   apply Braid.join
   refine .ite (.const (by legal)) (.ite ?_ (.const (by legal)) (by legal)) (by legal)

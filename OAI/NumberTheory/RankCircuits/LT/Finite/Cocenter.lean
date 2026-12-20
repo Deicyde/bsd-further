@@ -10,7 +10,6 @@ public import OAI.NumberTheory.RankCircuits.LT.Finite.Within
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.LT
-open XL Auto
 
 namespace Spot
 

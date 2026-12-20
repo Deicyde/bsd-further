@@ -40,8 +40,6 @@ def SplitEpi (f : Matrix n m R) := ∃ s : Matrix m n R, f * s = 1
 def Split (f : Matrix n m R) (g : Matrix p n R) :=
   g * f = 0 ∧ ∃ (r : Matrix m n R) (s : Matrix n p R), r*f=1 ∧ g*s=1 ∧ f*r+s*g=1
 
-set_option linter.unusedSectionVars false
-
 lemma Split.zero (h : Split f g) : g * f = 0 := h.1
 lemma Split.mono (h : Split f g) : SplitMono f := let ⟨_,_,e,_⟩ := h.2; ⟨_,e⟩
 

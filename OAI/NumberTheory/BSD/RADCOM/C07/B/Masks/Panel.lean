@@ -23,8 +23,6 @@ public section
 namespace OAI.NumberTheory.BSD.RADCOM.PhaseV
 open Cones Sheet
 
-set_option linter.unusedSectionVars false
-
 variable {T : Tower} [T.Laws] [T.Levels] [T.Bridge] {W : Coh} [W.Coords]
   {P : GoodSet} [W.RRegular P] {G : QGroup}
 

@@ -20,8 +20,6 @@ open NSA Growth HX HX.Obj Square Pas Collision
 variable {G g : Scale} {κC : HX.Sig G} {C : HX G κC} {κH : HX.Sig G} {H : HX G κH} {t : Roof G} {w : Curve C H t}
     {V : C.Obj} {V' : HPrime → H.Obj}
 
-set_option synthInstance.maxSize 4096
-
 namespace Laminate
 
 variable (a : w.Bundle V V') (q p : G.R) (s : Grain G)

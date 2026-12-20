@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -6,16 +7,11 @@ public import OAI.NumberTheory.RankCircuits.WFlags.Transit
 
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 @[expose] public section
 
 namespace OAI.NumberTheory.RankCircuits
 
 open NSA Growth HX HX.Obj Square
-
-set_option synthInstance.maxSize 4096
 
 
 namespace SQ.Setup

@@ -15,7 +15,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.AG
 open CategoryTheory
 
 variable {A B C : Type} [CommRing A] [CommRing B] [CommRing C]
-variable {X Y Z : Space A}
 
 open Space
 

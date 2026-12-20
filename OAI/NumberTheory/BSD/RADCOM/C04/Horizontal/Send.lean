@@ -72,8 +72,6 @@ end
 lemma send_comp (hk : Valid E B C k) (hf : Valid E A B f) :
     W.hsend E B C k ⊚ W.hsend E A B f = W.hsend E A C (HFrame.comp k f) := by
   have a := (hf.src.iso W E).on
-  have b := (hf.tgt.iso W E).on
-  have c := (hk.tgt.iso W E).on
   apply (hf.conj W).leftIso.epi.cancel (by wt) (by wt)
   rwₒ [comp_assoc, ← (hf.conj W).eq, ← comp_assoc, ← (hk.conj W).eq,
     comp_assoc, ← ((hk.comp hf).conj W).eq, ← W.lit.map_comp hk.ok hf.ok,
@@ -92,8 +90,6 @@ lemma send_tensor {A' B'} {s' t'} {f' : Op E}
   have bb := (hf.tgt.iso W E).on
   have aa' := (hf'.src.iso W E).on
   have bb' := (hf'.tgt.iso W E).on
-  have gaa := (hk.src.iso W E).on
-  have gbb := (hk.tgt.iso W E).on
   have haa := horiz_add W E ha ha' hs
   apply ((hf.conj W).leftIso.mul (hf'.conj W).leftIso).epi.cancel _ (by wt)
   · rwₒ [← comp_mul_comp, ← (hf.conj W).eq, ← (hf'.conj W).eq, comp_mul_comp,

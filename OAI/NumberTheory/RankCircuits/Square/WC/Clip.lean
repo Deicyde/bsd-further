@@ -13,8 +13,6 @@ namespace OAI.NumberTheory.RankCircuits.Square
 open NSA Growth HX HX.Obj
 open scoped HX.Sizes
 
-set_option synthInstance.maxSize 4096
-
 namespace Roof
 
 variable {G : Scale}

@@ -10,7 +10,6 @@ public import OAI.NumberTheory.RankCircuits.Hearth.Play
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits
-set_option synthInstance.maxSize 4096
 
 namespace Harp.Instrument
 open NSA Igneous Sync Hearth Growth ScaleSeq Arena

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Tally.NSA
@@ -9,13 +10,10 @@ noncomputable section
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false
-
 namespace OAI.NumberTheory.RankCircuits.Assembly
 
 open Filter Real
 open NSA Growth
-open scoped Topology
 
 open Param Square St
 

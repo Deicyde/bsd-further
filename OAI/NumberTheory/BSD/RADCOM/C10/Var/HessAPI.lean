@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C10.Var.Hess
@@ -19,7 +20,6 @@ limiting Hessians along PD filters.
 public section
 namespace OAI.NumberTheory.BSD.RADCOM.C10.Hess
 open Set Topology Filter MeasureTheory
-open scoped NNReal
 
 variable {D E : Type} [Finite D] [Finite E] {U : Ultrafilter (HMat D)}
   {f g : HMat D → ℝ}
@@ -126,7 +126,6 @@ lemma along_symm (hf : Reg f) (h : Generic U) (X Y : HMat D) :
     h2.hasFDerivAt X Y
 
 
-set_option linter.unusedSectionVars false
 lemma lipAt (hf : Reg f) : LipAt (fderiv ℝ f) 0 := hf.lip
 
 lemma congr (hf : Reg f) (hfg : f =ᶠ[𝓝 0] g) : Reg g := by
@@ -303,7 +302,6 @@ lemma atZero_eq_mixed (hf : Reg f) {X Y : HMat D} {d : HMat D → ℝ}
     filter_upwards [hd.filter_mono h.near, h.rademacher hf.lip] with Z hd hf
     let L := ContinuousLinearMap.apply ℝ ℝ Y
     exact ((L.hasFDerivAt.comp Z hf.hasFDerivAt).hasLineDerivAt X).unique hd
-  let := Fintype.ofFinite D
   let := Fintype.ofFinite (D ≃ Fin (Nat.card D))
   have : Nonempty (D ≃ Fin (Nat.card D)) := ⟨Finite.equivFin D⟩
   rw [atZero, mean_apply]

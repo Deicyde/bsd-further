@@ -10,8 +10,6 @@ namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous Leaf
 
-set_option synthInstance.maxSize 4096
-
 section
 structure ForkStd (d : ℕ) where
   k : ℕ

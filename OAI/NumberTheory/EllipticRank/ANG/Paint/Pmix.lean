@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.ANG.Paint.Trim
@@ -6,8 +7,6 @@ public import OAI.NumberTheory.EllipticRank.ANG.Paint.Trim
 
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.EllipticRank.ANG
 
 open OAI.NumberTheory.RankCircuits Spectrum DeskTheory Wind

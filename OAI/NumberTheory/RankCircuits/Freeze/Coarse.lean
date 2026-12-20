@@ -8,14 +8,9 @@ public import OAI.NumberTheory.RankCircuits.Freeze.Cargo
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.Igneous.Freeze
 open NSA Growth ScaleSeq
 open Arena Square HX
-
-set_option synthInstance.maxSize 4096
 
 variable {g : Scale} {z : Archive} {s : Slot}
 

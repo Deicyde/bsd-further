@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Low.Auto
 
@@ -7,7 +8,6 @@ namespace OAI.NumberTheory.EllipticRank.Low
 
 open OAI.NumberTheory.RankCircuits OAI.NumberTheory.RankCircuits.NSA OAI.NumberTheory.RankCircuits.Growth
 open OAI.NumberTheory.RankCircuits.HX OAI.NumberTheory.RankCircuits.Square
-set_option synthInstance.maxSize 4096
 
 section
 variable {G L : Scale} {kx : Sig G} {ky : Sig L} {C : HX G kx} {D : HX L ky}
@@ -21,7 +21,6 @@ variable {t : Tune G L}
     fun i j => ((h i).comp (h j)).eq (h _) (e.comp i j),
     (h l).eq (a.zero a) e.left, (h r).eq a.id e.right⟩
 
-open Classical in
 @[relay] theorem span_cond (A : Prop) [Decidable A]
     {u v : G.R} {c d : L.R} (h : t.Span u c) (k : t.Span v d) :
     t.Span (if A then u else v) (if A then c else d) := by
@@ -56,8 +55,6 @@ theorem flies {s p m n A} :
 
 @[relay] theorem sends_flies {s p m n A} :
     Sends F.tune (z.Flies s p m n A) (o.out.Flies s p m n A) := F.flies.mp
-
-set_option linter.unusedSectionVars false
 
 theorem pass {x y A} (h : o.out.Pass x y A) : z.Pass x y A :=
   ⟨h.left,h.right,h.ok,h.covers⟩

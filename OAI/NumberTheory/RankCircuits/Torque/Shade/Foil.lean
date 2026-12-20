@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -12,7 +13,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits
 
 open NSA ScaleSeq Growth Square HX HX.Obj Igneous Freeze Assembly Pas VF Prism
-set_option synthInstance.maxSize 4096
 
 
 namespace Ink.Shot
@@ -47,7 +47,6 @@ lemma kill : h.deck.depth (depth z s p) = 0 := h.land.vl_depth _
 
 lemma ramp {A : z.main.localMat p} (ha : z.main.OkLocal A) :
     (P).Via (h.deck.spin A) P := by
-  have u := h.land.mode.valid
   have l := z.main.rampY_fly h.live h.has (h.land.flies ha)
   intro t
   rw [lens, Station.engrave, Hom.Surjective.cut_push,

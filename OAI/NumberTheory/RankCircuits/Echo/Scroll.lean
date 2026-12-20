@@ -9,7 +9,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.SQ.Setup
 open NSA HX Growth Square HX.Obj Square.Aperture Square.Curve
 open scoped Square.CastFees HX.Sizes
-set_option synthInstance.maxSize 4096
 
 
 variable {z : Station} {k : Setup z}

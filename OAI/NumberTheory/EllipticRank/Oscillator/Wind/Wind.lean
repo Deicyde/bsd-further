@@ -11,8 +11,6 @@ namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous Leaf
 
-set_option synthInstance.maxSize 4096
-
 namespace Drift
 
 @[internal] private def deck (t : ℕˢ) : ℕˢ := ★[q := schedule,k := bits](q.deep t + k)

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Lantern.Perusal
 public import OAI.NumberTheory.EllipticRank.Oscillator.Sandwich
@@ -5,12 +6,8 @@ public import OAI.NumberTheory.EllipticRank.Oscillator.Sandwich
 public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.Igneous
 open NSA Growth
-set_option synthInstance.maxSize 4096
 
 variable {g : Scale} {E : EC.Env}
 

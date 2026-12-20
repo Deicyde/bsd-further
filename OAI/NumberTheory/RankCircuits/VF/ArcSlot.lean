@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Extracted for OAI.NumberTheory.EllipticRank from Recenter. -/
 module
 public import OAI.NumberTheory.RankCircuits.Square.Stamp
@@ -9,8 +10,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.VF
 
 open NSA Growth Square
-
-set_option synthInstance.maxSize 4096
 
 variable {p : HPrime} {x : ℝˢ}
 variable {a b : ℝˢ}

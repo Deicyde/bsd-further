@@ -33,8 +33,6 @@ lemma eq_post {L : Label l.src.End α} {M : Label l.tgt.End α}
     (h : l.MapsLabel L M) : M = L.post l.mapEnd :=
   Eq.symm <| Label.post_eq fun s ↦ Ob.Hom.ext (h.proj s).symm
 
-variable {K : Label X.End β} {N : Label Y.End β}
-
 variable [F.PP] {u : C.Cut}
 
 lemma cut (h : l.MapsLabel L M) (s) : l.cut (L.cut s) = M.cut s := by

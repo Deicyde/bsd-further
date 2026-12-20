@@ -9,8 +9,6 @@ namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous Leaf
 
-set_option synthInstance.maxSize 4096
-
 variable {d : ℕˢ} {A : Arena topS} {V : A.Obj}
 
 theorem Fork.bound (a : d ≤ full)

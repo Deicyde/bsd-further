@@ -7,8 +7,6 @@ import OAI.NumberTheory.BSD.RADCOM.Pencil.Cut.Row
 
 /-! # Change of curve via link identity with spectator -/
 
-set_option linter.unusedSectionVars false
-
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C12.Desk.Travel

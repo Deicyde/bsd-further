@@ -7,12 +7,7 @@ public section
 
 namespace OAI.NumberTheory.RankCircuits.Backpost.Postage
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 open NSA Growth HX HX.Obj
-
-set_option synthInstance.maxSize 4096
 
 variable {G g : Scale} {κC : HX.Sig G} {C : HX G κC}
   {V W : C.View g} {I : NSA.Obj.{0}} [G.Small I] (p : Postage V W I)

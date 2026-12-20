@@ -294,7 +294,6 @@ theorem Ready.slope (h : L.Ready W)
       exact L.coords.col_apply b (Sum.elim x y) (.inr i) ()
     · simp [he, L.coords.col_apply_of_ne he]
 
-set_option maxHeartbeats 800000 in
 theorem Ready.design [C.Tensor] (h : L.Ready W) :
     (L.plot W).Design W := by
   constructor <;> simp only [plot, Plot.border, Plot.axes, Plot.center]

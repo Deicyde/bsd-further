@@ -10,7 +10,6 @@ public import OAI.NumberTheory.RankCircuits.Assembly.Keyhole
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits
 open NSA HX HX.Obj Growth
-set_option synthInstance.maxSize 4096
 
 
 open Square Square.Prism ScaleSeq Por Assembly Window Igneous Collision

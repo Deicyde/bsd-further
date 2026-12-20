@@ -9,7 +9,6 @@ open NSA Growth
 
 namespace Drift
 open ScaleSeq Igneous Disk Curve
-set_option synthInstance.maxSize 4096
 
 theorem slides {g : Scale} {a b : ℕˢ} (h : a ≤ b) (m : g.Mod b)
     (f : ℕˢ → g.R) (lf : Legal f)

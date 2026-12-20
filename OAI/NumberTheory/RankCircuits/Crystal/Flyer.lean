@@ -9,8 +9,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Crystal.Deck
 open NSA Igneous ScaleSeq Growth Ramp
 
-set_option synthInstance.maxSize 4096
-
 @[internal] def CoupleEnd (E : EC.Env) : Obj := ★[u := job E](Wire.Duo u →+ Wire.Duo u)
 
 variable {E : EC.Env}
@@ -102,7 +100,6 @@ end Wire
   have h : Terse (c s) := by
     apply terse_info (by brief)
     rw [info_array,info_array,info_zmod,master_cast]
-    have : 0 ≤ (hcard Col : ℝˢ) := by standardize; positivity
     trop [col_card_bound]
   obtain ⟨t,tt,e⟩ := Brief.pullback (by brief) (f:=c) (by brief) h ⟨s,rfl⟩
   have p : movePacket E t b = movePacket E s b := by

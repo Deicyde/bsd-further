@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality / station / port. -/
 module
 
@@ -10,8 +11,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Prism
 
 open NSA Growth ScaleSeq Igneous Igneous.Freeze
-open Square HX Pas Assembly
-set_option synthInstance.maxSize 4096
 
 
 namespace Rotor

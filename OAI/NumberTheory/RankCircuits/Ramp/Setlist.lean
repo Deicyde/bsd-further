@@ -15,7 +15,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous
-set_option synthInstance.maxSize 4096
 
 namespace Tune
 variable (x : MVec)

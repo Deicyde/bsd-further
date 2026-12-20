@@ -8,8 +8,6 @@ import OAI.NumberTheory.RankCircuits.Bose.Formula
 
 @[expose] public noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-
 namespace OAI.NumberTheory.HeckeWeil.Prism.Wire.Studio
 
 open SaleProof
@@ -60,7 +58,6 @@ private lemma sale_le {r : ℝ} (hw : L.IsScore F.s)
   refine le_trans (Q.sector_le_of_pull_mul (Layout.IsScore.pi (fun _ : Fin n => hw))
     hf (box_pure (L := N) hd) (T := tpi (fun _ => F.val)) ?_ ?_) ?_
   · intro x
-    change D.indicator _ x = _ * D.indicator _ x
     by_cases hx : x ∈ D
     · rw [Set.indicator_of_mem hx, Set.indicator_of_mem hx, mul_one]
       rfl

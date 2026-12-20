@@ -80,7 +80,6 @@ lemma solo_base :
   · rintro ⟨b,j⟩
     funext _
     change x.val j b = ∑ r, x.val j r * v.val.2 ((bare F B).mat y (r,()) (b,()))
-    let : DecidableEq (B y × Unit) := Classical.typeDecidableEq _
     rw [Finset.sum_eq_single b]
     · rw [show (bare F B).mat y (b,()) (b,()) = 1 from Matrix.one_apply_eq _, map_one, mul_one]
     · intro r _ h

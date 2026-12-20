@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C10.Slots.Shutter
 public import OAI.NumberTheory.BSD.RADCOM.C10.Slots.CollageTask
@@ -119,7 +120,6 @@ theorem arr_zip (w j y : Ψ.Link) :
 theorem zip_back (X J Y : A.Ob) :
     (openZip C X J Y).inv :ₒ pow C X * (pow C J * Y) ⟶ pow C (X*J) * Y := by
   have := zip_on C X J Y
-  have := zip_iso C X J Y
   wt
 
 end Optic
@@ -135,7 +135,6 @@ variable {κ : Type} [UPTheory] {U : Ultrafilter κ}
 -- Some private alignment lemmas use only a subpackage of the
 -- hypotheses. Keep this variable section uniform.
 section
-set_option linter.unusedSectionVars false
 
 theorem magazine (g : Prog s Ω) (C : Type) [Fintype C] (j y : Φ.Link) (hj : j.src = g.Cf) :
     ∃ z : Magazine g C y, z.link = pow C j * y := by

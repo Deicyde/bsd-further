@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.NSA.Step
 
@@ -5,7 +6,6 @@ public import OAI.NumberTheory.RankCircuits.NSA.Step
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.NSA
-open Growth
 
 variable {G : Scale}
 
@@ -14,7 +14,6 @@ lemma Scale.exists_res_nat_gt (x : G.R) : ∃ n : ℕˢ, G.Mod n ∧ x < G.res n
   have yp : 0 ≤ y := add_nonneg (le_max_right ..) zero_le_one
   obtain ⟨n,h,g⟩ : ∃ n : ℕˢ, y ≤ n ∧ (n : ℝˢ) ≤ y + 1 := by
     standardize with yp; exact ⟨_,Nat.le_ceil _, (Nat.ceil_lt_add_one yp).le⟩
-  have k : (x+1).val ≤ (n : ℝˢ) := (add_le_add_left (le_max_left ..) _).trans h
   unfold y at yp h g
   exact ⟨n,by trop,lt_of_lt_of_le (lt_add_one x) (by rtrop)⟩
 

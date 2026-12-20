@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Inv.API.Slots
@@ -6,8 +7,6 @@ public import OAI.NumberTheory.EllipticRank.Inv.API.Slots
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Inv.Palette
 open Gems OAI.NumberTheory.RankCircuits.Flow
-
-variable {P : Palette}
 
 variable {α β : Type*} {A : Type*} [AddCommMonoid A]
 

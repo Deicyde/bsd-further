@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Ambient.Foyer.Autograph
 public import OAI.NumberTheory.EllipticRank.Ambient.Rehearsal
@@ -8,9 +9,7 @@ public import OAI.NumberTheory.EllipticRank.Ambient.Offers.Payback
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Casting
 open OAI.NumberTheory.RankCircuits Square NSA Growth HX ScaleSeq
-open scoped Performance
 
-set_option synthInstance.maxSize 4096
 attribute [local implicit_reducible] HX.Knobs.prod HX.Knobs.pi
 
 variable [PrismAPI] [Spectrum.WAPI]

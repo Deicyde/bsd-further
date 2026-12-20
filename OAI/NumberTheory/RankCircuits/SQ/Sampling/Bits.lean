@@ -9,8 +9,6 @@ public import Mathlib.Tactic.LinearCombination
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.SQ.Sampling
 
-set_option synthInstance.maxSize 4096
-
 variable {A B : Type*} [CommRing A] [CommRing B]
 
 /-- Multilinear in the supplied colors with natural coefficients ≤ n. -/

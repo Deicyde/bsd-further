@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank changes: Swap witnesses now terse recodings.
 public import OAI.NumberTheory.RankCircuits.Crystal.Flyer
@@ -6,14 +7,11 @@ public import OAI.NumberTheory.RankCircuits.Crystal.Conga
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.Crystal.Deck
 open NSA
 
 open Igneous Leaf
 
-set_option synthInstance.maxSize 4096
 variable {E : EC.Env} {a b : Duet}
 variable {I J : Obj.{0}}
 

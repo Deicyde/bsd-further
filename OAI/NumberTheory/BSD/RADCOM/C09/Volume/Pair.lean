@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.Algebra.Order.Pi
@@ -100,8 +101,6 @@ lemma pair_bound {x y : ℕ → ℝ} {n m phi : ℝ} (hn : 1 ≤ n) (hm : 1 ≤ 
   by_cases hpos : 0 < n+m-2
   · have hcross : 0 ≤ pair d (n • x - a) (m • y - b) :=
       pair_nonneg (sub_nonneg.mpr hx) (sub_nonneg.mpr hy)
-    have hn' : 0 ≤ n := zero_le_one.trans hn
-    have hm' : 0 ≤ m := zero_le_one.trans hm
     rw [pair_comm, pair_comm d y x] at hr
     simp only [pair_sub_left, pair_sub_right, pair_smul_left, pair_smul_right] at hcross hl hr
     apply le_of_mul_le_mul_left _ hpos

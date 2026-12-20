@@ -11,7 +11,6 @@ public import OAI.NumberTheory.RankCircuits.Torque.Stairs.Cold
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Collision
 open NSA HX HX.Obj Growth
-set_option synthInstance.maxSize 4096
 
 open Stairs ScaleSeq Square VF Igneous
 

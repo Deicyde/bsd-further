@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.H.Contract
 public import OAI.NumberTheory.BSD.RADCOM.EC.H.Serre
@@ -20,7 +21,6 @@ then shift.
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.BSD.RADCOM.AG
 
@@ -104,7 +104,6 @@ lemma good_d (v : V.Good) (q : Q.Good) : D.Good :=
 end Row
 end Web
 
-open CategoryTheory Space
 variable {X : Space A}
 variable {m p q : Type} [Fintype m] [DecidableEq m] [Fintype p] [DecidableEq p]
   [Fintype q] [DecidableEq q]

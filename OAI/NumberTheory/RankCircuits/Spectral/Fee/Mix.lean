@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -8,14 +9,9 @@ public import OAI.NumberTheory.RankCircuits.Spectral.Fee.Mute
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.NSA.Mix
 
 open Arena Tally
-
-set_option synthInstance.maxSize 1024
 
 variable {G : Scale} {A : Arena G} {V : A.Obj} {I : NSA.Obj.{0}}
 

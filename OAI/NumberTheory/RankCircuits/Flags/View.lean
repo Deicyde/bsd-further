@@ -10,7 +10,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.HX
 open NSA Growth
-set_option synthInstance.maxSize 4096
 variable {G g : Scale} {κ : HX.Sig G} {C : HX G κ}
 
 open Obj
@@ -51,7 +50,6 @@ end OAI.NumberTheory.RankCircuits.HX
 
 namespace OAI.NumberTheory.RankCircuits.Arena.Obj
 open NSA Growth HX HX.Obj HX.Chart
-set_option synthInstance.maxSize 4096
 variable {G g : Scale} {κ : HX.Sig G} {C : HX G κ} (V : (C.views g).Obj)
 
 /-- Project a flag to a point. -/
@@ -179,7 +177,6 @@ end OAI.NumberTheory.RankCircuits.Arena.Obj
 
 namespace OAI.NumberTheory.RankCircuits.HX.Obj
 open NSA Growth
-set_option synthInstance.maxSize 4096
 
 variable {G g : Scale} {κ : HX.Sig G} {C : HX G κ} (V : C.Obj)
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank changes: height-zero invariant panels via paving.
 public import OAI.NumberTheory.EllipticRank.Oscillator.Sail
@@ -9,9 +10,7 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits
 open NSA Growth Igneous Square HX
-set_option synthInstance.maxSize 4096
 
-open HX.Obj
 open scoped Square.CastFees
 
 namespace Square.Station

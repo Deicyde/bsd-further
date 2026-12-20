@@ -8,7 +8,6 @@ public import OAI.NumberTheory.EllipticRank.Oscillator.Drift
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Square.Station
 open NSA Growth HX HX.Obj
-set_option synthInstance.maxSize 4096
 
 variable (z : Station)
 

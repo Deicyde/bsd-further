@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Ambient.Blues.Rebound
 public import OAI.NumberTheory.EllipticRank.Ambient.Gallery.Listener
@@ -7,10 +8,8 @@ public import OAI.NumberTheory.EllipticRank.Ambient.Acoustics.Credits
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Casting
 open OAI.NumberTheory.RankCircuits Square Gate Gems FQ
-set_option synthInstance.maxSize 4096
 
 open NSA HX Growth ScaleSeq
-open scoped Performance
 attribute [local implicit_reducible] HX.Knobs.prod HX.Knobs.pi
 namespace Run
 variable (z : Run)

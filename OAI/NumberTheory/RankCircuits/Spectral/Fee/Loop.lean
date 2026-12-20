@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -7,14 +8,9 @@ public import OAI.NumberTheory.RankCircuits.Spectral.Fee.Swap
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.Arena.Loss
 
 open NSA Growth Dynamo Tally
-
-set_option synthInstance.maxSize 4096
 
 variable {g G : Scale} {A : Arena G} {V : A.Obj}
   {S : Set V.Aut} {L M : Loss V} {X Y : V.Pt}

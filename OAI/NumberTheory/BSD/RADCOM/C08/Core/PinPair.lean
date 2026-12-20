@@ -14,7 +14,6 @@ shortened intersection lies under both pins of the target profile.
 -/
 
 @[expose] public section
-set_option maxHeartbeats 60000
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Kernel
 open Sheet OAI.NumberTheory.HeckeWeil.AR Rotor Rotor.Atlas Filter

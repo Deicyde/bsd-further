@@ -4,7 +4,6 @@ public import OAI.NumberTheory.EllipticRank.Apex.Radar.Surface
 public import OAI.NumberTheory.RankCircuits.Spectrum.Arena
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.EllipticRank.Apex

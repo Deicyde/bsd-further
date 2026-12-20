@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: fair boat, sparse, mass scaling -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Deck.BowGrid
@@ -11,17 +12,13 @@ namespace OAI.NumberTheory.RankCircuits.Square
 open NSA Growth
 
 open NumberField WPrism
-set_option synthInstance.maxSize 4096
 
 open HX DeskTheory
 
 namespace Boat
 open Params
-set_option linter.unusedSectionVars false
 variable [PrismAPI] (z : Boat) [Fair z] {p : HPrime}
 
-open HX.Obj
-variable {o : Obs z.G} {x y : z.Bit o}
 variable {z} {X Y Z : z.Stage} {K L M N P Q : z.soil p}
 
 lemma Paints.range_dim {f : X.obj ⟶ₕ Y.obj} {r : z.Pen p}

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Lens.LensCross
 
@@ -7,8 +8,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Square.Station
 
 open NSA Growth HX HX.Obj
-
-set_option synthInstance.maxSize 4096
 
 variable (z : Station)
 

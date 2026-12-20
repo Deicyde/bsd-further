@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C12.Diagonal.Foundation
 
@@ -6,8 +7,6 @@ import OAI.NumberTheory.BSD.RADCOM.QMat.Ren.Basic
 import OAI.NumberTheory.BSD.RADCOM.EC.Tower.RenWidth
 
 /-! # Cross Gram and diagonal condition -/
-
-set_option linter.unusedSectionVars false
 
 @[expose] public section
 noncomputable section

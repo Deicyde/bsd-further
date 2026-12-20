@@ -18,7 +18,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.Rot
 open Sheet Pen Filter Topology
 open scoped Quaternion
 
-set_option maxHeartbeats 60000
 open Eul
 
 def Recipe.geo (r : Recipe) : Geo := ⟨r.x, r.a, r.b, r.hx.trans r.ha.symm⟩

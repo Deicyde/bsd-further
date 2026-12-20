@@ -75,7 +75,6 @@ lemma good : (A.cut.foyer T).Good (A.deck T) := h.prep h.g.good 0 0
 omit h in
 @[simp] lemma deck_stamp : (A.deck T).stamp 0 = A.deck T := by simp [deck]
 
-set_option linter.unusedSectionVars false in
 lemma promote {F : Type} {x : E.Ω → F} (l : T.τ.Live T.foot x) :
     (A.cut.foyer T).Live (A.deck T) x :=
   (l.persist (A.cut.extends_pre T)).up (Test.fst_le.trans Test.fst_le)
@@ -99,7 +98,6 @@ lemma img : tap A.img ≤ T.foot := tap_right h.src
 lemma y : (A.cut.foyer T).Live (A.deck T) A.y :=
   (h.live_y _).trans (.add (h.promote (.le h.img)) (.le (Test.snd_le.trans Test.fst_le)))
 
-set_option linter.unusedSectionVars false in
 lemma spark : T.τ.p (T.foot + tap A.img 1) = A.spark T := by
   simp [Trace.H, Arm.spark]
 

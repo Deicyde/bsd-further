@@ -5,11 +5,8 @@ public import OAI.NumberTheory.EllipticRank.XTR.Kayak.Stable
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.XTR.Kayak
 open NSA Growth Tally
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {κ : HX.Sig G} {C : HX G κ} {V : C.Obj}
 open HX HX.Obj ScaleSeq OAI.NumberTheory.EllipticRank.SAM

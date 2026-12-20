@@ -10,12 +10,8 @@ public import OAI.NumberTheory.RankCircuits.HX.DescPi
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.HX
 open NSA
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {kx : Sig G} {C : HX G kx} {s : Obs G} {X Y Z : C.Obj}
 
@@ -43,14 +39,12 @@ theorem sum_congr (h : ∀ i, x i = y i) : (∑ₑ i, x i) = ∑ₑ i, y i :=
 
 theorem sum_add (hx : Legal x := by legal) (hy : Legal y := by legal) :
     (∑ₑ i, (x i + y i)) = (∑ₑ i, x i) + ∑ₑ i, y i := by
-  have := s.small I
   simp only [sum, ← Hom.apply_add]
   exact congrArg _ (pi_ext (by simp (disch := licit)))
 
 
 theorem sum_neg (hx : Legal x := by legal) :
     (∑ₑ i, -x i) = -(∑ₑ i, x i) := by
-  have := s.small I
   simp only [sum, ← Hom.apply_neg]
   exact congrArg _ (pi_ext (by simp (disch := licit)))
 

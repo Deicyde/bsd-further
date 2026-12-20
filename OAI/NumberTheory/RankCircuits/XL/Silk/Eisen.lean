@@ -11,7 +11,6 @@ public import Mathlib.Algebra.Squarefree.Basic
 
 @[expose] public section
 noncomputable section
-set_option backward.isDefEq.respectTransparency false
 
 namespace OAI.NumberTheory.RankCircuits.XL.Silk
 

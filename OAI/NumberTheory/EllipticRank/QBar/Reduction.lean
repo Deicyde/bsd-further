@@ -11,7 +11,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.QBar
 open NSA HX Growth
-set_option synthInstance.maxSize 4096
 
 variable {G P labels D sigX} (q : QBar G P labels D sigX) {A B : sigX.Wire}
 

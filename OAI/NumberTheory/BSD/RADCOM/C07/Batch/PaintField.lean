@@ -15,7 +15,6 @@ noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Trials
 
 open Sheet Pen Cones Eul
-set_option linter.unusedSectionVars false
 
 namespace Kit
 

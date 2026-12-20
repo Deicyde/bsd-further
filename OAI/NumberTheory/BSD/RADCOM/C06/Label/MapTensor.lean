@@ -12,12 +12,9 @@ variable {F : C.Map D} {X X' : C.Ob} {Y Y' : D.Ob}
 variable {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
 variable {L : Label X.End α} {L' : Label X'.End α} {M : Label Y.End α} {M' : Label Y'.End α}
 
-variable {K : Label X.End β} {N : Label Y.End β}
 variable {l : F.Link}
 
 namespace Link.MapsLabel
-
-variable {J : Label X.End (α × β)} {J' : Label Y.End (α × β)}
 
 variable [F.PP] [F.LengthPreserving]
 
@@ -26,7 +23,6 @@ end Link.MapsLabel
 variable [Nonempty α]
 variable [C.Tensor] [C.Rectangle] [C.ProductLength]
 variable [D.Tensor] [D.Rectangle] [D.ProductLength] [F.Sym]
-variable {K' : Label X'.End β} {N' : Label Y'.End β}
 variable {l' : F.Link}
 
 namespace Link.MapsLabel

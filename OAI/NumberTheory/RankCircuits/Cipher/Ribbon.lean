@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank changes: sparse. Veil now sends to a length-limited read; ray recoding matches in RMS.
 public import OAI.NumberTheory.RankCircuits.Cipher.Decode
@@ -11,11 +12,9 @@ public import OAI.NumberTheory.EllipticRank.Oscillator.BaseBrief
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits
-set_option synthInstance.maxSize 4096
 
 namespace Cipher
 open NSA Growth ScaleSeq Igneous Square Harp Leaf Hearth
-open scoped Rack
 
 @[internal] def StripObj (E : EC.Env) (A : Obj.{0}) : Obj :=
   ★[r := rack,u := job E](r.Strip u A)

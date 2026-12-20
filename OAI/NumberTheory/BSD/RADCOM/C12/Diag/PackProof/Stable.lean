@@ -13,8 +13,6 @@ import OAI.NumberTheory.BSD.RADCOM.C03.Stack.Total
   to single components by pricing across the injection.
 -/
 
-set_option linter.unusedSectionVars false
-
 namespace OAI.NumberTheory.BSD.RADCOM.Diag.Pack
 open Sheet Coh Filter Topology OAI.NumberTheory.HeckeWeil.AR
 

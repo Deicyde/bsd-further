@@ -10,8 +10,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Assembly
 
-open NSA Growth
-
 
 open Window
 
@@ -125,6 +123,5 @@ theorem bound (hr : 0 < r) (hc : G.charge ≤ K) : L.Bound G R (1024*K) := by
     have : (272:ℝ) ≤ L.d.wind * 1024 := by linarith
     linear_combination K*L.cost*this
   have u : 0 ≤ 1023 * K * L.d.wind * L.error θ := by
-    have : 0 ≤ L.d.wind := by linarith
     positivity
   linear_combination n.nonneg + t + e + u

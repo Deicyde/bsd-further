@@ -14,7 +14,6 @@ namespace OAI.NumberTheory.HeckeWeil.Flats.Speed.Box
 
 open scoped Classical
 -- Large nested data types
-set_option synthInstance.maxSize 32768
 
 private theorem boxed [PairAPI] {c : Scale} (g : Data c) : Boxed c := by
   refine ⟨g.layout, fun f => ⟨?_⟩⟩

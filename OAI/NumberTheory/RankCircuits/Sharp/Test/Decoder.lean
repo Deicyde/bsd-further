@@ -8,8 +8,6 @@ public import OAI.NumberTheory.RankCircuits.Sharp.Gate.Prefix
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-
 namespace OAI.NumberTheory.RankCircuits.Sharp
 
 open Spectrum NumberField Encoder

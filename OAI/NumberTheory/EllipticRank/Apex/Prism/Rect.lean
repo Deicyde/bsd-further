@@ -1,12 +1,11 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Apex.Prism.Cuts
 public import OAI.NumberTheory.EllipticRank.Apex.Prism.API
 public import OAI.NumberTheory.EllipticRank.Apex.Wind.Rect
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
-open scoped Classical
 
 namespace OAI.NumberTheory.EllipticRank.Apex
 

@@ -174,7 +174,6 @@ lemma toll (hy : 0 ≤ Y) (w z) :
 lemma aux (hy : 0 ≤ Y) :
     η.aux hy d.δ ≤ d.g (Y.push d.T) (Y.push d.S) := by
   have eq := congrArg (fun X => d.g (Y.push d.T) (X.push d.S)) (factor_spec hy)
-  beta_reduce at eq
   rw [← eq, HMat.sum_push, map_sum]
   apply Finset.sum_le_sum
   intro i _

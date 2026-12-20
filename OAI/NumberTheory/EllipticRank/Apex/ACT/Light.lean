@@ -4,7 +4,6 @@ public import OAI.NumberTheory.EllipticRank.Apex.ACT.Flood
 public import OAI.NumberTheory.EllipticRank.Apex.ACT.Choice
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 open scoped Classical
 

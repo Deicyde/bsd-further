@@ -88,7 +88,6 @@ lemma after_eq (h : X.PosDef) (hR : (R.res X).PosDef) :
   apply HMat.ext
   apply QMat.inv_eq_of_mul_eq_one
   have h1 := hR.mul_inv
-  change (X⁻¹ - R.mat.cov).mat * _ = _
   unfold res at h1 ⊢
   hmat [h.inv_mul, h1]
 

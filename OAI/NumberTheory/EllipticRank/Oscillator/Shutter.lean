@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Standard
 public import OAI.NumberTheory.RankCircuits.Glaze.Scope
@@ -64,8 +65,6 @@ end Film
 end Glaze
 namespace Square.Params
 open NSA HFinset Glaze
-
-set_option synthInstance.maxSize 4096
 
 variable (z : Params)
 

@@ -54,7 +54,6 @@ theorem eval_extract_cyl (i : I ↪ J) (U : r.Tpl I Y) (c : Ctx (r.geo.P.repeat 
     ((c.board s).id * r.Cf.extract i Y).map ((r.cyl i U).eval c) =
       U.eval (c.restrict (r.geo.P.repeatEmb i)) * (r.Cf.letter (Rest i) 1).full := by
   have h := congrArg (fun V => Term.eval V c) (r.map_extract_cyl i U)
-  change Term.eval _ _ = _ at h
   rwₒ [Term.eval_map] at h
   exact h
 
@@ -162,7 +161,6 @@ theorem map_peel_amp (U : r.Tpl I Y) (Z : s.N.Ob) :
       (U.lift (r.geo.P.repeatEmb L)).amp (r.Cf.letter J Z) := by
   apply Term.ext; intro c
   have h := congrArg (fun W => Term.eval W c) (r.map_peel_cyl_left e U)
-  change Term.eval _ _ = _ at h
   rwₒ [Term.eval_map] at h
   rwₒ [Term.eval_map, amp, Term.eval_cast, Term.eval_amp, peel_right, ← mul_assoc, map_mul_id, h]
   rw [Term.eval_amp, Term.eval_amp, mul_assoc, ← full_mul, letter_one r.Cf J]

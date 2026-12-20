@@ -7,7 +7,6 @@ public import OAI.NumberTheory.RankCircuits.Pas.Pack.Sort
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Pas
 open NSA Growth
-set_option synthInstance.maxSize 4096
 variable {G g : Scale} {κC : HX.Sig G} {C : HX G κC} {V : C.View g} {X : C.Obj}
 variable {z : g.R} {S : Obj.{0}} [HIdx S]
 

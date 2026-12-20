@@ -14,7 +14,6 @@ lattice operations uses fixed and cheap exactness. Then translation
 is isometric. Early intersections tend to the minimum.
 -/
 
-set_option maxHeartbeats 60000
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Rotor

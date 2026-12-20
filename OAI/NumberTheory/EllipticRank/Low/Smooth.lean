@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Low.Render
 public import OAI.NumberTheory.EllipticRank.Low.Amounts
@@ -9,7 +10,6 @@ namespace OAI.NumberTheory.EllipticRank.Low
 
 open OAI.NumberTheory.RankCircuits OAI.NumberTheory.RankCircuits.NSA OAI.NumberTheory.RankCircuits.Growth
 open OAI.NumberTheory.RankCircuits.HX
-set_option synthInstance.maxSize 4096
 
 variable {G L : Scale} {kx : Sig G} {ky : Sig L} {C : HX G kx} {D : HX L ky}
 variable {X Y Z : C.Obj} {x y z : D.Obj}
@@ -20,7 +20,6 @@ variable [C.Rolls] [D.Rolls]
 
 variable {a : Portal t X x} {b : Portal t Y y} {c : Portal t Z z}
 variable {F : X ⟶ₕ Y} {f : x ⟶ₕ y} {U U' : X.Sub} {u u' : x.Sub}
-variable {V : Y.Sub} {v : y.Sub}
 
 theorem Gentle.mono (h : b.Gentle) (m : a.Maps b F f) (e : F.Injective) :
     a.Gentle where

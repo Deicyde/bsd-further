@@ -10,8 +10,6 @@ namespace OAI.NumberTheory.RankCircuits.VF.Forge
 
 open NSA Growth ScaleSeq Square HX HX.Obj Igneous
 
-set_option synthInstance.maxSize 4096
-
 
 private theorem dial_extract {κ : HX.Sig Camp.main.G} {C : HX Camp.main.G κ} {V : C.Obj} {X : V.Flag}
     (grid : X.On dial) (h : V.Sub → Camp.main.G.R)

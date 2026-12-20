@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Slot.Flow
 import OAI.NumberTheory.BSD.RADCOM.C04.Slot.SharpLoss
@@ -214,7 +215,6 @@ theorem mono_grab (l : u ≤ v) (k : v ≤ w) :
   exact s.step s.hp k
 
 theorem tendsto (u : ℝ) : Tendsto (grab X p I u) atTop (𝓝 (U u)) := by
-  have : Nonempty W.G.Cut := ⟨⊥⟩
   have m : Monotone (fun v => grab X p I u (max u v)) :=
     fun _ _ l => s.mono_grab (le_max_left ..) (max_le_max le_rfl l)
   have t := tendsto_atTop_ciSup m ⟨_,Set.forall_mem_range.mpr (fun _ => s.le_grab ..)⟩
@@ -274,7 +274,6 @@ include t on sq
 private theorem path (l : u ≤ v) :
     (f u).map (grab X p I u v) =
       grab Y p (fun w => (f w).map (I w)) u v := by
-  have sx := s.valid
   have sy := t.valid
   apply ((t.isogeny t.hp l).generic.mono.map_inj (by wt) (by unfold grab; wt)).mp
   rwₒ [← Arr.map_comp, sq, Arr.map_comp, s.map_grab l, grab,

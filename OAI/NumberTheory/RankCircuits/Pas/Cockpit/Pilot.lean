@@ -8,8 +8,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Square.Station
 open NSA Growth HX Classical
 
-set_option synthInstance.maxSize 4096
-
 variable (z : Station)
 
 @[internal] def ReadyPilot (A : z.branch) : Prop :=

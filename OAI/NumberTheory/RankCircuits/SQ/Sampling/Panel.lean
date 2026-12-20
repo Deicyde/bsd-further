@@ -8,8 +8,6 @@ public import OAI.NumberTheory.RankCircuits.SQ.Sampling.Bits
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.SQ.Sampling
 
-set_option synthInstance.maxSize 4096
-
 open NSA Growth
 
 private theorem widen {A : Type} [CommRing A] {l : List A} {n t v : ℕ} (h : (1+t)*n ≤ v)

@@ -8,13 +8,9 @@ public import OAI.NumberTheory.RankCircuits.Spectral.Fee.Tilt
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits
 
 open ScaleSeq Square NSA Growth Igneous Harp Arena Dynamo
-set_option synthInstance.maxSize 4096
 
 namespace Harp
 

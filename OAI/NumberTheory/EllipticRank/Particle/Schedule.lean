@@ -52,7 +52,6 @@ theorem schedule_ok (hp : 2 ≤ p) (hn : 16 ≤ n) (hm : exp p ≤ n) : (schedul
 
 private theorem factor (hp : 2 ≤ p) :
     (9:ℝ) + 20*⌈8*p^3⌉₊ ≤ p^11 := by
-  have p0 : 0 < p := by linarith
   have h := Nat.ceil_lt_add_one (by positivity : 0 ≤ 8*p^3)
   have h3 : 1 ≤ p^3 := one_le_pow₀ (by linarith)
   calc

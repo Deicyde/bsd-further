@@ -17,7 +17,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Arena
 open NSA Growth HX
-set_option synthInstance.maxSize 4096
 variable {G g : Scale} {κ : HX.Sig G} {C : HX G κ}
 
 namespace Obj
@@ -51,7 +50,6 @@ end OAI.NumberTheory.RankCircuits.Arena
 
 namespace OAI.NumberTheory.RankCircuits.HX
 open Arena NSA Growth
-set_option synthInstance.maxSize 4096
 
 variable {G g : Scale} {κ : HX.Sig G}
 

@@ -10,8 +10,6 @@ namespace OAI.NumberTheory.RankCircuits.VF
 
 open NSA Growth ScaleSeq Square HX HX.Obj Igneous
 
-set_option synthInstance.maxSize 4096
-
 variable [PlaceAPI]
 variable {z : Archive} {s t : Slot} {x y : ℝˢ} {p : HPrime} {o : Output z}
 namespace Dawn

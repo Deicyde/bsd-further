@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Kiln.Skim
 public import OAI.NumberTheory.RankCircuits.Leaf.Salt
@@ -10,8 +11,6 @@ namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous Leaf
 open scoped Rack
-
-set_option synthInstance.maxSize 4096
 
 open Chill Skim Radio HChannel Arena.Pt
 

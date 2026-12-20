@@ -7,8 +7,6 @@ import OAI.NumberTheory.HeckeWeil.T.Exact.Convert
 import OAI.NumberTheory.RankCircuits.PriceGeometry.Assembly
 import OAI.NumberTheory.RankCircuits.QPrice.Nonarch
 
-open OAI.NumberTheory.HeckeWeil.T
-open OAI.NumberTheory.ExtendedRiemannHypothesis
 open scoped Classical
 
 public theorem OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Laws.hwAssembled :

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C02.Sep.Panel
@@ -72,7 +73,6 @@ private lemma calibration (ρ N : ℝ) (hp : 0 < ρ) (hn : 0 ≤ N) :
       1/r ≤ ρ ∧
       1/r/2*N*(1 + log (L + N)) ≤ ρ := by
   let c := (100*N + 1) * 12^4 * 1e9
-  have hc : 0 < c := by unfold c; positivity
   let b := c + 1 + N
   have hb : 0 < b := by unfold b; positivity
   have ht : Tendsto (fun r : ℝ => N/2 * ((1 + log b)/r + 4 * (log r / r)))
@@ -82,7 +82,6 @@ private lemma calibration (ρ N : ℝ) (hp : 0 < ρ) (hn : 0 ≤ N) :
   filter_upwards [eventually_ge_atTop (1:ℝ),
     (tendsto_id.const_div_atTop 1).eventually (ge_mem_nhds hp),
     ht.eventually (ge_mem_nhds hp)] with r hr h1 h2
-  have hr' : 0 < r := by positivity
   refine ⟨⌈c*r^4⌉₊, by positivity, ?_, h1, ?_⟩
   · calc
       _ ≤ (12*r)^4 * (100*N + 1) := by gcongr; linarith

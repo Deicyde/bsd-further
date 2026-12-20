@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- New/changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -7,13 +8,9 @@ public import OAI.NumberTheory.RankCircuits.NSA.IPredSum
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.Arena.Pt
 
 open NSA Growth
-set_option synthInstance.maxSize 4096
 variable {G : Scale} {A : Arena G} {V : A.Obj} {J : NSA.Obj.{0}} [G.Small J] [Nonempty J]
 
 open IPred

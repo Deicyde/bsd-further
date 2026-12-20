@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: stamp parameters and HX wire signature. -/
 module
 
@@ -11,8 +12,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Frost
 
 open Square HX NSA Growth
-
-set_option synthInstance.maxSize 4096
 
 variable {z : Params} {kx : HX.Sig z.G}
 

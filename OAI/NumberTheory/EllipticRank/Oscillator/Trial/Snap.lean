@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 import Mathlib.Analysis.Complex.ExponentialBounds
 public import OAI.NumberTheory.RankCircuits.Hearth.Fuel
@@ -10,9 +11,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous Leaf
-open scoped Rack
-
-set_option synthInstance.maxSize 4096
 
 variable {E : EC.Env}
 

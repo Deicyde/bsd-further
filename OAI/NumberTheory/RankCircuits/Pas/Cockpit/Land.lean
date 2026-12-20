@@ -7,7 +7,6 @@ public import OAI.NumberTheory.RankCircuits.Pas.Cockpit.Across
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Igneous.Freeze.Landing
 open NSA Growth Square HX Pas
-set_option synthInstance.maxSize 4096
 
 variable {z : Archive} {s : Slot} {p : HPrime} {m : Mode}
 variable (d : Landing z s p m)

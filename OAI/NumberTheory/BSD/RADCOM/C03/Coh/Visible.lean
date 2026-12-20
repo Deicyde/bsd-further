@@ -16,8 +16,6 @@ Map preservation is in `Map`, invariance of visible cuts under
 commensurability in `Forms`.
 -/
 
-set_option maxHeartbeats 60000
-
 public section
 namespace OAI.NumberTheory.BSD.RADCOM.Coh
 open Sheet Filter Topology

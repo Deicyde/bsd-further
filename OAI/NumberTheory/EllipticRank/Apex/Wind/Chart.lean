@@ -1,12 +1,11 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import OAI.NumberTheory.EllipticRank.Apex.Wind.Angular
 public import OAI.NumberTheory.RankCircuits.Spectrum.Action
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
-open scoped Classical
 
 namespace OAI.NumberTheory.EllipticRank.Wind
 

@@ -13,14 +13,11 @@ charge formula holds for arbitrary cuts on bundles. Also if the first
 cut is saturated, the second can be any cut even on a torsion object.
 -/
 
-set_option maxHeartbeats 60000
-
 public section
 namespace OAI.NumberTheory.BSD.RADCOM.Coh
 open Sheet OAI.NumberTheory.HeckeWeil.AR
 
 variable (W : Coh) {A B : W.C.Ob} {U V : W.C.Cut} {X Y : W.G.Cut}
-variable {f g : W.C.Arr}
 
 /-! ## Exchange and saturation of products -/
 
@@ -90,8 +87,6 @@ theorem charge_mul (h : W.Saturated A U) (a : W.Bundle A) (v : V ≤ B.full) :
   W.charge_mul_aux h.le v (a.sub _) (h.shortExact_mul B).mono
 
 end Saturated
-
-variable {U' V' : W.C.Cut}
 
 /-! ## Rational cuts -/
 

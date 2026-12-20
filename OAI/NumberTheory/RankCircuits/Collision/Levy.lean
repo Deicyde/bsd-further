@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -8,7 +9,6 @@ public import OAI.NumberTheory.RankCircuits.Assembly.Harvest
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Assembly.Chart
 open NSA HX HX.Obj Growth
-set_option synthInstance.maxSize 4096
 
 
 open Square Window Por Collision ScaleSeq St
@@ -66,7 +66,6 @@ end OAI.NumberTheory.RankCircuits.Assembly.Chart
 
 namespace OAI.NumberTheory.RankCircuits.Collision.Compass
 open NSA HX Growth Square Window Assembly Por Igneous ScaleSeq
-set_option synthInstance.maxSize 4096
 
 variable [PlaceAPI]
 variable {z : Archive} {F : Cab z} {ξ ε : ℝˢ} (R : Compass F ξ ε)

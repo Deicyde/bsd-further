@@ -103,8 +103,6 @@ theorem plain_ready (h : Buoy u) : z.main.ReadyPilot (T.branch (plain z u)) := b
   · rw [z.main.vert_apply]
     exact T.emit_full h.lit
 
-set_option synthInstance.maxSize 4096
-
 variable {s : Slot}
 
 theorem cold_plain_hom (hs : z.main.Live s) (h : Buoy u) :

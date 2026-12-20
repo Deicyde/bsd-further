@@ -6,8 +6,6 @@ public import OAI.NumberTheory.RankCircuits.Pas.Pack.Route
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.Pas
 open NSA Growth
 variable {S A I B : Obj.{0}}
@@ -55,8 +53,6 @@ lemma Ready.lap (h : Ready x k) {p : HP S A} (g : hpOrth x p) (d : A ⟶ᵢ A) :
 
 
 variable {G : Scale} {κC : HX.Sig G} {C : HX G κC} {X : C.Obj} {b : Board S X}
-
-set_option synthInstance.maxSize 4096
 
 /-- Unpack any family of Fit-respecting operators at the whole board. -/
 lemma route_of_fits (k : S ⟶ᵢ I) (F : (S ⟶ᵢ I) → X.Aut) (lf : Legal F)

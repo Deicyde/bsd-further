@@ -77,8 +77,6 @@ variable {G : Type} [Group G] [TopologicalSpace G]
 variable {ι : Type} {X : ι → Type} [∀ i, Group (X i)] [∀ i, TopologicalSpace (X i)]
 variable (b : Bank G X) {s t : Set ι}
 
-set_option linter.unusedSectionVars false
-
 variable [T2Space G]
 variable [IsTopologicalGroup G] [LocallyCompactSpace G]
   [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]

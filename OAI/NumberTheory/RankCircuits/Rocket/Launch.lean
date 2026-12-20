@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality / station / port. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rocket.Satellite
@@ -9,13 +10,11 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Archive
 open Square Igneous NSA Growth HX Arena Harp Dynamo
-set_option synthInstance.maxSize 4096
 variable (z : Archive)
 
 
 open Instrument Tunnel Hearth
 variable [z.Ukulele] [z.Printer] [z.Lacquer]
-set_option linter.unusedSectionVars false
 
 /-- Agreement via radar. Relate top payloads to top candidate points. -/
 private def SignalMatch (p : z.Z.Pt) (x : z.Z.Pt) :=

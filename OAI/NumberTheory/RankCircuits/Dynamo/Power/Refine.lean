@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rich.Arrive
 public import OAI.NumberTheory.RankCircuits.Rich.Path
@@ -9,9 +10,7 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Arena
 open NSA Growth
-set_option synthInstance.maxSize 4096
 namespace Power
-set_option autoImplicit false
 variable {g : Scale} {A : Arena g}
 variable {V : A.Obj}
 
@@ -51,7 +50,6 @@ theorem exactify (goal : I → V.Pt)
   have : Nonempty (I ×ᵢ MeshIndex) :=
     ⟨ipair n.some (Classical.ofNonempty)⟩
   let t := g.probeDial
-  have : Petit t := Scale.legal_probeDial.petit
   let f s (j : I ×ᵢ MeshIndex) :=
     t (isnd j) * ((x (ipair (ifst j) s)).d (x j) ^ 2 - 2*C*t (isnd j))
   obtain ⟨s,e⟩ := select f (by unfold f; rich) (2*C) (by

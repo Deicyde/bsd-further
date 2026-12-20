@@ -10,10 +10,8 @@ public import OAI.NumberTheory.EllipticRank.Oscillator.Cupping
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits
-set_option synthInstance.maxSize 4096
 
 open NSA Growth ScaleSeq Igneous Square Ramp Tunnel Arena.Pt HX Archive Hearth Cipher
-set_option linter.unusedSectionVars false
 
 variable [PlaceAPI] [Rails]
 variable {z : Archive} [z.Ukulele] [z.Printer] [z.RichHarp] [z.Weld] [z.Airtime] {s : Slot} (l : Low s)

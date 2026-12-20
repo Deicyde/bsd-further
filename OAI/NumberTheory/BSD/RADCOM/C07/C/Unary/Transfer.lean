@@ -22,8 +22,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.Rot
 open Sheet Pen Filter Topology
 open scoped Quaternion
 
-set_option maxHeartbeats 60000
-
 section
 variable {T : Tower} {G H I N : Sheet}
 

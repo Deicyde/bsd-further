@@ -122,7 +122,6 @@ lemma PosDefOn.span_unitRow (ha : A.PosDefOn s) {i : ι}
   have col' := congrArg (fun x : QCol s => (A.restr s)⁻¹.mat * x) col
   rw [← QMat.mul_assoc, ha.restr.inv_mul, QMat.one_mul, QMat.mul_smul] at col'
   have one := congrArg (fun x : QCol s => (x p ()).re) col'
-  change (QMat.unitCol p p ()).re = _ at one
   simp only [QMat.unitCol_apply, ite_true, QMat.smul_apply, QMat.mul_unitCol_apply] at one
   rw [HMat.span_unitRow _ hi]
   apply inv_eq_of_mul_eq_one_left

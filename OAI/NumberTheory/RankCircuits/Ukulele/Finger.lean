@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Ukulele.Chain
 public import OAI.NumberTheory.RankCircuits.Ukulele.Switch
@@ -5,13 +6,11 @@ public import OAI.NumberTheory.RankCircuits.Archive.Foundation
 public import OAI.NumberTheory.RankCircuits.Archive.Clones
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 open scoped Classical
 
 namespace OAI.NumberTheory.RankCircuits.Filing
 open NSA Square Uke Igneous
-set_option synthInstance.maxSize 4096
 
 private theorem reels_ditto {k : NF} {I : Obj.{0}} (J : Obj.{0})
     [i : HFinite I] [j : HFinite J] (A : k.mat I I) (t : ℕˢ) :

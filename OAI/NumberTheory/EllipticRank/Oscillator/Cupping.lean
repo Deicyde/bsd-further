@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.WindowCut
 public import OAI.NumberTheory.RankCircuits.Rocket.Screen
@@ -6,10 +7,8 @@ public import OAI.NumberTheory.RankCircuits.Rocket.Screen
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Cipher.Strip
 open Square Igneous NSA Growth HX
-set_option synthInstance.maxSize 4096
 
 open Archive Tunnel Playbill Crystal.Deck
-set_option linter.unusedSectionVars false
 
 variable [PlaceAPI] [Rails] {z : Archive} [z.Ukulele] [z.Printer] [z.Weld] [z.Airtime]
   {s : Slot} (l : Low s)

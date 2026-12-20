@@ -7,7 +7,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Square
 open NSA Growth
-set_option synthInstance.maxSize 4096
 
 namespace Slot.RadSub
 variable {s S : Slot} (h : s.RadSub S)

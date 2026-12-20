@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Freeze.Returned
@@ -9,8 +10,6 @@ namespace OAI.NumberTheory.RankCircuits.Igneous.Freeze
 open NSA Growth ScaleSeq
 open Arena Square HX Crystal.Deck Tunnel Harp Dynamo Hearth VF St
 
-set_option synthInstance.maxSize 4096
-
 variable {g : Scale} {z : Archive} {s : Slot}
 
 variable [PlaceAPI]
@@ -18,7 +17,6 @@ variable [Rails]
 variable [z.Ukulele] [z.Printer] [z.Airtime]
 variable [z.Weld] [z.RichHarp]
 
-set_option linter.unusedSectionVars false
 variable [SQ.Passage]
 
 theorem Torch.inject {T : Torch z} {u A}
@@ -102,8 +100,6 @@ theorem Couplet.sub (h : R.Couplet b a x v) (k : R.Couplet b a' x' v') :
 
 theorem tuning (h : R.Rings v x) (k : R.Rings v' x') :
     ∃ b a d, R.Couplet b a x v ∧ R.Couplet b d x' v' := by
-  let t := pound R.burner.c v
-  let u := pound R.burner.c v'
   exact ⟨★(Sum.elim 0 ![t,u]),★(fun p => p (.inr 0)),★(fun p => p (.inr 1)),
     ⟨h,by standardize; rfl⟩,k,by standardize; rfl⟩
 

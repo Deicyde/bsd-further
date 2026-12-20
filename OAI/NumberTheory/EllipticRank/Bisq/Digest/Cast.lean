@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Bisq.Digest.Relay
 public import OAI.NumberTheory.EllipticRank.Bisq.Digest.Scene
@@ -7,11 +8,9 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Bisque
 open Square Igneous NSA Growth ScaleSeq HX HX.Obj Archive Tally
-set_option synthInstance.maxSize 4096
 
 variable {z : Archive}
 open Igneous.Radio Ramp
-open scoped Rack
 
 variable [z.Ukulele] [z.Paver] [z.PaverOK]
 variable {E : EC.Env}

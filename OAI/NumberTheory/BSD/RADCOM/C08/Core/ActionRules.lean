@@ -11,7 +11,6 @@ import OAI.NumberTheory.BSD.RADCOM.ST.Germ
 # Collapse criterion & agreement for thin profiles
 -/
 
-set_option maxHeartbeats 60000
 namespace OAI.NumberTheory.BSD.RADCOM
 open Sheet OAI.NumberTheory.HeckeWeil.AR Filter Topology
 

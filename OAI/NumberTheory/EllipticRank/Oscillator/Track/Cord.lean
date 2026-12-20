@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Clay.Budget
 
@@ -8,8 +9,6 @@ namespace OAI.NumberTheory.RankCircuits.Ramp.Track
 
 open NSA Growth ScaleSeq Igneous Leaf
 open scoped Rack
-
-set_option synthInstance.maxSize 4096
 
 variable {E : EC.Env}
 
@@ -53,7 +52,6 @@ theorem rackwire_uniform : hUniform (rackwire E) := by
   standardize
   exact (Uniform.equiv (patch ..)).comp Uniform.fst
 
-open Classical in
 /-- Wire-swap recoding. -/
 @[internal] def crossed (i j : Pin) : HPerm (Packet E) := ★(
   (patch ..).trans (((Equiv.arrowCongr (Equiv.swap i j) (Equiv.refl _)).prodCongr

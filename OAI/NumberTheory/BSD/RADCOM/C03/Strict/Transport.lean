@@ -132,8 +132,6 @@ theorem strict_eta :
     letI := R.ab
     let := R.tag
     R.eta.Strict := by
-  let := R.ab
-  let := R.tag
   exact { toStrictSub := R.strictSub, toStrictQuot := R.strictQuot,
           toStrictTag := R.strictTag }
 

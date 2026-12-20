@@ -8,8 +8,6 @@ public import OAI.NumberTheory.RankCircuits.LT.Amp.Net
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.LT.Bank
 
 open Filter Topology

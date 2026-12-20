@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Tally.NSA
 public import OAI.NumberTheory.EllipticRank.XTR.DAG.Tight
@@ -6,12 +7,9 @@ public import OAI.NumberTheory.EllipticRank.XTR.DAG.Step
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.XTR.Vertical
 
 open NSA Growth HX HX.Obj
-set_option synthInstance.maxSize 4096
 variable {G H D : Scale} {κ : HX.Sig G} {C : HX G κ} {κ₂ : HX.Sig H} {E : HX H κ₂}
 variable {V : E.Obj} {O : C.Obj} (v : Vertical D V O)
 
@@ -28,7 +26,6 @@ private theorem delta {I : NSA.Obj} [H.Small I] (i : I) (x : H.R)
     -- decidable instance
     standardize with h
     classical
-    let := Fintype.ofFinite I
     simp
   rtrop only [e,l]
 

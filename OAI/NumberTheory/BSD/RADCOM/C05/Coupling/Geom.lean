@@ -30,7 +30,6 @@ namespace Geom
 
 variable {T : Tower} {C : Sheet} [C.Tensor] [C.Length]
 variable (G : Geom T C) {s t : Finset ℕ} {A B : HMat ℕ}
-variable {p q : Wall ℤ}
 
 abbrev D := WallDom.rat
 

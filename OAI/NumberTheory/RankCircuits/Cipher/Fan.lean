@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank changes: sparse contracts.
 public import OAI.NumberTheory.RankCircuits.NSA.Range
@@ -7,11 +8,9 @@ public import OAI.NumberTheory.RankCircuits.Cipher.Ribbon
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits
-set_option synthInstance.maxSize 4096
 
 namespace Cipher
 open NSA Growth ScaleSeq Igneous Square Harp Leaf Hearth Ramp Tunnel Arena.Pt
-open scoped Rack
 
 variable {g : Scale} {A : Arena g} {V : A.Obj}
 

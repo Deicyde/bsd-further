@@ -12,7 +12,6 @@ import OAI.NumberTheory.BSD.RADCOM.C03.Coh.Plus
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Diag
 open Sheet Coh Arr
-set_option linter.unusedSectionVars false
 
 variable [UPTheory] {ι : Type 1} {U : Ultrafilter ι} {W V D : Coh}
 variable [W.Here] [V.Here] [D.Here] {F : W.Strong V} {L : Joint U V D} [Pack.Family F L]

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.DeskTheory.Sky
@@ -10,10 +11,8 @@ namespace OAI.NumberTheory.RankCircuits.DeskTheory.Proof
 
 
 open NumberField Filter Spectrum
-open scoped Topology
 
 variable {K : Type} [Field K] [NumberField K] {S : Scene} {α β : Type}
-variable {p : Nat.Primes}
 
 variable {P : Setup K S} {I J : Type}
 

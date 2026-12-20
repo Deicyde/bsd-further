@@ -14,7 +14,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Archive
 open Square Igneous NSA Growth HX
-set_option synthInstance.maxSize 4096
 variable (z : Archive) [z.Printer]
 
 open Hearth Tunnel Ramp Harp

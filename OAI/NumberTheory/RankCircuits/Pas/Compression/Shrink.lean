@@ -8,12 +8,9 @@ public import OAI.NumberTheory.RankCircuits.Torque.Probe.Denominator
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.Pas
 open NSA Growth Square Compression HX
 open Igneous Igneous.Freeze
-set_option synthInstance.maxSize 4096
 
 variable {z : Archive} (T : Torch z)
 
@@ -91,7 +88,6 @@ private lemma strand_den {S K : Type} [DecidableEq S] [Field K]
     letI := d
     strand I (icast K (Port.denMatrix S m)) =
       ((denom m).natAbs : K) • 1 := by
-  let := d
   classical
   rw [Port.denMatrix_cast]
   ext ⟨i,a⟩ ⟨j,b⟩

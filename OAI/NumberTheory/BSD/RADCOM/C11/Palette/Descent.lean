@@ -56,7 +56,6 @@ private theorem close_cylinder (δ : J.Const) {A B : W.C.Ob}
   refine ⟨z,hz,?_⟩
   have eq := tendsto_nhds_unique ((la.mul (δ.const_cut hz.reg.le)).dist ly) tendsto_const_nhds
   rw [eq]
-  change dist (X.full * z) y < _
   refine lt_of_le_of_lt (dist_triangle _ (X.full * xs j) _) ?_
   rw [two_mul]
   refine add_lt_add ?_ hd

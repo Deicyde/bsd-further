@@ -10,8 +10,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits
 open Igneous NSA Growth ScaleSeq Square
 
-set_option synthInstance.maxSize 4096
-
 namespace Square
 
 structure Shell (q : Params) where

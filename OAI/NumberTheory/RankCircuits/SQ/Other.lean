@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality / station / port. -/
 module
 
@@ -11,8 +12,6 @@ namespace OAI.NumberTheory.RankCircuits.Square.Station
 
 open NSA
 open scoped Classical
-
-set_option synthInstance.maxSize 4096
 
 variable (z : Station) {p q : HPrime}
 

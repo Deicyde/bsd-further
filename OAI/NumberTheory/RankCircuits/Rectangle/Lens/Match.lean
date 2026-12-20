@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: geometric layer Station→Params -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Symbols
@@ -11,7 +12,6 @@ namespace OAI.NumberTheory.RankCircuits.Square
 open NSA Growth
 
 open NumberField WPrism
-set_option synthInstance.maxSize 4096
 section
 
 variable {k₀ : StationField} {p : Nat.Primes} {n : ℕ} {b : ℝ}
@@ -57,7 +57,6 @@ lemma off (l : ¬ c.Lit t) :
 end LensMatch
 
 variable {A}
-open Chip in
 lemma Chip.same {c : A.Chip} {s w : Stamp} (l : c.Lit s)
     (e : w.toBand = s.toBand) :
     (c.room w).j = (c.room s).j ∧ (c.room w).m = w.m n := by

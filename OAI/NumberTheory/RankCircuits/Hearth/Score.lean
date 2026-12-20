@@ -8,7 +8,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Hearth
 open NSA Igneous Harp Growth ScaleSeq
-set_option synthInstance.maxSize 4096
 
 /-- Pulse charge time. -/
 def pulseTime : ℝˢ := hexp 3

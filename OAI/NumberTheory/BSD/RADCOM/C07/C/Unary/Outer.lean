@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 import OAI.NumberTheory.BSD.RADCOM.C07.C.Unary.Patch
 import OAI.NumberTheory.BSD.RADCOM.Pencil.Product
@@ -18,8 +19,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.Rot
 
 open Sheet Pen Filter Topology
 open scoped Quaternion
-
-set_option maxHeartbeats 60000
 
 variable {T : Tower} {G N : Sheet} [UPTheory] {u : Ultrafilter ℕ}
 

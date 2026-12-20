@@ -92,7 +92,6 @@ lemma ext {x y : Over K R} (h : ∀ i, coord b i x = coord b i y) : x = y :=
 
 lemma surj [Finite ι] (c : ι → R) : ∃ x, ∀ i, coord b i x = c i := by
   classical
-  let := Fintype.ofFinite ι
   obtain ⟨x,h⟩ := (b.baseChange R).equivFun.surjective c
   exact ⟨x,fun i => by simpa [coord_apply] using congrFun h i⟩
 

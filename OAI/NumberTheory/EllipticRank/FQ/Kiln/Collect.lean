@@ -7,7 +7,6 @@ public import OAI.NumberTheory.RankCircuits.HX.Bar
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Forge
 open FQ Gems OAI.NumberTheory.RankCircuits NSA Growth Flow Press Engine
-set_option synthInstance.maxSize 4096
 attribute [local implicit_reducible] HX.Knobs.prod HX.Knobs.pi
 
 variable {z : Input} {a b : z.sig.Wire}

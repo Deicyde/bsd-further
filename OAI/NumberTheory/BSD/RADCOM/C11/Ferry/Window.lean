@@ -113,7 +113,6 @@ theorem valid : (p.restrict f t).Valid c :=
   h.valid.robust.domainAct w.mono (w.reg h) j
 
 -- Keep the actor argument for uniform application.
-set_option linter.unusedSectionVars false in
 theorem tight : c.Tight (p.restrict f t).base p.base f :=
   h.valid.good.full.domain h.valid.law w.mono (w.on.tgt.trans h.valid.eta.symm) (w.reg h)
 

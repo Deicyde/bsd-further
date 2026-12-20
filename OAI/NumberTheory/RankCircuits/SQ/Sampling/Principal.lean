@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import Mathlib.RingTheory.Ideal.Quotient.Nilpotent
 
@@ -7,9 +8,6 @@ public import OAI.NumberTheory.RankCircuits.SQ.Units
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.SQ.Sampling
-
-set_option autoImplicit false
-set_option synthInstance.maxSize 4096
 
 variable {A : Type*} [CommRing A]
 

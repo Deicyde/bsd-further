@@ -10,7 +10,6 @@ namespace OAI.NumberTheory.RankCircuits.Archive
 open NSA
 
 open Growth ScaleSeq Square Igneous HX
-set_option synthInstance.maxSize 4096
 
 variable (z : Archive) [z.Ukulele]
 
@@ -88,7 +87,6 @@ end OAI.NumberTheory.RankCircuits.Crystal.Deck
 
 namespace OAI.NumberTheory.RankCircuits.Archive
 open NSA Igneous Square Crystal.Deck
-set_option synthInstance.maxSize 4096
 
 variable (z : Archive)
 variable [PlaceAPI]

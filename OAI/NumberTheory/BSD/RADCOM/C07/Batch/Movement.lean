@@ -18,7 +18,6 @@ open Sheet Pen Cones Eul
 
 variable {T : Tower} {W : Coh} [W.Coords] {P : GoodSet} [W.RRegular P]
 open OAI.NumberTheory.HeckeWeil.AR
-set_option linter.unusedSectionVars false
 
 abbrev Arena.shape (L : Arena T W P) (D : Finset Draw) :=
   Shape.diag L.v.y (legs D) L.A (scan D)

@@ -1,14 +1,12 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.NSA.RAvg
 
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.NSA
 open Growth
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {I J : Obj}
   [Testable I] [Testable J] [HFinite I] [ni : Nonempty I] [HFinite J] [nj : Nonempty J]
@@ -40,7 +38,6 @@ private theorem sample_le (l : Legal f) : ravg (fun i => f (u i)) ≤ ravg f := 
       rwa [Finset.sum_image (Function.Injective.injOn inj)] at d
     simp [Finset.sum_sub_distrib] at h
     simp [FProb.eval_uniform,Nat.card_eq_fintype_card]
-    have i0 : (0 : ℝ) < Fintype.card I := by positivity
     have j0 : (0 : ℝ) < Fintype.card J := by positivity
     field_simp
     linarith

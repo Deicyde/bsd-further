@@ -4,7 +4,6 @@ public import OAI.NumberTheory.BSD.RADCOM.ST.LogDensity
 public import OAI.NumberTheory.RankCircuits.Place.Frobenius
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.BSD.RADCOM
 

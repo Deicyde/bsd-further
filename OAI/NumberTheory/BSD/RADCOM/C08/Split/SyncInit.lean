@@ -17,8 +17,6 @@ structure Threshold where
 variable {A : Type*} [NormedRing A] [StarRing A] [CStarRing A]
   [NormedAlgebra ℝ A] [StarModule ℝ A] [FiniteDimensional ℝ A]
 
-set_option linter.unusedSectionVars false
-
 /-! ### The rectangle defect and scores -/
 
 def rect (i j k l : ℕ) (t : Grid (unitary A)) : ℝ :=

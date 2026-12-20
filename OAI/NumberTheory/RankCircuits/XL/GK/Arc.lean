@@ -160,7 +160,6 @@ lemma around {g : ℂ → ℂ} (hg : DifferentiableOn ℂ g (ball 0 1))
 
 lemma high_q (hn : (10:ℝ) ≤ N) (τ : ℍ) (ht : (N:ℝ)^3/2 ≤ τ.im) :
     ‖q N τ‖ ≤ Real.exp (-(2*N^2)) * circleR N := by
-  have np := level_pos N
   rw [q, Function.Periodic.norm_qParam,circleR,← Real.exp_add,Real.exp_le_exp,neg_mul,
     neg_mul,neg_div,← neg_add,neg_le_neg_iff]
   calc

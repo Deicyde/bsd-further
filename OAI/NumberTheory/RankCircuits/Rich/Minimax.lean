@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.NSA.MaxRange
 
@@ -6,7 +7,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.NSA.StableMin
 
-set_option autoImplicit false
 variable {G : Scale}
 
 private theorem boundary {n : ℕ} (p : Fin n → Prop) (h : 0 < n) :
@@ -34,7 +34,6 @@ theorem crossing {d : MeshIndex → G.R} (h : Legal d) :
       (∃ i j, ¬ z i ≤ 0 ∧ z j ≤ 0 ∧ meshWeight i + horizonH⁻¹ = meshWeight j) := by
     unfold MeshIndex meshWeight horizonH
     standardize with s
-    have u : (0:ℝ) < _ := Nat.cast_pos.mpr s
     rcases boundary (fun i => z i ≤ 0) s with ⟨i,p,a⟩ | ⟨i,p,a⟩ | ⟨i,j,p,q,a⟩
     · exact .inl ⟨i,p,by simp [a]⟩
     · exact .inr (.inl ⟨i,p,by field_simp; exact_mod_cast a⟩)

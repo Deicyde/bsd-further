@@ -232,10 +232,6 @@ private lemma carry_fold (ha : A.DP (r.y j)) (B w)
     (k.bridge j A B w).map
         (k.spec (r.arena j A (k.early B) w).slot ((r.gfold j A (k.early B) w).map U)) ≤
       k.spec (r.arena j A B w).slot ((r.gfold j A B w).map V) := by
-  have := k.fold_on ha (k.early B) w
-  have := k.fold_on ha B w
-  have := k.bridge_on j A B w
-  have := k.bridge_on (j+1) (r.grow j A) B w
   rwₒ [k.spec_gfold ha _ _ hu, k.spec_gfold ha _ _ hv,
     ← map_comp, k.bridge_fold ha, map_comp]
   exact map_mono _ le

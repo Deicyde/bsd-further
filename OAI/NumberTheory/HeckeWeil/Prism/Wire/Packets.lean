@@ -6,8 +6,6 @@ public import OAI.NumberTheory.HeckeWeil.Prism.Sale.Mux
 
 @[expose] public noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-
 namespace OAI.NumberTheory.HeckeWeil.Prism.Wire.Studio
 
 open SaleProof

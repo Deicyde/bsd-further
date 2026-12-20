@@ -177,7 +177,6 @@ lemma U_excess_mono {G : Finset (Pair E)} (hf : Good r F) (hg : Good r G)
   have h (p) (hp : p ∈ G) : L.free r F p :=
     L.free_of_le hf (fun k a ha => (le_excess (Finset.mem_insert_of_mem hp) ..).trans (hle k a ha))
   refine (L.U_mono (hg.union hf) Finset.subset_union_left).trans ?_
-  clear hle
   induction G using Finset.induction with
   | empty => exact (by simp)
   | insert p H _ ih =>

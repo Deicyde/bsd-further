@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -6,15 +7,9 @@ public import OAI.NumberTheory.RankCircuits.SQ.HPRows
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.SQ.HP
 
 open Growth NSA Tally HX
-open scoped Classical
-
-set_option synthInstance.maxSize 4096
 
 open HX.Obj
 
@@ -72,7 +67,6 @@ def Q (A : I → V.Sub) (U : V.Sub) (d k : D G) : G.R :=
 end
 
 variable [Testable I] [Testable (Hist G I)]
-set_option linter.unusedSectionVars false
 
 instance : Testable (Token G I) := by
   have : Testable (fixed Bool) := by infer_instance

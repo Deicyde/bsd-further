@@ -13,7 +13,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits
 
 open Square NSA Growth Igneous
-set_option synthInstance.maxSize 4096
 
 namespace Square.NF
 
@@ -30,7 +29,6 @@ theorem Audition.mul {A B : k.mat I I} (a : Audition A) (b : Audition B) :
   have af := a.full
   have bf := b.full
   standardize with i af bf; classical
-  let := Fintype.ofFinite I
   rw [Matrix.mulVec_injective_iff_isUnit] at af bf ⊢
   exact af.mul bf
 

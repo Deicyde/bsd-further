@@ -6,7 +6,6 @@ public import OAI.NumberTheory.EllipticRank.Engine.Live
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Engine
 open OAI.NumberTheory.RankCircuits NSA Growth
-set_option synthInstance.maxSize 4096
 
 open HX Motor Market
 variable {s : AlphabetH} {G : Scale} {b : Budget G s} {K : Sig G}

@@ -18,8 +18,6 @@ variable {H : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
   [T2Space H] [LocallyCompactSpace H] [SecondCountableTopology H]
   [MeasurableSpace H] [BorelSpace H]
 
-set_option linter.unusedSectionVars false
-
 abbrev Has (A : Amp G) (φ : G → ℂ) : Prop := A.Density Measure.haar φ
 
 /-- Admits a compactly supported continuous density against Haar.

@@ -22,8 +22,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.C11EC
 
 open CategoryTheory AG AG.Space
 
-variable {I J K : Type} {X Y : Space KB} {R : LR KB}
-
 section
 
 variable [JetDivision] [CubeLaw] [Unary] {L : Line M} {d : ℤ}

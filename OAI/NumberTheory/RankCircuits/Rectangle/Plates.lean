@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: station trial signatures. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Mode
@@ -12,7 +13,6 @@ namespace OAI.NumberTheory.RankCircuits.Square
 open NSA Growth
 
 open HX
-set_option synthInstance.maxSize 4096
 
 /-- Internal flight predicates. -/
 @[internal] def Params.Passports (z : Params) : NSA.Obj :=
@@ -171,7 +171,6 @@ abbrev radY : ∀ (s : Slot) (p : HPrime) (m : Mode),
 /-- Which local flights to allow (`Flies`). -/
 abbrev permit := z.printing.permit
 
-set_option linter.unusedVariables false in
 /-- Single-bar local action; can change mode. -/
 abbrev fly : ∀ (s : Slot) (p : HPrime) (m n : Mode) (A : z.localMat p),
     z.Y s p m ⟶ₕ z.Y s p n :=
@@ -189,7 +188,6 @@ abbrev ey₂ : ∀ (s : Slot) (p : HPrime) (x : ℝˢ),
     z.V₂ x p ⟶ₕ z.Y₂ s p :=
   z.printing.ey₂
 
-set_option linter.unusedVariables false in
 /-- Double-bar vertical action. -/
 abbrev ver₂ : ∀ (s : Slot) (p : HPrime) (A : z.mat),
     z.Y₂ s p ⟶ₕ z.Y₂ s p :=
@@ -200,7 +198,6 @@ abbrev res₂ : ∀ (s t : Slot) (p : HPrime),
     z.Y₂ s p ⟶ₕ z.Y₂ t p :=
   z.printing.res₂
 
-set_option linter.unusedVariables false in
 /-- Subobject presenting single-bar slot, also depending on a shift exponent. -/
 abbrev tray : ∀ (s : Slot) (p : HPrime) (q : ℕˢ) (m : Mode),
     (z.Y₂ s p).Sub :=
@@ -229,7 +226,6 @@ abbrev focus : ∀ (s t s' t' : Slot) (p : HPrime),
     z.Lens s t p ⟶ₕ z.Lens s' t' p :=
   z.printing.focus
 
-set_option linter.unusedVariables false in
 /-- Action by compatible pair of locals. -/
 abbrev beam : ∀ (s t : Slot) (p : HPrime) (A B : z.localMat p),
     z.Lens s t p ⟶ₕ z.Lens s t p :=

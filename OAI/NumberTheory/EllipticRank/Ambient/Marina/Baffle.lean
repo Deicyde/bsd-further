@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Ambient.Marina.Clarion
 public import OAI.NumberTheory.EllipticRank.ANG.Paint.Cells
@@ -6,15 +7,12 @@ public import OAI.NumberTheory.RankCircuits.Rectangle.Probe.ScalarHit
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-
 namespace OAI.NumberTheory.EllipticRank.Casting
 
 open OAI.NumberTheory.RankCircuits
 
 open WPrism Wind Spectrum DeskTheory
 open Flow (Ctx Test)
-open NumberField
 
 namespace Earshot
 variable {ι : Type} [Fintype ι] {S : Scene} {p : Nat.Primes}

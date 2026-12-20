@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C08.Split.Sync
 public import Mathlib.Analysis.CStarAlgebra.Basic
@@ -16,8 +17,6 @@ open Filter Finset MeasureTheory
 variable {A : Type*} [NormedRing A] [StarRing A] [CStarRing A]
   [NormedAlgebra ℝ A] [StarModule ℝ A] [FiniteDimensional ℝ A]
   [MeasurableSpace A] [BorelSpace A]
-
-set_option linter.unusedSectionVars false
 
 theorem measurable_link (i j k : ℕ) :
     Measurable (link (K := unitary A) i j k) :=

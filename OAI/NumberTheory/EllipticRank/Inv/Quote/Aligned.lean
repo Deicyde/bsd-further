@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Inv.API.Sums
@@ -7,14 +8,12 @@ public import OAI.NumberTheory.EllipticRank.Inv.Quote.Mapped
 
 @[expose] public section
 noncomputable section
-set_option backward.isDefEq.respectTransparency false
 
 namespace OAI.NumberTheory.EllipticRank.Inv.Palette
 open Gems OAI.NumberTheory.RankCircuits.Flow
 
 variable {P : Palette}
 
-open Wallet
 variable {E : P.Extra} {W : Bank E} {B : P.Book}
 
 namespace Seal

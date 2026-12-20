@@ -34,7 +34,6 @@ variable {f : A () → α}
 lemma act_tag_map (G : Geo .single) (g : Gate A (B ×ₑ C)) (e : α ≃ B ())
     (hg : ∀ a, (g () a).1 = e (f a)) :
     g.act (tag G A f) = anchor 1 ⊗ₑ 0 := by
-  let : Nonempty (G A) := ⟨0⟩
   suffices ∃ x : G A, ∀ {B C : Reg .single} (g : Gate A (B ×ₑ C)) (e : α ≃ B ()),
       (∀ a, (g () a).1 = e (f a)) → g.act x = anchor 1 ⊗ₑ 0 from
     Classical.epsilon_spec this g e hg

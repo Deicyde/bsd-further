@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.D.Schedule
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Conjugate
@@ -175,10 +176,6 @@ private lemma vertical_square (ha : A.DP (r.y j)) (ha' : A'.DP (r.y j))
       (W.gv P (.slot B w)).arr f ⊚ r.gfold j A B w := by
   have h := r.wake_on ha
   have h' := r.wake_on ha'
-  have hright : ((W.ract P).right (r.factor j)).arr f' :ₒ
-      ((r.q (j+1)).X (r.grow j A) ⋆[W.ract P] r.factor j) ⟶
-      ((r.q (j+1)).X (r.grow j A') ⋆[W.ract P] r.factor j) :=
-    Sheet.Map.arr_on _ hf'
   have c := Conj.of_eq e (by wt) (by wt) (r.wake_iso ha) (r.wake_iso ha')
   have sq := congrArg (W.gv P (.slot B w)).arr c.symm.eq
   rwₒ [Map.arr_compT, Map.arr_compT, Action.right_arr, W.arr_gv_star,

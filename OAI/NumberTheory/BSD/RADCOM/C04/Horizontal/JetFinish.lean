@@ -6,8 +6,6 @@ import OAI.NumberTheory.BSD.RADCOM.EC.Local.Frob
 import OAI.NumberTheory.BSD.RADCOM.Cat.Meets.Finite
 import OAI.NumberTheory.BSD.RADCOM.C03.Lit.Depth
 
-set_option maxHeartbeats 80000
-
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.JetProof
 

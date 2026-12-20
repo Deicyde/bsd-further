@@ -14,8 +14,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Square
 
-set_option synthInstance.maxSize 4096
-
 variable (z : Plates true) [Rooted z]
 
 def roll : Rolling z where

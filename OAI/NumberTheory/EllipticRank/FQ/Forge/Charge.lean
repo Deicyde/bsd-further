@@ -6,11 +6,8 @@ public import OAI.NumberTheory.EllipticRank.FQ.Press.Shear
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.EllipticRank.Forge
 open FQ Gems OAI.NumberTheory.RankCircuits NSA Growth Flow Press Engine
-set_option synthInstance.maxSize 4096
 
 variable {z : Input} {x y : Bed z} (ω : Oracle.Eye) (v : Mode z)
 variable {s : HFinset (keys (abc z))} {g h : Guard (abc z)}

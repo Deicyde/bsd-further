@@ -12,12 +12,8 @@ public import OAI.NumberTheory.RankCircuits.HX.DimPi
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits
 open NSA Growth
-set_option synthInstance.maxSize 4096
 
 namespace NSA.Grain
 variable {G : Scale} {κ : HX.Sig G} {I : Obj.{0}} [G.Small I]
@@ -32,7 +28,6 @@ theorem mem_gatherPoints {s : I → Grain G} (l : Legal s) {x : ℝˢ} :
   have e : ∀ i, f i = (s i).points := fun i => opack_apply (by legal) i
   change _ ↔ ∃ i, x ∈ (s i).points
   simp only [← e]
-  have := G.small_hFinite I
   standardize; simp
 
 theorem gatherLight {s : I → Grain G} (l : Legal s) : G.Light (gatherPoints s) := by

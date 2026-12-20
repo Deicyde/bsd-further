@@ -190,7 +190,6 @@ theorem Move.mate_triple (Ps : GoodSet) (m : Move E) (t : Step) :
   have ne : (t.k.den:ℤ) • E.seed ≠ 0 := by
     have h : 0 < E.height ((t.k.den:ℤ) • E.seed) := by
       rw [E.height_zsmul]
-      have := t.k.den_pos
       have := E.seed_pos
       positivity
     exact fun e => by simp [e] at h

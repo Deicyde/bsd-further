@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.DAG.Split
 public import OAI.NumberTheory.EllipticRank.XTR.DAG.Execute
@@ -8,7 +9,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XTR.Vertical
 
 open NSA Growth HX HX.Obj
-set_option synthInstance.maxSize 4096
 variable {G H D : Scale} {κ : HX.Sig G} {C : HX G κ} {κ₂ : HX.Sig H} {E : HX H κ₂}
 variable {V : E.Obj} {O : C.Obj} (v : Vertical D V O)
 
@@ -31,7 +31,6 @@ theorem trail (mx : FitsZ G m) (h : V.IDC iterCap) (nc : n ≤ iterCap) [Testabl
     {a b : ℕˢ → I → I} (la : Legal a) (lb : Legal b)
     {x : I → ℤˢ → V.Sector} (lx : Legal x) (rx : ∀ i, v.Ready m (x i)) :
     ∃ y, v.Trail (n := n) mx a b x y := by
-  have := (mx.mono v.fine).seg
   have := Coins.testable nc
   obtain ⟨w,lw,rw,w0,e⟩ := v.execute mx h nc (fun _ => m) (by legal)
     (fun _ => ⟨mx.nn,le_rfl⟩) (x := fun p : I ×ᵢ Coins n => x (ifst p))

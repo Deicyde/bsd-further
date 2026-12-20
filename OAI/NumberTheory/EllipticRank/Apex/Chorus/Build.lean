@@ -1,13 +1,9 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Apex.Chorus.Dial
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
-
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-open scoped Classical
 
 namespace OAI.NumberTheory.EllipticRank.Apex
 

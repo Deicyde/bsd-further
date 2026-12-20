@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C07.E.Trials.Realization
@@ -107,8 +108,6 @@ lemma quantile {a b : ℝ} (hab : a ≤ b) (E : Ioc a b → Set Ω)
       · filter_upwards [le ⟨q,h.1⟩ t h.2.le] with ω he l
         apply he
         by_contra hx
-        change g q ω < _ at l
-        change ω ∉ E _ at hx
         simp only [g, dite_eq_left h.1, ite_eq_right hx] at l
         exact t.property.2.not_gt l
       · refine Eventually.of_forall fun ω l => ?_

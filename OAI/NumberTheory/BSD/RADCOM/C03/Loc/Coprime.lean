@@ -13,7 +13,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.Coh.Place
 open Sheet Arr Ob Cut
 
 -- API for strict categories.
-set_option linter.unusedSectionVars false
 
 variable {W : Coh} [W.Strict] {v w : W.Place}
   {A B : W.C.Ob} {U : W.C.Cut} {h k : ℝ}

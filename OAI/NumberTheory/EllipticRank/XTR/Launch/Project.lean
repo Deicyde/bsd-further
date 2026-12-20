@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Lanes
 public import OAI.NumberTheory.EllipticRank.XTR.Launch.Rehearse
@@ -7,8 +8,6 @@ public import OAI.NumberTheory.EllipticRank.XTR.Launch.Spool
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XTR.Player
 open NSA Growth ScaleSeq HX Lab
-set_option synthInstance.maxSize 4096
-open HX.Obj Tally
 
 variable {G : Scale} [Deep G] {κ : HX.Sig G} {C : HX G κ} {E : Lab C}
 open Dither

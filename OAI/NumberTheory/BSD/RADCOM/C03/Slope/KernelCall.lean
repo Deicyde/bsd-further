@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Slope.CohDefs
 import OAI.NumberTheory.BSD.RADCOM.C03.Slope.BundleSplit
@@ -35,7 +36,6 @@ theorem call_ker_add (a : W.Bundle A) (b : W.Bundle B)
     (hf : f :ₒ A ⟶ B) (t) :
     (W.slope A).call t ≤ (W.slope (A.sub f.ker)).call t + (W.slope B).call t := by
   have r := a.reg_ker hf.src
-  have hp := W.proj_on A (W.η.arr f).ker
   refine (r.call_subadd t).trans (add_le_add ?_ ?_)
   · rw [pre, b.sat_ker hf]
   · exact W.call_mono_of_mono r.bundle_post b (f := f.outOf (W.proj A (W.η.arr f).ker)) (by wt)
@@ -69,7 +69,6 @@ theorem callDefect_comp_le (a : W.Bundle A) (b : W.Bundle B)
   let K := (g ⊚ f).ker
   let A' := A.sub K
   let i := A.incl K
-  have hi : i :ₒ A' ⟶ A := by unfold i A'; wt
   have hi' : i.Mono := by unfold i; wt
   have e : i.im = f.comap g.ker := by unfold i K; rwₒ [Ob.im_incl, Arr.ker_comp]
   let p := (f ⊚ i).into (B.incl g.ker)
@@ -98,7 +97,6 @@ theorem le_callDefect_comp (a : W.Bundle A) (b : W.Bundle B)
   let p := f.copair i
   have hp : p :ₒ (A ⊞ K) ⟶ B := hf.copair hi
   let j := (A ⊞ K).incl p.ker
-  have hj : j :ₒ ((A ⊞ K).sub p.ker) ⟶ (A ⊞ K) := by unfold j; wt
   have mj : j.Mono := by unfold j; wt
   have ej : j.im = p.ker := Ob.im_incl (by wt)
   have eq (x) :

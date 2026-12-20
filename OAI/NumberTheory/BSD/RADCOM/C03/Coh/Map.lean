@@ -19,8 +19,6 @@ all cuts. Also we don't assert reflection of regularity or integrality.
 See stronger maps separately.
 -/
 
-set_option maxHeartbeats 60000
-
 public section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet.Map

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Sampler.Pen
 public import OAI.NumberTheory.RankCircuits.Ramp.Relates
@@ -5,15 +6,9 @@ public import OAI.NumberTheory.RankCircuits.Ramp.Relates
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous Leaf
-open scoped Rack
-
-set_option synthInstance.maxSize 4096
 
 variable {E : EC.Env} {A : Arena topS} {V : A.Obj}
 variable {B C : Obj.{0}}
@@ -53,7 +48,6 @@ theorem model_cost (x : WideArrow s) (k : Tuneful K) (h : Models s K r) :
   have b := k.name; have m := k.gentle
   obtain ⟨t,y,e,p,v⟩ := h.best x (by brief)
   have q := c.sample_tv y (by brief) v
-  have n := output K
   rw [c.sample_same e,leaf]
   have f := fee_add (I:=info (out K)) (by trop) p (fee_nonneg _) m.fee
   trop

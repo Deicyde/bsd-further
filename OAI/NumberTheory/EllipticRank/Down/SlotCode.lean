@@ -90,8 +90,6 @@ open HX Params
 variable {p : Bool} (z : Plates p) [ColdPage z] [SectionPage z]
 variable {s t : Slot} {x : ℝˢ}
 
-set_option synthInstance.maxSize 4096
-
 lemma ker_trim (hx : z.Width x) (hs : z.Live s) (l : t ≤ s)
     (h : t.mu =ₐ[z.G.v] s.mu) :
     (z.ev t x).ker = (z.ev s x).ker := by

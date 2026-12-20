@@ -99,6 +99,5 @@ theorem grow_mul (hf : f :ₒ P.l i ⟶ R.l i) (hg : g :ₒ P.r j ⟶ R.r j) :
   exact link_nat P Q R Q i j hf hg (by wt) (by wt)
 
 variable (P)
-variable {x : I → J → C.Arr}
 
 end OAI.NumberTheory.BSD.RADCOM.MRP.Pack

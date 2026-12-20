@@ -60,8 +60,6 @@ abbrev paramsAt (s : Camp) (L : Obj.{0}) [HFinite L] [Nonempty L] : Params where
     ram := fun p h => s.bad_mem z.E p (z.staff.ram _ h)
   }
 
-set_option synthInstance.maxSize 4096
-
 /-- Lane layout of the final archive. -/
 abbrev lanes := z.Spect ×ᵢ (Active z.E ×ᵢ Pack z.E)
 

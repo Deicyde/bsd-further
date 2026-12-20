@@ -7,12 +7,9 @@ public import OAI.NumberTheory.RankCircuits.Pas.Cockpit.Deck
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits
 open NSA Growth Square Pas
 open Igneous Igneous.Freeze
-set_option synthInstance.maxSize 4096
 
 namespace Archive
 variable (z : Archive) (p : HPrime)

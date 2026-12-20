@@ -7,7 +7,6 @@ public import OAI.NumberTheory.EllipticRank.XTR.Current.Cycle
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XTR.Current
 open NSA Growth Tally
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {κ : HX.Sig G} {C : HX G κ} {V : C.Obj}
 open HX HX.Obj ScaleSeq OAI.NumberTheory.EllipticRank.SAM

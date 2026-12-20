@@ -14,9 +14,6 @@ open NSA Growth HX HX.Obj Square Cabinet Assembly
 open EmbedStd (up)
 open scoped Square.CastFees Stage.Bounds Rotor.Hints
 
-set_option synthInstance.maxSize 4096
-set_option linter.unusedSectionVars false
-
 variable [PlaceAPI] [SQ.Passage]
   {C : Cabinet} {S : Stage C.z} {R : Rotor C S} (B : Basin R)
 

@@ -78,11 +78,9 @@ private lemma combine (sm : T.Smooth) (tame : T.Tame n) {x v u g}
   have meter := T.meter w
   by_cases nw : w = v
   · subst w
-    have : G-g = b/c := add_sub_cancel_left ..
     silk! [on inc,u*g^n - U*G^n]
   · have ec : c^n * (b/c)^n = b^n := by
       rw [← mul_pow,mul_div_cancel₀ _ hc.ne]
-    have : G-b/c = g := add_sub_cancel_right ..
     silk! [off w nw,c^n*(b/c)^n - U*G^n]
 
 lemma canvas (ha : a ∈ T.L d) (h : f*a ∈ T.L d) (hn : 0 < n) :

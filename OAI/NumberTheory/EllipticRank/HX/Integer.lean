@@ -6,12 +6,8 @@ public import Mathlib.Algebra.Ring.Subring.Defs
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.NSA.Scale
 
-set_option synthInstance.maxSize 4096
 variable {G H : Scale}
 
 def intRing (G : Scale) : Subring ℤˢ where
@@ -68,7 +64,6 @@ theorem round_sum {f : I → G.Integer} (hf : Legal f) :
     (haveI := G.small_hFinite I
      let r := hsum (fun i => real (f i))
      (hfloor r : ℝˢ) = r) := by
-  have := G.small_hFinite I
   have fi : Legal (fun i => (f i : ℤˢ)) := by legal
   obtain ⟨g,hg⟩ := fi.internal
   unfold real

@@ -12,7 +12,6 @@ import OAI.NumberTheory.BSD.RADCOM.C03.Clear.Basic
 # Pad supply from focused kernels
 -/
 
-set_option maxHeartbeats 60000
 namespace OAI.NumberTheory.BSD.RADCOM
 open Sheet OAI.NumberTheory.HeckeWeil.AR
 

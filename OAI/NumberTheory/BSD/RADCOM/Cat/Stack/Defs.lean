@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Defs
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
@@ -11,12 +12,10 @@ public import Mathlib.Data.Finset.Lattice.Fold
 
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet
 variable {C : Sheet} {ι κ : Type*}
-open scoped Classical
 
 /-- Sum of arrows in a prescribed hom group. An entry with wrong type is treated as zero. -/
 def Ob.sum (X Y : C.Ob) (s : Finset ι) (f : ι → C.Arr) : C.Arr where

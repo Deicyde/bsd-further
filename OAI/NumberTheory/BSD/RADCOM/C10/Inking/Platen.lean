@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C10.Slots.Platen
 public import OAI.NumberTheory.BSD.RADCOM.C10.Spectator.Service
@@ -14,10 +15,6 @@ Extract natural root evaluations.
 
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C10
-open Sheet Filter
-
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 
 namespace Portfolio.Record.Presses

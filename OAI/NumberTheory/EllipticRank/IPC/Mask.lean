@@ -6,8 +6,6 @@ public import OAI.NumberTheory.EllipticRank.IPC.Fresh
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-
 namespace OAI.NumberTheory.EllipticRank.IPC
 open Gems _root_.OAI.NumberTheory.EllipticRank.Inv LEX LEX.Env
 open OAI.NumberTheory.RankCircuits DeskTheory DeskTheory.Proof

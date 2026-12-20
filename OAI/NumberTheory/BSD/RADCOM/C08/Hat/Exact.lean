@@ -29,8 +29,6 @@ noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.PhaseRF.HatBase
 open Sheet Arr OAI.NumberTheory.HeckeWeil.AR Coh Renew Filter Topology
 
-set_option linter.unusedSectionVars false
-
 variable [EvalTheory] [ST.UpgradeService]
   [KernelTheory] [PrSlotTheory] [InputThm] [C08.CoreTheory] [C08.SectionTheory]
   [C08.PhasePriceTheory] [C08.SectionDiagTheory] [TensorPressureTheory]
@@ -121,7 +119,6 @@ theorem intercept (ε : ℝ) (he : 0 < ε) :
   rw [h.ps.charge m.regular, show F.intensity = _ from h.haar, Intensity.M_haar] at q
   filter_upwards [q.eventually (lt_mem_nhds (EReal.coe_lt_coe_iff.mpr
     (sub_lt_self _ he)))] with v hv
-  change _ < F.h v P - ↑((v - 0) * P.comass : ℝ) at hv
   rw [sub_zero, h.h_eq_price _ m.lsc] at hv
   have l := (EReal.le_sub_iff_add_le (by simp [-EReal.coe_mul]) (by simp [-EReal.coe_mul])).mp hv.le
   rw [← EReal.coe_add, add_comm, ← add_sub_assoc] at l

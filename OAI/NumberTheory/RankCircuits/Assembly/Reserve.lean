@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Assembly.Mixed
@@ -12,7 +13,6 @@ namespace OAI.NumberTheory.RankCircuits.Assembly
 
 open Filter Real
 open NSA Growth
-open scoped Topology
 
 open St Arena
 
@@ -30,7 +30,6 @@ lemma replay_loss {K : ℝ} (hK : 1 ≤ K) :
   have i : d.η ≤ √d.η := by cash [d.jitter,d.small]
   have c := q.blemish_pos
   have b := q.vol_pos
-  have h : 0 < K := by cash
   calc
     _ ≤ 10*K*(q.store * (√d.η/√q.s)) := by
       linear_combination (2*q.store*K/√q.s)*i

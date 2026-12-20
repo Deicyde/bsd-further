@@ -5,15 +5,10 @@ public import OAI.NumberTheory.RankCircuits.Rich.Tactic.Small
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.NSA
 
 namespace RichMeta
 universe u v w
-
-open Transfer.Prog
 
 variable {I : Obj}
 variable {α : Type u} {β : Type v} {γ : Type w}

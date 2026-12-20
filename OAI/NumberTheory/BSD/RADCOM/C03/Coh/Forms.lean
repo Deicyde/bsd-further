@@ -17,8 +17,6 @@ on each lattice component, inducing metric `W.formDist`.
 We work unpacked throughout.
 -/
 
-set_option maxHeartbeats 60000
-
 public section
 namespace OAI.NumberTheory.BSD.RADCOM.Coh
 open Sheet

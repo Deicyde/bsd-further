@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Moment.Mosaic
 public import OAI.NumberTheory.BSD.RADCOM.C11.Moment.ScorePSD
@@ -11,8 +12,6 @@ import OAI.NumberTheory.BSD.RADCOM.C06.Label.Restrict
 -/
 
 noncomputable section
-set_option autoImplicit false
-set_option synthInstance.maxSize 1024
 
 namespace OAI.NumberTheory.BSD.RADCOM.C11.Moment.Mosaic
 open Sheet MeasureTheory C11EC Energy Chamber

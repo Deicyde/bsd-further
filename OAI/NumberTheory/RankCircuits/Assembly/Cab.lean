@@ -17,8 +17,6 @@ open NSA Growth HX HX.Obj Square Igneous Freeze VF
 
 variable [PlaceAPI] {z : Archive}
 
-set_option synthInstance.maxSize 4096
-
 
 /-- Real dimension of the exercised point packet. -/
 def _root_.OAI.NumberTheory.RankCircuits.Archive.rankR (z : Archive) : ℝ := z.E.r

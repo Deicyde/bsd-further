@@ -1,15 +1,13 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.DAG.List
 
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.XTR.Vertical
 
 open NSA Growth HX HX.Obj
-set_option synthInstance.maxSize 4096
 variable {G H D : Scale} {κ : HX.Sig G} {C : HX G κ} {κ₂ : HX.Sig H} {E : HX H κ₂}
 variable {V : E.Obj} {O : C.Obj} (v : Vertical D V O)
 
@@ -34,7 +32,6 @@ include hx hy j0 jm
 theorem weave_le {k} {w} :
     v.weave mx x y j k ≤ w ↔ ∀ i, 0 ≤ i → i ≤ j → x i ⊓ y (k-i) ≤ w := by
   have lx : Legal x := hx.leg; have ly := hy.leg
-  have := (mx.mono v.fine).seg
   unfold weave; rw [Sector.join_le_iff]
   constructor
   · intro h i lo hi

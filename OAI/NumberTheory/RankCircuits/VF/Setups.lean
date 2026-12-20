@@ -12,8 +12,6 @@ namespace OAI.NumberTheory.RankCircuits.Archive
 
 open NSA Growth ScaleSeq Square Igneous
 
-set_option synthInstance.maxSize 4096
-
 private theorem diffJob [PlaceAPI] {E : EC.Env} (j : EC.Job E)
     (p : Nat.Primes) (ne : p ≠ E.ell) :
     diffLog j.K p ≤ Real.log p.val - Real.log ‖(E.C : Cp p)‖ := by

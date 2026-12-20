@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -6,22 +7,16 @@ public import OAI.NumberTheory.RankCircuits.SQ.Correction.Wheel
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.SQ.Correction
 
 open Growth NSA Tally HX
 open scoped Classical
-
-set_option synthInstance.maxSize 4096
 
 open Square Square.Curve
 open HX.Obj
 open scoped HX.Sizes
 
 variable {G : Scale} {κC : HX.Sig G} {C : HX G κC} {κH : HX.Sig G} {H : HX G κH} {t : Roof G} {W : Curve C H t} {q : Correction t}
-variable {X Y Z : C.Obj} {X' Y' Z' : HPrime → H.Obj}
 
 namespace Wheel
 

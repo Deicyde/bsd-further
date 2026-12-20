@@ -66,8 +66,6 @@ end grid
 
 /-! ## Covers -/
 
-variable {S : Finset ℕ} {q : ℚ} {u v d : HMat ℕ} {ι : Type} {c : ι → T.A}
-
 variable [C.Reg] [T.BasicLaws]
 
 end OAI.NumberTheory.BSD.RADCOM.Pen

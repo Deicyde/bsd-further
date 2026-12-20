@@ -1,8 +1,8 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Apex.Weave.Stencil
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 open scoped Classical
 
@@ -14,8 +14,6 @@ open scoped Pointwise RealInnerProductSpace
 variable {S : Scene} {C : Frame S} {U V W : Set C.M}
 
 variable {F : Fleet} {G I : Type} [Fintype I]
-
-variable {J : Stencil C F G} {L : Desk C I G}
 
 /-- Addresses over a point. -/
 def over {B : Type} (f : I → B) (b : B) := Finset.univ.filter (f · = b)

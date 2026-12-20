@@ -23,7 +23,6 @@ private theorem coeff_dvd {A : Type} [CommRing A] (f g : A⟦X⟧) (r i : ℕ) :
     apply Finset.dvd_sum
     rintro ⟨j,k⟩ hjk
     simp only [Finset.mem_antidiagonal] at hjk
-    change j+k=i at hjk
     subst i
     by_cases hj : j=0
     · subst j

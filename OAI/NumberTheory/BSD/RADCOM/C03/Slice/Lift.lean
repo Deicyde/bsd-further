@@ -52,8 +52,6 @@ theorem ext (k : W.Sat t) (a : s.host = t.host) (e : W.η.slice s = W.η.slice t
     s = t := by
   obtain ⟨f,b,i,p⟩ := (h.same_of_eta k a (by rw [e]; exact k.eta.same)).exists_preMid
   have m : W.η.arr f = (W.η.ob t.mid).id := by
-    have q := congrArg Slice.mid e
-    rw [Map.mid_slice,Map.mid_slice] at q
     rw [p,k.eta_preMid b.tgt] at e
     apply k.eta.mono.cancel (by wt) (by wt)
     rwₒ [Arr.comp_id]

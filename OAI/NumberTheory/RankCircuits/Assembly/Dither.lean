@@ -9,8 +9,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Assembly
 
-open NSA Growth
-
 
 variable {G : Scale} {J : Obj} [Testable J] {f g : J → G.R}
 

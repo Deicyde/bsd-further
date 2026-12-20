@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Dense.Shrink
 public import OAI.NumberTheory.RankCircuits.Glaze.Trim
@@ -5,12 +6,9 @@ public import OAI.NumberTheory.RankCircuits.Glaze.Trim
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.HX.Dense
 open NSA Growth Glaze Matrix
 open scoped Classical
-set_option synthInstance.maxSize 4096
 
 /-- Partial permutation widget. -/
 structure Mic (I : Type) where

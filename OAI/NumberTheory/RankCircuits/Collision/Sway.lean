@@ -9,7 +9,6 @@ public import OAI.NumberTheory.RankCircuits.Assembly.Dither
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Collision
 open NSA HX HX.Obj Growth
-set_option synthInstance.maxSize 4096
 
 
 open Prism Assembly ScaleSeq

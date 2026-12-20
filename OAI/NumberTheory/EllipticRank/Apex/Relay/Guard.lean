@@ -4,7 +4,6 @@ public import OAI.NumberTheory.EllipticRank.Apex.Radar.API
 public import OAI.NumberTheory.EllipticRank.ANG.Raw.Type
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.EllipticRank.Apex

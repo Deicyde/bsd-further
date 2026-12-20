@@ -94,7 +94,6 @@ lemma const [Laws] (hx : W.Bundle X) : (constant T X).Family :=
   ⟨constant_ex .., constant_linear .., fun _ _ => hx, all_empty.symm⟩
 
 -- Private lemmas below take a common set of instances for convenience.
-set_option linter.unusedSectionVars false
 variable [Laws] [W.Metric]
 
 lemma tensR (hx : W.Bundle X) : (F.tensR X).Family :=

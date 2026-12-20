@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Momentum.Defs
@@ -9,8 +10,6 @@ public import Mathlib.Probability.Distributions.Gaussian.Fernique
 
 @[expose] public section
 noncomputable section
-
-set_option backward.isDefEq.respectTransparency false
 
 namespace OAI.NumberTheory.RankCircuits.Momentum
 open MeasureTheory ProbabilityTheory Set Real Filter

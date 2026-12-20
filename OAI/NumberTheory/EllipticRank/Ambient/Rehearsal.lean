@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Ambient.Choreography
@@ -11,8 +12,6 @@ namespace OAI.NumberTheory.EllipticRank.Casting
 open OAI.NumberTheory.RankCircuits Square
 
 open NSA Growth ScaleSeq
-
-set_option synthInstance.maxSize 4096
 
 variable [Spectrum.WAPI]
 

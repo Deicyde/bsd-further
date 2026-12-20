@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank: trim to disclosure lemma.
 
@@ -10,8 +11,6 @@ namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous
 open Leaf
-open scoped Rack
-set_option synthInstance.maxSize 4096
 
 variable {E : EC.Env} {I B : Obj.{0}}
 variable (x : Packet E ⟶ᵢ I ⟶ᵢ B) (f : I ⟶ᵢ ℝˢ)

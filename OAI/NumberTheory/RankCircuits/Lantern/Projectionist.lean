@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Lantern.Caption
 public import OAI.NumberTheory.RankCircuits.Lantern.Reecho
@@ -7,8 +8,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Igneous.Playbill
 open NSA XTR.Lookup
-
-set_option synthInstance.maxSize 4096
 
 variable {E : EC.Env}
 

@@ -6,12 +6,9 @@ public import OAI.NumberTheory.EllipticRank.XTR.Metric
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.EllipticRank.Desk.Music
 open OAI.NumberTheory.RankCircuits XTR HX HX.Obj
 open NSA Growth ScaleSeq
-set_option synthInstance.maxSize 4096
 
 variable {p : Concert}
 variable {G : Scale} [Big G] {k : HX.Sig G} {C : HX G k} {V : C.Obj}

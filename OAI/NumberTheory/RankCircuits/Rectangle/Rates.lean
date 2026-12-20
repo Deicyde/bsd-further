@@ -8,15 +8,11 @@ public import OAI.NumberTheory.RankCircuits.Rectangle.Fly
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.Square
 
 open NSA Growth
 
 open HX
-set_option synthInstance.maxSize 4096
 
 namespace Plates
 variable {plain : Bool} (z : Plates plain)

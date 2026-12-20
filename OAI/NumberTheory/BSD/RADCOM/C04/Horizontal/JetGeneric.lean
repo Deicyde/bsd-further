@@ -12,8 +12,6 @@ Epimorphic jet matrix realizations. Kernel independence, naturality,
 single-packet ranks, negative-degree bound by matrix-level fee.
 -/
 
-set_option maxHeartbeats 80000
-
 public section
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.JetProof
@@ -164,7 +162,6 @@ theorem arrow (w : ℝ) (P : E.Point KB) (b : ℝ) (hb : b ≤ w) :
   obtain ⟨f, hf, ef⟩ := (integral_matrix W ∅ hP hb).lift
   let i := (v).shiftArr a (W.unaryIn t b)
   have ii : i.Iso := (Coh.Place.iso_shiftArr ..).mpr (W.iso_unaryIn ..)
-  have hi : i :ₒ (v).shift a (plane W b) ⟶ B := (v).shiftArr_on a (W.unaryIn_on ..)
   refine ⟨i ⊚ (f ⊚ untag W t w), by wt, ?_⟩
   rwₒ [W.η.arr_compT, W.η.arr_compT, ef, ← sprout]
   have he := epi_sprout W t ∅ hP hb

@@ -12,7 +12,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits
 open NSA Growth Igneous Square HX
-set_option synthInstance.maxSize 4096
 
 open VF Tunnel HX.Obj ScaleSeq
 

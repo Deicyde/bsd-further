@@ -119,7 +119,6 @@ theorem square (w) :
     rw [esc, esc]
     have := (h.ready.rf.valid.slot B).rad (C.p k) w (C.width w k)
     have := (h.ready.rf.valid.slot A).rad (C.p k) w (C.width w k)
-    have := F.fam.cross_on p d B A w
     rwₒ [← Arr.comp_mul_id, ← Arr.comp_mul_id]
     rw [← (h.ready.rf.isCross hp hd ha).rad]
 

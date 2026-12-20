@@ -17,7 +17,6 @@ Any hand extension respecting the bids must hit all threshold prices exactly.
 
 open OAI.NumberTheory.Transcendence.Tensor (Plane)
 open OAI.NumberTheory.ExtendedRiemannHypothesis (View)
-open OAI.NumberTheory.HeckeWeil.T
 open scoped Classical
 open OAI.NumberTheory.BSD.RADCOM.Layout
 
@@ -226,7 +225,6 @@ lemma safe_iff (h : s.Common c) (l : List (Offer D)) (a : ℝ) :
   rw [← eq]
   apply Tile.safe_iff h
   rw [eq]
-  clear eq
   induction l with
   | nil => exact Pile.live_one
   | cons o _ ih => exact (Pile.live_mul ..).mpr ⟨(o.q.valid S).pile_live, ih⟩

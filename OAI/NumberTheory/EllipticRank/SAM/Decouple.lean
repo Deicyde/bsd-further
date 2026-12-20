@@ -1,14 +1,12 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.SAM.Mix
 
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.EllipticRank.SAM
 open OAI.NumberTheory.RankCircuits NSA Growth Tally HX HX.Obj
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {kx : HX.Sig G} {C : HX G kx} {V : C.Obj}
 
@@ -18,7 +16,6 @@ variable [Testable I] [Nonempty I]
 
 theorem sq_ravg (f : I → G.R) (l : Legal f := by legal) :
     ravg f ^ 2 ≤ ravg (fun i => f i ^ 2) := by
-  let a := ravg f
   have h (z : G.R) : 2*z*ravg f - z^2 ≤ ravg (fun i => f i ^ 2) := by
     focus_sum; intro i; linarith only [sq_nonneg (f i-z)]
   linarith only [h (ravg f)]
@@ -50,7 +47,6 @@ theorem diagonal {d : G.R} (F : D → I → V.Flag) (lF : Legal F)
 
 variable [Testable J] [Nonempty J]
 variable {c : Clock G}
-open Deck
 
 /-- Fixed-flag score bound implies lazy-endpoint bound. Expected gossiped score
 at starting vertex dominates mean score on endpoint flags (concavity)

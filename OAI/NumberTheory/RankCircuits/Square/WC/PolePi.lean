@@ -6,15 +6,10 @@ public import OAI.NumberTheory.RankCircuits.Square.WC.DegreePi
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.Square
 
 open NSA Growth HX HX.Obj
 open scoped HX.Sizes
-
-set_option synthInstance.maxSize 4096
 
 namespace Curve.Bundle
 

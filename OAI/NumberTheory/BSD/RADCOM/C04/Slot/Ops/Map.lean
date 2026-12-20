@@ -88,7 +88,6 @@ theorem baseRF (h : Y.BaseRF P) : (F.table Y).BaseRF P where
     let s := (Y.slots A w).map F
     let s' := (F.table Y).slots A w
     have j : F.arr (Y.joint A w) :ₒ (F.table Y).T w ⟶ s.total := F.arr_on (Y.joint_on ..)
-    have k := s.compare_on s'
     have eq : (F.table Y).joint A w = s.compare s' ⊚ F.arr (Y.joint A w) := by
       apply s'.pr_ext (X := (F.table Y).T w) (by wt) (by wt)
       intro i

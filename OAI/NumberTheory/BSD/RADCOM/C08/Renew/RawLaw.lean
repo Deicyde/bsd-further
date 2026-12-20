@@ -11,8 +11,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C03.Slice.Red
 
 public section
 
-set_option linter.unusedSectionVars false
-
 noncomputable section
 open OAI.NumberTheory.BSD.RADCOM Sheet OAI.NumberTheory.HeckeWeil.AR Coh Renew PhaseRF
 

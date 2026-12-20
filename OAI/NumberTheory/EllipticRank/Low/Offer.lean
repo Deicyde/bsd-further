@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Low.Total
 public import OAI.NumberTheory.EllipticRank.Low.Glaze
@@ -9,8 +10,6 @@ noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Low
 
 open OAI.NumberTheory.RankCircuits OAI.NumberTheory.RankCircuits.NSA OAI.NumberTheory.RankCircuits.Growth
-open OAI.NumberTheory.RankCircuits.HX
-set_option synthInstance.maxSize 4096
 
 theorem Tune.span_sumOn {G L : Scale} {t : Tune G L} {P : NSA.Obj.{0}} {s : HFinset P}
     [G.Light s] [L.Light s] {F : P → G.R} {f : P → L.R}

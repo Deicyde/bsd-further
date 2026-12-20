@@ -32,8 +32,6 @@ theorem norm_id : ‖(1:A)‖ ≤ 1 := norm_unit 1
 variable [NormedAlgebra ℝ A] [StarModule ℝ A]
   {g : ℕ → Bool}
 
-set_option linter.unusedSectionVars false
-
 namespace HasAvgOn
 variable {f : ℕ → A} {x : A}
 

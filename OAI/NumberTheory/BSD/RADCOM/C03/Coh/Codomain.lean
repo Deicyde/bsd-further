@@ -12,8 +12,6 @@ map from A is an integral epimorphism; this characterizes the form.
 map from A to B it is the smallest enlargement of B making f integral.
 -/
 
-set_option maxHeartbeats 60000
-
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Coh

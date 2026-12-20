@@ -6,7 +6,6 @@ public import OAI.NumberTheory.RankCircuits.NSA.RTrop
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Desk
 open OAI.NumberTheory.RankCircuits NSA Growth
-set_option synthInstance.maxSize 4096
 
 variable {G H : Scale}
 

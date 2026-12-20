@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.MW.Kite.Root
@@ -7,13 +8,9 @@ public import OAI.NumberTheory.RankCircuits.MW.Mill.Bill
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.MW
 
 open NSA Growth HX HX.Obj Tally
-set_option autoImplicit false
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {κC : HX.Sig G} {C : HX G κC} {V : C.Obj}
 
@@ -21,7 +18,6 @@ namespace Mill
 open scoped Bounds
 variable {B : Book C} {z : Mill B V}
 variable {k : Kite G} {F : k.I → V.Flag}
-set_option linter.unusedSectionVars false
 
 
 structure Code (z : Mill B V) (k : Kite G) (F : k.I → V.Flag) where

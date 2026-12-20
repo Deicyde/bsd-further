@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank: chill parameters, remove old application section.
 
@@ -14,13 +15,11 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Leaf
 open NSA Growth ScaleSeq Igneous
-open scoped Rack
 
 variable {E : EC.Env} {B C : Obj.{0}}
 
 namespace Chill
 open Ramp
-set_option synthInstance.maxSize 4096
 
 open Radio
 @[trop_unfold] def radius := Q 950
@@ -68,9 +67,6 @@ theorem leak_bound : leakage ≤ U := by
 theorem toll_bound {h σ} (c : Regime n h σ) :
     songS.Tiny (toll n) := by
   have p : 0 < (n : ℝˢ) := by trop
-  have : 0 ≤ hlog n := by
-    have a : (1:ℝˢ) ≤ n := by trop
-    standardize with a; exact Real.log_nonneg a
   have k : n * hexp (-(radius^2)) = (hexp (radius^2 - hlog n))⁻¹ := by
     standardize with p
     rw [Real.exp_sub,Real.exp_log p,Real.exp_neg,inv_div,div_eq_mul_inv]

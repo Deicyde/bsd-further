@@ -6,7 +6,6 @@ public import OAI.NumberTheory.EllipticRank.FQ.Forge.Panel
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Forge
 open FQ Gems OAI.NumberTheory.RankCircuits NSA Growth Flow Press Engine
-set_option synthInstance.maxSize 4096
 
 /-- Local specification: a query block and a prospective output. -/
 structure Mold (F : Frame) (v : V F) (a : Shape F.g) where

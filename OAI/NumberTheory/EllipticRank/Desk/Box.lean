@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Desk.Curtain
 public import OAI.NumberTheory.EllipticRank.Desk.Threshold
@@ -6,7 +7,6 @@ public import OAI.NumberTheory.EllipticRank.Desk.Threshold
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Desk
 open OAI.NumberTheory.RankCircuits NSA Growth ScaleSeq HX Casting Square
-set_option synthInstance.maxSize 4096
 
 attribute [local implicit_reducible] Knobs.prod Knobs.pi
 
@@ -14,7 +14,6 @@ namespace Roost
 open FQ
 variable (z : Roost) {x y : ℝˢ} {s : Slot}
 attribute [local implicit_reducible] Params.ports Params.loft Params.basic Params.bigger Params.cuff
-open Flux
 
 variable {c : Quote}
 

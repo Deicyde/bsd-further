@@ -10,8 +10,6 @@ namespace OAI.NumberTheory.RankCircuits.VF
 
 open NSA Growth ScaleSeq Square HX HX.Obj Igneous
 
-set_option synthInstance.maxSize 4096
-
 /-- Shift k carries a VF Low slot L to radial subslot T of a main slot H. -/
 structure Arrival (z : Archive) (L T H : Slot) (p : HPrime) (k : ℕˢ) : Prop where
   low : Low L

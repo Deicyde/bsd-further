@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Crystal.Shade
 public import OAI.NumberTheory.RankCircuits.Crystal.Reed
@@ -7,8 +8,6 @@ public import OAI.NumberTheory.RankCircuits.Lantern.Passive
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.Crystal.Deck
 open NSA
 

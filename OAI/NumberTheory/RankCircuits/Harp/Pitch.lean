@@ -12,7 +12,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Archive
 
 open Square NSA Growth Igneous Tally Arena Dynamo Harp Harp.Pool
-set_option synthInstance.maxSize 4096
 variable (z : Archive) [z.Ukulele]
 
 variable {I A : NSA.Obj.{0}} {g : Scale}

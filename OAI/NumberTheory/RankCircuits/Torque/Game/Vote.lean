@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -6,15 +7,11 @@ public import OAI.NumberTheory.RankCircuits.Torque.Game.Jitter
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.Prism
 open Assembly Pas NSA ScaleSeq Growth
 open Igneous (pencilWidth pencilWidthN shearBase)
 
 variable (d : Recipe) (q : Strip) (j : ℕ) {G : Scale} {κC : HX.Sig G} {C : HX G κC}
-set_option synthInstance.maxSize 4096
 
 /-- Clip half-width unit, before dither factor. -/
 def halfWidth := δ d q * (2*q.C)

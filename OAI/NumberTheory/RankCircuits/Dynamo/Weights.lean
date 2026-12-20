@@ -11,10 +11,6 @@ Convex combinations with three weights, for activation networks.
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.Dynamo
 open NSA Growth Tally
 

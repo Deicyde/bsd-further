@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Listen
 public import OAI.NumberTheory.HeckeWeil.AR.TitsLat
@@ -48,7 +49,6 @@ private lemma clip_heading_bd (D : Tits Z) {c ε : ℝ} (hc : 0 ≤ c) (hε : 0 
     exact (le_abs_self _).trans (abs_size_sub ..)
   rw [dist_comm]
   suffices dist D E ^ 2 ≤ ε ^ 2 from le_of_sq_le_sq this hε
-  have p' : dist D E ^ 2 + size E ^ 2 ≤ size D ^ 2 := p
   linarith [mul_le_mul_of_nonneg_left q (mul_nonneg zero_le_two (size_nonneg _) : 0 ≤ 2 * size D),
     sq_nonneg (size D - size E)]
 
@@ -88,7 +88,6 @@ lemma tails_all (ε : ℝ) (hε : 0 < ε) :
       dist (clip (x i t) (-(t * C)) (t * C)) (x i t) ≤ t * ε := by
   obtain ⟨v, hv⟩ := hx.speed
   let K := max v 1
-  have hK : 0 < K := zero_lt_one.trans_le (le_max_right ..)
   obtain ⟨C, hC, ep⟩ := hx.tails (ε ^ 2 / (2 * K)) (by positivity)
   refine ⟨C, hC, fun i t ht => ?_⟩
   rw [← heading_apply (hx.ray i) (hx.zero i) ht, ← mul_neg, clip_tits_apply _ _ _ ht]

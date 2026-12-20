@@ -189,7 +189,6 @@ theorem ext_mono {l m n : F.Link} (h : l.src = m.src)
 /-- Identify links by transport of an arrow, epic on the target side. -/
 theorem ext_epi {l m n : F.Link} (h : l.src = m.src) (t : f.tgt = m.src)
     (e : n.arr l f = n.arr m f) (u : (n.arr m f).Epi) : l = m := by
-  have k : l.tgt = m.tgt := by simpa using congrArg Arr.tgt e
   apply Eq.symm
   apply eq_of_cmp h.symm
   apply u.cancel (by wt) (by wt)

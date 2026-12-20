@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.EN.GradeTest
 
@@ -11,7 +12,6 @@ Thus grades self-emit by one-part tests.
 -/
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 
@@ -21,7 +21,6 @@ open AR
 
 variable {s : Scale} {G : Geo s} {A B C : Reg s}
 
-open OAI.NumberTheory.Transcendence.Schanuel.CAT
 open scoped unitInterval
 
 lemma disp_iso_rev (p : RIso B C) (x : G A) (f : Value A C) (y : G B) :

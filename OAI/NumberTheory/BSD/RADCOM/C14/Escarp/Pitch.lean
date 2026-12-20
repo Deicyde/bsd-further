@@ -23,8 +23,6 @@ noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C14.Lodge
 open Sheet Coh OAI.NumberTheory.HeckeWeil.AR Drum
 
-set_option linter.unusedSectionVars false
-
 variable {W : Coh} [W.Here] {R : Type} [Fintype R] [AddCommGroup R]
 variable (L : Lodge W R) (D : Drum W) (F : ℝ → Thread W)
 

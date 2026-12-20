@@ -11,8 +11,6 @@ namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous Leaf
 
-set_option synthInstance.maxSize 4096
-
 variable {E : EC.Env} {B C D : Obj.{0}}
 
 theorem boil_keyed [Testable D] [f : HFinite D] [ne : Nonempty D]

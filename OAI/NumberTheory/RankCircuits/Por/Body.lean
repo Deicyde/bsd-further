@@ -9,15 +9,11 @@ public import OAI.NumberTheory.RankCircuits.Lens.Eye
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.Por
 
 open Growth NSA St MeasureTheory Velo
 
 open Arena HX HX.Obj
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {κC : HX.Sig G} {C : HX G κC} {X Y Z : C.Obj}
 

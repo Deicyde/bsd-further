@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Rays.Sketch
 import OAI.NumberTheory.BSD.RADCOM.C02.Rays.Area
@@ -6,13 +7,11 @@ import OAI.NumberTheory.BSD.RADCOM.C02.Rays.Area
 # Algebra of sketches, including the scalar shift model
 -/
 
-set_option autoImplicit false
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Rays
 open CT Dusk Fan Witt Filter MeasureTheory Set OAI.NumberTheory.RankCircuits.Momentum
 open Tape (PosLat)
 open OAI.NumberTheory.HeckeWeil Ent
-open scoped RealInnerProductSpace
 
 variable {p : Nat.Primes} {M : Tape.WeightPlan}
 

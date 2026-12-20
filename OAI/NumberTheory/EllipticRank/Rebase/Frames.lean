@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.Leak
 
@@ -7,7 +8,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Square
 
 open NSA Growth HX
-set_option synthInstance.maxSize 4096
 
 open HX.Obj
 variable {G : Scale} {κ : Sig G} {C : HX G κ} {o : Obs G}
@@ -42,7 +42,6 @@ structure Sends (r : Trace X X') (s : Trace Y Y') (f : X ⟶ₕ Y) (f' : X' ⟶�
 
 variable {r : Trace X X'} {s : Trace Y Y'} {t : Trace Z Z'}
 variable {L U : X.Sub} {K V : Y.Sub}
-variable {f : X ⟶ₕ Y} {f' : X' ⟶ₕ Y'}
 
 namespace Match
 variable {x y : X.El o} {x' y' : X'.El o}

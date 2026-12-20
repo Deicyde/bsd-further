@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Payload.Grid
@@ -33,7 +34,6 @@ lemma roster_hard (h : s.soft = false) :
   let b := s.g + log s.L
   have hb : 1 ≤ b := by unfold b; linarith [s.huge,s.log0]
   have hh := s.H0
-  have ha := s.A0
   have rt := row_count.trans s.highD
   have ht : 0 ≤ s.tokens := (Nat.cast_nonneg _).trans s.key_count
   rw [Fintype.card_sum, Fintype.card_prod, Fintype.card_prod,
@@ -48,7 +48,6 @@ lemma roster_hard (h : s.soft = false) :
       unfold tokens R M P deep b
       ring
     _ ≤ overhead s.A s.H * s.L * b := by
-      have : 0 < b := by linarith
       gcongr
       exact le_add_of_nonneg_right hh.le
 

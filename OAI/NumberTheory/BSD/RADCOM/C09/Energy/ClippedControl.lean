@@ -54,7 +54,6 @@ private def axis (u : ℍ) : Tiny :=
 private lemma axis_eq (u : ℍ) : (4 * (8 * ‖u‖)) • (axis u : ℍ) = u := by
   by_cases hu : u = 0
   · simp [hu]
-  have h := norm_pos_iff.mpr hu
   rw [show 4 * (8 * ‖u‖) = 32 * ‖u‖ by ring]
   exact smul_inv_smul₀ (by positivity) _
 
@@ -129,7 +128,6 @@ theorem can_clipped (m : Model B G) :
   refine ⟨243*c,by positivity,fun I hi a u => ?_⟩
   have d : 0 ≤ min |a| ‖u‖ := by positivity
   have e := min_le_right |a| ‖u‖
-  have n := norm_nonneg u
   have piece (q : Tiny) {b : ℝ} (hb : 0 ≤ b) (hl : b ≤ 9 * ‖u‖) :
       m.Can I (tile G I b q) ((9*‖u‖)^2 * c) := by
     apply ((h I hi q q).scale (sq_nonneg b)).mono

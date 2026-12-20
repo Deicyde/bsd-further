@@ -14,8 +14,6 @@ so with sufficient width the verified table is unique.
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-
 namespace OAI.NumberTheory.HeckeWeil.Flats.Speed.Radix
 
 /-- Pad/truncate records to a payload width. -/

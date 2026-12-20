@@ -104,7 +104,6 @@ private theorem full_criterion (A : k.mat I I) :
     Full A ↔ ∃ B : k.mat I I, A * B = 1 ∧ B * A = 1 := by
   standardize with i
   classical
-  let := Fintype.ofFinite I
   rw [Matrix.mulVec_injective_iff_isUnit]
   exact isUnit_iff_exists
 

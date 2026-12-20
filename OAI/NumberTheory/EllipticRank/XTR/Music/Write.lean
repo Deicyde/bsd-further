@@ -1,15 +1,13 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Music.Grid
 
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.EllipticRank.Desk.Music
 open OAI.NumberTheory.RankCircuits XTR HX HX.Obj
 open NSA Growth ScaleSeq
-set_option synthInstance.maxSize 4096
 
 variable {p : Concert}
 variable {G : Scale} [Big G] {k : HX.Sig G} {C : HX G k} {V : C.Obj}
@@ -26,7 +24,6 @@ theorem off_ne : onBit ≠ off := by standardize; decide
 
 abbrev Slot := Pitch ×ᵢ Bit
 
-open Classical in
 /-- Threshold: slots with bit `off` address the score grid;
 the other slots address above-grid. -/
 @[internal] def level (s : Slot) :=

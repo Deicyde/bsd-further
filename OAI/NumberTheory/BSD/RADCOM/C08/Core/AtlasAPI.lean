@@ -13,7 +13,6 @@ and cannot increase the discrepancy.
 -/
 
 public section
-set_option maxHeartbeats 60000
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM
 open Sheet OAI.NumberTheory.HeckeWeil.AR Filter Topology

@@ -302,7 +302,6 @@ lemma machine_actLaws (pins : Set W.N.Arr)
     change CanSend L _ _ _ at hs ht
     rw [k.machine_act hs.fits]
     have he := congrArg r.back.g.cut (k.act_cut hs ht h)
-    have ls := (k.sent hs).1
     have lt := (k.sent ht).1
     have hon := k.act_on hs.fits N
     rw [← UP.ob_congr (h.mono fun _ hi => hi.1)] at hon
@@ -406,7 +405,6 @@ public theorem machineTheory
     have : J.TorComplete := r.via.trim_torComplete_iff.mp inferInstance
     obtain ⟨jc,hu,hv,hb⟩ := r.exists_coords
     let := jc.coords
-    have : r.up.Coords := hu
     have : r.via.Coords := hv
     have : r.back.Coords := hb
     have : J.Scaled := r.up.scaled

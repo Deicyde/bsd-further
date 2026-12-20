@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank: adapt to sparse schedules; remove batch-instantiated corollaries
 public import OAI.NumberTheory.RankCircuits.Marker.Realizes
@@ -7,11 +8,9 @@ public import OAI.NumberTheory.RankCircuits.NSA.RAvg
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits
-set_option synthInstance.maxSize 4096
 
 namespace Igneous
 open NSA Growth ScaleSeq
-open scoped Rack
 
 private theorem errorTrap {U V : Type} [Finite U] [Finite V] [Nonempty U] [Nonempty V]
     (p : U → Prop) (f : U × V → ℝ) (z : ℝ) :

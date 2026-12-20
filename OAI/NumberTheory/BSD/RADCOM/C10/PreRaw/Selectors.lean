@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.HMat.Basic
 public import OAI.NumberTheory.BSD.RADCOM.C10.PreRaw.Display
@@ -10,8 +11,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C10.PreRaw.Display
 namespace OAI.NumberTheory.BSD.RADCOM.C10.Engine
 open Sheet Diag OAI.NumberTheory.HeckeWeil.AR C11 Word Cfg
 open scoped Quaternion
-
-set_option linter.unusedSectionVars false
 
 variable [UPTheory] [Pack.Theory.{1}] [Coh.ChartTheory]
 namespace Letter

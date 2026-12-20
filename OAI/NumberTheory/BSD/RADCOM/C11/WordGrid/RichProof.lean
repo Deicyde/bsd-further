@@ -182,8 +182,6 @@ open Map.UPLink Stage
 variable {U : Ultrafilter ι} (m : Model N α U)
 variable {I J K : Type} [Fintype I] [Fintype J] [Fintype K]
 
-set_option linter.unusedSectionVars false
-
 theorem good (a : I × α → Γ) :
     ∀ᶠ i in (U : Filter ι), (m.s i).Good a := by
   rw [show (fun i => (m.s i).Good a) =

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Crystal.Sidelane
 public import OAI.NumberTheory.RankCircuits.Mac.Warm
@@ -8,7 +9,6 @@ namespace OAI.NumberTheory.RankCircuits.Archive
 open NSA
 
 open Growth ScaleSeq Square Igneous HX
-set_option synthInstance.maxSize 4096
 
 variable (z : Archive)
 
@@ -50,7 +50,6 @@ lemma fChase_lag :
   standardize with p q r
   exact ⟨(Real.le_log_iff_exp_le p).mpr (by rwa [Real.exp_neg]),Real.log_nonpos p.le r⟩
 
-set_option linter.unusedSectionVars false
 variable {z} [z.Airtime] {x : z.Z.Pt} {p : Permit} {f : Fuel}
 
 private lemma spark_charge (h : z.Node p x) (ok : f.OK) :

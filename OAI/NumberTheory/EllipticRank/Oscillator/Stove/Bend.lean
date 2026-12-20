@@ -1,18 +1,13 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Stove.Frame
 
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous Leaf
-open scoped Rack
-
-set_option synthInstance.maxSize 4096
 
 namespace Stove
 open Arena.Pt
@@ -101,7 +96,6 @@ theorem Fit.residual [Compact I] {ε} (k : Fit f x ε) (he : ε ≤ 1)
   have e : g * (x p).d (bisect x p) ^ 2 ≤
       1 + cQ 940 * (g * (8*R^2) / cQ 951) :=
     loc.trans (err.trans (by cash [k.bound d]))
-  clear loc err
   have ratio : (1+8*cQ 940) / cQ 951 ≤ 1 / cQ 949 ^ 2 := by rtrop
   have low : 1 ≤ g * R^2 / cQ 951 := by
     rw [le_div_iff₀ pos,one_mul]

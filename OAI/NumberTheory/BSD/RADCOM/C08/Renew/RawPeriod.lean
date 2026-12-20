@@ -31,8 +31,6 @@ This extends to the duration in the test by subdivision.
 -/
 
 
-set_option linter.unusedSectionVars false
-
 noncomputable section
 open OAI.NumberTheory.BSD.RADCOM Sheet OAI.NumberTheory.HeckeWeil.AR Coh Renew PhaseRF
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Cut.Image
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Sound
@@ -25,8 +26,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.Pen
 open Sheet
 
 variable {T : Tower} {C : Sheet} {ι : Type*}
-
-set_option maxHeartbeats 60000
 
 /-- Unbundled selector family at one width (we will use finite ι). -/
 def PointPart (X : C.Ob) (p : ι → C.Arr) : Prop :=

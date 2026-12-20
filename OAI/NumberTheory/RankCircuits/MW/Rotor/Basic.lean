@@ -11,9 +11,6 @@ namespace OAI.NumberTheory.RankCircuits.MW
 open NSA Growth HX HX.Obj Square Cabinet
 open scoped Square.CastFees Stage.Bounds
 
-set_option synthInstance.maxSize 4096
-set_option linter.unusedSectionVars false
-
 variable [PlaceAPI] [SQ.Passage]
 
 /-- Parameters for interpolation at nominal EC leakage price `η`.

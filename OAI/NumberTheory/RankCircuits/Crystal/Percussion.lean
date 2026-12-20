@@ -12,12 +12,10 @@ namespace OAI.NumberTheory.RankCircuits.Archive
 open NSA
 
 open Growth ScaleSeq Square Igneous HX
-set_option synthInstance.maxSize 4096
 
 variable (z : Archive) [z.Ukulele]
 
 open Crystal.Deck Tunnel Hearth Ramp Arena.Pt Leaf
-set_option linter.unusedSectionVars false
 variable [z.Printer] [z.Weld]
 
 variable {I J : NSA.Obj.{0}} {X : Packet z.E ⟶ᵢ I} {Y : Packet z.E ⟶ᵢ J}

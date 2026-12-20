@@ -112,7 +112,6 @@ def quote : QPrice E (Tariff.cold K).abv true 1 where
     rw [funext h]
     exact res p (Layout.res_kernel T hf)
   binary s hs := by
-    have := hs.to_subtype
     let g : s → E := Subtype.val
     refine ⟨p.width g * Real.log 2, ?_⟩
     intro X _ L hL t u
@@ -135,7 +134,6 @@ def quote : QPrice E (Tariff.cold K).abv true 1 where
 omit [NormedAddCommGroup E] in
 lemma quote_width {s : Finset E} (hs : s.Nonempty) :
     (quote p).width s = p.width (Subtype.val : s → E) := by
-  have := hs.to_subtype
   let g : s → E := Subtype.val
   have h : shared s Bool K ≠ 0 := Raw.obj_ne.mp (Raw.label_ne K g Bool)
   change (v p (Layout.shared g Bool) (shared s Bool K)).unbotD 0 / Real.log 2 = _

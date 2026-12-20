@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank: remove old class declarations; raise glacier scale
 
@@ -11,8 +12,6 @@ namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous
 open Leaf
-open scoped Rack
-set_option synthInstance.maxSize 4096
 
 @[trop_unfold] abbrev glacierS := Scale.of (expU 999)
 

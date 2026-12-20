@@ -25,7 +25,6 @@ lemma add_sigma' {u v} (hu : pr u ≠ 0) (hv : pr v ≠ 0) :
     show -T.coord u+T.coord v= -(T.coord u-T.coord v) by abel,
     theta_neg,theta_neg,neg_mul,neg_div_neg_eq]
   simp only [sigma,map_add,map_sub,expand_bichar]
-  show _ = _
   mon_eq [theta_ne hx,theta_ne hy,T.sne]
 
 open Classical in

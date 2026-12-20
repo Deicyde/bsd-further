@@ -8,7 +8,6 @@ public import OAI.NumberTheory.RankCircuits.HX.Weight
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.HX.Hom
 open OAI.NumberTheory.RankCircuits NSA HX HX.Obj
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {kx : HX.Sig G} {C : HX G kx} {X Y Z T : C.Obj}
 variable {f : X ⟶ₕ Y} {g : Y ⟶ₕ Z} {r : Z ⟶ₕ T}

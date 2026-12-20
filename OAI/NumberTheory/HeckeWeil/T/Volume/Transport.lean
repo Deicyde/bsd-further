@@ -66,7 +66,6 @@ lemma net_lim (hg : g.Full) : Tendsto (P.net r g) atTop (𝓝 (P.vol r g)) := by
   cases isEmpty_or_nonempty R
   · simp [vol, funext (P.net_empty r g)]
   -- A right inverse recovers the identity wire after moving all columns to zero.
-  let := Fintype.ofFinite R
   let := Fintype.ofFinite g.X
   obtain ⟨B, hB⟩ := full_iff_exists_mul.mp hg
   have eh (i y : R) : (1 : Matrix R R K) i y = mv B.transpose (g.T i) y := by

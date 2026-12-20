@@ -215,9 +215,6 @@ def cross (t : PinSplit P R Q) (t' : PinSplit P' R' Q')
   t.glue (u.trans t'.left) (v.trans t'.right) (by simp [ha])
     (fun _ _ => t'.pin.disj _ _)
 
-variable (t : PinSplit P R Q) (t' : PinSplit P' R' Q')
-    (u : PinEmb P P') (v : PinEmb R R') (ha : u.anc = v.anc)
-
 end PinSplit
 
 end OAI.NumberTheory.BSD.RADCOM.C10

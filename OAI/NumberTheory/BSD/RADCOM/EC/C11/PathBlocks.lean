@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.EC.C11.Relative
@@ -24,8 +25,6 @@ lemma Degree.multiply {F : Type} [Field F] {φ : KB →+* F}
     {s} (hs : s ∈ (L₁+L₂).sects) :
     ∃ x ∈ L₁.sects, ∃ y ∈ L₁.sects,
       ∃ u ∈ L₂.sects, ∃ v ∈ L₂.sects, x*u + y*v = s := by
-  let := Curve.aux.smooth_map φ
-  have := proj_M φ
   have : Infinite (Curve.aux.Point F) := Infinite.of_injective (fun x : Γ => Curve.aux.map φ x.val)
     ((Curve.map_injective _ _).comp Subtype.val_injective)
   obtain ⟨x,hx,y,hy,hxy⟩ := h₁.choose_spec.exists_coprime hd

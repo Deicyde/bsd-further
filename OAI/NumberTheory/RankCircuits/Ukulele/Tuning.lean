@@ -1,14 +1,12 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Ukulele.Open
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
-open scoped Classical
 
 namespace OAI.NumberTheory.RankCircuits.Archive
 open Square Uke Igneous NSA Growth HX ScaleSeq
-set_option synthInstance.maxSize 4096
 variable (z : Archive)
 
 variable {A B : ActiveMat z.E}
@@ -65,7 +63,6 @@ theorem tuning_full (h : z.Tuned A) (f : NF.Full A) :
   have n := c.ne
   have i : HFinite (Active z.E) := inferInstance
   standardize with i f n
-  let := @Fintype.ofFinite _ i
   intro x y g
   simp only [Matrix.smul_mulVec] at g
   exact f (smul_right_injective _ n g)

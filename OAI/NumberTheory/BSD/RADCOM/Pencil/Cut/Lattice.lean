@@ -149,7 +149,6 @@ lemma of_mono_comp (hb : G.HomOn H b D) (hm : ∀ u ∈ D, (b u).Mono)
     (hc : F.HomOn H (fun u => b u ⊚ a u) D) : F.HomOn G a D where
   on hu := ha _ hu
   natural hu hv hs := by
-    have := hb.on hu
     have := hb.on hv
     apply (hm _ hv).cancel (by wt) (by wt)
     rw [← Arr.comp_assoc, ← hb.natural hu hv hs, Arr.comp_assoc,

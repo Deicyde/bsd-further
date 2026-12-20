@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C10.PreRaw.Live
 import OAI.NumberTheory.BSD.RADCOM.Pressure.Clamped
@@ -15,8 +16,6 @@ public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C10.Engine
 open Sheet Diag OAI.NumberTheory.HeckeWeil.AR Cfg
 open scoped Quaternion
-
-set_option linter.unusedSectionVars false
 
 open Set Filter Topology
 

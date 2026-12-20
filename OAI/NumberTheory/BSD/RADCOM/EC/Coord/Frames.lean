@@ -15,7 +15,6 @@ strict shape identities. See FrameAPI for use.
 -/
 
 public section
-set_option autoImplicit false
 
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM

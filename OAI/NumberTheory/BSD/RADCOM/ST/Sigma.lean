@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.ST.ExcessDefs
 public import OAI.NumberTheory.BSD.RADCOM.ST.RotationFacts
@@ -10,9 +11,7 @@ import OAI.NumberTheory.BSD.RADCOM.ST.PNT
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 open MeasureTheory Function Filter Topology Set
-open scoped ENNReal
 
 namespace OAI.NumberTheory.BSD.RADCOM
 

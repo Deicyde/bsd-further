@@ -16,8 +16,6 @@ open NSA Growth HX HX.Obj Square Igneous Freeze VF
 
 variable [PlaceAPI] {z : Archive}
 
-set_option synthInstance.maxSize 4096
-
 open ScaleSeq St SQ Collision Prism
 variable {ε : ℝˢ} (d : Recipe) (q : Strip)
 local notation "ι" => z.main.G.ofReal

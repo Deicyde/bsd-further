@@ -13,11 +13,8 @@ namespace OAI.NumberTheory.BSD.RADCOM.Sheet.Map.UPLink
 variable {ι : Type*} {U : Ultrafilter ι}
 variable {C : ι → Sheet} [∀ i, (C i).Length]
 variable {X Y Z : ∀ i, (C i).Ob}
-variable {A B : ∀ i, (C i).Cut}
-variable {f g : ∀ i, (C i).Arr}
 variable [Small.{1} ι] [UPTheory]
 variable {D : Sheet} {F : (UP U C).Map D} {l m n p : F.UPLink}
-variable {a b : D.Arr} {u v : D.Cut}
 
 variable {x : D.Ob} {P : F.UPLink → Prop}
 

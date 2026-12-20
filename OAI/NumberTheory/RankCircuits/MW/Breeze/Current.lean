@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -11,10 +12,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.MW.Breeze
 open NSA Growth ScaleSeq HX HX.Obj Square Igneous Freeze
-
-set_option synthInstance.maxSize 4096
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 open Cabinet
 open scoped Square.CastFees Stage.Bounds Rotor.Hints

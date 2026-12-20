@@ -13,8 +13,6 @@ with ValLat structure, complete under `[W.FormComplete]`.
 Also `W.torComplete` deduces completeness of torsion subobject lattices.
 -/
 
-set_option maxHeartbeats 60000
-
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Coh

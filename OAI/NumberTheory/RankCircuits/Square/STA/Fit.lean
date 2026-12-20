@@ -11,8 +11,6 @@ namespace OAI.NumberTheory.RankCircuits.Square
 
 open NSA Growth HX HX.Obj Yard Curve Curve.Bundle
 
-set_option synthInstance.maxSize 4096
-
 section
 
 variable {G : Scale} {κC : HX.Sig G} {C : HX G κC} {X X' Y Y' : C.Obj}

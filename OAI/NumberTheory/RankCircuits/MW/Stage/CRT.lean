@@ -13,9 +13,6 @@ namespace OAI.NumberTheory.RankCircuits.MW
 open NSA Growth HX HX.Obj Square Square.Curve
 open scoped Square.CastFees
 
-set_option synthInstance.maxSize 4096
-set_option linter.unusedSectionVars false
-
 namespace Stage
 open Tariff
 open scoped Bounds
@@ -135,7 +132,6 @@ theorem Modest.ticketCube [fin : HFinite I] (d : S.Modest D) (small : S.r.Mod (h
     trop -triggers only [bound,small,(h j).modest.amount,S.amount_nn nonneg]
   have eq : tabulate δ (IPred.plus i s) = tabulate δ s + δ i := by
     standardize with fin hi
-    let := Fintype.ofFinite I
     rw [add_comm, ← Finset.sum_insert (by simp [hi])]
     apply Finset.sum_congr
     · ext; simp
@@ -143,7 +139,6 @@ theorem Modest.ticketCube [fin : HFinite I] (d : S.Modest D) (small : S.r.Mod (h
   rw [eq, ← sub_sub]
   refine ⟨_,d.diamond (h i) t ?_⟩
   standardize with fin hi apart
-  let := Fintype.ofFinite I
   intro v
   rw [Divisor.inf_apply,Divisor.sum_apply,Divisor.zero_apply,min_le_iff]
   refine or_iff_not_imp_left.mpr (fun hn => Finset.sum_nonpos ?_)

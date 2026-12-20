@@ -42,7 +42,6 @@ end OAI.NumberTheory.RankCircuits.Igneous
 
 namespace OAI.NumberTheory.RankCircuits.Archive
 open NSA Growth ScaleSeq Square Igneous HX
-set_option synthInstance.maxSize 4096
 
 variable (z : Archive) {s : Slot} (l : Low s)
 include l in

@@ -6,7 +6,6 @@ public import OAI.NumberTheory.EllipticRank.Ambient.Gallery.Reel
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Casting
 open OAI.NumberTheory.RankCircuits Square Gate Gems FQ
-set_option synthInstance.maxSize 4096
 
 attribute [local implicit_reducible] HX.Knobs.prod HX.Knobs.pi
 namespace Run

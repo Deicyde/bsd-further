@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- New/changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -5,9 +6,6 @@ public import OAI.NumberTheory.RankCircuits.Harp.Tempo
 
 @[expose] public section
 noncomputable section
-
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 
 namespace OAI.NumberTheory.RankCircuits
 
@@ -38,8 +36,6 @@ end Harp
 namespace Archive.Recital
 
 open Tally Arena Harp Harp.Stencil
-
-set_option synthInstance.maxSize 4096
 
 variable {z : Archive} [z.Ukulele] [z.PitchEngine] {r : Row} {t σ : ℝˢ} {Y : z.Z.Pt}
   (h : z.Recital gS r t Y)

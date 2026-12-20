@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank: screen interface; remove old melt estimate.
 public import OAI.NumberTheory.RankCircuits.Ramp.Screen
@@ -13,8 +14,6 @@ namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous
 open Leaf
-open scoped Rack
-set_option synthInstance.maxSize 4096
 
 @[internal] def bitTime : Bit ⟶ᵢ ℝˢ :=
   opack fun j => tau (bitSlot j)

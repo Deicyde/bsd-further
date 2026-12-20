@@ -7,8 +7,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Ramp
 
-set_option synthInstance.maxSize 4096
-
 namespace Design.Schedule
 
 variable (q : Design.Schedule)

@@ -322,7 +322,6 @@ lemma read_zero (hr : jet σ 0 q a ≤ r.ker a)
     read B r a z = 0 := by
   obtain ⟨g, hg, hd⟩ := generator B σ q
   obtain ⟨u,rfl⟩ := hd z hz
-  clear hz
   induction u using TensorProduct.inductionOn with
   | add x y hx hy => rw [mul_add, map_add, hx, hy, add_zero]
   | tmul x y =>

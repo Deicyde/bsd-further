@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.SQ.Sampling.Panel
@@ -6,9 +7,6 @@ public import OAI.NumberTheory.EllipticRank.Down.Pencil
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.SQ.Sampling
-
-set_option autoImplicit false
-set_option synthInstance.maxSize 4096
 
 open NSA Growth HX HX.Obj
 variable {G : Scale} {κ : HX.Sig G} {C : HX G κ} {X : C.Obj}

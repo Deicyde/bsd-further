@@ -8,7 +8,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.XTR.AEP
 
-open Real
 variable {S I : Type} {B : ℕ} {q : ℝ}
 
 lemma log2 : 1/2 ≤ log 2 ∧ log 2 ≤ 1 := by

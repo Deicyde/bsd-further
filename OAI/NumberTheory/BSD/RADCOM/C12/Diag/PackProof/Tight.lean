@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C12.Diag.Theory
 import OAI.NumberTheory.BSD.RADCOM.C12.Diag.PackProof.Graph
@@ -13,8 +14,6 @@ The pricing rule specializes to transport on the interval
 from kernel to image. In particular, we have witnessed-arrow
 cancellation analogous to the Chart calculus.
 -/
-
-set_option linter.unusedSectionVars false
 
 namespace OAI.NumberTheory.BSD.RADCOM.Diag.Pack
 open Sheet Coh Filter Topology OAI.NumberTheory.HeckeWeil.AR

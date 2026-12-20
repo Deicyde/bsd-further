@@ -22,7 +22,6 @@ namespace Upgrade
 
 variable [UPTheory] {C : Sheet} [C.Tensor] [C.Rectangle] [C.Length] [C.ProductLength]
   [C.Ab] [C.Complete] [C.FullScale] [C.Sat] (U : Ultrafilter ℕ) [FreeUl U]
-set_option linter.unusedSectionVars false
 
 def seq (i : ℕ) := 1 / ((i : ℝ) + 1)
 
@@ -119,7 +118,6 @@ theorem of_cut {f : C.Arr} {X Y : C.Ob} {A : C.Cut} (hf : f :ₒ X ⟶ Y)
 
 include U in
 theorem epiLift (h : ApproxSplit C) : EpiLift C := by
-  have : C.Biexact := ProductLength.biexact
   intro f hf
   rcases le_or_gt f.src.rk 0 with hz|hp
   · have hi : f.Iso := hf.iso_of_le (hz.trans f.tgt.rk_nonneg)

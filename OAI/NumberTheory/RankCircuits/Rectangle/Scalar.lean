@@ -42,7 +42,6 @@ theorem scalar_comm (x A) : z.scalar x * A = A * z.scalar x := by
 theorem full_scalar {x} (h : x ≠ 0) : z.Full (z.scalar x) := by
   have f := z.finite
   standardize with f h
-  let := @Fintype.ofFinite _ f
   intro a b hab
   rw [Matrix.smul_mulVec, Matrix.one_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec] at hab
   exact smul_right_injective _ h hab

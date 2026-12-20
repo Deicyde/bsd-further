@@ -6,13 +6,10 @@ public import Mathlib.Algebra.Group.Subgroup.Map
 
 @[expose] public section
 noncomputable section
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 
 namespace OAI.NumberTheory.RankCircuits
 
 open NSA HX
-set_option synthInstance.maxSize 4096
 
 structure HX (G : Scale) (kx : Sig G := ordinarySig G) where
   Pin : Obs G → kx.Wire → Type 1

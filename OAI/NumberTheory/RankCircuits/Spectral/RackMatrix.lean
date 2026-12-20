@@ -7,13 +7,9 @@ public import OAI.NumberTheory.RankCircuits.Spectral.Rack
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.HX.Hom
 
 open NSA
-set_option synthInstance.maxSize 4096
 variable {G : Scale} {κ : HX.Sig G} {C : HX G κ} {X Y Z : C.Obj}
   (a a' : Y ⟶ₕ Z) (b b' : X ⟶ₕ Y)
 
@@ -27,7 +23,6 @@ end OAI.NumberTheory.RankCircuits.HX.Hom
 namespace OAI.NumberTheory.RankCircuits.Arena.Obj
 
 open NSA Growth HX
-set_option synthInstance.maxSize 4096
 variable {G g : Scale} {κ : HX.Sig G} {C : HX G κ}
   (V : (C.views g).Obj)
   {I : NSA.Obj.{0}} [G.Small I] [g.Small I]

@@ -10,8 +10,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Assembly
 
-open NSA Growth
-
 variable {g : Scale} {x y : g.R} {a b : ℝ}
 
 namespace Capped

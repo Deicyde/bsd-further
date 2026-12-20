@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C12.Diag.Theory
 import OAI.NumberTheory.BSD.RADCOM.C09.Chart.Slice
@@ -10,8 +11,6 @@ A sliced pack is unique up to `Same`. This avoids compatibility
 requirements on the concrete recovery representatives for the two
 boundary cuts.
 -/
-
-set_option linter.unusedSectionVars false
 
 namespace OAI.NumberTheory.BSD.RADCOM.Diag.Pack
 open Sheet Coh Filter Topology OAI.NumberTheory.HeckeWeil.AR

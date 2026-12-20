@@ -12,7 +12,6 @@ namespace OAI.NumberTheory.RankCircuits.Square
 open NSA Growth
 
 open NumberField WPrism
-set_option synthInstance.maxSize 4096
 
 namespace Params
 variable (z : Params) {p : HPrime} {x y : ℝˢ} {j k : ℕˢ}

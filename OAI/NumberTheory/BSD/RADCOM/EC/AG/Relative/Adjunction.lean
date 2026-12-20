@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.EC.AG.Relative.Faithful
@@ -7,7 +8,6 @@ public import OAI.NumberTheory.BSD.RADCOM.EC.AG.Relative.Faithful
 -/
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.AG
@@ -17,7 +17,6 @@ open CategoryTheory Space
 variable {A R S : Type} [CommRing A] [CommRing R] [CommRing S]
 variable {X Y T : Space A}
 variable {m : Type} [Fintype m] [DecidableEq m]
-variable {ι κ : Type}
 variable {U : Type} [CommRing U]
 variable {n : Type} [Fintype n] [DecidableEq n]
 variable {L : Line (T.prod Y)} {V : Bundle Y m} {W : Bundle Y n}

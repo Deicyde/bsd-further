@@ -10,7 +10,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Square
 open NSA HX Growth
-set_option synthInstance.maxSize 4096
 
 
 namespace Station
@@ -39,7 +38,6 @@ structure HighProjection (s t : Slot) (p : HPrime) (k : ℕˢ)
 
 section
 variable {z} {s t : Slot} {p : HPrime} {k : ℕˢ}
-variable {E : RadialView Y} {f : ℕˢ → Y ⟶ₕ Y} {q : Y ⟶ₕ Z}
 end
 
 variable {s t L H : Slot} {p : HPrime} {k : ℕˢ}

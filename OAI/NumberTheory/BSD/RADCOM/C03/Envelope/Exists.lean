@@ -27,7 +27,6 @@ Then for non-full charts use free completion.
 -/
 
 -- Uniform hypotheses on generic category and frame model.
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Envelope

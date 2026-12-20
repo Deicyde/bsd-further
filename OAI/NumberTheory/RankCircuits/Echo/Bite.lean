@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Echo.Cellar
@@ -7,10 +8,8 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Square.Prism
 open NSA HX Growth
-set_option synthInstance.maxSize 4096
 
 
-open HX.Obj
 variable {G : Scale} {κH : HX.Sig G} {H : HX G κH} {V : H.Obj}
 
 

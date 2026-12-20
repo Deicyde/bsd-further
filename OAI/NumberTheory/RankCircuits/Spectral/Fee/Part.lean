@@ -8,14 +8,9 @@ public import OAI.NumberTheory.RankCircuits.Spectral.Fee.Mute
 
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.Arena.Loss
 
 open NSA Tally
-
-set_option synthInstance.maxSize 1024
 
 variable {G : Scale} {A : Arena G} {V : A.Obj} {S T : Set V.Aut}
   {L M N : Loss V}

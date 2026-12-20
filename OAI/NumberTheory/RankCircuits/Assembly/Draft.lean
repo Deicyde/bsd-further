@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -12,8 +13,6 @@ namespace OAI.NumberTheory.RankCircuits.Assembly
 open NSA Growth HX HX.Obj Square Igneous Freeze VF
 
 variable [PlaceAPI] {z : Archive}
-
-set_option synthInstance.maxSize 4096
 
 open ScaleSeq Param Filter Ballet St
 
@@ -104,7 +103,6 @@ lemma lead_lip (hp : Still p) (mu : u ≼ 1) (mv : v ≼ 1)
       rw [mul_pow (K*δ),sq_abs,mul_pow K,mul_assoc,← mul_pow]
       exact mul_le_mul_of_nonneg_right (by push_cast; nlinarith) (sq_nonneg _)
     · standardize; have := q.δ_pos d
-      have : 0 ≤ K := by linarith
       positivity
   rw [← Scale.res_std, ← Scale.res_mul (by trop only) (by trop only [mu,mv])]
   rtrop only [h,mu,mv]

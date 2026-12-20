@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Guest.Rooms
 
@@ -7,9 +8,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous Leaf
-open scoped Rack
-
-set_option synthInstance.maxSize 4096
 
 private theorem flatSwap {I A B C : Type} [Finite A] [Nonempty A] (i : I)
     {X : A → B} {Y : A → C} (h : Indep X Y) :

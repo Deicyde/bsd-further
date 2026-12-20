@@ -15,8 +15,6 @@ public section
 namespace OAI.NumberTheory.BSD.RADCOM.Coh.Place
 open Sheet Arr Ob Cut
 
-set_option linter.unusedSectionVars false
-
 variable {W : Coh}
 
 /-- At each duration, v's negative twist is below w's negative twist. -/

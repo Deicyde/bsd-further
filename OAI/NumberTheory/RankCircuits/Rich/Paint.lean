@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Square.STA.Paint
 
@@ -7,9 +8,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Square.Station
 
 open NSA
-
-set_option synthInstance.maxSize 4096
-set_option autoImplicit false
 
 @[rich] theorem rich_paint (z : Station) {I : NSA.Obj.{3}} {s : I → Slot}
     {p : I → HPrime} {m : I → Mode} {U : ∀ i, (z.X (s i)).Sub}

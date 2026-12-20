@@ -8,7 +8,6 @@ public import OAI.NumberTheory.RankCircuits.Collision.Ideal
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits
 open NSA Growth HX HX.Obj Square Igneous Freeze VF ScaleSeq Pas Prism Assembly Collision
-set_option synthInstance.maxSize 4096
 variable [PlaceAPI]
 variable {z : Archive} (F : Cab z)
 

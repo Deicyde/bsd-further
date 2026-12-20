@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C14.Lodge.Blind
 public import OAI.NumberTheory.BSD.RADCOM.C14.Ladder.Reward
@@ -19,8 +20,6 @@ this twist.
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C14.Lodge
 open Sheet Coh OAI.NumberTheory.HeckeWeil.AR NFlag
-
-set_option linter.unusedSectionVars false
 
 variable {W : Coh} {R : Type*} [Fintype R] [AddCommGroup R]
 variable [W.Metric]

@@ -17,7 +17,6 @@ import OAI.NumberTheory.BSD.RADCOM.C03.Cyl.Saturation
 # From fusion to kernel action; transporting kernels
 -/
 
-set_option maxHeartbeats 60000
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Rotor.KernelProof
 open Sheet OAI.NumberTheory.HeckeWeil.AR Coh Kernel Atlas Filter Topology

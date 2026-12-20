@@ -12,7 +12,6 @@ open Filter Topology
 open XL.Auto GL2
 
 variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] {r : Row}
-variable {p : Nat.Primes}
 
 open Amp
 

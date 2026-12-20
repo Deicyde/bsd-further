@@ -1,11 +1,10 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.SAM.Hinge
 
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.SAM
-open OAI.NumberTheory.RankCircuits NSA Growth Tally HX HX.Obj
-set_option synthInstance.maxSize 4096
 
 namespace Barrier.Std
 

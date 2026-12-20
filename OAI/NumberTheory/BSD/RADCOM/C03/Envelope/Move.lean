@@ -10,7 +10,6 @@ import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.StrictBuilder
 import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.Reflection
 
 -- uniform strict setup throughout
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

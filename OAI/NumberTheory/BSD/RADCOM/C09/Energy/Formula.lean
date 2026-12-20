@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C09.Energy.Spectrum
@@ -16,7 +17,6 @@ functions with log-derivative formula and critical-line condition.
 noncomputable section
 
 open Real MeasureTheory Filter Set
-open scoped Topology
 
 namespace OAI.NumberTheory.BSD.RADCOM.C09.Energy
 
@@ -62,8 +62,6 @@ lemma polar_abs (x : ℝ) : polar |x| = polar x := by
 lemma polar_lap {s : ℝ} (hs : 1 < s) :
     Lap s (fun x => polar x - 8) (poles s) := by
   have p : 0 < s := by linarith
-  have p₁ : 0 < s-1/2 := by linarith
-  have p₂ : 0 < s+1/2 := by linarith
   convert ((((Lap.exponential p (show 1/2 < s by linarith)).add
       (Lap.exponential p (show -(1/2) < s by linarith))).const_mul 4).sub
       ((Lap.one p).const_mul 8)) using 1

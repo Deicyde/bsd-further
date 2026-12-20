@@ -5,7 +5,6 @@ public import OAI.NumberTheory.EllipticRank.Apex.Weave.Local
 public import OAI.NumberTheory.EllipticRank.Apex.Weave.Book
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.EllipticRank.Apex

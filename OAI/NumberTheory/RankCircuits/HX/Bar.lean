@@ -9,7 +9,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.HX
 open NSA Obj
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {kx : Sig G} {C : HX G kx} [C.Rolls]
 variable {X Y : C.Obj} {U V : X.Sub} {B m n k : G.R}

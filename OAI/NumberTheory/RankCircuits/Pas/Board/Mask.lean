@@ -6,8 +6,6 @@ public import OAI.NumberTheory.RankCircuits.Pas.Board.Tune
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.Pas
 open NSA Growth Matrix
 
@@ -71,7 +69,6 @@ lemma zRot_mul_inv (σ : HPerm S) : zRot σ * zRot σ⁻¹ = 1 := by
   simp only [mul_apply, one_apply,of_apply,ite_mul,one_mul,zero_mul]; simp
 
 namespace Board
-set_option synthInstance.maxSize 4096
 
 def mask (b : Board S X) (c : Swatch S) : X.End :=
   b.seat (zMask c)

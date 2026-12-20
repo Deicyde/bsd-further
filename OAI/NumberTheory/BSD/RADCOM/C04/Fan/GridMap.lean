@@ -15,7 +15,6 @@ namespace OAI.NumberTheory.BSD.RADCOM
 open Sheet
 
 variable {G ι : Type*} [Finite G] {C : Sheet} {X Y : C.Ob} {f : C.Arr}
-variable {u v : C.Cut}
 
 /-- A map of objects with partitions. -/
 structure KernelPartMap (X Y : C.Ob) (f : C.Arr) (x y : G → C.Cut) : Prop where

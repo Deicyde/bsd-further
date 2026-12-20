@@ -5,14 +5,9 @@ public import OAI.NumberTheory.EllipticRank.Oscillator.Aura.Twist
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous Leaf
-
-set_option synthInstance.maxSize 4096
 
 variable {E : EC.Env} {A : Arena topS} {V : A.Obj}
 variable {B C : Obj.{0}}

@@ -8,7 +8,6 @@ public import OAI.NumberTheory.EllipticRank.Shield.Stencil
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Square.Shield
 open NSA Growth HX Pas
-set_option synthInstance.maxSize 4096
 
 /-- A monotone, 1-Lipschitz target depth as a function of deck index. -/
 structure Profile (m : ℕˢ) where

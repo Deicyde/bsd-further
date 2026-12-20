@@ -7,7 +7,6 @@ public import OAI.NumberTheory.EllipticRank.HX.Journey
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.FW
 open OAI.NumberTheory.RankCircuits NSA HX HX.Obj Geo Hue
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {kx : HX.Sig G} {C : HX G kx} {V : C.Obj}
 

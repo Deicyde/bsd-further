@@ -101,8 +101,6 @@ theorem inf [C.PureRects] (h : S.IsRect G) (h' : S.IsRect H)
   le s := inf_le_left.trans (h.le s)
   empty := by rw [h.empty, h'.empty, inf_idem]
   mul {inst s t} d := by
-    have := h.le
-    have := h'.le
     rwₒ [h.mul d, h'.mul d,
       ← (hs.mul_iso d).mono.map_inf, Cut.mul_inf_mul_cut (h.le s) (h'.le s) (h.le t) (h'.le t)]
 

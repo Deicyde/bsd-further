@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Collision.Fleet
@@ -8,7 +9,6 @@ public import OAI.NumberTheory.RankCircuits.Lens.Stencil
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Assembly.Chart
 open NSA HX HX.Obj Growth
-set_option synthInstance.maxSize 4096
 
 
 open Square Window Por Collision
@@ -34,7 +34,6 @@ theorem exists_rise (a : D.Arc) : ∃ n : ℤ, C.rise a = std n := by
   rw [Int.ceil_sub_one] at l
   omega
 
-open Classical in
 def clipStamp (s : Stamp) (I : Band) : Stamp :=
   if h : I.b ≤ 2*I.a then ⟨I,s.t,s.t_pos,h⟩ else s
 

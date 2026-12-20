@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Metric.BandAPI
 import OAI.NumberTheory.BSD.RADCOM.EC.Metric.BandSamples
@@ -260,7 +261,6 @@ lemma exp_sq (j : ℕ) : ((j:ℝ)+2)^2 ≤ 5 * 2^j := by
 
 lemma allowance {C : ℝ} (hc : 1 ≤ C) {j : ℕ} (hn : 4^j ≤ n) :
     (C * 2^(j+1))^(153*(j+1)+(4+6)) ≤ Real.exp ((815*C)*Real.sqrt n) := by
-  have hc0 : 0 ≤ C := zero_le_one.trans hc
   have h1 : C ≤ Real.exp C := le_trans (by linarith only) (Real.add_one_le_exp _)
   have h2 : 2 ≤ Real.exp C := le_trans (by linarith only [hc]) (Real.add_one_le_exp _)
   have hm : C * 2^(j+1) ≤ Real.exp (((j:ℝ)+2)*C) := by
@@ -291,7 +291,6 @@ lemma bandBound_zero (E : Curve) (v : Abs r) : E.BandBound 0 v 1 where
 public theorem api : BandAPI where
   bound E := by
     obtain ⟨C,hc,R⟩ := ready_budget E
-    have := one_pos.trans_le hc
     refine ⟨815*C, by positivity, fun n r v => ?_⟩
     by_cases hz : n = 0
     · simpa [hz] using bandBound_zero E v

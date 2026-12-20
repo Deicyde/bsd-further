@@ -10,8 +10,6 @@ namespace OAI.NumberTheory.RankCircuits.Square.Station
 
 open NSA Growth HX HX.Obj
 
-set_option synthInstance.maxSize 4096
-
 namespace PoolCross
 
 variable {z : Station} {L H : Slot} (c : z.PoolCross L H)

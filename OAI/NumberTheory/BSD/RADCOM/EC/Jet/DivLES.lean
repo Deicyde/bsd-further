@@ -11,7 +11,6 @@ Implementation via long exact sequence for restriction and for a split sequence.
 -/
 
 noncomputable section
-set_option autoImplicit false
 namespace OAI.NumberTheory.BSD.RADCOM.AG.Kernel
 
 private lemma split_koszul {R : Type*} [CommRing R] {u v : R} (h : IsCoprime u v) :

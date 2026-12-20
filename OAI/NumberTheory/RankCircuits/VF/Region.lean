@@ -10,8 +10,6 @@ namespace OAI.NumberTheory.RankCircuits.VF
 
 open NSA Growth ScaleSeq Square HX HX.Obj Igneous
 
-set_option synthInstance.maxSize 4096
-
 /-- Precision for brisk cuts. -/
 @[trop_unfold] abbrev brisk := QS 1100000
 

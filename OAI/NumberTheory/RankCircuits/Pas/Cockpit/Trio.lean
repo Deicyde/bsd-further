@@ -12,7 +12,6 @@ open NSA Growth
 open Igneous.Freeze
 
 variable {G : Scale} {κC : HX.Sig G} {C : HX G κC} {X : C.Obj}
-set_option synthInstance.maxSize 4096
 
 section
 

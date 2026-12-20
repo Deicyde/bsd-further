@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.T.Cube.Grid
 public import OAI.NumberTheory.Transcendence.Schanuel.Cube.Displacement
@@ -64,8 +65,6 @@ lemma reach_and_pot (hx : x ∈ box ι D.m) :
   let u := pos v (N r b) x
   let a := dist u ((r.n : ℝ) • v i)
   let d := dist (D.g x) (D.F i)
-  have ha : 0 ≤ a := dist_nonneg
-  have hd : 0 ≤ d := dist_nonneg
   have ht := D.tol_pos
   have hr := r.hpos
   have diff : |d - a| ≤ t := D.geo _ hx i
@@ -200,7 +199,6 @@ lemma skew_le (x : ι → ℕ) :
       N r b * r.h * cross a c (D.F i) (D.F j) := by
     unfold skew progress pot cross a c
     ring
-  have ht := D.tol_pos
   have hr := r.hpos
   calc
     _ ≤ N r b * r.h * (dist a c * dist (D.F i) (D.F j)) :=

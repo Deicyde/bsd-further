@@ -12,8 +12,6 @@ namespace OAI.NumberTheory.RankCircuits.SQ.Meter
 
 open Growth NSA Tally HX HX.Obj
 
-set_option synthInstance.maxSize 4096
-
 variable {G : Scale}
 
 def Mark (ε x : ℝˢ) := ∃ n m : ℕˢ, x = ((n : ℝˢ)-m)*ε

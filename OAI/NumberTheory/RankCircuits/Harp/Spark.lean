@@ -9,13 +9,9 @@ public import OAI.NumberTheory.RankCircuits.Harp.Thermal
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.Archive
 
 open Square NSA Growth Igneous Tally Arena Dynamo Harp Harp.Pool Harp.Arc ScaleSeq
-set_option synthInstance.maxSize 4096
 variable (z : Archive) [z.Ukulele]
 variable {I B : NSA.Obj.{0}} {g : Scale}
   {P : Pool z.E I} {X : z.Z.Pt}

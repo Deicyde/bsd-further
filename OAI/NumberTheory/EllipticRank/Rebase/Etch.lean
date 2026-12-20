@@ -8,13 +8,10 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Square
 
 open NSA Growth HX
-set_option synthInstance.maxSize 4096
 
 namespace Span
 attribute [local implicit_reducible] sheets
 variable {z : Plates true} [Rooted z] (b : Span z)
-
-set_option linter.unusedSectionVars false
 
 theorem fx_mu {s} (hs : z.Live s) :
     Frames (b.rx s.mu) (z.restrict b.L s.mu) (z.restrict b.U s.mu) :=

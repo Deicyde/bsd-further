@@ -13,7 +13,6 @@ Given a stable stack, we can detect integrality of a map by its components.
 Compare also stable bundles using the same stack.
 -/
 
-set_option maxHeartbeats 80000
 public section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Coh
@@ -124,7 +123,6 @@ end
 namespace Stable
 variable [Finite ι] [Finite κ]
 variable {s t : W.G.Stack ι} {a b : ι → W.C.Ob}
-variable {u : W.G.Stack κ} {c : κ → W.C.Ob}
 
 /-! ## Detection and construction of integral maps -/
 

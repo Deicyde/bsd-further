@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.C.Unary.Slot
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.TotalTensor
@@ -15,8 +16,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.Rot
 
 open Sheet Pen Filter Topology
 open OAI.NumberTheory.HeckeWeil.AR
-
-set_option maxHeartbeats 60000
 
 
 variable {T : Tower} {C D : Sheet} [C.Tensor]

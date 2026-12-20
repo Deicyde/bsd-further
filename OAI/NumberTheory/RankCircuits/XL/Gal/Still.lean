@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.Topology.Algebra.Group.SubmonoidClosure
@@ -94,9 +95,6 @@ lemma unram_ext (hd : r.Jet d) (hu : Unram d) (he : r.Jet e) (hv : Unram e)
 def Fixed (r : LRes p q) (d : GLoc q → Mat (ZMod p)) : Prop :=
   ∃ t, ∀ g ∈ inertia q, d g = r.swing t g
 
-set_option backward.isDefEq.respectTransparency false in
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false in
-set_option maxHeartbeats 1200000 in
 lemma count (hb : b.Sharp) (c)
     (h : ∀ d ∈ b.spray c, Fixed r d) :
     Thin p r.h0 (b.spray c) := by

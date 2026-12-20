@@ -16,7 +16,6 @@ variable {ι : Type*} {κ : ι → Type*} {Ω : Type*}
 variable {U : Ultrafilter ι} {V : ∀ i, Ultrafilter (κ i)} {z : ∀ i, κ i → Ω}
 variable {C : Ω → Sheet} [∀ w, (C w).Length]
 variable {X Y : ∀ w, (C w).Ob}
-variable {A : ∀ w, (C w).Cut}
 variable {f g : ∀ w, (C w).Arr}
 variable [UPTheory] [∀ i, Small.{1} (κ i)] [Small.{1} ι] [Small.{1} Ω]
 variable [∀ w, (C w).Reg]

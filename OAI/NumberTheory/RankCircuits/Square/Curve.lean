@@ -12,8 +12,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Square
 
-set_option synthInstance.maxSize 4096
-
 namespace Station
 
 variable (z : Station)

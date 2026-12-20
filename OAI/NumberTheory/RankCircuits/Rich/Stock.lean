@@ -7,12 +7,8 @@ public import OAI.NumberTheory.RankCircuits.Flags.GridCompact
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.HX.Obj.Flag
 open NSA Growth
-set_option synthInstance.maxSize 4096
 variable {G : Scale} {κ : HX.Sig G} {C : HX G κ} [C.Wealth] {I : NSA.Obj.{3}}
 variable {v : I → C.Obj} {x y : ∀ i, (v i).Flag}
 
@@ -35,7 +31,6 @@ end OAI.NumberTheory.RankCircuits.HX.Obj.Flag
 
 namespace OAI.NumberTheory.RankCircuits.HX.Obj.Flag
 open NSA Growth
-set_option synthInstance.maxSize 4096
 variable {G : Scale} {κ : HX.Sig G} {C : HX G κ} [C.FullStock] {I : NSA.Obj}
 
 /-- Flags on a given grain are minted. Retract of a tuple space by spanning,

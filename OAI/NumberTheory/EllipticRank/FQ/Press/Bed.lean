@@ -7,7 +7,6 @@ public import OAI.NumberTheory.EllipticRank.FQ.Press.Marginal
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Press
 open FQ Gems OAI.NumberTheory.RankCircuits NSA Growth Flow
-set_option synthInstance.maxSize 4096
 
 variable {z : Input}
 
@@ -29,7 +28,6 @@ structure Ready (x : Bed z) : Prop where
 variable {x y : Bed z}
 
 theorem Ready.bounds (h : x.Ready) : ∃ H, z.G.Mod H ∧ x.Clamp H := by
-  have := h.sound.small
   obtain ⟨H,m,_,b⟩ := Legal.exists_mod_bound (by legal) h.moderate
   exact ⟨H,m,by standardize with b; exact b⟩
 

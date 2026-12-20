@@ -6,7 +6,6 @@ public import OAI.NumberTheory.EllipticRank.Gate.Voice
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank
 open Gems
-set_option synthInstance.maxSize 4096
 
 private theorem reindex_ent {M : Type*} {α : M → Type} {K : Gems.Clock}
     {p : Db α K} (h : Db.Invariant p)

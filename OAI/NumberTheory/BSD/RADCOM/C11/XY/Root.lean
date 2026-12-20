@@ -56,7 +56,6 @@ private lemma branch_identity (x X Y v : R) (hx : v * (x - X) = Y)
   have h : -(x^2 + x * X + (X^2 - 1)) = v * Y := by
     rw [neg_eq_iff_add_eq_zero, add_comm]; exact hy.symm
   rw [sub_mul, sq v, mul_assoc v, hx, ← h, add_mul, mul_sub X, ← hc]
-  clear h hx hy hc
   grind
 
 lemma branch {t} (ht : t ≠ 0) (hy : B.y t = 0) :

@@ -8,7 +8,6 @@ public import OAI.NumberTheory.RankCircuits.SQ.RawPts
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits
 open NSA Growth HX HX.Obj Arena
-set_option synthInstance.maxSize 4096
 variable {G g : Scale} {κC : HX.Sig G} {C : HX G κC} {κD : HX.Sig G} {D : HX G κD} {V : C.Obj} {W : D.Obj}
 
 namespace HX.Obj.Flag

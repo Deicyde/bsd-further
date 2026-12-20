@@ -6,8 +6,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C03.Coh.Saturation
 # Biproducts and rational cuts
 -/
 
-set_option maxHeartbeats 60000
-
 public section
 namespace OAI.NumberTheory.BSD.RADCOM.Coh
 open Sheet OAI.NumberTheory.HeckeWeil.AR

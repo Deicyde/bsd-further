@@ -8,13 +8,9 @@ public import OAI.NumberTheory.RankCircuits.Flags.Pair
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.Stairs
 
 open NSA Growth ScaleSeq HX HX.Obj
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {κC : HX.Sig G} {C : HX G κC} {V : C.Obj}
 variable {tail : ℝˢ → V.Sub} {P : V.Flag}

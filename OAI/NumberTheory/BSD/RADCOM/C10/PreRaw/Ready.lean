@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C10.PreRaw.Letter
 public import OAI.NumberTheory.BSD.RADCOM.C11.World.Ready
@@ -13,8 +14,6 @@ public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C10.Engine
 open Sheet Diag OAI.NumberTheory.HeckeWeil.AR C11 Word Cfg
 open scoped Quaternion
-
-set_option linter.unusedSectionVars false
 
 variable [UPTheory] [BareTheory.{1}] [Coh.ChartTheory]
 

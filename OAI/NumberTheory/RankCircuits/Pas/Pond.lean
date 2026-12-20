@@ -6,9 +6,6 @@ public import OAI.NumberTheory.RankCircuits.Flags.Pair
 public section
 @[expose] noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-set_option synthInstance.maxSize 4096
 namespace OAI.NumberTheory.RankCircuits
 open NSA Growth
 variable {G : Scale}

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: station trial signatures. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.FlightPage
@@ -10,8 +11,6 @@ namespace OAI.NumberTheory.RankCircuits.Square
 
 open NSA Growth
 
-open HX
-set_option synthInstance.maxSize 4096
 variable {plain : Bool}
 
 /-- Lens glue for aligned slots (frequencies shifted by prime powers).

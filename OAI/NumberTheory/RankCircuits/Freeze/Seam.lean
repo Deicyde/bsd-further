@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Freeze.Weave
 
@@ -114,7 +115,6 @@ theorem intertwine (σ : J.Gal) :
     rw [Pi.smul_apply,map_zsmul]; exact J.main.zsmul_mem (hy i) _
   have h1 := thread_ne J y h hy (x 0)
   have h2 := thread_ne J (j • y) c hy' (x 1)
-  have h3 := (threadTone J).nz (x 1) (j • adjust J y π)
   change thread J y h (x 0 + j • (d ∘ x 1)) = _
   field_simp
 
@@ -132,7 +132,6 @@ theorem intertwine_high (σ : J.Gal) :
   congr 2
   funext x; simp only [Pi.mul_apply,spliceLow_eq,Bichar.neg_right]
   have h1 := thread_ne J y c hy (x 0)
-  have h2 := (threadTone J).nz (x 0) (adjust J y π)
   field_simp
 
 end OAI.NumberTheory.RankCircuits.Igneous.Freeze.Keys.Reel

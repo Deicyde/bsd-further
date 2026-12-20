@@ -111,7 +111,6 @@ lemma scale_one {d b : ℝ} (hd : 1 ≤ d) (hb : 1 ≤ b) : 1 ≤ scale q d b :=
 
 lemma eta_nonneg {J d b w : ℝ} (hd : 1 ≤ d) (hb : 1 ≤ b) : 0 ≤ eta q J d b w := by
   have : 0 ≤ scale q d b := zero_le_one.trans (scale_one _ hd hb)
-  have : 0 ≤ d := zero_le_one.trans hd
   unfold eta; positivity
 
 lemma log_nonneg₂ {d w a : ℝ} (hd : 1 ≤ d) (hw : 1 ≤ w) (ha : a ∈ Set.Ioc 0 1) :
@@ -133,7 +132,6 @@ lemma sum_loss {J w a : ℝ} (hJ : 0 ≤ J) {d : ℕ} (hd : 1 ≤ (d:ℝ)) (hw :
   have hd' : 0 < (d:ℝ) := zero_lt_one.trans_le hd
   refine le_trans (b := ∑ i, (b i * l + a/d)) (Finset.sum_le_sum ?_) ?_
   · intro i _
-    have hw' := zero_lt_one.trans_le hw
     have ha' := ha.1
     have hi := hb i
     rw [show 2*w/b i = 2*d*w/a * (a/d/b i) by field_simp,

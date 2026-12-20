@@ -8,14 +8,9 @@ public import OAI.NumberTheory.RankCircuits.Tally.NSA
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.Arena.Pt
 
 open NSA Tally
-
-set_option synthInstance.maxSize 1024
 
 variable {G : Scale} {A : Arena G} {V : A.Obj}
 

@@ -5,7 +5,6 @@ public import OAI.NumberTheory.EllipticRank.Apex.Weave.Chord
 public import OAI.NumberTheory.RankCircuits.Config.Basic
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.EllipticRank.Apex

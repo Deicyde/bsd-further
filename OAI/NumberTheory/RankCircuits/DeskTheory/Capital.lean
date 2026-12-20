@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.DeskTheory.Budget
@@ -11,7 +12,6 @@ namespace OAI.NumberTheory.RankCircuits.DeskTheory.Proof
 
 
 open Config Clock Filter
-open scoped Topology NumberField
 
 variable {S : Scene} {K : Type} [Field K] [NumberField K] {C : Costs S K}
 variable {Ω Ω' α β : Type}
@@ -119,7 +119,6 @@ namespace Reel
 
 variable [Finite Ω] [Nonempty Ω] [Finite Ω'] [Nonempty Ω']
 variable {x : Reel C Ω α} {y : Reel C Ω' β}
-variable {T U : Config S K α}
 
 namespace Ready
 

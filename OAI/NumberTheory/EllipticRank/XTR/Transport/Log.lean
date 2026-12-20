@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Transport.Through
 
@@ -6,9 +7,7 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XTR.Vertical
 
 open NSA Growth HX HX.Obj
-set_option synthInstance.maxSize 4096
 variable {G H D : Scale} {κ : HX.Sig G} {C : HX G κ} {κ₂ : HX.Sig H} {E : HX H κ₂}
-variable {V : E.Obj} {O : C.Obj} (v : Vertical D V O)
 
 def logF (x : ℝˢ) := hlog (1 + max x 0)
 @[legal] theorem legal_logF : Legal logF := by unfold logF; legal

@@ -113,7 +113,6 @@ private lemma raw (hz : L.Z = G.coords.frame R p.Z.mat) (fit : R.Fits W.k)
   · intro a b h F c x A t w
     exact L.curve_call hd h t w (L.project p hz fit t)
 
-set_option maxHeartbeats 800000 in
 private lemma expose (hz : L.Z = G.coords.frame R p.Z.mat) (fit : R.Fits W.k)
     {pad} (r : L.Room pad) :
     ∃ μ, ∃ d : Sat.Dial W.k, ∃ X Y, Negative W.toPadGrid p μ R d L.r pad X Y := by

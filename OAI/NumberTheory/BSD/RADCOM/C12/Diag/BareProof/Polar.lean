@@ -20,8 +20,6 @@ A factor preserves tests if appending it to each test gives a bare
 family. For the second test condition, swap just the last two factors.
 -/
 
-set_option linter.unusedSectionVars false
-
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Diag.BareProof
 open Sheet Coh Filter Topology OAI.NumberTheory.HeckeWeil.AR

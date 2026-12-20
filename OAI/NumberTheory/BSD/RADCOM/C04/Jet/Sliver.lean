@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Jet.Harvest
 public import OAI.NumberTheory.BSD.RADCOM.C04.Jet.Paired
@@ -12,7 +13,6 @@ noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Jet
 
 open First OAI.NumberTheory.HeckeWeil.AR C04.FA Tape Set Filter Topology
-open scoped ENNReal
 
 namespace Bargain
 
@@ -138,7 +138,6 @@ lemma invoice (f : κ → Label E k) (card : Fintype.card κ * R.d = a)
     (R.B.h / R.β / a) * ∑ j, std D a R.B (f j) R.B.mass)
   let ε := R.B.mass * slack / (Fintype.card κ + 1)
   have hb : 0 < R.B.mass := mul_pos R.thick R.B.ell_pos
-  have hsla : 0 < slack := sub_pos.mpr hm
   have hε : 0 < ε := by unfold ε; positivity
   filter_upwards [eventually_ge_atTop R.B.mass,
     increment (C := C) (D := D) (c := c) (a := a) (bare R.B) hs hε,

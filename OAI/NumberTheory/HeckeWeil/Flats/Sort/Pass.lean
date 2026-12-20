@@ -115,7 +115,6 @@ def half (b : Bool) (i : Pos h) : Pos (h + 1) :=
   ⟨if b then 2 ^ h + i.val else i.val, by rw [pow_succ]; split <;> omega⟩
 
 theorem exists_half (i : Pos (h + 1)) : ∃ (b : Bool) (j : Pos h), i = half b j := by
-  have := pow_succ (2 : ℕ) h
   by_cases hw : i.val < 2 ^ h
   · exact ⟨false, ⟨i.val, hw⟩, rfl⟩
   · refine ⟨true, ⟨i.val - 2 ^ h, by omega⟩, Fin.ext ?_⟩

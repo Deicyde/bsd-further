@@ -1,14 +1,12 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.PlateBuild.Line
 
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.EllipticRank.PlateBuild
 open OAI.NumberTheory.RankCircuits NSA Growth Engine HX Little
-set_option synthInstance.maxSize 4096
 
 open Scale
 attribute [local implicit_reducible] Knobs.prod Knobs.pi font

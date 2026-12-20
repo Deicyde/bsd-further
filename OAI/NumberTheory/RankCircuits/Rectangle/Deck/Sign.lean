@@ -14,12 +14,10 @@ namespace OAI.NumberTheory.RankCircuits.Square
 open NSA Growth
 
 open NumberField WPrism
-set_option synthInstance.maxSize 4096
 
 open HX DeskTheory
 
 namespace Boat
-set_option linter.unusedSectionVars false
 variable [PrismAPI] (z : Boat) [Fair z] {p : HPrime}
 
 variable {o : Obs z.G} {x y : z.Bit o}
@@ -50,7 +48,6 @@ lemma Paints.quoMap (h : Paints X Y f N r) (l : f.image U ≤ V)
 end Boat
 
 namespace Boat
-set_option linter.unusedSectionVars false
 variable [PrismAPI] (z : Boat) [Fair z] {p : HPrime} {x : ℝˢ}
 
 variable {y w : ℝˢ} {j : ℕˢ}

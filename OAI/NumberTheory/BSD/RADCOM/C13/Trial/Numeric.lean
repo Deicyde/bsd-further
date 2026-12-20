@@ -144,7 +144,6 @@ abbrev need (B : Box) (r : ℝ) (N : ℕ) (F : ℝ) :=
   F + (B.nuLo * B.h / B.ell + r) * ((N : ℝ) + 1)^2
 
 lemma need_nn {F} (nn : 0 ≤ F) (hr : 0 < r) : 0 ≤ need B r N F := by
-  have := B.h_nonneg
   unfold need
   positivity
 

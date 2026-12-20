@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C14.Lodge.Blind
 public import OAI.NumberTheory.BSD.RADCOM.C14.Sector.Local
@@ -16,8 +17,6 @@ or test kernel membership modulo mask, for arrows on the base.
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C14.Lodge
 open Sheet Arr Cut Coh
-
-set_option linter.unusedSectionVars false
 
 variable {W : Coh} {R : Type*} [Fintype R] [AddCommGroup R]
 variable (L : Lodge W R)

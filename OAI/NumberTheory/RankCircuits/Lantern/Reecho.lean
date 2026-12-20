@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Lantern.Rays
 public import OAI.NumberTheory.RankCircuits.Lantern.Weld
@@ -7,8 +8,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits
 open NSA Igneous Ramp Leaf
-
-set_option synthInstance.maxSize 4096
 
 namespace Igneous
 variable {E : EC.Env}

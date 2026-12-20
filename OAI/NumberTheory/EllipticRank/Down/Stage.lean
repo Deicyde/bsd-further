@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Ambient.Budget
 public import OAI.NumberTheory.RankCircuits.Archive.Foundation
@@ -6,8 +7,6 @@ public import OAI.NumberTheory.RankCircuits.Archive.Foundation
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Filing
 open Igneous OAI.NumberTheory.EllipticRank.Casting
-
-set_option synthInstance.maxSize 4096
 
 /-- Stage with final parameters `z.params`. -/
 abbrev stage (z : Filing) (h : 10^12 ≤ z.K0) : Soundstage where

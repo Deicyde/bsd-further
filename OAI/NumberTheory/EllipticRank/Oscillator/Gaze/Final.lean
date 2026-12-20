@@ -13,8 +13,6 @@ namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous Leaf
 
-set_option synthInstance.maxSize 4096
-
 /-- Middle seam: a Horn in an arena with box compactness
 supports the recipe library (Glost). -/
 theorem Horn.fire {A : Arena topS} {V : A.Obj} [A.BoxStock] {E : EC.Env}

@@ -16,8 +16,6 @@ open NSA Growth
 
 namespace Boat
 
-set_option synthInstance.maxSize 4096
-
 variable [PrismAPI] (z : Boat) [Fair z]
 
 /-- New hot operations. -/

@@ -7,7 +7,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.NSA
 open Tally Growth HMeasure Filter Classical
-set_option synthInstance.maxSize 1024
 
 universe u v
 variable {I : Obj.{u}} [Testable I]

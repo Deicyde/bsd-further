@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.HX.SumHom
@@ -7,12 +8,8 @@ public import OAI.NumberTheory.RankCircuits.NSA.Step
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.HX.Hom
 open NSA Growth Obj
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {kx : Sig G} {C : HX G kx} {X Y : C.Obj}
 variable {I J : NSA.Obj.{0}} [G.Small I] [G.Small J]

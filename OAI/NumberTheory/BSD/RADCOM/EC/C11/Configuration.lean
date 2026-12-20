@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.EC.C11.Parallel
@@ -16,8 +17,6 @@ noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C11EC
 
 open CategoryTheory AG AG.Space
-
-variable {I J K : Type} {X Y : Space KB} {R : LR KB}
 
 namespace Scene
 

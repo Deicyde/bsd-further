@@ -5,13 +5,10 @@ public import OAI.NumberTheory.EllipticRank.Low.SpliceProd
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.EllipticRank.Low
 
 open OAI.NumberTheory.RankCircuits OAI.NumberTheory.RankCircuits.NSA OAI.NumberTheory.RankCircuits.Growth
 open OAI.NumberTheory.RankCircuits.HX
-set_option synthInstance.maxSize 4096
 
 attribute [local instance] topSmall
 
@@ -27,7 +24,6 @@ theorem telescope_to (q : IPred I) (μ : IPred I → G.R)
     (h : ∀ p i, i ∉ p → μ (plus i p) ≤ μ p)
     (hm : Legal μ := by legal) :
     μ q ≤ μ emptyP := by
-  have := G.small_hFinite I
   have left : restrictPredicate q fullP = q := by standardize; simp
   have right : restrictPredicate q emptyP = emptyP := by standardize; simp
   conv_lhs => rw [← left]
@@ -51,7 +47,6 @@ open Zone
 theorem image_subtotal_le {K : Sig G} {C : HX G K} {A : K.Wire} (U : C.Zone A)
     (q : IPred I) :
     (pi (fun _ : I => U)).image (Knobs.subtotal A q) ≤ U := by
-  have := G.small_hFinite I
   let P := pi (fun _ : I => U)
   let Z (p : IPred I) := U ⊔ P.image (Knobs.subtotal A p)
   have step (p : IPred I) (i : I) (hi : i ∉ p) : Z (IPred.plus i p) ≤ Z p := by

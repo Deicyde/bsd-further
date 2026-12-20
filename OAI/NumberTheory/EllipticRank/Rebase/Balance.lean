@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Rebase.Heat
 
@@ -7,8 +8,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Square
 
 open NSA Growth HX
-set_option synthInstance.maxSize 4096
-open ScaleSeq
 
 open VF OAI.NumberTheory.RankCircuits.HX.Obj
 theorem share_compl {p : HPrime} {a b} (r : SliceOK p a b) (G : Scale) :
@@ -21,7 +20,6 @@ variable {z : Plates true} [Rooted z] {U} (u : Sync z U)
 variable {p : HPrime} (hp : z.Has p) {x a b : ℝˢ}
 include u hp
 
-set_option maxHeartbeats 400000 in
 theorem small_heat (hx : z.Slim x) (r : SliceOK p a b) (short : b ≤ 2*a)
     {h} (h₀ : 0 < h) (h₁ : h ≤ 1) (hh : 0 < z.G.res h) :
     z.heat p x (z.bind U p x) a b / z.B +

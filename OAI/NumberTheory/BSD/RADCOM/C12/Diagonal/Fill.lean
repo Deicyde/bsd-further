@@ -10,8 +10,6 @@ import OAI.NumberTheory.BSD.RADCOM.C03.Coh.Basic
 
 /-! # Changing curve: quotient family -/
 
-set_option linter.unusedSectionVars false
-
 
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C12.Desk.Travel

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C14.Escarp.Tag
 import OAI.NumberTheory.BSD.RADCOM.C14.Escarp.Pitch
@@ -16,8 +17,6 @@ estimate, then conclude by the size inequalities.
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C14
 open Sheet Coh Drum OAI.NumberTheory.HeckeWeil.AR
-
-set_option linter.unusedSectionVars false
 
 variable [BackAPI] [BackLocal] [DrumAPI] [RidgePack]
 variable [Reception] [FiniteSurvival] [Reel.Entropy] [TapeComparison] [LiftBound]

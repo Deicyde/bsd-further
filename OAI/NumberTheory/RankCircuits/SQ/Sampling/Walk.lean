@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.SQ.Sampling.Panel
@@ -6,9 +7,6 @@ public import OAI.NumberTheory.RankCircuits.Tally.Arithmetic
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.SQ.Sampling
-
-set_option autoImplicit false
-set_option synthInstance.maxSize 4096
 
 namespace Panel
 open NSA Growth
@@ -78,7 +76,6 @@ theorem steps_range : G.v^2 ≤ steps G ∧ (steps G : ℝˢ) ≤ G.v^2 + 2 := b
 
 theorem walk_log (kd : G.Mod p.d) :
     G.Mod (hlog (hcard (p.Walk (steps G)))) := by
-  have := G.small_hFin kd
   have : G.Small (HFin (steps G + 2)) := G.small_hFin (by push_cast; trop [steps_range G])
   have l := hlog_card_mod G (HFin (steps G + 2))
   unfold Walk

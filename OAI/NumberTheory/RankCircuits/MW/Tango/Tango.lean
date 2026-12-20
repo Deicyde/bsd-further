@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.MW.Tango.Step
 
@@ -6,11 +7,7 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.MW.Tango
 
-open scoped OAI.NumberTheory.RankCircuits.Tally
 open Finset Axis
-
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 variable {ι : Type} [Fintype ι] [DecidableEq ι] {K : Finset ι}
   {X : Type*} [PseudoMetricSpace X]

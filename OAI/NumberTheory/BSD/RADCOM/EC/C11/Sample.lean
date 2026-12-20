@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.EC.C11.Code
@@ -77,7 +78,6 @@ variable {φ} {L : Line (M.base φ)} {d : ℤ} {S : Finset Γ}
 
 lemma Degree.detect (h : Degree φ L d) (hS : d < S.card) :
     Function.Injective (fun s : L.sects => fun x : S => s.val (basePoint φ (tor x))) := by
-  let := Curve.aux.smooth_map φ
   obtain ⟨_,ha⟩ := h
   simp_rw [basePoint_tor]
   exact ha.eval_injective _
@@ -86,7 +86,6 @@ lemma Degree.detect (h : Degree φ L d) (hS : d < S.card) :
 
 lemma Degree.surj (h : Degree φ L d) (hS : (S.card : ℤ) < d) :
     Function.Surjective (fun s : L.sects => fun x : S => s.val (basePoint φ (tor x))) := by
-  let := Curve.aux.smooth_map φ
   obtain ⟨_,ha⟩ := h
   simp_rw [basePoint_tor]
   exact ha.eval_surjective _

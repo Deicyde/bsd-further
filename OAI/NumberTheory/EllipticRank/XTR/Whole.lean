@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.Data.Int.Interval
@@ -6,12 +7,8 @@ public import OAI.NumberTheory.RankCircuits.Flags.Cone
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits
 open NSA Growth
-set_option synthInstance.maxSize 4096
 
 namespace NSA
 
@@ -63,8 +60,6 @@ def grain (G : Scale) (a b : ℤˢ) (le : a ≤ b)
 
 theorem mem_grain {G : Scale} {le ma mb} {x : ℝˢ} :
     x ∈ grain G a b le ma mb ↔ ∃ z : ℤˢ, a ≤ z ∧ z ≤ b ∧ (z:ℝˢ) = x := by
-  let := small a b ma mb
-  let : Nonempty (ZSeg a b) := ⟨mk a le_rfl le⟩
   rw [grain,Grain.mem_image]
   exact ⟨fun ⟨i,h⟩ => ⟨_,lo i,hi i,h⟩, fun ⟨z,l,r,h⟩ => ⟨mk z l r,by simpa⟩⟩
 end ZSeg

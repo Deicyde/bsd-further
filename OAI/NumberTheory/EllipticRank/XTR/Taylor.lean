@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Leaf.Normal
 import OAI.NumberTheory.RankCircuits.Cash
@@ -5,8 +6,6 @@ import OAI.Algebra.Order.MultiplicationBounds
 
 @[expose] public section
 noncomputable section
-
-set_option backward.isDefEq.respectTransparency false
 
 namespace OAI.NumberTheory.RankCircuits.Normal
 open ProbabilityTheory MeasureTheory

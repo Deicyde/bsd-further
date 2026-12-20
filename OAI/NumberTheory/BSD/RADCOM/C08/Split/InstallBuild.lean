@@ -28,8 +28,6 @@ universe u
 variable {K : Type} [MetricSpace K] [Group K] [IsTopologicalGroup K] [CompactSpace K]
   [MeasurableSpace K] [BorelSpace K]
 
-set_option linter.unusedSectionVars false
-
 /-! ## Meshes -/
 
 theorem mesh {r : ℝ} (hr : 0 < r) :

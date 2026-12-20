@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.ST.ExcessDefs
 public import OAI.NumberTheory.BSD.RADCOM.ST.Shape.Statement
@@ -6,9 +7,7 @@ import OAI.NumberTheory.BSD.RADCOM.ST.Sigma
 import Mathlib.Topology.Algebra.Group.SubmonoidClosure
 
 noncomputable section
-set_option autoImplicit false
 open MeasureTheory Function Filter Topology Set
-open scoped ENNReal
 
 namespace OAI.NumberTheory.BSD.RADCOM
 

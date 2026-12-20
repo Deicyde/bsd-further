@@ -6,7 +6,6 @@ public import OAI.NumberTheory.EllipticRank.FQ.Forge.Letters
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Forge
 open FQ Gems OAI.NumberTheory.RankCircuits NSA Growth Flow Press Engine
-set_option synthInstance.maxSize 4096
 
 open Classical
 

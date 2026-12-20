@@ -16,8 +16,6 @@ theorem chord_of_mid {f : ℝ → ℝ} (hm : Monotone f)
     (z-x) * (f y - f x) ≤ (y-x) * (f z - f x) := by
   let g r := (z-x) * (f r - f x) - (r-x) * (f z - f x)
   have hxz : 0 ≤ z-x := sub_nonneg.mpr (hxy.trans hyz)
-  have gx : g x = 0 := by simp [g]
-  have gz : g z = 0 := by simp [g]
   have gg (r t : ℝ) (ht : 0 ≤ t) :
       g (r+t)+g (r+t) ≤ g r+g (r+t+t) := by
     rcases ht.eq_or_lt with rfl | ht

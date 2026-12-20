@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank changes: sparse contracts.
 public import OAI.NumberTheory.RankCircuits.Cipher.Tooth
@@ -8,7 +9,6 @@ public import OAI.NumberTheory.RankCircuits.Ramp.Pick
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits
-set_option synthInstance.maxSize 4096
 
 namespace Cipher
 open NSA Growth ScaleSeq Igneous Square Harp Leaf Hearth Ramp Tunnel Arena.Pt
@@ -109,7 +109,6 @@ end
 
 variable
   {z : Archive} [z.Ukulele] [z.Printer] [z.PrinterOK] [z.Weld]
-set_option linter.unusedSectionVars false
 
 variable (z) (a : Row) (j : ℕˢ) (h : j < heightN z.E (rowLevel a)) (t : ℝˢ)
 

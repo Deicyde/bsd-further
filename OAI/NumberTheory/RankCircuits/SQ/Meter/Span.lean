@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.SQ.Meter.Beat
@@ -8,9 +9,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.SQ.Meter
 
 open Growth NSA Tally HX
-open scoped Classical
-
-set_option synthInstance.maxSize 4096
 
 structure Span (G : Scale) (a b : ℝˢ) : Prop where
   le : a ≤ b

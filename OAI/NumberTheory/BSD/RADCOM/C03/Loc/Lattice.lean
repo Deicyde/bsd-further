@@ -20,7 +20,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.Coh.Place
 open Sheet Arr Ob
 
 -- As throughout, use categories in normal form.
-set_option linter.unusedSectionVars false
 
 variable {W : Coh} [W.Strict] (v : W.Place) {A B C D : W.C.Ob}
   {l u l' u' : ℝ}

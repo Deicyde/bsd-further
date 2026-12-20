@@ -20,7 +20,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.C08
 open Sheet Ob Arr Profile OAI.NumberTheory.HeckeWeil.AR Filter Topology
 
 section
-set_option linter.unusedSectionVars false
 
 variable [TensorPressureTheory] [CoreTheory] [SectionTheory] [PriceTheory] [AlgebraTheory]
   {W : Coh} [W.Core] [W.Scaled] {G : QGroup}

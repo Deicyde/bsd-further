@@ -7,7 +7,6 @@ public import OAI.NumberTheory.RankCircuits.NSA.Step
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XTR
 open NSA Growth
-set_option synthInstance.maxSize 4096
 
 variable {G H : Scale}
 

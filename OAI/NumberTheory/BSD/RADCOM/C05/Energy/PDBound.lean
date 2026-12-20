@@ -148,7 +148,6 @@ lemma eGrowth_of_perturbed
   filter_upwards [self_mem_nhdsWithin,
     (hZ.const_sub X).eventually (Form.isOpen_pd.mem_nhds hY)] with t ht hpd
   change 0 < t at ht
-  change (X - Z t).PD at hpd
   have hpos : 0 ≤ Z t := add_nonneg p.sq_nonneg (smul_nonneg ht.le zero_le_one)
   have he := Ineq.le_of_payment (b := (d.test X).s) hpos hpd.nonneg
     ((hb p t ht _ hpd).trans (by simpa [Z] using hf.coe_s.ge))

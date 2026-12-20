@@ -65,7 +65,6 @@ lemma label_inj (f : I → S) (e : X ↪ Y) :
 lemma label_le_bits (f : I → S) [Nonempty X] [Nonempty Y] (h : bits X ≤ bits Y) :
     (label K f Y).obj.Res (label K f X).obj := by
   let := Fintype.ofFinite X
-  let := Fintype.ofFinite Y
   rw [bits_le_iff, rpow_bits, Nat.cast_le] at h
   obtain ⟨e⟩ := Function.Embedding.nonempty_of_card_le h
   exact label_inj _ _ e

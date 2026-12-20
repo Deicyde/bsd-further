@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Frames.Stage
 import OAI.NumberTheory.BSD.RADCOM.C11.World.Iso
@@ -134,11 +135,9 @@ private def edge (f : I ⊕ I → Tri I) (H : HMat (Tri I)) :=
 private def frames (H : HMat (Tri I)) :=
   (two s (H.select Sum.inl), s.unary (H.select Sum.inr))
 
-set_option linter.unusedSectionVars false in
 private theorem measurable_edge (f : I ⊕ I → Tri I) :
     Measurable (edge s f) := s.measurable_rel.comp (HMat.continuous_select _).measurable
 
-set_option linter.unusedSectionVars false in
 private theorem measurable_frames : Measurable (frames s) := by
   unfold frames
   fun_prop

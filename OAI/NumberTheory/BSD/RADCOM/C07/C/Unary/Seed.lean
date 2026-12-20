@@ -20,8 +20,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.Rot
 open Sheet Pen Filter Topology
 open scoped Quaternion
 
-set_option maxHeartbeats 60000
-
 open OAI.NumberTheory.HeckeWeil.AR
 
 namespace Gear

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Dynamo.Power.Refine
 public import OAI.NumberTheory.RankCircuits.NSA.Step
@@ -7,9 +8,7 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Arena
 open NSA Growth
-set_option synthInstance.maxSize 4096
 namespace Power
-set_option autoImplicit false
 variable {g : Scale} {A : Arena g}
 variable {V : A.Obj}
 
@@ -39,7 +38,6 @@ theorem mean [A.BoxStock] {I : NSA.Obj.{3}} {n : ℕˢ} [g.Small (HFin n)]
   have nz (k) : 0 ≤ N k := by unfold N Scale.res'; rtrop [(vm k).1,(vm k).2]
   have l : Legal N := by unfold N v; legal
   let t (j : HFin n) := Scale.invNZ (N (hval j) + 1) (by cash [nz (hval j)])
-  have lt : Legal t := by unfold t; legal
   let step i (k : ℕˢ) (x : Ball V b) : Ball V b :=
     ⟨_,x.property.seg (X (ipair i (s k))).property (t (s k))⟩
   obtain ⟨y,hy,_,stepEq⟩ := (minted (V:=V) I h).path (fun _ => ⟨0,Pt.box_zero h⟩)

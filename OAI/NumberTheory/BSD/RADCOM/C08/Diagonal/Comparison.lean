@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C08.Diagonal.StarTask
 public import OAI.NumberTheory.BSD.RADCOM.C08.Diagonal.RectTask
@@ -53,8 +54,6 @@ end KNet
     ∃ m : ℝ, 0 < m ∧ ∀ᶠ z in l, ∃ F, T.GoodFocus F z L ε ∧ F.mass = m
 
 end
-
-set_option linter.unusedSectionVars false
 
 variable [CoreTheory] [RectangleTheory] [W.Core] [W.Scaled] [W.StarEst]
 variable {T : Kernel W G} {R : Rotor W G} [R.Law] [R.HasTapes] (ht : T.Normal R)

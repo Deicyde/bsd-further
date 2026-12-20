@@ -20,7 +20,6 @@ open CategoryTheory Space
 variable {A R S : Type} [CommRing A] [CommRing R] [CommRing S]
 variable {X Y T : Space A}
 variable {m : Type} [Fintype m] [DecidableEq m]
-variable {ι κ : Type}
 variable {U : Type} [CommRing U]
 
 namespace LinFam

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Local.Green
 import OAI.NumberTheory.BSD.RADCOM.EC.Local.Height
@@ -113,7 +114,6 @@ private theorem exists_gc :
   let K := 4*C^4 + 1
   let X := D^2 * C
   have hD : 0 < D := by unfold D; positivity
-  have hK : 0 < K := by unfold K; positivity
   have hX : 0 < X := by unfold X; positivity
   refine ⟨X/2 + 2*D*K, by positivity, ?_⟩
   have ev : ∀ᶠ r in 𝓝[>] (0:ℝ), D*(K*r) ≤ 1/2 :=
@@ -147,7 +147,6 @@ private theorem exists_gc :
         exact add_le_add (mul_le_mul_of_nonneg_left (by nlinarith) hX.le) hp.le
       _ ≤ _ := add_one_le_exp _
   let f := exp (2 * D * (K*r))
-  have hf : 0 < f := exp_pos _
   have hu := E.arch_circle σ hr.le hp
   have h₁ : d Q ≤ d (Q+P) * f :=
     rel_bound hD.le (by positivity) hr0 hq (h _ hu)

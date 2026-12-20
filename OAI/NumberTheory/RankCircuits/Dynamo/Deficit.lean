@@ -9,7 +9,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Dynamo
 open NSA Growth Tally Arena Dynamo
-set_option synthInstance.maxSize 4096
 
 namespace Weights
 

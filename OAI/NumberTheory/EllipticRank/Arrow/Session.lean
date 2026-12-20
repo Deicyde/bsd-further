@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Arrow.Jam
 public import OAI.NumberTheory.EllipticRank.Arrow.Little
@@ -8,7 +9,6 @@ noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Casting.Showpiece
 open OAI.NumberTheory.RankCircuits NSA Growth
 open Performance Arrow Square
-set_option synthInstance.maxSize 4096
 
 open HX Obj
 attribute [local implicit_reducible] Knobs.prod Knobs.pi
@@ -70,7 +70,6 @@ def jam : Jam (b.plates v .solo) (b.grid v .solo) where
   op := s.op v k
   legal_op := s.legal_op v k
   clean {x} hx := by
-    have := (z.raw v).g_small
     exact (z.soloBand v).sub_weight (b.pit v x) k (s.stable v hx)
       (z.gauge v).ht_isWeight (z.ht_beat v .solo k) ((b.plates v .solo).ht_v x)
   strut {x y M} hx hy d :=

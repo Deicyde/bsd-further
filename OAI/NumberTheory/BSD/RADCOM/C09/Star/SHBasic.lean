@@ -17,7 +17,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.C09.SoftHard
 open OAI.NumberTheory.HeckeWeil.AR Sheet
 
 -- Internal lemmas: keep uniform core category hypotheses.
-set_option linter.unusedSectionVars false
 
 variable {W : Coh} [W.Core] {A B : W.C.Ob} {X Y Z : W.G.Cut}
 variable {ι : Type*} [Fintype ι] {p : Pens ι W.G.Cut}

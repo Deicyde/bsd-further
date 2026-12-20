@@ -91,7 +91,6 @@ def Dimmer (N : ℕ) (u : ℂ) : Prop :=
 
 lemma dimmer_of (hn : (10:ℝ) ≤ N) {p : Primes} (hp : p.val ≤ N)
     {u : ℂ} (hu : u ^ (N^10) = p.val ^ 2) : Dimmer N u := by
-  have np : (0:ℝ) < N := by linarith
   constructor
   · rintro rfl
     rw [zero_pow (NeZero.ne _)] at hu
@@ -116,7 +115,6 @@ lemma same_black (hn : (10:ℝ) ≤ N)
     (hz : ∀ i < A*N^5, IsIntegral ℤ (coeff i (rescale u g) / ↑((2:ℕ)^(2*A)))) :
     g = 0 := by
   classical
-  have np : (0:ℝ) < N := by linarith
   by_contra hne
   have ex : ∃ m, coeff m g ≠ 0 := by
     by_contra! h

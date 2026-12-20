@@ -9,8 +9,6 @@ import OAI.NumberTheory.BSD.RADCOM.Cat.Endpt.Align
 import OAI.NumberTheory.BSD.RADCOM.C12.Diag.BareProof.Pin
 import OAI.NumberTheory.BSD.RADCOM.C03.Coh.Map
 
-set_option linter.unusedSectionVars false
-
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Diag.BareProof
 open Sheet Coh Filter Topology OAI.NumberTheory.HeckeWeil.AR

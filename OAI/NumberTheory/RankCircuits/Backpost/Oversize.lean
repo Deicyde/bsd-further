@@ -13,8 +13,6 @@ namespace OAI.NumberTheory.RankCircuits.Backpost
 
 open NSA Growth Igneous Square HX HX.Obj
 
-set_option synthInstance.maxSize 4096
-
 /-- A much smaller packing into a bigger slot. -/
 structure Wrap (s t : Slot) : Type where
   src : s.Good Camp.main.u

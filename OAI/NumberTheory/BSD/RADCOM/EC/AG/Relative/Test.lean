@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.EC.AG.Relative.Basis
@@ -8,7 +9,6 @@ import OAI.NumberTheory.BSD.RADCOM.EC.AG.Exact
 /-! Testing split bundle morphisms at FiberPt's. -/
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.AG
@@ -18,7 +18,6 @@ open CategoryTheory Space
 variable {A R S : Type} [CommRing A] [CommRing R] [CommRing S]
 variable {X Y T : Space A}
 variable {m : Type} [Fintype m] [DecidableEq m]
-variable {ι κ : Type}
 variable {U : Type} [CommRing U]
 
 open Function

@@ -104,7 +104,6 @@ private lemma ladder {b : ℝ} (hm : m ≤ b^2) (n : ℕ) (hn : n+2 ≤ b) :
 private lemma close : ∃ q, k q + m * v q ≤ k 0 + 0.001 * √m := by
   let n := ⌊√m⌋₊
   let b := (n:ℝ)+2
-  have hb : 0 < b := by unfold b; positivity
   have hn : (n:ℝ) ≤ √m := Nat.floor_le (by positivity)
   have hm : m ≤ ((n:ℝ)+1)^2 := (sqrt_le_iff.mp (Nat.lt_floor_add_one _).le).2
   have hs : 1 ≤ √m := by simpa using sqrt_le_sqrt l.one_le

@@ -201,7 +201,6 @@ private lemma beta_table (d : ℤ) (q : ℕ) : β a d q = hq d a q := by
     · have := beta_neg a d hd
       split_ifs <;> omega
     · rw [beta_zero] at he
-      have := beta_zero a
       by_cases ha : a = 0 <;> simp only [neg_zero, true_and, ha, ↓reduceIte] at * <;> omega
     · have := beta_pos a d hd
       split_ifs <;> omega

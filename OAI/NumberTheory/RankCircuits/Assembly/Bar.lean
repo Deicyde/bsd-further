@@ -13,8 +13,6 @@ namespace OAI.NumberTheory.RankCircuits
 
 open NSA Growth HX HX.Obj
 
-set_option synthInstance.maxSize 4096
-
 namespace HX
 
 variable {G : Scale} {κC : HX.Sig G} {C : HX G κC} [C.Rolls]

@@ -12,8 +12,6 @@ namespace OAI.NumberTheory.RankCircuits.Archive
 
 open NSA Growth ScaleSeq Square HX HX.Obj Igneous
 
-set_option synthInstance.maxSize 4096
-
 section
 variable (z : Archive)
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.MaskPage
 public import OAI.NumberTheory.RankCircuits.Rectangle.Permit
@@ -9,8 +10,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Square
 
 open NSA Growth
-
-set_option synthInstance.maxSize 4096
 
 namespace Params
 

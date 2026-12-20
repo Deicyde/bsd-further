@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Backpost.Stows
 
@@ -6,8 +7,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Arena
 
 open NSA Dynamo
-
-set_option synthInstance.maxSize 4096
 
 variable {g : Scale} {A B C : Arena g} {V : A.Obj} {W : B.Obj} {U : C.Obj}
 

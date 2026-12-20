@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -14,7 +15,6 @@ open Growth NSA St MeasureTheory Velo
 
 open Square ScaleSeq Igneous Freeze HX HX.Obj Assembly
 open Pas (Deck Across)
-set_option synthInstance.maxSize 4096
 
 variable [PlaceAPI]
   {z : Archive} {F : Cab z} {ξ ε : ℝˢ} {r : Grove}
@@ -72,7 +72,6 @@ lemma overtake (ha : r.Tag ε i a) (hb : r.Tag ε i b)
   exact S.res_wire hb ha ab H (S.bar_block ha H).free.kill (S.inlet ha h)
 
 
-set_option linter.unusedSectionVars false in
 include S H in
 lemma chase_fit (ha : r.Tag ε i a) (hb : r.Tag ε i b)
     (f : (r.pane w h).Fits z.main b) (wide : a.t*r.p.log + h*a.b ≤ w) : a ≤ b := by

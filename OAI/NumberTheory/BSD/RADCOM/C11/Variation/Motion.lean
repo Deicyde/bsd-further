@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Variation.Splay
 import OAI.NumberTheory.BSD.RADCOM.C11.Variation.Pad
@@ -17,8 +18,6 @@ variable {L : Type u} [RankLat L] {D : Type} [Fintype D]
 variable {c : Cell L D} {β : Beta} {e : QEuler D}
 variable {N I J : Type} [Fintype N] [Fintype I] [Fintype J]
 variable [LinearOrder N] [OrderBot N] [OrderTop N]
-
-set_option linter.unusedSectionVars false
 
 namespace Deck
 variable (d : Deck c β) (P : Petition c N I J)

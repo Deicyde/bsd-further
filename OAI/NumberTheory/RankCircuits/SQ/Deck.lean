@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Tally.Val
@@ -6,15 +7,10 @@ public import OAI.NumberTheory.RankCircuits.Tally.X
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.SQ
 
 open Growth NSA Tally
 open scoped Classical
-
-set_option synthInstance.maxSize 4096
 
 /-- Standard finite index deck. Bundled for coherent legality law. -/
 structure Deck where

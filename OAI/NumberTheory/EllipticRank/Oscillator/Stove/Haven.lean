@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Stove.Chart
 
@@ -7,9 +8,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous Leaf
-open scoped Rack
-
-set_option synthInstance.maxSize 4096
 
 namespace Stove
 open Arena.Pt
@@ -53,12 +51,10 @@ theorem stable_of_floor {f g : I → ℕˢ → V.Pt} {x} {z : V.Pt}
   have d := t.frame hx.toFrame
   have rise := le_trans (bill_drop hx.legal d.legal (fun _ _ => t.lip ..) p q)
     (sub_le_iff_le_add'.mpr (floor _ d))
-  beta_reduce at rise
   have c : 0 ≤ (cQ 945)⁻¹ ∧ (cQ 980)⁻¹ ≤ ((cQ 945)⁻¹)^2 ∧
       5*(cQ 945)⁻¹ ≤ (cQ 941)⁻¹ := by rtrop
   have gap : (x p).d (x q) ≤ (T (x p)).d (T (x q)) + (cQ 945)⁻¹ := by
     cash [d_nonneg (T (x p)) (T (x q))]
-  clear rise
   cash [motion (map f p) (map f q) (x p) (x q),
     motion (T (map f p)) (T (map f q)) (T (x p)) (T (x q)),
     t.lip (x p) (map f p),t.lip (x q) (map f q)]

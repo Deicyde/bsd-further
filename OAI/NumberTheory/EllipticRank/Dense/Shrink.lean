@@ -5,11 +5,8 @@ public import OAI.NumberTheory.EllipticRank.Dense.Split
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.HX
 open NSA Obj
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {κ : Sig G} {C : HX G κ} {s : Obs G}
 variable {X Y Z : C.Obj} {I J : NSA.Obj.{0}} [G.Small I] [G.Small J]
@@ -110,10 +107,6 @@ lemma score_double
     (A : Hy Sheet) :
     2 * R.score (d+1) m n hm hn A ≤ R.score d m' n' hm' hn' (expandSheet A) := by
 
-  have := Scale.small_hFin hm
-  have := Scale.small_hFin hn
-  have := Scale.small_hFin hm'
-  have := Scale.small_hFin hn'
   obtain ⟨inlet,outlet,recov⟩ := h.recovery hd
   have pair (a b : ℕˢ) (hab : 2*a ≤ b) (s : Bool) :
       ∃ r : HFin a ⟶ᵢ HFin b, ∀ i, hval (r i) = 2*hval i + ★(s.toNat) := by

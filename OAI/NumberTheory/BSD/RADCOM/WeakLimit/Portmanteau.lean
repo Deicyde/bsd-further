@@ -40,7 +40,6 @@ lemma preimage_ae [OpensMeasurableSpace β] {f : α → β} {t : Set β}
   filter_upwards [hc] with x hx
   intro hx'
   change f x ∈ frontier t
-  change x ∈ frontier (f ⁻¹' t) at hx'
   rw [frontier, Set.mem_sdiff, mem_closure_iff_frequently,
     mem_interior_iff_mem_nhds] at hx' ⊢
   exact ⟨fun hn ↦ hx'.1 (hx.eventually hn), fun hi ↦ hx'.2 (hx hi)⟩

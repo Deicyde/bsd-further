@@ -10,8 +10,6 @@ open North Gal Matrix WeierstrassCurve
 
 variable {p q : Nat.Primes} {E : WeierstrassCurve ℚ} {W : WeierstrassCurve ℤ_[q]} {V : GRep p}
 
-variable {P Q : Pt (gulf W)}
-
 variable {x y : QL q} {m n : ℕ}
 
 def Low (n : ℕ) (x : QL q) := ‖x‖ ≤ ‖(q.val : QL q)‖ ^ n

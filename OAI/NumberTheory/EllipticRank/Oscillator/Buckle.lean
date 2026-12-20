@@ -5,11 +5,8 @@ public import OAI.NumberTheory.EllipticRank.Oscillator.Swatch
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.HX.Swatch
 open NSA Growth Obj
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {kx : Sig G} {C : HX G kx} {X Y : C.Obj}
   {I : NSA.Obj.{0}}

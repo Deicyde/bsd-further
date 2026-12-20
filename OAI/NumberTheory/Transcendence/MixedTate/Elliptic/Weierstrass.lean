@@ -193,7 +193,6 @@ lemma surj_X (L : PeriodPair) (c : ℂ) : ∃ z, z ∉ L.lattice ∧ ℘[L] z = 
   let g z := z^2 / (1 + z^2 * (L.weierstrassPExcept 0 z - c))
   have hg : AnalyticAt ℂ g 0 := by
     unfold g
-    have := L.analyticAt_weierstrassPExcept 0
     fun_prop (disch := simp)
   have e : f =ᶠ[𝓝[≠] 0] g := by
     filter_upwards [eventually_mem_nhdsWithin] with z hz

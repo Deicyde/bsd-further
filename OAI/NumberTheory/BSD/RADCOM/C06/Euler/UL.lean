@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.Euler.Defs
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.UL
@@ -18,8 +19,6 @@ public noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Pen
 open Sheet Filter Topology Eul
-
-set_option maxHeartbeats 60000
 
 variable {ι : Type*} {U : Ultrafilter ι} {T : Tower}
 variable {C : ι → Sheet} [∀ i, (C i).Length]

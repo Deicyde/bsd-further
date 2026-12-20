@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Stamp.TicketBid
 public import OAI.NumberTheory.BSD.RADCOM.C02.Stamp.DigitMove
@@ -11,7 +12,6 @@ open OAI.NumberTheory.ExtendedRiemannHypothesis (View)
 open Filter
 open OAI.NumberTheory.HeckeWeil.T
 open scoped Classical
-open OAI.NumberTheory.BSD.RADCOM.Layout
 
 open scoped Topology
 
@@ -307,7 +307,6 @@ lemma Sealed.wrap [SliceAPI] (e : E.Sealed A t) : Nonempty (Wrap E) := by
         refine ((link n).2 hb p).trans ((add_le_add ih le_rfl).trans ?_)
         rw [half_succ]
         unfold cutLoss; exact le_of_eq (by rw [div_div_eq_mul_div]; ring)
-    change q.adjusted (F (k J)) ≤ _
     rcases (scale J hJ).2 with h|h
     · rw [h, zero]
       exact le_add_of_nonneg_right (by unfold cutLoss; positivity)

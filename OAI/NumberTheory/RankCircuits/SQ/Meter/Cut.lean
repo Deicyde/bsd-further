@@ -11,8 +11,6 @@ namespace OAI.NumberTheory.RankCircuits.SQ.Meter
 
 open Growth NSA Tally HX HX.Obj
 
-set_option synthInstance.maxSize 4096
-
 variable {G : Scale} {κC : HX.Sig G} {C : HX G κC} {V : C.Obj}
 
 namespace Span

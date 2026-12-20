@@ -7,13 +7,10 @@ public import OAI.NumberTheory.RankCircuits.Freeze.Wind
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.Pas
 open NSA Growth Square
 open Igneous Igneous.Freeze
 open HX Classical
-set_option synthInstance.maxSize 4096
 
 lemma right_epi {G : Scale} {κC : HX.Sig G} {C : HX G κC} {X Y Z : C.Obj}
     {f : X ⟶ₕ Y} {g h : Y ⟶ₕ Z}

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: replaced old Twin bridge with double-hull analog of Vessel.Carry -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Mail.Prepaid
@@ -7,15 +8,11 @@ public import OAI.NumberTheory.RankCircuits.Rectangle.Vessel.Lift
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.Square
 
 open NSA Growth
 
 open NumberField WPrism
-set_option synthInstance.maxSize 4096
 
 open HX Params
 

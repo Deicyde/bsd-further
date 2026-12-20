@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.DAG.Execute
 public import OAI.NumberTheory.EllipticRank.XTR.DAG.MergeBill
@@ -7,7 +8,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XTR.Vertical
 
 open NSA Growth HX HX.Obj
-set_option synthInstance.maxSize 4096
 variable {G H D : Scale} {κ : HX.Sig G} {C : HX G κ} {κ₂ : HX.Sig H} {E : HX H κ₂}
 variable {V : E.Obj} {O : C.Obj} (v : Vertical D V O)
 
@@ -22,7 +22,6 @@ theorem accum {d len : ℕˢ} (h : V.IDC d) (ld : len ≤ d) (ml : G.Mod len)
     ∃ y : ℕˢ → I → ℤˢ → V.Sector, Legal y ∧ (∀ t i, v.Ready (n t) (y t i)) ∧
       (∀ t ≤ len, ∀ i, v.clean (y t i)) ∧ (∀ i, y 0 i = v.nil) ∧
       ∀ t < len, ∀ i, y (t+1) i = v.merge mx (x t i) (y t i) := by
-  have := (mx.mono v.fine).seg
   obtain ⟨y,ly,ry,y0,s⟩ := v.execute cap h ld n ln size (x := fun _ : I => v.nil) (by legal)
     (fun _ => n0.symm ▸ v.ready_nil) (fun t i z => v.merge mx (x t i) (z i))
     (by

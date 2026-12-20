@@ -6,7 +6,6 @@ public import OAI.NumberTheory.RankCircuits.Hearth.Play
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits
-set_option synthInstance.maxSize 4096
 
 open Igneous NSA
 

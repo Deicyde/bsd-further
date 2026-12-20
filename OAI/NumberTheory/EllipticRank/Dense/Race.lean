@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Dense.Sweep
 public import OAI.NumberTheory.EllipticRank.Dense.Path
@@ -6,7 +7,6 @@ public import OAI.NumberTheory.EllipticRank.Dense.Path
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.HX
 open NSA Obj
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {κ : Sig G} {C : HX G κ} {s : Obs G}
 variable {X Y Z : C.Obj} {I J : NSA.Obj.{0}} [G.Small I] [G.Small J]
@@ -33,7 +33,6 @@ private lemma cost_pos {b n d : K} (hb : 100 ≤ b) (hn : 100 ≤ n) (hd : 0 ≤
   unfold den
   have : 0 < n-2 := by linarith
   have : 0 < n-3 := by linarith
-  have : 0 < b := by linarith
   positivity
 
 private lemma peel_num {b d u v : K} (hb : 100 ≤ b) (hd : 0 ≤ d) (db : 100*d ≤ b)
@@ -126,7 +125,6 @@ lemma legal_merit (R : Runner X Y) (h : Ready G k) : Legal (R.merit h) := by
   unfold den
   legal
 
-open Classical in
 /-- Single step: peel at base `n`; shrink for larger `n`. -/
 @[internal] def next (k : ℕˢ) (x : State) (s : Coins k) : State :=
   if ifst (isnd x) = base k then

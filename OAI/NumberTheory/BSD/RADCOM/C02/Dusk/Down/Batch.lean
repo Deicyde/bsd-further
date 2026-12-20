@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Dusk.Down.Raise
 import OAI.NumberTheory.BSD.RADCOM.C02.Dusk.Repeat
@@ -11,12 +12,10 @@ aggregate, determine the tuple. Therefore we need only one gross
 k-digit upgrade in addition to N discounted q-digit upgrades.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Dusk.Down
 
 open Filter MeasureTheory OAI.NumberTheory.RankCircuits Spectrum Momentum Topology
-open scoped RealInnerProductSpace
 
 open OAI.NumberTheory.HeckeWeil NumberField Height
 
@@ -194,7 +193,6 @@ public lemma batch [ResidueAPI] [BranchAPI] [PayAPI] [Witt.RowAPI] [Witt.JetRowA
   have dd := (gross F p x (agg f N B) k g h).before aggSrc
   refine Deal.cancelDeal hn
     ((((d.repeatDeal N).pair dd).after (decode F x y f sh hb large fit)).more (le_of_eq ?_))
-  have nn : 0 < (N:ℝ) := by exact_mod_cast hn
   dsimp only [h]
   unfold rate rent blend
   field_simp

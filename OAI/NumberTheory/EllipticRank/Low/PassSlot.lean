@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Low.Preflight
 
@@ -8,7 +9,6 @@ namespace OAI.NumberTheory.EllipticRank.Low
 
 open OAI.NumberTheory.RankCircuits OAI.NumberTheory.RankCircuits.NSA OAI.NumberTheory.RankCircuits.Growth
 open OAI.NumberTheory.RankCircuits.HX OAI.NumberTheory.RankCircuits.Square
-set_option synthInstance.maxSize 4096
 
 theorem zone_double {plain} (z : Plates plain) {x} (p) (U : (z.V x).Sub) :
     (z.onDouble p U).zone = z.red₂ p U.zone := by
@@ -22,7 +22,6 @@ variable {z : Plates false} {ρ : Scope z.toParams} {o : KitParts ρ.drop}
 variable (F : Render z ρ o)
 include F
 
-set_option maxHeartbeats 300000
 variable [Pages z]
 
 theorem getTrayPage : TrayPage o.out where

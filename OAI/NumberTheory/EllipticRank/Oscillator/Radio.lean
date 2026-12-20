@@ -69,7 +69,6 @@ abbrev Feed := Packet E ×ᵢ Bank
 
 @[internal] def Feedstock : Obj := ★[r := rack, u := job E](Rack.Radio.Feedstock r u)
 
-set_option synthInstance.maxSize 4096 in
 instance : HFinite (Feedstock E) := by standardize; infer_instance
 instance : Nonempty (Feedstock E) := by standardize; infer_instance
 

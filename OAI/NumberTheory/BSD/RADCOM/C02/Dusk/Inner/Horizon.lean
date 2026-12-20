@@ -79,7 +79,6 @@ lemma packet_digit [CellAPI] (F : Frame S) (f : β → Ainf p) (k : ℕ)
         cell_persist see hU (deepV _ hsub hU.cell hU.not_zero) (hlt.trans_le hle), hqU,le_rfl⟩)
     hε
   refine ⟨_, ?_,paid⟩
-  clear paid
   induction xs with
   | nil => simpa [simple] using stampGet
   | cons d xs ih =>

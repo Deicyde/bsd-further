@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -13,8 +14,6 @@ namespace OAI.NumberTheory.RankCircuits.Collision
 open NSA Growth HX HX.Obj Pas Collision
 
 variable {G g : Scale} {κC : HX.Sig G} {C : HX G κC} {V W U : C.Obj}
-
-set_option synthInstance.maxSize 4096
 
 namespace Hears
 variable {X : V.Flag} {Y : W.Flag} {Z : U.Flag}

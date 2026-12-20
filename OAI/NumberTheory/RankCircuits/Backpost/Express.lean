@@ -11,8 +11,6 @@ namespace OAI.NumberTheory.RankCircuits.Arena.Embeds
 
 open NSA
 
-set_option synthInstance.maxSize 4096
-
 variable {g : Scale} {A B : Arena g} {V : A.Obj} {W : B.Obj}
   {f : V.Pt → W.Pt}
 

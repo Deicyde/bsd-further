@@ -9,7 +9,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.HX.Obj.Flag
 open NSA Growth
-set_option synthInstance.maxSize 4096
 variable {G : Scale} {κ : HX.Sig G} {C : HX G κ} [C.Wealth] {I : NSA.Obj.{3}}
 variable {v : I → C.Obj} {x y : ∀ i, (v i).Flag}
 
@@ -20,7 +19,5 @@ variable {v : I → C.Obj} {x y : ∀ i, (v i).Flag}
   refine rich_map (f := fun i => (u i).cutMap) hw ?_ hx
   change SendsRich (fun i => (u i).hom.image)
   rich
-
-variable {a : ∀ i, (v i).Aut}
 
 end OAI.NumberTheory.RankCircuits.HX.Obj.Flag

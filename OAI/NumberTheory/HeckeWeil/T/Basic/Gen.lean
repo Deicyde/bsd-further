@@ -18,7 +18,6 @@ open OAI.NumberTheory.ExtendedRiemannHypothesis (View)
 open scoped Classical
 
 -- Uniform field/finite-index conventions in this API, including combinatorial lemmas.
-set_option linter.unusedSectionVars false
 
 namespace Gen
 

@@ -11,7 +11,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits
 open NSA Growth Tally HX HX.Obj
-set_option synthInstance.maxSize 4096
 
 namespace Square.Curve.Bundle
 

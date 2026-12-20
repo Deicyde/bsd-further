@@ -70,7 +70,6 @@ def comass : ℝ := (star w).mass
 lemma mass_nonneg : 0 ≤ w.mass := by
   have h := Real.exp_lt_exp.mpr
     (show -w.right/2 < -w.left/2 by linarith [w.left_lt_right])
-  have := sub_pos.mpr h
   have := w.b_nonneg
   have := w.L_pos
   unfold mass

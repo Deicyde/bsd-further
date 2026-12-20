@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.DAG.MergeBill
 public import OAI.NumberTheory.EllipticRank.XTR.DAG.Decode
@@ -8,7 +9,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XTR.Vertical
 
 open NSA Growth HX HX.Obj
-set_option synthInstance.maxSize 4096
 variable {G H D : Scale} {κ : HX.Sig G} {C : HX G κ} {κ₂ : HX.Sig H} {E : HX H κ₂}
 variable {V : E.Obj} {O : C.Obj} (v : Vertical D V O)
 
@@ -78,7 +78,6 @@ theorem near_round {a} {X Y Z : O.Flag}
     standardize with p; rw [abs_le]
     constructor <;> linarith only [p,Int.floor_le (t+u),Int.lt_floor_add_one (t+u)]
   have e := (x.shift c mc).zfloor.d_sq_bound x 1 G.mod_one bd
-  change _ ≤ O.dim.sqrt
   apply le_of_sq_le_sq _ (O.dim.sqrt_props.1)
   rw [O.dim.sqrt_props.2]
   exact le_trans (by simpa using e) (le_max_left ..)

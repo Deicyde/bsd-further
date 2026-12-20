@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank: sparse ink codes.
 public import OAI.NumberTheory.RankCircuits.Lantern.Seed
@@ -7,7 +8,6 @@ public import OAI.NumberTheory.RankCircuits.Harp.DrivePerm
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits
-set_option synthInstance.maxSize 4096
 
 open NSA Growth Igneous Square Tunnel
 
@@ -41,7 +41,6 @@ theorem Square.NF.Full.contains_pm {k : NF} {I : Obj.{0}} [i : HFinite I]
     ∃ p : HPerm I, ∀ j : I, A (p j) j ≠ 0 := by
   standardize with i h
   classical
-  let := Fintype.ofFinite I
   rw [Matrix.mulVec_injective_iff_isUnit, Matrix.isUnit_iff_isUnit_det] at h
   have t := h.ne_zero
   rw [Matrix.det_apply'] at t

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Cube.Time
 
@@ -7,9 +8,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous Leaf
-open scoped Rack
-
-set_option synthInstance.maxSize 4096
 
 /-- Chip tables indexed by beat and pipe numbers (use an initial rectangle). -/
 abbrev Score (E : EC.Env) := ℕˢ ⟶ᵢ ℕˢ ⟶ᵢ SongChip E

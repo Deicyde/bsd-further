@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.FirstSpec
 public import OAI.NumberTheory.EllipticRank.XTR.Output
@@ -6,8 +7,6 @@ import OAI.NumberTheory.EllipticRank.XTR.Launch.Project
 
 namespace OAI.NumberTheory.RankCircuits.XTR
 open Player NSA HX Growth Dither
-
-set_option synthInstance.maxSize 4096
 
 public theorem Fields.output {G H : Scale} {κ : HX.Sig G} {μ : HX.Sig H}
     {C : HX G κ} {B : HX H μ} {O : C.Obj} {P : Recipient B}

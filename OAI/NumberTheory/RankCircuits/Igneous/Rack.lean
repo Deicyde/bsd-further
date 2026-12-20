@@ -206,7 +206,6 @@ instance : Testable BitSlot := finTests (by trop)
 
 instance : Testable Col := by
   rw [testable_iff_card]
-  have : 0 ≤ (hcard Col : ℝˢ) := by standardize; positivity
   trop [col_card_bound]
 
 instance : Testable (fixed Bool) := by

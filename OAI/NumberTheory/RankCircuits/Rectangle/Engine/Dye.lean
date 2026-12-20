@@ -8,13 +8,8 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Square
 
-set_option synthInstance.maxSize 4096
-
-open HX DeskTheory
-
 namespace Boat
 open Params
-set_option linter.unusedSectionVars false
 variable [PrismAPI] (z : Boat) {p : HPrime}
 open Filter
 variable {o : Obs z.G} {x y : z.Bit o}

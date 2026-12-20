@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Rays.Lamp
 public import OAI.NumberTheory.BSD.RADCOM.C02.Dusk.BoxPrice
@@ -10,12 +11,10 @@ import OAI.NumberTheory.BSD.RADCOM.C02.Rays.Area
 # The caption range and its prices
 -/
 
-set_option autoImplicit false
 @[expose] public noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Rays
 open CT Fan Dusk Filter MeasureTheory OAI.NumberTheory.RankCircuits Momentum OAI.NumberTheory.HeckeWeil
-open scoped RealInnerProductSpace
 
 namespace Lamp
 variable {I : Band} (L : Lamp I) {p : Nat.Primes}

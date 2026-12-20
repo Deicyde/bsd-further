@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rich.Optimization
 public import OAI.NumberTheory.RankCircuits.Rich.Tactic
@@ -8,10 +9,8 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.NSA.StableMin
 
-set_option autoImplicit false
 variable {G : Scale}
 
-set_option linter.unusedSectionVars false
 variable {α : Type*} {S : Space} [Law α S] {U : RSpace} [RLaw α U]
 variable {I : Obj.{3}} [Testable I]
 

@@ -25,8 +25,6 @@ open scoped Pointwise
 
 variable {K S S' I X : Type} [Field K]
 
-variable {Y : Type}
-
 /-- Mask restriction, given by a pure integer 0/1 kernel. -/
 def Mask (r s : Raw K S) : Prop :=
   ∃ k : r.X × s.X → ℤ, (r.lay.prod s.lay).Pure k ∧

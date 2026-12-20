@@ -7,11 +7,8 @@ public import OAI.NumberTheory.RankCircuits.HX.DimPi
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.HX.Hom
 open NSA Obj
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {kx : Sig G} {C : HX G kx} {V : C.Obj}
 
@@ -139,12 +136,10 @@ def advance (n : ℕˢ) (hn : G.Mod n) (f : ℕˢ → (V ⟶ₕ V)) (hf : Legal 
 variable (n : ℕˢ) (hn : G.Mod n) (f : ℕˢ → (V ⟶ₕ V)) (hf : Legal f)
 
 @[simp] theorem advance_zero : advance n hn f hf 0 = id V := by
-  have := small hn
   exact path_zero ..
 
 theorem advance_succ (k) (hk : k < n) :
     advance n hn f hf (k+1) = (f k).comp (advance n hn f hf k) := by
-  have := small hn
   exact path_succ _ _ _ k hk
 
 end OAI.NumberTheory.RankCircuits.HX.Hom

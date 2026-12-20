@@ -13,8 +13,6 @@ namespace OAI.NumberTheory.RankCircuits.Assembly
 
 open Collision Window Classical
 
-set_option synthInstance.maxSize 4096
-
 
 variable {S T : Set Nat.Primes} (h : S ⊆ T) {θ : Nat.Primes → ℝ}
 variable {r K : ℝ} {G : Gear r}

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.SAM.Merge
 public import OAI.NumberTheory.EllipticRank.SAM.Bend
@@ -6,11 +7,8 @@ public import OAI.NumberTheory.EllipticRank.SAM.Bits
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.EllipticRank.SAM
 open OAI.NumberTheory.RankCircuits NSA Growth Tally HX HX.Obj
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {kx : HX.Sig G} {C : HX G kx} {V : C.Obj}
 open scoped Clock
@@ -46,7 +44,6 @@ theorem Enough.slim (e : Enough c B n) : Slim c (Coeff c n) :=
   e.seed.deck (by trop)
 
 variable {X Z : C.Obj} {r : Rig I D c X Z} {h : G.R}
-open Flag
 
 theorem fee_cap (L : r.Laser P p h) (room : Room c B) (w : Ray I)
     (pose : Pose c P B w) {F : X.Flag} (hf : F.Within 0 1) :

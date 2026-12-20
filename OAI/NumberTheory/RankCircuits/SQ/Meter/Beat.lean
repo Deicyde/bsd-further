@@ -12,8 +12,6 @@ namespace OAI.NumberTheory.RankCircuits.SQ.Meter.Rail
 open Growth NSA Tally HX HX.Obj
 open scoped Classical
 
-set_option synthInstance.maxSize 4096
-
 variable {G : Scale} {A ε : ℝˢ} (s : Rail G A ε)
 
 theorem grained {κC : HX.Sig G} {C : HX G κC} {V : C.Obj} (f : ℝˢ → V.Sub)

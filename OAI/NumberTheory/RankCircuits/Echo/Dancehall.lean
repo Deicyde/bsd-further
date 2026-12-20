@@ -11,7 +11,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Collision.Compass
 open NSA HX Growth
-set_option synthInstance.maxSize 4096
 
 
 open Filter ScaleSeq Square Igneous Freeze VF Assembly SQ

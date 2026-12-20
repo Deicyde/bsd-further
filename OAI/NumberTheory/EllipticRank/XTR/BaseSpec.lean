@@ -9,7 +9,6 @@ public import OAI.NumberTheory.RankCircuits.HX.Iso
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XTR
 open NSA Growth ScaleSeq HX
-set_option synthInstance.maxSize 4096
 
 abbrev ledgerD := QS 510000000
 abbrev iterCap := SlackN 680000000

@@ -10,7 +10,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Arena.Loss
 
 open NSA Growth
-set_option synthInstance.maxSize 4096
 variable {G g : Scale} {A : Arena G} {V : A.Obj}
   {S : Set V.Aut}
   {X : V.Pt}

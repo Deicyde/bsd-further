@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Rebase.Balance
 public import OAI.NumberTheory.EllipticRank.Rebase.Half
@@ -8,8 +9,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Square
 
 open NSA Growth HX
-set_option synthInstance.maxSize 4096
-open ScaleSeq
 
 open VF
 
@@ -207,7 +206,6 @@ theorem ey_eq {x} (hx : z.Width x) (h : s.t*p.log ≤ₐ[z.sharp.v] x) :
   rw [u.dim_eye hs hp hx,u.dim_eye hs hp hw]
   exact Sub.dim_mono (Sub.roll_mono _ (u.ey₂_mono hs hp hw hx h))
 
-set_option linter.unusedSectionVars false in
 theorem res₂ {t} (ht : t ≤ s) :
     (z.res₂ s t p).image (z.knot₂ U s p) = z.knot₂ U t p := by
   unfold Plates.knot₂

@@ -154,8 +154,6 @@ for structural arrows. This is used to bootstrap composition
 laws for witnessed arrows.
 -/
 
-set_option linter.unusedSectionVars false
-
 public section
 namespace OAI.NumberTheory.BSD.RADCOM.Diag.Pack
 open Sheet Coh Filter Topology OAI.NumberTheory.HeckeWeil.AR

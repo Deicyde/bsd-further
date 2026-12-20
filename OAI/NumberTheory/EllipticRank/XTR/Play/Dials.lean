@@ -8,7 +8,6 @@ public import OAI.NumberTheory.EllipticRank.XTR.Lab.Bay
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XTR.Player
 open NSA Growth ScaleSeq HX Lab
-set_option synthInstance.maxSize 4096
 
 class Deep (G : Scale) : Prop where
   high : ledgerD ≤ G

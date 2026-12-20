@@ -25,7 +25,6 @@ theorem awaken_clone : NF.Clones (awaken E) :=
 
 end Igneous
 
-set_option synthInstance.maxSize 4096
 namespace Archive
 
 variable (z : Archive)

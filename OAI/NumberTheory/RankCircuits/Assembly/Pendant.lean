@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -13,8 +14,6 @@ namespace OAI.NumberTheory.RankCircuits.Assembly
 open NSA Growth HX HX.Obj Square Igneous Freeze VF
 
 variable [PlaceAPI] {z : Archive}
-
-set_option synthInstance.maxSize 4096
 
 
 open Param St ScaleSeq Filter
@@ -70,7 +69,6 @@ lemma legal_meter_clip (z : Archive) (p : Param) :
 def rentBoot (A : (V).Flag) := -(body).dg A * (ν)⁻¹
 
 @[legal] lemma legal_rentBoot : Legal (@rentBoot _ z) := by
-  have := (body).legal_hot
   unfold rentBoot
   legal
 

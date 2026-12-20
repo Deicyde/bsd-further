@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Rebase.Frames
 
@@ -7,7 +8,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Square
 
 open NSA Growth HX
-set_option synthInstance.maxSize 4096
 
 open HX.Obj
 variable {G : Scale} {κ : Sig G} {C : HX G κ} {o : Obs G}
@@ -113,7 +113,6 @@ theorem Preserves.between
     Preserves r s f :=
   ⟨hr.toPartial,hs.toPartial,by rw [DomLower,hr.dom,hr.ker,hs.dom,hs.ker]; exact ⟨high,low⟩⟩
 
-open Classical in
 theorem Preserves.graph (h : Preserves r s f) :
     (s.after (f.graph.after r.inv)).IsGraph ⊤ := by
   have mem (x' y') : El.pair (s := ⊤) x' y' ∈ₕ s.after (f.graph.after r.inv) ↔

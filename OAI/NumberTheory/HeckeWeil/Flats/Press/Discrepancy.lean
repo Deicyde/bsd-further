@@ -1,9 +1,9 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Press.Deck
 
 /-! Variance score via Walsh expansion. -/
 
-set_option autoImplicit false
 @[expose] public section
 noncomputable section
 
@@ -87,7 +87,6 @@ away from zero frequency. -/
 lemma avg_variance (he : n = h + k) :
     ∑ i, (deck he l i).variance f ≤ rounds n k l * (4 * (k + 1 : ℝ)) * ∑ z, f z ^ 2 := by
   let b : ℝ := rounds n k l * (4 * (k + 1 : ℝ))
-  have hb : 0 ≤ b := by unfold b; positivity
   apply le_of_mul_le_mul_left _
     (show 0 < (Fintype.card (Lane n l) : ℝ) by exact_mod_cast Fintype.card_pos)
   rw [mul_sum]; simp_rw [variance, dispersion_eq]; rw [sum_comm]

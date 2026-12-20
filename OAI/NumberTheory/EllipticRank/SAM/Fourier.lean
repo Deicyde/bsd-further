@@ -7,11 +7,8 @@ public import OAI.NumberTheory.EllipticRank.HX.Peel
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.EllipticRank.SAM
 open OAI.NumberTheory.RankCircuits NSA Growth Tally HX HX.Obj
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {kx : HX.Sig G} {C : HX G kx} {V : C.Obj}
 
@@ -58,7 +55,6 @@ theorem pick_pulse_ker (t : c.Time) :
     apply Hom.sum_congr; intro z
     rw [show zval z * (zval t-zval t) = (0:ℤˢ) by standardize; ring, u.zero]
   rw [e]
-  have : G.Small (HFin (2^(c.L*c.g^3))) := c.small_Time
   have k : (∑ₕ _ : c.Time, Hom.id X).ker = (Hom.id X).ker :=
     copies_two_ker u.two_ker (Hom.id X) (c.L*c.g^3)
   rw [k]; ext; simp

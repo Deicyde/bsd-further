@@ -53,7 +53,6 @@ lemma le_cell (t : ℝ) {n i : ℕ} (hi : i ≤ n+1) :
     rw [cell_last, P.scale_apply_of_nonneg (by positivity), ← div_eq_inv_mul,
       le_div_iff₀ (by positivity)]
     simp [Q.nonneg]
-  have hi0 : 0 < i := by omega
   have hj : 0 < n+1-i := by omega
   simp only [cell, ite_eq_right h, ite_eq_right hj.ne']
   rw [Profile.inf_apply, P.scale_apply_of_nonneg (by positivity),

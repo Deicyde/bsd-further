@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Flags.Grain
 
@@ -10,12 +11,7 @@ A cell is the half-open interval (left,right].
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.NSA.Grain
-open Growth
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} (s : Grain G) {x t : ℝˢ}
 

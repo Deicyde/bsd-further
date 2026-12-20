@@ -223,8 +223,6 @@ lemma zero_of_moments (h : ∀ n : ℕ, Lap (2 * ((n:ℝ) + 1)) f 0) {t : ℝ} (
     refine (ho.inter isOpen_Ioi).measure_pos _ ?_
     refine mem_closure_iff.mp (show t ∈ closure (Ioi 0) by rw [closure_Ioi]; exact ht) _ ho ?_
     rw [Function.mem_support, eval]
-    have hm : 0 < max (y t - δ) 0 := (sub_pos.mpr ht').trans_le (le_max_left ..)
-    have hF : F t ≠ 0 := mul_ne_zero ht0 (hd.trans ht').ne'
     positivity
 
 end Lap

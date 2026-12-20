@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Launch.Rocking
 public import OAI.NumberTheory.EllipticRank.XTR.Launch.Step
@@ -5,11 +6,8 @@ public import OAI.NumberTheory.EllipticRank.XTR.Launch.Step
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.XTR.Player
 open NSA Growth ScaleSeq HX Lab
-set_option synthInstance.maxSize 4096
 open HX.Obj Tally
 
 open Dither

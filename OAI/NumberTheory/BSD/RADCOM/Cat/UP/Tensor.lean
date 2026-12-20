@@ -25,7 +25,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.Sheet.UP
 variable {ι : Type*} {U : Ultrafilter ι}
 variable {C : ι → Sheet} [∀ i, (C i).Length]
 variable {X Y Z : ∀ i, (C i).Ob}
-variable {A B : ∀ i, (C i).Cut}
 variable {f g : ∀ i, (C i).Arr}
 
 open Arr
@@ -64,7 +63,6 @@ public theorem Fits.swap (hx : Fits U X) (hy : Fits U Y) :
   .of_on (hx.mul hy) (hy.mul hx) (.of_forall fun _ => Ob.swap_on ..)
 
 namespace Put
-set_option linter.unusedSectionVars false
 
 variable [Small.{1} ι] [UPTheory]
 

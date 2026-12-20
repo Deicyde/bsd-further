@@ -9,7 +9,6 @@ import Mathlib.Algebra.Order.Ring.Pow
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.SAM
 open OAI.NumberTheory.RankCircuits NSA Growth Tally
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale}
 

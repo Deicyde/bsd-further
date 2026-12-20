@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.FQ.Forge.Spark
 
@@ -5,7 +6,6 @@ public import OAI.NumberTheory.EllipticRank.FQ.Forge.Spark
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Forge
 open FQ Gems OAI.NumberTheory.RankCircuits NSA Growth Flow Press Engine
-set_option synthInstance.maxSize 4096
 
 open Classical
 
@@ -72,7 +72,6 @@ theorem hear_mold (g t) (e : Ties (hear x r v g) t) :
 end Kiln
 
 attribute [local implicit_reducible] HX.Knobs.prod HX.Knobs.pi
-open HX.Knobs
 
 variable {z : Input} {a b : z.sig.Wire}
 

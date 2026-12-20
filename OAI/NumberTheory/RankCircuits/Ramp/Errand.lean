@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Ramp.Arm
@@ -20,8 +21,6 @@ namespace OAI.NumberTheory.RankCircuits.Ramp
 open NSA Growth ScaleSeq Igneous
 open Leaf
 open scoped Rack
-
-set_option synthInstance.maxSize 4096
 
 section Standard
 variable {E : EC.Env} {r : Rack} {u : EC.Job E}

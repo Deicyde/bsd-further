@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C05.Generation.Both
 import OAI.NumberTheory.BSD.RADCOM.C05.Grid.Cat.Arrows
@@ -55,7 +56,6 @@ public theorem triple
   have right := (hR.first gh bd).toHom.comp
     ((Grid.Hom.id x.typed).tensorRight closed x.typed x.typed (hr.on g b h d))
   refine (x.tensorRight _).faithful (w.plug pR.symm gh bd) left right ?_ f a
-  clear left right gh bd
   intro A₀ a₀
   -- Vary second argument.
   have left := ((hL.first h d).toHom.freeze (pl.plug empty a₀)).comp
@@ -67,7 +67,6 @@ public theorem triple
   rw [← Grid.tensorLeft_tensorRight, Grid.freeze_comm] at right
   refine ((y.tensorLeft _).tensorRight _).faithful
     ((w.plug pL.symm h d).plug pl empty a₀) left right ?_ g b
-  clear left right
   intro B₀ b₀
   -- Vary third argument.
   have pair := (pl.plug empty a₀).node empty

@@ -1,11 +1,10 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.IPC.Observe
 
 @[expose] public section
 noncomputable section
-
-set_option backward.isDefEq.respectTransparency false
 
 namespace OAI.NumberTheory.EllipticRank.IPC
 open Gems _root_.OAI.NumberTheory.EllipticRank.Inv LEX LEX.Env

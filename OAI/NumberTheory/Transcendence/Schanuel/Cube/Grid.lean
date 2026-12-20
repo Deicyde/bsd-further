@@ -82,7 +82,6 @@ lemma expect_reset (hn : 0 < n) (f : (ι → ℕ) → ℝ) (i : ι) :
 lemma expect_derivative_bound (hm : 0 < m) (hn : n ≤ 2*m) (i : ι)
     {f : (ι → ℕ) → ℝ} {C : ℝ} (hf : ∀ x ∈ box ι m, |f x| ≤ C) :
     |𝔼 x ∈ grid ι m, (n:ℝ) * (f x - f (x + step i 1))| ≤ 4*C := by
-  have hc := (abs_nonneg _).trans (hf 0 (zero_box _))
   rw [expect_reset hm _ i]
   refine (abs_expect_le ..).trans (expect_le (grid_nonempty hm) fun x hx => ?_)
   have e (k : ℕ) : update x i k + step i 1 = update x i (k+1) := by

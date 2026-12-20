@@ -11,8 +11,6 @@ namespace OAI.NumberTheory.RankCircuits.Igneous.Freeze
 open NSA Growth ScaleSeq
 open EC Crystal.Deck Harp Square
 
-set_option synthInstance.maxSize 4096
-
 variable {E : Env} {z : Archive}
 
 abbrev Course (z : Archive) : Type := Duet ×ᵢ Gamma z.E

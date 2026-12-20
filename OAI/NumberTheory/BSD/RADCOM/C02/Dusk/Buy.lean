@@ -18,7 +18,6 @@ variable {A : Type*} [AddCommMonoid A] [PartialOrder A]
 -- instance arguments we pass all four instances. Prefix arguments below
 -- are always A add order ordered purse.
 include o p
-set_option linter.unusedSectionVars false
 
 lemma dup (x : A) (h : Token x) : x + x ≤ x := h.idem.le
 lemma useUp (x : A) : x + 0 ≤ x := (add_zero _).le

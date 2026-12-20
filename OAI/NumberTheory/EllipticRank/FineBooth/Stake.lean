@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.FineBooth.Toll
@@ -8,14 +9,11 @@ public import OAI.NumberTheory.RankCircuits.VF.RichRegion
 
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.Igneous.Freeze
 
 namespace Film
 open NSA Growth ScaleSeq Arena Square HX HX.Obj VF
 
-set_option synthInstance.maxSize 4096
 variable {z : Archive} [PlaceAPI]
 
 open Tunnel

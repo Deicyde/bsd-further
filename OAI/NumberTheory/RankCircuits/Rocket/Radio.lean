@@ -10,7 +10,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Archive
 open Square Igneous NSA Growth HX Arena
-set_option synthInstance.maxSize 4096
 open Harp
 variable (z : Archive) [z.Ukulele]
 

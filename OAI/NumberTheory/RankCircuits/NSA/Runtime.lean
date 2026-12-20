@@ -6,8 +6,6 @@ public import OAI.NumberTheory.RankCircuits.NSA.Boot
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-
 namespace OAI.NumberTheory.RankCircuits.NSA
 
 universe u v w

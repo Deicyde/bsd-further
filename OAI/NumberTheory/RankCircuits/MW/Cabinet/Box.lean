@@ -15,8 +15,6 @@ namespace OAI.NumberTheory.RankCircuits.MW
 open Square NSA Growth
 open scoped Igneous
 
-set_option synthInstance.maxSize 4096
-
 namespace Cabinet
 
 structure Lobby (k : NF) where

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C08.Diagonal.PriceTask
 public import OAI.NumberTheory.BSD.RADCOM.C08.Diagonal.StarTask
@@ -25,8 +26,6 @@ variable [AlgebraTheory] [CoreTheory] [SectionTheory] [StarTheory.{0}]
   {T S : Kernel W G} {R : Rotor W G} [R.Law] [R.HasTapes]
   {P Q : Profile G}
 
-
-set_option linter.unusedSectionVars false
 
 private lemma pair_unit
     (hT : T.Normal R) (hS : S.Input R) (hp : P.Lsc) :

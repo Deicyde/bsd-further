@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Low.Jewels
 
@@ -7,10 +8,8 @@ namespace OAI.NumberTheory.EllipticRank.Low
 
 open OAI.NumberTheory.RankCircuits OAI.NumberTheory.RankCircuits.NSA OAI.NumberTheory.RankCircuits.Growth
 open OAI.NumberTheory.RankCircuits.HX
-set_option synthInstance.maxSize 4096
 
 open OAI.NumberTheory.RankCircuits.Square
-open Obj Cable
 
 namespace Ask
 variable {z : Plates false} {r : Scope z.toParams} (a : Ask z r)

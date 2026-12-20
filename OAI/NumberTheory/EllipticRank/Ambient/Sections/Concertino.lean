@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Ambient.Sections.Polyphony
 public import OAI.NumberTheory.EllipticRank.Ambient.Sections.Audition
@@ -8,7 +9,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.EllipticRank.Casting
 open OAI.NumberTheory.RankCircuits Square
-set_option synthInstance.maxSize 4096
 
 open Gate Gems DeskTheory Real
 
@@ -69,7 +69,6 @@ lemma hear_cap [Laws z.theater.P] (a b) {u : ℝ} {M} (B : p.Budgeted M u)
   have n := z.stage.n_pos
   change 0 < (z.n : ℝ) at n
   let w := max (f.span a) (g.span b + u/z.n)
-  have wn := nn.trans (le_max_left (b := g.span b + u/z.n) _)
   have r : z.n * (f.span a - z.fold) ≤ z.n * w :=
     mul_le_mul_of_nonneg_left ((sub_le_self _ z.fold_pos.le).trans (le_max_left _ _)) n.le
   have s : z.n * (g.span b - z.fold) + u ≤ z.n * w := by

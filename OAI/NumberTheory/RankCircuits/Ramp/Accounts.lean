@@ -10,7 +10,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous
-set_option synthInstance.maxSize 4096
 
 private theorem sum_cost {k n : ℕ} (x : Fin n → ℝ) (y : ℕ → ℝ) (w b : ℝ)
     (le : k ≤ n) (eq : w = b/2)

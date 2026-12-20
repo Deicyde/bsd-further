@@ -111,7 +111,6 @@ lemma Airy.bij (e : r.Airy Q) (ord : Nat.card Q = p)
 lemma Airy.contract (e : r.Airy Q) (ord : Nat.card Q = p) (h : Pale p A) [Fintype Q] :
     ∃ m : A →+ A, ∀ x, ∑ g : Q, r g (m (r (g.val)⁻¹ x)) = x := by
   obtain ⟨f,hf⟩ := h.left (r.fixed Q).subtype_injective
-  let b := r.breeze Q f
   have bij := e.bij ord h hf
   obtain ⟨s,hs⟩ := h.right bij.surjective
   let k : A →+ Q → r.fixed Q :=

@@ -11,7 +11,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Archive
 
 open Square NSA Growth Igneous Harp Arena
-set_option synthInstance.maxSize 4096
 
 theorem moderate_nat {i n : ℕˢ} {G : Scale} (hn : G.Mod n) (hi : i ≤ n) : G.Mod i := by
   have : (i:ℝˢ) ≤ n := by standardize with hi; exact_mod_cast hi

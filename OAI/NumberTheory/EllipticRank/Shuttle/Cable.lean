@@ -6,11 +6,8 @@ public import OAI.NumberTheory.EllipticRank.HX.ZoneImage
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.EllipticRank.FQ
 open OAI.NumberTheory.RankCircuits NSA Growth HX
-set_option synthInstance.maxSize 4096
 
 attribute [local implicit_reducible] Knobs.prod Knobs.pi
 variable {z : Input} {r : Zoom z} {m : Mill z} {M : Mill r.high}
@@ -113,7 +110,6 @@ def pow (I : NSA.Obj.{0}) [z.G.Small I] :
 @[simp] theorem zip_pow {U : I → M.C.Zone A} (hU : Legal U := by legal) :
     letI : r.high.G.Small I := show r.scale.Small I from (‹z.G.Small I›).mono r.le
     (p.pow I).zip (Zone.pi U) = Zone.pi (fun i => p.zip (U i)) := by
-  have : r.high.G.Small I := show r.scale.Small I from (‹z.G.Small I›).mono r.le
   have ha : Legal (r.up a) := r.legal_up.app (by legal)
   simp only [zip,pow, Zone.image_comp]
   rw [Zone.image_block _ _, c.drop_pi (by legal) (by legal)]

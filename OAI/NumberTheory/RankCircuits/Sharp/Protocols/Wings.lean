@@ -17,8 +17,6 @@ open Flow (Test)
 
 namespace Sharp.Protocols
 
-variable {α β γ A B : Type}
-
 attribute [scoped cash_rule rhs] Band.pos Band.lt Band.mu_pos Band.ell_pos
 
 /-- One operating band. -/

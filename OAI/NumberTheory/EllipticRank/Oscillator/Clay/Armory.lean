@@ -10,8 +10,6 @@ namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous Leaf
 
-set_option synthInstance.maxSize 4096
-
 abbrev Schema (E : EC.Env) := ISections (fun r : Row => Arm E (rowLevel r))
 
 variable {E : EC.Env}

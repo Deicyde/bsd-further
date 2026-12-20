@@ -92,7 +92,6 @@ theorem bit_card_bound : (hcard Bit : ℝˢ) ≤ Q 501 := by
   apply terse_info (by brief)
   rw [info_array]
   have : info (fixed Prop) = hlog 2 := by standardize; simp
-  have : 0 ≤ (hcard Bit : ℝˢ) := by standardize; positivity
   trop [bit_card_bound,hlog_two]
 
 variable {E : EC.Env}

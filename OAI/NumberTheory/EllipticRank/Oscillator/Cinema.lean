@@ -7,10 +7,8 @@ public import OAI.NumberTheory.RankCircuits.Lantern.Consortium
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Archive
 open Square Igneous NSA Growth HX
-set_option synthInstance.maxSize 4096
 
 open Tunnel Playbill Ramp Leaf
-set_option linter.unusedSectionVars false
 
 variable [PlaceAPI] [Rails] (z : Archive) [z.Ukulele] [z.Printer] [z.Weld]
   {s : Slot} {l : Low s}

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Harp.Metronome
 -- OAI.NumberTheory.EllipticRank changes: Ukulele; sparse.
@@ -13,8 +14,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits
 
 open Square NSA Growth Igneous Tally
-set_option synthInstance.maxSize 4096
-set_option linter.unusedSectionVars false
 
 open Sync Harp
 
@@ -34,7 +33,6 @@ theorem harp_padded {u : HGL Marker ℝ} (h : Turn u) :
 
 namespace Archive
 
-open Arena Dynamo Harp
 variable (z : Archive) [z.Ukulele]
 
 variable {r : Row} {t : ℝˢ} {X : z.Z.Pt}

@@ -57,7 +57,6 @@ public theorem geo_good (p : Nat.Primes) : E.geo.Good p ↔ E.Good p := .rfl
 
 private theorem exists_uniform : ∃ e : E.Point ℂ ≃+ Pt,
     (∀ P, E.geo.T.x (e P) = P.x) ∧ (∀ P, E.geo.T.y (e P) = P.y) := by
-  let : DecidableEq ℂ := Classical.typeDecidableEq _
   let X : OAI.NumberTheory.RankCircuits.EC.Curve E.a E.b ℂ (E.Point ℂ) :=
     standard.curve E.geo.smooth
   let Y : OAI.NumberTheory.RankCircuits.EC.Curve E.a E.b ℂ Pt := E.geo.curve

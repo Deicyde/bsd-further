@@ -10,7 +10,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Archive
 
 open Square NSA Growth Igneous Arena Harp Harp.Pattern Harp.Arc ScaleSeq
-set_option synthInstance.maxSize 4096
 variable (z : Archive) [z.Ukulele]
 variable {A : NSA.Obj.{0}}
   {X Y : z.Z.Pt} {u : Line z.E}

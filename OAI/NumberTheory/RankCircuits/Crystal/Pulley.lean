@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank changes: sparse contracts.
 public import OAI.NumberTheory.RankCircuits.Crystal.Tiltway
@@ -9,7 +10,6 @@ namespace OAI.NumberTheory.RankCircuits.Archive
 open NSA
 
 open Growth ScaleSeq Square Igneous HX
-set_option synthInstance.maxSize 4096
 
 variable (z : Archive)
 
@@ -134,7 +134,6 @@ end OAI.NumberTheory.RankCircuits.Crystal.Deck
 
 namespace OAI.NumberTheory.RankCircuits.Archive
 open NSA Growth ScaleSeq Square Igneous HX
-set_option synthInstance.maxSize 4096
 
 variable (z : Archive) {s : Slot} (l : Low s)
 

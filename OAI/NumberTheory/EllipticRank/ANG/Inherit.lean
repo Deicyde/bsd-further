@@ -32,7 +32,6 @@ lemma Typed.tint {E : Studio ι} {f : E.Ω → α} {g : α → A}
   Hue.lower (f ∘ c.emb) (h.every (j.uses.map g)) fun _ => j.cold
 
 variable {Ω : Type} [Finite Ω] [Nonempty Ω]
-variable {u : Reel C Ω α} {v : Reel C Ω β} {f : α → β}
 
 -- Refines Traffic.block in OAI.NumberTheory.RankCircuits.DeskTheory.Grading.
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Arrow.Session
 public import OAI.NumberTheory.EllipticRank.Ambient.Premiere
@@ -8,7 +9,6 @@ noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Casting.Showpiece
 open OAI.NumberTheory.RankCircuits NSA Growth
 open Performance Arrow Square
-set_option synthInstance.maxSize 4096
 
 open HX Obj
 attribute [local implicit_reducible] Knobs.prod Knobs.pi
@@ -43,7 +43,6 @@ theorem start {a} (h : (z.showing .high).Ready (Ej 20)⁻¹ a) :
   have h₁ := s.spark .high (x := 1) (by trop) h (by trop) (by trop)
   rw [(z.showing .high).dim_booth] at h₁
   have w : (z.showing .high).width ≤ StageSize.rolls := z.width
-  have c : 1 ≤ (z.showing .high).width := by pstd; exact P.dial.width_ge
   xrtrop +cash [(s.opener.gate a).ker.dim_nonneg]
 
 end Signed

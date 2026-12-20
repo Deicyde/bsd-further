@@ -319,6 +319,4 @@ lemma IsChord.scale {p x y x' y' x'' y'' m a : ℂ}
   X := by rw [h.X]; ring
   Y := by rw [h.Y]; ring
 
-variable {S : PeriodPair}
-
 end OAI.NumberTheory.Transcendence.MixedTate.Elliptic

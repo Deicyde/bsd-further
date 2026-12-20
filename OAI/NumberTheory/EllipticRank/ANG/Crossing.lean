@@ -11,7 +11,6 @@ namespace OAI.NumberTheory.EllipticRank.ANG
 
 open Wind
 variable {ι : Type} [Fintype ι] {E : Studio ι}
-variable {A B D : Type}
 
 variable {m : ℕ} [NeZero m]
 variable {k l j : Sector ι}

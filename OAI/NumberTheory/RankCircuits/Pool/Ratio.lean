@@ -11,8 +11,6 @@ namespace OAI.NumberTheory.RankCircuits.Square.Station
 
 open NSA Growth HX HX.Obj
 
-set_option synthInstance.maxSize 4096
-
 open Tally
 
 variable {z : Station} {L H : Slot} {p : HPrime}

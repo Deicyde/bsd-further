@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank changes: sparse contracts.
 public import OAI.NumberTheory.RankCircuits.Veil.Fade
@@ -8,15 +9,11 @@ public import OAI.NumberTheory.RankCircuits.Lantern.Still
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits
-set_option synthInstance.maxSize 4096
 
 namespace Archive
 open NSA Growth ScaleSeq Igneous Square Ramp Tunnel Arena.Pt
-open scoped Rack
-set_option linter.unusedSectionVars false
 
 variable (z : Archive) [z.Ukulele] [z.Printer]
-variable {B C : Obj.{0}}
 open Hearth
 
 open Harp

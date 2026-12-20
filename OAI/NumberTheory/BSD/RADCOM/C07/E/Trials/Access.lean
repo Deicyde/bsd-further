@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C07.E.Trials.Reach
@@ -48,7 +49,6 @@ lemma finite : IsFiniteMeasure c.μ := h.laws.finite
 
 lemma realization : c.Realization c.μ := ⟨h, h.finite, h.laws.realize⟩
 
-set_option synthInstance.maxHeartbeats 80000 in
 private lemma represents_iff (hx : MeasurableSet X) (U : C.Cut) :
     c.Represents X U ↔ ∃ e : ℕ → Expr,
       Tendsto (fun n => c.token (e n)) atTop (𝓝 ⟨X,hx⟩) ∧
@@ -127,7 +127,6 @@ lemma cut_empty : c.cut ∅ = c.host.full := h.cut_event .bot
 
 lemma cut_eq (hx : c.Access X) (hy : c.Access Y) (e : X =ᵐ[c.μ] Y) :
     c.cut X = c.cut Y := by
-  have := h.finite
   rw [← dist_eq_zero, h.dist_cut hx hy, Measure.real, measure_symmDiff_eq_zero_iff.mpr e,
     ENNReal.toReal_zero, mul_zero]
 

@@ -246,7 +246,6 @@ public theorem outer_service [Limit.Theory.{u}] : Outer.{u} where
     obtain ⟨T, _, _, _, F, _⟩ := TrimTheory.exists_trim V
     have : T.TorComplete := F.trim_torComplete_iff.mp L.torComplete
     obtain ⟨d, hd⟩ := CoordTheory.trim_coords F
-    let := d.coords
     refine ⟨V, c.coords, L, here, parts, T, d.coords, inferInstance, inferInstance, F, ?_,
       inferInstance, hd⟩
     let : ∀ i, (W i).C.Linear ℚ := fun i => (W i).C.restrictLinear ℚ KB

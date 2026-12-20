@@ -11,7 +11,6 @@ namespace Theta
 
 open Filter Topology XL Seed North
 variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L]
-variable {r : Row} {p : Nat.Primes}
 
 open Auto GL2 MeasureTheory
 open scoped ComplexOrder

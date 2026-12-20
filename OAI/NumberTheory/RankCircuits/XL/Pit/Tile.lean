@@ -6,8 +6,6 @@ public import OAI.NumberTheory.RankCircuits.XL.Patch.Wash
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Pit
 
-variable {p : Nat.Primes}
-
 variable {α ρ : Type}
 
 abbrev Word (α : Type) := Wash.Line α

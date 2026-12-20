@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C14.Lodge.Basic
 
@@ -15,8 +16,6 @@ whole lattice of such "blind" cuts.
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C14.Lodge
 open Sheet Coh OAI.NumberTheory.HeckeWeil.AR
-
-set_option linter.unusedSectionVars false
 
 variable {W : Coh} {R : Type*}
 variable (L : Lodge W R)

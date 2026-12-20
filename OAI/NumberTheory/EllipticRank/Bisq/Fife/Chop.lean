@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Bisq.Dust
 public import OAI.NumberTheory.EllipticRank.XTR.Stage
@@ -5,12 +6,8 @@ public import OAI.NumberTheory.EllipticRank.XTR.Stage
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.Bisque
 open Square Igneous NSA Growth ScaleSeq HX HX.Obj Archive Tally
-set_option synthInstance.maxSize 4096
 
 variable {z : Archive}
 

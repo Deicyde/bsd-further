@@ -10,8 +10,6 @@ saturation there too; e.g., sat A ⊥ is the torsion subobject of A.
 The main API (`Reg`) concerns bundle ambient.
 -/
 
-set_option maxHeartbeats 60000
-
 public section
 namespace OAI.NumberTheory.BSD.RADCOM.Coh
 open Sheet OAI.NumberTheory.HeckeWeil.AR

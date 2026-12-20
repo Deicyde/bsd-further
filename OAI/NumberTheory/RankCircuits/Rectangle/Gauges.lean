@@ -12,8 +12,6 @@ namespace OAI.NumberTheory.RankCircuits.Square
 
 open NSA Growth
 
-set_option synthInstance.maxSize 4096
-
 open Classical
 
 /-- Divisibility against arbitrary units specializing to 1. -/

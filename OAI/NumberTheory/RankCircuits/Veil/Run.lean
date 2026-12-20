@@ -7,7 +7,6 @@ public import OAI.NumberTheory.RankCircuits.NSA.Range
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits
-set_option synthInstance.maxSize 4096
 
 namespace NSA
 open Growth

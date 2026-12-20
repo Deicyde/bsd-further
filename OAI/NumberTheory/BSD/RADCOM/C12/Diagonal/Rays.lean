@@ -5,8 +5,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C12.Diagonal.Semi
 
 /-! # Change of curve, special rays -/
 
-set_option linter.unusedSectionVars false
-
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C12.Desk

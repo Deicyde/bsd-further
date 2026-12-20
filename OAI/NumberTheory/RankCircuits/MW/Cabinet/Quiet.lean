@@ -14,8 +14,6 @@ namespace OAI.NumberTheory.RankCircuits.MW.Cabinet
 open Square NSA Growth
 open scoped Igneous
 
-set_option synthInstance.maxSize 4096
-
 variable (C : Cabinet)
 
 open Tariff

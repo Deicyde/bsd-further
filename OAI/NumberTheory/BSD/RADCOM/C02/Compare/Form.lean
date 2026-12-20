@@ -152,7 +152,6 @@ lemma Replays.bare {K C : Type} [Field K] [Finite C] (m : Matrix C C K) (w : C �
     Replays (.singleLeg 0 w m) m w (.wire K Unit 0) (.prodPUnit C) := by
   refine ⟨.prodPUnit C, fun a b => ?_, fun _ => (add_zero _).symm, fun _ _ _ => ?_⟩
   · have h : (Flight.wire K Unit (0:Plane)).val a.2 b.2 = 1 := by
-      let : DecidableEq Unit := Classical.typeDecidableEq _
       exact @Matrix.one_apply_eq _ _ _ _ _ _
     rw [h, mul_one]
     rfl

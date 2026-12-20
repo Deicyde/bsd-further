@@ -10,7 +10,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits
 open Square Igneous NSA Growth HX Arena Tunnel Dynamo
-set_option synthInstance.maxSize 4096
 
 /-- Exact optimizer success bridges linkage, even without any compactness. -/
 lemma Arena.Tube.Carries.send_best

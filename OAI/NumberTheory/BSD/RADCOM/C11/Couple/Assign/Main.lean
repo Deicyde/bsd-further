@@ -88,7 +88,6 @@ private structure ByGrade (a : Assign s w) : Prop where
     (a.word I).ByGrade (fun n => (s n).fil.power I) (w.l.word I)
 
 -- Common sheet and map hypotheses across the private proof.
-set_option linter.unusedSectionVars false
 
 namespace ByGrade
 

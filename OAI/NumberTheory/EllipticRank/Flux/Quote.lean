@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.FQ.Ore
 public import OAI.NumberTheory.EllipticRank.Flux.Rich
@@ -7,10 +8,7 @@ noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Flux
 
 open Gems FQ OAI.NumberTheory.RankCircuits NSA HX Growth
-set_option synthInstance.maxSize 4096
 attribute [local implicit_reducible] HX.Knobs.prod HX.Knobs.pi
-
-variable {z : FQ.Input}
 
 open _root_.OAI.NumberTheory.EllipticRank.Inv Palette OAI.NumberTheory.RankCircuits.Flow
 open scoped BigOperators
@@ -57,7 +55,6 @@ private theorem feeMap_bound (x : Bundle F.C a) (f : a.Hom b) (w : Oracle.World)
     ⟨F.C.offer.ctx x.ctx,0,Test.exact 1 (fun y j => f (y j))⟩ (by norm_num)
   exact ⟨by simp, fun r hr => (show r = _ from Finset.mem_singleton.mp hr) ▸ le_rfl⟩
 
-open scoped NNRat in
 private theorem affine {I : Type} [Fintype I] [Nonempty I] (f : I → Oracle.Reader)
     {σ : Oracle.Form} {P} (hs : Oracle.Supports σ P) {B r s : ℝ}
     (h : ∀ i w, |f i w| ≤ B)

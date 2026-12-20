@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Rebase.Worlds
 public import OAI.NumberTheory.RankCircuits.Place.Weak
@@ -8,8 +9,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Square
 
 open NSA Growth HX
-set_option synthInstance.maxSize 4096
-open ScaleSeq
 
 theorem approximate_digit {K : Type} [Field K] [NumberField K] {p : Nat.Primes}
     (v : FinEmb K p) (x : K) (hx : ‖v x‖ ≤ 1) (e : ℕ) :

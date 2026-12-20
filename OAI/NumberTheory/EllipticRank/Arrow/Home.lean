@@ -8,7 +8,6 @@ noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Casting.Playhouse
 open OAI.NumberTheory.RankCircuits NSA Growth
 open Performance Arrow Square
-set_option synthInstance.maxSize 4096
 
 open HX Obj
 attribute [local implicit_reducible] Knobs.prod Knobs.pi
@@ -48,7 +47,6 @@ theorem roof_top (U : (z.gauge v).C.Zone (z.wire v r)) :
 theorem ht_roof :
     letI : (z.raw v).G.Light (z.raw v).primes := (z.raw v).g_small
     (z.gauge v).ht (z.roofZone v r) = 0 := by
-  have := (z.raw v).g_small
   have h : (z.gauge v).ht (z.box v).num = 0 :=
     (z.showing v).ht_booth (z.fuel v).toMill
   cases r

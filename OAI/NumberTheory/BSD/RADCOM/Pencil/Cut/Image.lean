@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Cut.Defs
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Core
@@ -20,8 +21,6 @@ public section
 namespace OAI.NumberTheory.BSD.RADCOM.Pen
 
 open Sheet
-
-set_option maxHeartbeats 60000
 
 variable {T : Tower} {C : Sheet} {F G H : Pen T C}
 variable {X Y : HMat ℕ → C.Cut} {a b : HMat ℕ → C.Arr}

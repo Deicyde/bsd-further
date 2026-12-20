@@ -6,9 +6,6 @@ public import OAI.NumberTheory.EllipticRank.XTR.Kayak.Mix
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XTR.Kayak
 open NSA Growth Tally
-set_option synthInstance.maxSize 4096
-
-variable {G : Scale} {κ : HX.Sig G} {C : HX G κ} {V : C.Obj}
 
 open scoped Classical
 variable {U : NSA.Obj.{0}}

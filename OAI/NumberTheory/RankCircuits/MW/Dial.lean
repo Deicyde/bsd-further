@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.MW.Average
 
@@ -6,8 +7,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.MW
 open NSA Tally Growth
-set_option autoImplicit false
-set_option synthInstance.maxSize 4096
 
 structure Dial (G : Scale) where
   n : ℕˢ

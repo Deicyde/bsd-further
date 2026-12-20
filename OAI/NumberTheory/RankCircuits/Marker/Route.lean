@@ -7,7 +7,6 @@ public import OAI.NumberTheory.RankCircuits.Archive.Actor
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits
-set_option synthInstance.maxSize 4096
 
 namespace Igneous.Rack
 open EC

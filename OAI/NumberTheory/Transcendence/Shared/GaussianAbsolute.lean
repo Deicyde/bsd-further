@@ -31,8 +31,6 @@ theorem normalized_integral_abs_gaussianReal :
     simpa only [neg_mul] using h
   have hfull : (∫ x : ℝ, |x| * exp (-(1 / 2) * x ^ 2)) = 2 := by
     have h := integral_comp_abs (f := fun x : ℝ ↦ x * exp (-(1 / 2) * x ^ 2))
-    change (∫ x : ℝ, |x| * exp (-(1 / 2) * |x| ^ 2)) =
-      2 * ∫ x : ℝ in Ioi 0, x * exp (-(1 / 2) * x ^ 2) at h
     simpa only [sq_abs, hpos, mul_one] using h
   rw [integral_gaussianReal_eq_integral_smul one_ne_zero, ← integral_const_mul]
   convert hfull using 3 with x

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Carpet.Simulate.Whiskers
 public import OAI.NumberTheory.BSD.RADCOM.C03.Carpet.Simulate.Rank
@@ -9,7 +10,6 @@ public import OAI.NumberTheory.BSD.RADCOM.Cat.Tensor.Basic
 -/
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Carpet
@@ -20,7 +20,6 @@ variable {A B Z : S.Obj}
 
 namespace Operations
 
-open OAI.NumberTheory.HeckeWeil.AR
 variable (h : F.Simulation)
 
 theorem realizes [C.Tensor] [C.Rectangle]

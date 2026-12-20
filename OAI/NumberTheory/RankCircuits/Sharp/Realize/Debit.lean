@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Test.Console
@@ -5,8 +6,6 @@ public import OAI.NumberTheory.RankCircuits.Flow.DPI
 
 @[expose] public section
 noncomputable section
-
-set_option backward.isDefEq.respectTransparency false
 
 namespace OAI.NumberTheory.RankCircuits.Sharp
 

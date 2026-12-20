@@ -8,7 +8,6 @@ public import OAI.NumberTheory.RankCircuits.Pas.Delta.Depth
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Square.Station
 open NSA Growth HX HX.Obj Pas
-set_option synthInstance.maxSize 4096
 
 variable (z : Station) (s : Slot) (p : HPrime) (i : ℕˢ)
 

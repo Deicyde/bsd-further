@@ -12,7 +12,6 @@ open NSA Growth
 
 namespace Drift
 open ScaleSeq Igneous
-set_option synthInstance.maxSize 4096
 
 @[trop_unfold] abbrev scl := QS 860
 

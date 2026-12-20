@@ -213,7 +213,6 @@ private theorem tendsto_centered (hb : b ∈ D) {σ θ : ℚ} (hs : 0 ≤ σ) (h
     refine g.congr' ?_
     filter_upwards [lt0] with t tp
     push_cast
-    have : 0 < (t:ℝ) := by exact_mod_cast tp
     field_simp
   have lo' := ((lo.const_sub (m.d b + k.d b)).sub
     ((cast0 (sh0 σ)).mul_const Md)).sub (prod0.mul_const Mr)

@@ -8,7 +8,6 @@ public import OAI.NumberTheory.EllipticRank.HX.Matrix
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.FQ
 open OAI.NumberTheory.RankCircuits NSA Growth HX
-set_option synthInstance.maxSize 4096
 
 attribute [local implicit_reducible] Knobs.prod Knobs.pi
 variable {z : Input} {r : Zoom z} {m : Mill z} {M : Mill r.high}
@@ -69,7 +68,6 @@ def prod : Shuttle c (X ×ₕ Y) (x ×ₕ y) where
 def pow (I : NSA.Obj.{0}) [z.G.Small I] :
     letI : r.high.G.Small I := show r.scale.Small I from (‹z.G.Small I›).mono r.le
     Shuttle c (X.pow I) (x.pow I) := by
-  letI : r.high.G.Small I := show r.scale.Small I from (‹z.G.Small I›).mono r.le
   exact {
     toCable := p.toCable.pow I
     num := by rw [Obj.pi_num, Obj.pi_num, Cable.zip_pow, p.num]
@@ -78,7 +76,6 @@ def pow (I : NSA.Obj.{0}) [z.G.Small I] :
 @[simp] theorem send_pow (U : X.Sub) :
     letI : r.high.G.Small I := show r.scale.Small I from (‹z.G.Small I›).mono r.le
     (p.pow I).send (U.pow I) = (p.send U).pow I := by
-  have : r.high.G.Small I := show r.scale.Small I from (‹z.G.Small I›).mono r.le
   apply Obj.Sub.zone_injective
   rw [zone, Obj.Sub.zone_pi,Obj.Sub.zone_pi]
   exact p.zip_pow
@@ -167,7 +164,6 @@ theorem Knot.eval (i : I) :
     letI : r.high.G.Small I := show r.scale.Small I from (‹z.G.Small I›).mono r.le
     (p.pow I).Knot p (Hom.eval (fun _ => X) i) (Hom.eval (fun _ => x) i) :=
   by
-    have : r.high.G.Small I := show r.scale.Small I from (‹z.G.Small I›).mono r.le
     exact ⟨Spell.eval .., Spell.eval .., p.eval_square i⟩
 
 end Shuttle

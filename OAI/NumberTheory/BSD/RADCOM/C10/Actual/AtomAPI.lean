@@ -28,8 +28,6 @@ variable [s.AtomLaw]
 
 /-! ## Recoloring -/
 
-variable {A : Atom I} {B : Atom I'} {f : I ↪ I'} {e : AtomEmb f A B}
-
 /-! ## Unused anchors -/
 
 end OAI.NumberTheory.BSD.RADCOM.C10.Kit

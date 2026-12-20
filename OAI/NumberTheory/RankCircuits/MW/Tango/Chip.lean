@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.Data.Fintype.BigOperators
@@ -11,9 +12,6 @@ namespace OAI.NumberTheory.RankCircuits.MW.Tango
 
 open scoped OAI.NumberTheory.RankCircuits.Tally
 open Finset
-
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 variable {ι : Type} [Fintype ι] [DecidableEq ι] {K : Finset ι}
 

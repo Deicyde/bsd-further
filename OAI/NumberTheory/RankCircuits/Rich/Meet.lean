@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rich.Image
 public import OAI.NumberTheory.RankCircuits.Rich.Tuple
@@ -6,12 +7,8 @@ public import OAI.NumberTheory.RankCircuits.HX.Meet
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.HX
 open NSA
-set_option synthInstance.maxSize 4096
 variable {G : Scale} {κ : HX.Sig G} {C : HX G κ} [C.Wealth] {I : NSA.Obj.{3}}
 
 variable {D : I → NSA.Obj.{0}} [sm : ∀ i, G.Small (D i)]
@@ -24,7 +21,6 @@ variable {A : ∀ i, D i → κ.Wire} {U : ∀ i k, C.Zone (A i k)}
   have hd := hu.petit_index
   have l (i) : Legal (A i) ∧ Legal (U i) := ⟨by rich,by rich⟩
   simp only [pi,ite_eq_left (l _)]
-  clear l
   refine rich_zone_iff.mpr ⟨by rich,?_⟩
   change Richly U at hu
   revert U

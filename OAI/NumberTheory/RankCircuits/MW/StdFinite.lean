@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.NSA.RSum
 
@@ -7,15 +8,10 @@ public import OAI.NumberTheory.RankCircuits.NSA.RSum
 
 @[expose] public section
 noncomputable section
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 
 namespace OAI.NumberTheory.RankCircuits.MW.StdFinite
 
 open NSA
-
-set_option autoImplicit false
-set_option synthInstance.maxSize 4096
 
 variable {I : Type*}
 open scoped Classical

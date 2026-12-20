@@ -9,14 +9,10 @@ public import OAI.NumberTheory.RankCircuits.Torque.Prism.Stripe
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 
 
 namespace OAI.NumberTheory.RankCircuits.Pas
 open NSA Growth
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {κC : HX.Sig G} {C : HX G κC} {V : C.Obj} {z : G.R}
 variable {S T : Obj.{0}} [HIdx S] [HIdx T]

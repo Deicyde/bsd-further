@@ -22,7 +22,6 @@ variable {A B C : Type} [CommRing A] [CommRing B] [CommRing C]
 variable {X Y Z : Space A}
 variable {m p q : Type} [Fintype m] [DecidableEq m] [Fintype p] [DecidableEq p]
   [Fintype q] [DecidableEq q]
-variable {ι κ : Type}
 
 namespace Bundle
 

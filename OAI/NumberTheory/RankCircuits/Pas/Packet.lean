@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.NSA.RSumMore
 public import OAI.NumberTheory.RankCircuits.ScaleSeq
@@ -7,7 +8,6 @@ public import OAI.NumberTheory.RankCircuits.Lens.PrimeInterval
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Pas
 open NSA Growth ScaleSeq
-set_option synthInstance.maxSize 4096
 
 @[trop_unfold] abbrev packetMax := Q 10000003
 @[trop_unfold] abbrev packetLog := hlog packetMax
@@ -121,7 +121,6 @@ private lemma step (h : Pool S) (pnt : PNT.Effective)
       unfold B; standardize; rfl) (by
       unfold B; standardize with gap
       intro p l r n
-      let : DecidableEq Nat.Primes := fun a b => Classical.propDecidable _
       rw [Finset.mem_sdiff] at n
       exact Finset.mem_filter.mpr ⟨not_not.mp (fun a => n ⟨gap p l r,a⟩),l,r⟩)
   have b : 1/3 ≤ PNT.logTotal (asSet (piece S x y)) / y := by

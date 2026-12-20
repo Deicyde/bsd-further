@@ -12,7 +12,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.HX.Obj.Flag
 open NSA Growth Tally
-set_option synthInstance.maxSize 4096
 variable {G : Scale} {κ : HX.Sig G} {C : HX G κ} {V : C.Obj}
 
 variable (X Y : V.Flag) {a b : ℝˢ} {ma : G.Mod a} {mb : G.Mod b}

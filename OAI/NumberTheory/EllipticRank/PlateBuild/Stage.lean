@@ -1,14 +1,12 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.PlateBuild.Line
 
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.EllipticRank.PlateBuild
 open OAI.NumberTheory.RankCircuits NSA Growth Engine HX Little
-set_option synthInstance.maxSize 4096
 
 open Scale
 attribute [local implicit_reducible] Knobs.prod Knobs.pi font
@@ -50,14 +48,10 @@ def sol (g : File p) : (on h X R).Sub :=
 @[legal] lemma legal_sol : Legal (@sol D G kx C h X p) := by unfold sol; legal
 
 lemma tight_sol (g : File p) : p.Tight (sol l g) := by
-  have := rows_small g.prop.1
-  have := (rows_small g.prop.1).mono h
   unfold sol; exact tight_inter _ (fun i => tight_test ..)
 
 lemma mem_sol {g : File p} {a : (on h X R).El ⊤} :
     a ∈ₕ sol l g ↔ ∀ c : Safe p, c.val ∈ g.val → a ∈ₕ test l c := by
-  have := rows_small g.prop.1
-  have := (rows_small g.prop.1).mono h
   rw [sol,mem_inter] <;> try legal
   constructor
   · rintro h ⟨c,_⟩ m

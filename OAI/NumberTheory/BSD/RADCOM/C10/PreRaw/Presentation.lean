@@ -20,8 +20,6 @@ of a column at once, related by slices over external coefficients.
 namespace OAI.NumberTheory.BSD.RADCOM.C10
 open Sheet
 
-set_option linter.unusedSectionVars false
-
 variable {N G : Sheet} {Φ : N.Map G} {M : G.Ob}
     {C C' J : Type} [Fintype C] [Fintype C'] [Fintype J]
 

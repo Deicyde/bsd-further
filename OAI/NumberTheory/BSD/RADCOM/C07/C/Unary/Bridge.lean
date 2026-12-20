@@ -35,8 +35,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.Rot
 open Sheet Pen Filter Topology
 open scoped Quaternion
 
-set_option maxHeartbeats 60000
-
 namespace Bridge
 
 variable [UPTheory] {u : Ultrafilter ℕ} {W V : Coh} [W.Core] [V.Core]

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Rectangle.Engine.Land
@@ -70,13 +71,10 @@ lemma klaxon_shift (e) :
 lemma klaxon_additive [AddCommGroup α] (g : α →+ (T → z.Tape I)) :
     (z.klaxon A X v d g).Additive := by
   let := Fintype.ofFinite I
-  let := Fintype.ofFinite T
   exact Test.additive_sum fun j _ =>
     (z.horn A v).scan_additive d ((Pi.evalAddMonoidHom _ j).comp g) _
 
 lemma klaxon_bounded : (z.klaxon A X v d x).Bounded d := by
-  let := Fintype.ofFinite I
-  let := Fintype.ofFinite T
   exact Test.bounded_sum.mpr (fun _ _ => Scanner.scan_bounded _ _ _ _)
 
 /-- Price on a physical stage. -/

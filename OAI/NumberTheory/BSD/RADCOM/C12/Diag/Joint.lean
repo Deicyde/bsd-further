@@ -24,7 +24,6 @@ theorem Diag.exists_joint_exp [Limit.Theory.{u}]
     ∃ D : Coh, ∃ _ : D.Here, ∃ _ : D.Linear K, ∃ L : Joint U X D, Shifted L ∧ L.Linear K := by
   obtain ⟨D, _, ⟨L⟩⟩ := Limit.Theory.exists_limit U (fun _ => X)
   obtain ⟨dh, hh⟩ := L.exists_here
-  let : D.Here := dh.here
   obtain ⟨dl, hl⟩ := L.exists_linear K
   exact ⟨D, dh.here, dl, L, ⟨(hh.places none).toLines⟩, hl⟩
 

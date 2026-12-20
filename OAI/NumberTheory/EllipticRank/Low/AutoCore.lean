@@ -6,8 +6,6 @@ public import OAI.NumberTheory.EllipticRank.Low.Render
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Low
 
-set_option synthInstance.maxSize 4096
-
 def Sends {G L} (_ : Tune G L) (P Q : Prop) := P → Q
 
 theorem Sends.atHigh {G L} (t : Tune G L) {P Q : Prop} (p : P) (s : Sends t P Q) : Q := s p

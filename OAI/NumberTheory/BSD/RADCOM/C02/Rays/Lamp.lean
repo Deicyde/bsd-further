@@ -17,7 +17,6 @@ the eventual packet shear, without requiring a rate of approximation to an
 ideal lattice at the scale of printer temperatures.
 -/
 
-set_option autoImplicit false
 @[expose] public noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Rays

@@ -26,8 +26,6 @@ noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C10
 open Sheet Filter
 
-set_option linter.unusedSectionVars false
-
 
 open Map UPLink
 
@@ -215,7 +213,6 @@ theorem intoRecord (hp : p.Law)
     obtain ⟨w, hw⟩ := t.total y
     refine (t.tracks_lim m (hb j) hw _).unique ((t.tracks_lim m (hb i) hw T).congr ?_)
     filter_upwards [hc.eventually (eventually_ge_atTop j)] with k hk
-    replace hk : j ≤ cursor k := hk
     have hl := (hp.trans (.refl C) y.src h hk).lift_eq T
     rw [Stage.Ext.trans_lift] at hl
     exact (back_eq (h.trans hk) w.row T).trans

@@ -12,7 +12,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits
 
 open Square NSA Growth Igneous
-set_option synthInstance.maxSize 4096
 
 variable {I J : NSA.Obj.{0}}
 

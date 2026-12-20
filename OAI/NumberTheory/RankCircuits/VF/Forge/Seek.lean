@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse). -/
 module
 public import OAI.NumberTheory.RankCircuits.NSA.PouchLog
@@ -10,8 +11,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.VF.Forge
 
 open NSA Growth ScaleSeq Square HX HX.Obj Igneous
-
-set_option synthInstance.maxSize 4096
 
 
 namespace Chilled
@@ -60,7 +59,6 @@ def score (U : (z.main.X s).Sub) (P : Band z) :=
 abbrev Paths := HFin (QN 39000000) ⟶ᵢ HFin (rays + 1)
 
 instance : Testable Paths := by
-  have e : (QN 39000000 : ℝˢ) = Q 39000000 := QN_cast _
   have : Camp.main.G.Small (HFin (QN 39000000)) := Scale.small_hFin (by trop)
   apply Scale.pocket_fun Camp.main.G
   have : Camp.main.G.Small (HFin (rays + 1)) := Scale.small_hFin (by unfold rays; xtrop +cash)

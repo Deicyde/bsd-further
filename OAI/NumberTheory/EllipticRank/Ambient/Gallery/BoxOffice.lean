@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Ambient.Gallery.Span
@@ -8,8 +9,6 @@ namespace OAI.NumberTheory.EllipticRank.Casting
 open OAI.NumberTheory.RankCircuits Square
 
 open Gate Gems FQ NSA Growth HX ScaleSeq
-open scoped Performance
-set_option synthInstance.maxSize 4096
 attribute [local implicit_reducible] HX.Knobs.prod HX.Knobs.pi
 
 namespace Run
@@ -55,7 +54,6 @@ lemma le_dim_cube {x} (h : z.Size x) :
 
 lemma free_axis {x} (h : z.Size x) :
     z.base.height (z.axis x) = 0 := by
-  have : z.base.G.Light z.base.primes := z.cfg.g_small
   refine le_antisymm ((z.base.Q.ht_isWeight.image_le ..).trans ?_) (z.base.Q.ht_isWeight.nonneg _)
   simpa only [Scale.res_zero,mul_zero] using z.fee_cable (z.cube_keeps z.v h) (by trop)
 

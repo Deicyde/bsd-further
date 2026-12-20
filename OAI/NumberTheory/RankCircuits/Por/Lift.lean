@@ -15,7 +15,6 @@ open Growth NSA St MeasureTheory Velo
 
 
 open Arena HX HX.Obj
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {κC : HX.Sig G} {C : HX G κC} {κC' : HX.Sig G} {C' : HX G κC'} {X : C.Obj} {Y : C'.Obj}
 

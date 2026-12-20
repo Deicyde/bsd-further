@@ -9,8 +9,6 @@ namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous Leaf
 
-set_option synthInstance.maxSize 4096
-
 variable {m n d i j : ℕˢ}
 
 @[internal] def lo (m j : ℕˢ) : ℕˢ := ★(j % 2^m)

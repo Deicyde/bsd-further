@@ -11,8 +11,6 @@ namespace OAI.NumberTheory.RankCircuits.VF
 
 open NSA Growth ScaleSeq Square HX HX.Obj Igneous
 
-set_option synthInstance.maxSize 4096
-
 variable {G : Scale} {x y : ℝˢ} {f : ℝˢ → G.R}
 
 theorem Regular.add (a : Regular x) (b : Regular y) : Regular (x+y) := by trop

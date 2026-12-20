@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Grid.Clears
 public import OAI.NumberTheory.RankCircuits.HPerm
@@ -55,20 +56,17 @@ variable {k}
 theorem mul_pm_apply (A : k.mat I I) (f : HPerm I) (i j : I) :
     (A * k.pm f) i j = A i (f j) := by
   standardize with h; classical
-  let := Fintype.ofFinite I
   simp [Matrix.mul_apply]
 
 theorem pm_mul_apply (f : HPerm I) (A : k.mat I I) (i j : I) :
     (k.pm f * A) (f i) j = A i j := by
   standardize with h; classical
-  let := Fintype.ofFinite I
   simp [Matrix.mul_apply]
 
 variable (k)
 
 theorem pm_mul (f g : HPerm I) : k.pm (f*g) = k.pm f * k.pm g := by
   standardize with h; classical
-  let := Fintype.ofFinite I
   ext i j
   by_cases hij : i = f (g j) <;> simp [Matrix.mul_apply, hij]
 
@@ -76,7 +74,6 @@ theorem full_pm (f : HPerm I) : Full (k.pm f) := by
   have h₁ : k.pm f * k.pm f⁻¹ = 1 := by rw [← pm_mul,mul_inv_cancel,pm_one]
   have h₂ : k.pm f⁻¹ * k.pm f = 1 := by rw [← pm_mul,inv_mul_cancel,pm_one]
   standardize with h h₁ h₂; classical
-  let := Fintype.ofFinite I
   rw [Matrix.mulVec_injective_iff_isUnit,isUnit_iff_exists]
   exact ⟨_,h₁,h₂⟩
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Flags.Envelope
@@ -10,8 +11,6 @@ namespace OAI.NumberTheory.RankCircuits.Igneous.Freeze
 open NSA Growth ScaleSeq
 open Arena
 
-
-set_option synthInstance.maxSize 4096
 
 variable {A : Arena gS} {V : A.Obj}
 

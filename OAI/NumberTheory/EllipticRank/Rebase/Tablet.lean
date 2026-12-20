@@ -9,14 +9,12 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Square
 
 open NSA Growth HX
-set_option synthInstance.maxSize 4096
 
 open HX.Obj
 variable {G : Scale} {κ : Sig G} {C : HX G κ} {o : Obs G}
 variable {X Y Z X' Y' Z' : C.Obj}
 variable {r : Trace X X'} {s : Trace Y Y'} {t : Trace Z Z'}
 variable {L U : X.Sub} {K V : Y.Sub}
-variable {f : X ⟶ₕ Y} {f' : X' ⟶ₕ Y'}
 
 section
 
@@ -51,7 +49,6 @@ end
 
 namespace Span
 attribute [local implicit_reducible] sheets
-set_option linter.unusedSectionVars false
 variable {z : Plates true} [Rooted z] (b : Span z)
 
 open Classical

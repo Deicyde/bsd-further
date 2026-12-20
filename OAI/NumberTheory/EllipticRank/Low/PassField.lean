@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Low.Cross
 public import OAI.NumberTheory.EllipticRank.Low.Preflight
@@ -9,7 +10,6 @@ namespace OAI.NumberTheory.EllipticRank.Low
 
 open OAI.NumberTheory.RankCircuits OAI.NumberTheory.RankCircuits.NSA OAI.NumberTheory.RankCircuits.Growth
 open OAI.NumberTheory.RankCircuits.HX OAI.NumberTheory.RankCircuits.Square
-set_option synthInstance.maxSize 4096
 
 namespace Render
 
@@ -17,7 +17,6 @@ variable {z : Plates false} {ρ : Scope z.toParams} {o : KitParts ρ.drop}
 variable (F : Render z ρ o)
 include F
 
-set_option maxHeartbeats 300000
 variable [Pages z]
 
 theorem getSectionPage (crew : Crew o.out) : SectionPage o.out where

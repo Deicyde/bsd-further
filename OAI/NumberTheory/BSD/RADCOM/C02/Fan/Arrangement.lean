@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Fan.Base
 public import OAI.NumberTheory.BSD.RADCOM.C02.Fan.Shell
@@ -75,7 +76,6 @@ private lemma weightTotal {I : Type} (N : I → Finset Base)
   congr 1
   apply setIntegral_congr_set
   filter_upwards [hU] with q h
-  change (q ∈ ⋃ i ∈ s, chamber (N i)) = (q ∈ U)
   simpa using h
 
 lemma finrank_Base : Module.finrank ℝ Base = 4 := by
@@ -85,7 +85,6 @@ lemma finrank_Base : Module.finrank ℝ Base = 4 := by
 section Pattern
 
 variable {I : Type} [Fintype I] [DecidableEq I] (n : I → Base)
-open scoped Classical in
 private def sides (s : Finset I) : Finset Base :=
   Finset.univ.image fun i => if i ∈ s then n i else -n i
 

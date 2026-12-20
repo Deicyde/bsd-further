@@ -20,8 +20,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.Rot
 open Sheet Pen Filter Topology
 open scoped Quaternion
 
-set_option maxHeartbeats 60000
-
 variable {T : Tower} {N G : Sheet} {r : Recipe}
 
 lemma _root_.OAI.NumberTheory.BSD.RADCOM.Pen.pushT_homOn (η : N.Map G) [η.Total] [η.Faithful]

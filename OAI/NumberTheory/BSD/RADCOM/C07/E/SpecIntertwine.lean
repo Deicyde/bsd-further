@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C03.SpecArrow.Basic
@@ -48,7 +49,6 @@ lemma id (p : 0 ≤ h) (a : W.Bundle A) (b : W.Bundle B)
 lemma comp (s : v.SpecIntertwines h A B k f g)
     (t : v.SpecIntertwines h A B k f' g') (e : v.Extended) :
     v.SpecIntertwines h A B k (f ⊚ f') (g ⊚ g') := by
-  have := s.on
   exact mk' s.on (s.left.specializes.comp t.left.specializes e)
     (s.right.specializes.comp t.right.specializes e)
     (by rwₒ [comp_assoc, t.eq, ← comp_assoc, s.eq, comp_assoc])
@@ -56,7 +56,6 @@ lemma comp (s : v.SpecIntertwines h A B k f g)
 lemma sub (s : v.SpecIntertwines h A B k f g)
     (t : v.SpecIntertwines h A B k f' g') (e : v.Extended) :
     v.SpecIntertwines h A B k (f - f') (g - g') := by
-  have := s.on
   exact mk' s.on (s.left.specializes.sub t.left.specializes e)
     (s.right.specializes.sub t.right.specializes e)
     (by rwₒ [sub_comp, t.eq, s.eq, comp_sub])

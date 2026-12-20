@@ -13,7 +13,6 @@ namespace Film
 open NSA hiding Solo
 open Growth ScaleSeq Arena Harp Hearth Tally Dynamo
 
-set_option synthInstance.maxSize 4096
 variable {z : Archive}
 
 open Zoom

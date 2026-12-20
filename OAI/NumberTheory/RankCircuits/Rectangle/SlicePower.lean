@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.ResSlice
@@ -11,10 +12,8 @@ namespace OAI.NumberTheory.RankCircuits.Square
 open NSA Growth
 
 open HX
-set_option synthInstance.maxSize 4096
 
 namespace Plates
-open Params Chassis Sheets
 variable {plain : Bool} (z : Plates plain)
 
 variable [HotPage z] [FlightPage z]

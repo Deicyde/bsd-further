@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Inv.Contract
@@ -5,9 +6,6 @@ public import OAI.NumberTheory.EllipticRank.Inv.Contract
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Inv.Palette
-open Gems OAI.NumberTheory.RankCircuits.Flow
-
-variable {P : Palette}
 
 open scoped BigOperators
 

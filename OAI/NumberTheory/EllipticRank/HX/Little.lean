@@ -6,13 +6,9 @@ public import OAI.NumberTheory.EllipticRank.HX.ActZ
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.HX
 
 open NSA
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {kx : Sig G} {C : HX G kx} {s : Obs G} {I J K : NSA.Obj.{0}}
 
@@ -45,7 +41,6 @@ attribute [local instance] Wire.bigger
 @[simp] theorem run_id : run h X (id A) = Hom.id _ := by simp [run,id]
 @[simp] theorem run_comp (g : Arr B F) (f : Arr A B) :
     run h X (g.comp f) = (run h X g).comp (run h X f) := by
-  have : Fact (D ≤ G) := ⟨h⟩
   exact Hom.actZ_comp ..
 @[simp] theorem run_add (f g : Arr A B) :
     run h X (f+g) = run h X f + run h X g := by simp [run]

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.Batch.Tasks
 public import OAI.NumberTheory.BSD.RADCOM.C07.Batch.Frame
@@ -21,7 +22,6 @@ Select on the upper half. Price transfer through the row kernels.
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 namespace OAI.NumberTheory.BSD.RADCOM.Trials
 
 open Sheet Cones
@@ -123,7 +123,6 @@ theorem priceLaw : PriceLaw where
     subst ℓ
     have ht := Finset.mem_singleton_self t
     have hm : 0 < M := lt_of_lt_of_le (by norm_num) hM
-    have n := L.B.nuLo_pos
     have ha := h.plays.each ht
     apply h.price_transfer hw t ht
     intro sized

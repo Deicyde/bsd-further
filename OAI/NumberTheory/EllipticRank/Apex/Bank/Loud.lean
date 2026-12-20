@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Apex.Chorus.Lift
 public import OAI.NumberTheory.EllipticRank.Apex.Weave.Lens
@@ -5,9 +6,7 @@ public import OAI.NumberTheory.EllipticRank.Apex.Weave.Miss
 public import OAI.NumberTheory.EllipticRank.Apex.Weave.Book
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
-open scoped Classical
 
 namespace OAI.NumberTheory.EllipticRank.Apex
 
@@ -24,8 +23,6 @@ open Virtual Chip Filter Theater Sheet
 
 variable {K P α : Type} [Field K] [NormedField P] [Finite α] [Nonempty α] {v : K →+* P}
 variable {W : World S v α} {T : Theater S v α}
-
-variable {N : Lens J}
 
 lemma chord_kept {A : Type*} [CommRing A] (j : F.Entry) (x : F.Slot → A) :
     chord (Fleet.kept j) x = F.emit x j := by

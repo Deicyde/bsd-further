@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Lens.LocalNat
@@ -9,8 +10,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Square.Plates
 
 open NSA Growth HX HX.Obj
-
-set_option synthInstance.maxSize 4096
 
 open Params
 variable {plain : Bool} (z : Plates plain)

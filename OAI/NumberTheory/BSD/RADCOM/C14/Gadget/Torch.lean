@@ -170,7 +170,6 @@ private theorem hits [Nonempty G] {t : Word p G → β} (ht : Uniform t)
   have hm : Uniform m := (uniform_snd _ _).comp (uniform_fst _ _)
   have h : m ∘ i = m ∘ j := funext hy
   let x := g.word.read m + g.word.read t
-  have hx : x.host = W.H g.word.box := by unfold x; wt
   have iso (k) : (W.Harr (g.word.arrow g.word k)).Iso := by wt
   have hp : prob (fun a => t (i a) ≠ e (t (j a))) ≤ 1 / p.P ^ 59000 :=
     prob_edge_le ((uniform_fst _ _).comp (uniform_fst _ _))

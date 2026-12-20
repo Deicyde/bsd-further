@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -9,7 +10,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Ballet
 open NSA ScaleSeq Growth HX Square Assembly Pas Sticky St
 open Prism (lane)
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {κC : HX.Sig G} {C : HX G κC} {κH : HX.Sig G} {H : HX G κH} {t : Roof G} {w : Curve C H t}
   {V : C.Obj} {V' : HPrime → H.Obj} {a : w.Bundle V V'}
@@ -69,7 +69,6 @@ theorem total_bill : d.N * bill d q m K ≤ factor m K * q.loss d := by
   have := q.δ_pos d
   have : 0 < 1 + q.C + d.N * q.tail := by have := q.tail_pos; positivity
   generalize 1 + q.C + d.N * q.tail = L at *
-  have : 0 < K := by linarith
   apply sub_nonneg.mp
   ring_nf
   positivity

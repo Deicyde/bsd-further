@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality / station / port. -/
 module
 
@@ -10,10 +11,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.MW.Breeze
 open NSA Growth ScaleSeq HX HX.Obj Square Igneous Freeze
-
-set_option synthInstance.maxSize 4096
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 variable {E : EC.Env}
 
@@ -48,7 +45,6 @@ open Classical in
 theorem spectrum_matrix (u : Wave E) : Cabinet.matrix (spectrum A) u = A.mat u := by
   standardize with f
   classical
-  let := Fintype.ofFinite L
   exact Keys.spec_mat ..
 
 theorem spectrum_den : Cabinet.den (spectrum A) = groupOrder E := by

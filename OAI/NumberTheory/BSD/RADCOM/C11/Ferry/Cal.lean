@@ -84,17 +84,14 @@ variable {c : ℍ → Chart S ℝ} {d : ℍ → ℍ → Chart T ℝ} {b : S.Box 
 variable {v : J → ℍ} {p} (h : p.Valid c d b v)
 include h
 
-set_option synthInstance.maxHeartbeats 80000 in
 theorem R_acts (z w E) : p.k.two.Acts (d z w) (p.k.R.proj E) := by
   rw [← Label.map_snd_pair h.chest.comm]
   exact all_map (h.chest.pair_acts z w) measurable_snd E
 
-set_option synthInstance.maxHeartbeats 80000 in
 theorem comm : (p.Y.tensor p.Y).Commutes p.R := by
   rw [Y, ← Label.cyl₂_tensor]
   exact h.chest.comm.cyl₂ _ _
 
-set_option synthInstance.maxHeartbeats 80000 in
 theorem coarse : p.coarse = p.k.coarse.cyl₂ p.Q p.Q := by
   rw [Chest.coarse, Label.cyl₂_pair h.chest.comm, Label.cyl₂_tensor]
   rfl
@@ -104,19 +101,16 @@ theorem coarse_compat (m n E) :
   rw [h.coarse, p.proj_cyl₂]
   exact h.compat m n (h.chest.pair_acts _ _ _)
 
-set_option synthInstance.maxHeartbeats 80000 in
 theorem YY_compat (m n E) :
     (p.two m n).Compat (p.gamma m n) ((p.Y.tensor p.Y).proj E) := by
   rw [← Label.map_fst_pair h.comm]
   exact all_map (h.coarse_compat m n) measurable_fst E
 
-set_option synthInstance.maxHeartbeats 80000 in
 theorem Y_compat_1 (m n E) :
     (p.two m n).Compat (p.gamma m n) ((p.Y.tensorRight p.B).proj E) := by
   rw [← Label.fst_tensor p.Y p.Y]
   exact all_map (h.YY_compat m n) measurable_fst E
 
-set_option synthInstance.maxHeartbeats 80000 in
 theorem Y_compat_2 (m n E) :
     (p.two m n).Compat (p.gamma m n) ((p.Y.tensorLeft p.B).proj E) := by
   rw [← Label.snd_tensor p.Y p.Y]
@@ -144,7 +138,6 @@ theorem linear (o : J) (r : Setting Z → J) : (p.cal o r).Linear where
   unary ρ := (h.one (r ρ)).linear
   pair ρ τ := (h.two (r ρ) (r τ)).linear
 
-set_option synthInstance.maxHeartbeats 80000 in
 theorem good [Coh.ChartTheory] (o : J) (r : Setting Z → J) (s : Z → ℍ)
     (e : ∀ ρ, v (r ρ) = ρ.val s) (n : ∀ m, D.Neutral (p.base m)) :
     (p.cal o r).Good s where

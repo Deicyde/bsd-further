@@ -55,7 +55,6 @@ lemma Box.artinRees (r : Box R) (h : Noeth R R) (p : Pocket R I)
 lemma Box.krull_mem (r : Box R) (h : Noeth R R) (p : Pocket R I)
     (f : FG R M) (n : Over R N) (a : ∀ t : ℕ, x ∈ N + I ^ t * M) :
     ∃ y ∈ R, y - 1 ∈ I ∧ y * x ∈ N := by
-  have om := f.over r
   let L := R * ⌜x⌝
   obtain ⟨k,e⟩ := r.artinRees h p f (show Over R (N + L) by silk)
   obtain ⟨z,hz,d⟩ := Span.mem_add_iff.mp (a (k+1))

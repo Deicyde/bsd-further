@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Low.Print
 public import OAI.NumberTheory.EllipticRank.Low.Transfer
@@ -8,10 +9,8 @@ namespace OAI.NumberTheory.EllipticRank.Low
 
 open OAI.NumberTheory.RankCircuits OAI.NumberTheory.RankCircuits.NSA OAI.NumberTheory.RankCircuits.Growth
 open OAI.NumberTheory.RankCircuits.HX
-set_option synthInstance.maxSize 4096
 
 open OAI.NumberTheory.RankCircuits.Square
-open Obj Cable
 
 theorem zone_double_pair {plain} (z : Plates plain) {x y} (p) (U : (z.V x ×ₕ z.V y).Sub) :
     ((z.V₂ x p ×ₕ z.V₂ y p).hull (z.red₂ p U.zone)).zone = z.red₂ p U.zone := by
@@ -44,7 +43,6 @@ theorem match_pair (x y p) {U u} (e : ((a.gate x).prod (a.gate y)).Matches U u) 
   rw [zone_double_pair z,zone_double_pair a.kit.out]
   exact a.b.hit_red p ((Lamp.Lit.test _).mp e)
 
-set_option maxHeartbeats 500000 in
 abbrev performance : Render z r a.kit where
   tune := a.b.tune
   unit := rfl

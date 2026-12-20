@@ -7,14 +7,10 @@ public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.Harp
 open NSA
 
 open Growth ScaleSeq Igneous Arena Hearth
-
-set_option synthInstance.maxSize 4096
 
 /-- Split-scale inequality: second does not exceed first. -/
 @[trop_unfold] def Relief (x : topS.R) (y : gS.R) := y.val ≤ₐ[gS.v] x.val

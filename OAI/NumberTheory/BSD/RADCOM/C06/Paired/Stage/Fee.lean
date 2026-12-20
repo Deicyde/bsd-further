@@ -53,12 +53,7 @@ lemma shine_nat {X Y : W.C.RF} (x : X.Valid) (y : Y.Valid) {m}
     (h : X.IsHom Y m) (k : Chamber) (r : Nat.Primes) :
     W.η.arr (m (.slot k.B 1)) ⊚ shine k r X =
       shine k r Y ⊚ W.η.arr (m (.tape k.B.mass)) := by
-  have a := (x.slot k.B).rad r k.B.mass 1
-  have b := x.eval k.B k.B.mass
-  have c := (y.slot k.B).rad r k.B.mass 1
-  have d := y.eval k.B k.B.mass
   have e := h.on (.slot k.B 1)
-  have f := h.on (.slot k.B k.B.mass)
   have g := h.on (.tape k.B.mass)
   rw [shine, shine, ← W.η.arr_compT, ← W.η.arr_compT, ← comp_assoc,
     (h.slot k.B).rad, comp_assoc, h.eval, comp_assoc] <;> wt
@@ -68,8 +63,6 @@ variable {P : GoodSet} [W.Coords]
 lemma shine_right {X : W.C.RF} (x : X.Valid) (Z : W.C.Ob)
     (k : Chamber) (r : Nat.Primes) :
     shine k r (X.right Z) = shine k r X * (W.η.ob Z).id := by
-  have a := (x.slot k.B).rad r k.B.mass 1
-  have b := x.eval k.B k.B.mass
   change W.η.arr ((((X.slot k.B).rad r k.B.mass 1) * Z.id) ⊚
     (X.eval k.B k.B.mass * Z.id)) = _
   rw [← comp_mul_comp, comp_id, W.η.arr_mul, W.η.arr_id, shine] <;> wt
@@ -79,8 +72,6 @@ lemma shine_iso [SlotTheory] (g : k.Good) (hr : r ∈ P)
   have m := h.maxEval
   have e : (W.η.arr (X.eval k.B k.B.mass)).Iso :=
     ⟨m.eval_mono le_rfl, m.eval_epi le_rfl⟩
-  have a := (h.valid.slot k.B).rad r k.B.mass 1
-  have b := h.valid.eval k.B k.B.mass
   rwₒ [shine, W.η.arr_compT]
   exact (h.isogeny_rad hr k.B g.mass_le).generic.comp e (by wt)
 

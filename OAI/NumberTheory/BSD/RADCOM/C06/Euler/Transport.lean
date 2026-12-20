@@ -21,8 +21,6 @@ namespace OAI.NumberTheory.BSD.RADCOM
 
 open Sheet Eul
 
-set_option maxHeartbeats 60000
-
 variable {T : Tower} {C D : Sheet} [C.Tensor] [D.Tensor]
   {F G : Pen T C} {F' G' : Pen T C}
 

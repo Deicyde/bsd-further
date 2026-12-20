@@ -11,7 +11,6 @@ namespace OAI.NumberTheory.RankCircuits.Igneous.Freeze
 namespace Film
 open NSA Growth ScaleSeq Arena Square HX
 
-set_option synthInstance.maxSize 4096
 variable {z : Archive}
 
 structure Paid (z : Archive) (a : ActiveMat z.E) : Prop where

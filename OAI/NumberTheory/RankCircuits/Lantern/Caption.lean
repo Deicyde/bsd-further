@@ -9,8 +9,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Igneous.Playbill
 open NSA XTR.Lookup Growth ScaleSeq Ramp
 
-set_option synthInstance.maxSize 4096
-
 variable {E : EC.Env} {I : Obj.{0}} (X : Packet E ⟶ᵢ I)
 
 /-- Key stabilizer constraint. -/

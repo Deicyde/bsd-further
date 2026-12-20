@@ -33,7 +33,6 @@ variable {B A}
 theorem windowDepth_nonneg (h : A.h ≤ B.h) (p : Nat.Primes) :
     0 ≤ B.windowDepth A p := by
   have := pWeight_pos p
-  have := sub_nonneg.mpr h
   unfold windowDepth
   positivity
 

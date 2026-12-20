@@ -29,8 +29,6 @@ noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Braid.Setup.Pin
 open Sheet
 
-set_option linter.unusedSectionVars false
-
 variable [EvalTheory] {T : Tower} [T.Laws] [T.Levels] [T.Bridge]
   {W : Coh} [W.Coords] {P : GoodSet} [W.RRegular P]
   {Γ : Setup T W P}

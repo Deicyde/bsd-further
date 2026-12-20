@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C10.Slots.Inking
 import OAI.NumberTheory.BSD.RADCOM.C10.Inking.Link
@@ -16,9 +17,6 @@ and then lifting. Then `ink` evaluates and applies the environment
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C10
 open Sheet Filter
-
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 
 namespace Prog

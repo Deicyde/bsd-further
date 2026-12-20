@@ -7,7 +7,6 @@ public import OAI.NumberTheory.EllipticRank.SAM.Clock
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.SAM
 open OAI.NumberTheory.RankCircuits NSA Growth Tally
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale}
 

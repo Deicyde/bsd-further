@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.SQ.Portal
@@ -10,8 +11,6 @@ namespace OAI.NumberTheory.RankCircuits.SQ.Setup
 
 open Growth NSA Tally HX HX.Obj Square Square.Curve
 open scoped Classical
-
-set_option synthInstance.maxSize 4096
 
 open HitSide
 
@@ -68,7 +67,6 @@ theorem gather {S : HFinset hPrimes} [z.G.Light S]
     (lg : Legal g := by legal) :
     Scale.sum f = Scale.sumOn S g := by
   have : z.G.Light k.corr.remote := inferInstance
-  have : z.G.Small (ISub (HFinset.pred k.corr.remote)) := inferInstanceAs (z.G.Small k.Rix)
   let q := fun p => if p ∈ S then g p else 0
   have l : Legal q := by unfold q; legal
   calc

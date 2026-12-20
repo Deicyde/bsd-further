@@ -178,7 +178,6 @@ def tensorSL (f : M →ₛₗ[φ] P) (g : N →ₛₗ[φ] Q) : M ⊗[A] N →ₛ
 
 lemma tensorSL_tmul (f : M →ₛₗ[φ] P) (g : N →ₛₗ[φ] Q) (x : M) (y : N) :
     tensorSL f g (x ⊗ₜ y) = f x ⊗ₜ g y := by
-  let := φ.toAlgebra
   simp only [tensorSL, LinearMap.comp_apply, tensor_apply, LinearEquiv.coe_coe,
     AlgebraTensorModule.distribBaseChange_tmul, map_tmul, linearize_tmul, one_smul]
 

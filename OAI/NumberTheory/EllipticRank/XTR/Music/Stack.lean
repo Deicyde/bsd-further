@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Music.Audition
 public import OAI.NumberTheory.EllipticRank.XTR.Grade.Pack
@@ -5,12 +6,9 @@ public import OAI.NumberTheory.EllipticRank.XTR.Grade.Pack
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.EllipticRank.Desk.Music
 open OAI.NumberTheory.RankCircuits XTR HX HX.Obj
 open NSA Growth ScaleSeq
-set_option synthInstance.maxSize 4096
 
 variable {p : Concert}
 variable {G : Scale} [Big G] {k : HX.Sig G} {C : HX G k} {V : C.Obj}
@@ -66,7 +64,6 @@ theorem write_put (v l) :
     split <;> simp (disch := licit)
   split
   · simp (disch := licit)
-  change _ = e.hom.image _
   simp (disch := licit) only [pi_join,Hom.image_join]
   congr 1
   funext i; split

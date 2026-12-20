@@ -130,7 +130,6 @@ private theorem continuous_best (G : Grade A) (i) :
   have h : Continuous (fun z ↦ (G.d.test (A.test i z)).opt) :=
     (G.good.toEI.continuous_opt_sq (A.idx i)).comp
       (A.vec i).continuous_of_finiteDimensional
-  change Continuous (fun z ↦ (G.best (A.test i z) 0 0 0 : G.Flags))
   exact continuous_induced_rng.2 (h.congr fun z ↦ (G.best_zero (A.test_nonneg _ _)).symm)
 
 private theorem sharp [Sharp.{u}] (G : Grade A) (i) {m}

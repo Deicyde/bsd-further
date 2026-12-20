@@ -7,12 +7,9 @@ public import OAI.NumberTheory.RankCircuits.HX.Leak
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.XTR.Vertical
 
 open NSA Growth HX HX.Obj
-set_option synthInstance.maxSize 4096
 variable {G H D : Scale} {κ : HX.Sig G} {C : HX G κ} {κ₂ : HX.Sig H} {E : HX H κ₂}
 variable {V : E.Obj} {O : C.Obj} (v : Vertical D V O)
 
@@ -86,7 +83,6 @@ def send (x) (_ : v.Tight x) := v.pass x
   simpa only [send,y,h] using (show Legal (fun i => y (g i)) by legal)
 
 -- Keep uniform Small hypotheses
-set_option linter.unusedSectionVars false
 open IPred
 variable {I : NSA.Obj.{0}} [G.Small I] [H.Small I]
 variable {z : I → V.Sector}

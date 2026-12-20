@@ -10,8 +10,6 @@ namespace OAI.NumberTheory.RankCircuits
 
 open Square Igneous NSA Growth HX VF Tunnel ScaleSeq
 
-set_option synthInstance.maxSize 4096
-
 namespace Backpost
 
 /-- Raw square read in vol-normalized view. -/

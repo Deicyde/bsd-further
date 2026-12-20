@@ -8,7 +8,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Square
 open NSA Growth
-set_option synthInstance.maxSize 4096
 
 
 /-- Low depth. -/
@@ -37,7 +36,6 @@ theorem hitCost_pos (s t : Slot) (p : HPrime) (k : ℕˢ) : 0 < hitCost s t p k 
 namespace Params.Pairing
 variable {z : Station} {s t : Slot} {p : HPrime} {k : ℕˢ} (h : z.Pairing s t p k)
 include h
-variable {g : Scale}
 
 theorem facets :
     z.Live s ∧ z.Live t ∧ z.Has p ∧

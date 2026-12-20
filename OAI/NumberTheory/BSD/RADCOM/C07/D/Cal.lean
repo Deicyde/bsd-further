@@ -71,7 +71,6 @@ private lemma exists_large (B : Box) :
   have fresh : 0 ∉ r.y 0 := fun h => by have := r.axes.mod 0 h; omega
   let l := B.nuHi
   let e := l * B.h + 1
-  have hl : 0 < l := Real.exp_pos _
   obtain ⟨q,hq⟩ := Width.exists_legal (e := e) (by unfold e; positivity) (le_refl l)
   let A := q.a • diagId (r.y 0) + q.c • diagId {0}
   have di : A.diagonal i = q.a := by

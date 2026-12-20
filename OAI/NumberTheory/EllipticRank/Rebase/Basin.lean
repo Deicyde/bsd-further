@@ -8,7 +8,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Square
 
 open NSA Growth HX
-set_option synthInstance.maxSize 4096
 
 namespace Span
 attribute [local implicit_reducible] sheets
@@ -56,7 +55,6 @@ def flood (s p m) :=
     (b.basin s p 0 m).dim - (3/4) * (b.hot₂ s p).dim
   else 0
 
-set_option linter.unusedSectionVars false
 @[legal] theorem legal_basin : Legal b.basin := by unfold basin; legal
 @[legal] theorem legal_spill : Legal b.spill := by unfold spill; legal
 @[legal] theorem legal_flood : Legal b.flood := by unfold flood; legal

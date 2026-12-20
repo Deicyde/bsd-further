@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Dense.Layout
 public import OAI.NumberTheory.EllipticRank.Dense.Race
@@ -7,11 +8,8 @@ public import OAI.NumberTheory.EllipticRank.Dense.GridOps
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.Square
 open NSA Growth HX Dense Obj
-set_option synthInstance.maxSize 4096
 
 namespace Params
 variable (z : Params)
@@ -88,7 +86,6 @@ lemma flourish_span (M) :
   dsimp only
   have f := z.finite
   standardize with f
-  let := @Fintype.ofFinite _ f
   exact Layout.span ..
 
 lemma recovery {d} (hd : d < z.depth) (a b A) :
@@ -142,7 +139,6 @@ def wheel : Turnstile X where
     rw [← p.mul]; congr 1
     have f := z.finite
     standardize with f
-    let := @Fintype.ofFinite _ f
     rw [mul_smul,Matrix.smul_mul,Matrix.one_mul]
 
 lemma wheel_nat (a : ℕˢ) : p.wheel.act a = p.act (a • 1) := by
@@ -154,7 +150,6 @@ lemma scale (a : ℤˢ) (M) : p.act (a • M) = (p.wheel.act a).comp (p.act M) :
   rw [← p.mul]; congr 1
   have f := z.finite
   standardize with f
-  let := @Fintype.ofFinite _ f
   rw [Matrix.smul_mul,Matrix.one_mul]
 
 variable (U : X.Sub)

@@ -169,8 +169,6 @@ instance : Law (V.Iso W) (space A B) where
 instance : AllLegal (V.Iso W) :=
   ⟨fun i I => ⟨⟨i.legal_to I,i.legal_inv I⟩,fun J _ _ => i.rich_to J,fun J _ _ => i.rich_inv J⟩⟩
 
-set_option synthInstance.maxSize 1024
-
 /-- Constructor to prove legality with `legal_intro`, `apply Iso.plot`,
 `dsimp only` through the two maps of the Iso, then often `rich`. -/
 theorem plot {I : Probe} {v : I → A.Obj} {w : I → B.Obj} {t : ∀ i, (v i).Iso (w i)}

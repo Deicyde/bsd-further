@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.Weight
 
@@ -7,14 +8,12 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.HX
 
 open NSA
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {kx : Sig G} {C : HX G kx} {s : Obs G} {I J K : NSA.Obj.{0}}
 
 variable {A B D H : kx.Wire}
 
 namespace Zone
-open Knobs
 
 theorem image_comp (U : C.Zone A) (g : kx.Arr B D) (f : kx.Arr A B) :
     U.image (g.comp f) = (U.image f).image g := by

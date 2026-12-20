@@ -10,8 +10,6 @@ namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous Leaf
 
-set_option synthInstance.maxSize 4096
-
 variable {n : ℕˢ}
 
 theorem fall_total {g : Scale} (m : g.Mod n)

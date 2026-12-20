@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Dense.Fold
 public import OAI.NumberTheory.EllipticRank.Dense.Interval
@@ -5,11 +6,8 @@ public import OAI.NumberTheory.EllipticRank.Dense.Interval
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.HX
 open NSA Obj
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {κ : Sig G} {C : HX G κ} {s : Obs G}
 variable {X Y Z : C.Obj} {I J : NSA.Obj.{0}} [G.Small I] [G.Small J]
@@ -95,7 +93,6 @@ lemma total_down [Flat Y] (h : R.Rules k) (hd : d ≤ k)
       (G.res l-1) * ((G.res n-2) * R.total d (n+1) (succMod hn) F) ≤
         (G.res l * G.res n) * R.total d n hn (down n F s) := by
   have := Scale.small_hFin hn
-  have := Scale.small_hFin (succMod hn)
   have := Scale.small_hFin hw
   have := Scale.small_hFin hl
   have ne : Nonempty (HFin l ×ᵢ HFin w) := by
@@ -154,7 +151,6 @@ lemma total_down [Flat Y] (h : R.Rules k) (hd : d ≤ k)
 
 lemma total_init (A : Hy Letter) (hn : G.Mod n) (nh : 3 ≤ n) :
     (R.read d A).rank ≤ R.total d n hn (monoStack A) := by
-  have := Scale.small_hFin hn
   obtain ⟨i,r,c⟩ :
       ∃ i : HFin n, Nonempty (HFin (hval i)) ∧ Nonempty (HFin (opp n (hval i))) := by
     standardize with nh
@@ -171,7 +167,6 @@ lemma total_init (A : Hy Letter) (hn : G.Mod n) (nh : 3 ≤ n) :
   exact e
 
 lemma total_zero (h : R.Rules k) (F : Hy Stack) (hn : G.Mod n) : R.total 0 n hn F = 0 := by
-  have := Scale.small_hFin hn
   dsimp only [total]
   rw [show R.entry 0 hn F = fun _ => 0 by funext i; exact score_zero h ..,
     Scale.sum_const,mul_zero]

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.ST.LogDensity
 import OAI.NumberTheory.BSD.RADCOM.ST.Vague
@@ -5,9 +6,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import OAI.NumberTheory.RankCircuits.Analytic.Zeta.PNT
 
 noncomputable section
-set_option autoImplicit false
 open MeasureTheory Function Filter Topology Set
-open scoped ENNReal
 
 namespace OAI.NumberTheory.BSD.RADCOM
 

@@ -176,7 +176,6 @@ lemma Strip.lit [Laws] {p : Price ℚ S} {f g : Space k → S}
   refine mul_le_mul_of_nonneg_left (le_trans ?_ (PiLp.dist_apply_le _ _ i)) (by positivity)
   rw [lamp, smul_unit]
   simp only [decide_eq_true_eq, PiLp.single_eq_same, Real.dist_eq]
-  clear h b mx
   split_ifs <;> grind
 
 end OAI.NumberTheory.HeckeWeil.Flats.Euc

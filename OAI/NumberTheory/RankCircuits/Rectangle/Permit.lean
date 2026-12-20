@@ -13,7 +13,6 @@ open NSA Growth
 
 namespace Params
 open Classical
-set_option synthInstance.maxSize 4096
 variable (z : Params)
 
 theorem okLocal_atPrime {p A} : z.OkLocal (z.atPrime p A) ↔

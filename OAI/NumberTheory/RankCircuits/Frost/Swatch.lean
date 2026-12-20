@@ -120,7 +120,6 @@ lemma batch_units {I : Type} [Fintype I] [Nonempty I] (b : Batch.On P K (I × L)
     (x : ℝ) : x / Nat.card I = Nat.card L * (x / b.batch.N) := by
   change x / _ = _ * (x / Fintype.card (I × L))
   simp only [Nat.card_eq_fintype_card,Fintype.card_prod,Nat.cast_mul]
-  have : (0 : ℝ) < Fintype.card L := by positivity
   field_simp
 
 end OAI.NumberTheory.RankCircuits.Frost

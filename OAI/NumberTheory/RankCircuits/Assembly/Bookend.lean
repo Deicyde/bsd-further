@@ -7,9 +7,6 @@ public import OAI.NumberTheory.RankCircuits.Collision.Ticket
 
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 @[expose] public section
 
 namespace OAI.NumberTheory.RankCircuits.Assembly
@@ -17,8 +14,6 @@ namespace OAI.NumberTheory.RankCircuits.Assembly
 open NSA Growth HX HX.Obj Square Igneous Freeze VF
 
 variable [PlaceAPI] {z : Archive}
-
-set_option synthInstance.maxSize 4096
 
 
 open Param St ScaleSeq Filter

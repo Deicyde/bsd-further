@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- New/changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -7,13 +8,9 @@ public import OAI.NumberTheory.RankCircuits.Spectral.Feedback
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.Arena.Pt
 
 open NSA Growth HX
-set_option synthInstance.maxSize 4096
 variable {G g : Scale} {κ : HX.Sig G} {C : HX G κ}
 variable {V W : (C.views g).Obj}
 variable {P : V.Pt} {Q : W.Pt}
@@ -75,7 +72,6 @@ private theorem insert_trace (h : Interpolates P Q e f t B E) (b i : J)
   have l : Q ≤ D s := (pocket_iff lw b s).mpr (fun _ _ => le_feed e)
   have z : P.leak f Q ≤ P.leak (t i) (D s) + E + ((D s).tr - Q.tr) :=
     (leak_right_le l).trans (add_le_add (insert_leak h b i s d) le_rfl)
-  let R := P.feed (t i) Q e
   rw [← tr_feed e (Q := D s), feed_right e l] at z
   rw [show D (plus i s) = R ⊓ D s from (pocket_plus lw b i s).trans (inf_comm ..),
     ← tr_feed e]

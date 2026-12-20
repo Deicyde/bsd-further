@@ -256,7 +256,6 @@ private theorem state_rate {B : ℕ → ℤ} {w : ℝ} (hw : 0 < w)
     simpa only [Real.sqrt_div (show 0 ≤ w from hw.le), Real.sqrt_sq hc.le,
       Real.sqrt_div' _ (sq_nonneg (_ : ℝ)), Real.sqrt_sq (Nat.cast_nonneg _)] using hB.sqrt
   have ha := (tendsto_growth.comp (Real.tendsto_sqrt_atTop.comp hX)).mul hs
-  change Tendsto _ _ (𝓝 (rate * (√w / rate))) at ha
   rw [show rate * (√w / rate) = √w by rw [mul_comm, div_mul_cancel₀ _ hc.ne']] at ha
   refine ha.congr' ?_
   filter_upwards [hX.eventually_gt_atTop 0] with n hn

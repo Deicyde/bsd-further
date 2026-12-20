@@ -7,7 +7,6 @@ public import OAI.NumberTheory.EllipticRank.XTR.Transport.Cargo
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XTR
 open NSA Growth Tally
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {κ : HX.Sig G} {C : HX G κ} {V : C.Obj}
 

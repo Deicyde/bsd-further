@@ -14,7 +14,6 @@ namespace OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble
 
 namespace Splice
 -- large instance terms with `Hidden`
-set_option synthInstance.maxSize 512
 
 variable {c : Scale} {s : Stage c}
 

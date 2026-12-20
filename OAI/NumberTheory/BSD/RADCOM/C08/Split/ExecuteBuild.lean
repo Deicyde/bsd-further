@@ -30,8 +30,6 @@ variable {D : Sheet} [D.Tensor] [D.Rectangle] [D.Length] [D.ProductLength] [D.Ab
   {K : Type} [Group K] [MetricSpace K] [IsTopologicalGroup K] [CompactSpace K]
   [MeasurableSpace K] [BorelSpace K]
 
-set_option linter.unusedSectionVars false
-
 /-! ## Exact link identities -/
 
 variable {X Y : D.Ob}

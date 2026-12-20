@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.Classic.Notes
 public import Mathlib.NumberTheory.ArithmeticFunction.LFunction
@@ -8,7 +9,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Classic.Atlas
 
 open Filter PowerSeries ArithmeticFunction
-open scoped Classical
 
 variable (A : Atlas)
 
@@ -57,7 +57,6 @@ private lemma euler_pp (p : Nat.Primes) (k : ℕ) :
   obtain ⟨s, hs, hp⟩ := (H.and (eventually_finset_mem_atTop p)).exists
   refine hs.symm.trans ?_
   change (∏ q ∈ s, f q) _ = _
-  clear hs H
   rw [← Finset.prod_erase_mul _ _ hp]
   suffices ∀ u : Finset Nat.Primes, p ∉ u →
       ((∏ q ∈ u, f q) * f p) (p.val ^ k) = A.pp p k from

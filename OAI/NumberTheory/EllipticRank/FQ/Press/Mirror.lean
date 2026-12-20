@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.FQ.Press.Sink
 
@@ -5,7 +6,6 @@ public import OAI.NumberTheory.EllipticRank.FQ.Press.Sink
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Press
 open FQ Gems OAI.NumberTheory.RankCircuits NSA Growth Flow
-set_option synthInstance.maxSize 4096
 
 variable {z : Input} {ω : Oracle.Eye}
 
@@ -40,7 +40,6 @@ theorem sink_pi (hx : x.Ready) {f : Link x (Bed.pi y)}
   · have a := fun i => (h i).timely
     standardize with a
     intro p
-    let := Fintype.ofFinite I
     rw [Slab.dawn_pi,Test.sum_pull]
     apply Test.sum_le.mpr
     intro i _

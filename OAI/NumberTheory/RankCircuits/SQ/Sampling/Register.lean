@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality / station / port. -/
 module
 public import OAI.NumberTheory.RankCircuits.NSA.Pouch
@@ -14,9 +15,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.SQ.Setup
 
 open Growth NSA Tally HX HX.Obj Square Square.Curve
-open scoped Classical
-
-set_option synthInstance.maxSize 4096
 
 variable {z : Station} (k : Setup z)
 
@@ -61,7 +59,6 @@ private theorem aux {n d r : ℝ} (a : 1 ≤ n) (b : 1 ≤ d) (c : 1 ≤ r) :
       n*d*r^5 ≤ 2^k := by
   have hn : 0 < n := by linarith
   have hd : 0 < d := by linarith
-  have hr : 0 < r := by linarith
   have t := Real.log_pos (by norm_num : (1:ℝ)<2)
   refine ⟨_, Nat.cast_nonneg _, (Nat.ceil_lt_add_one ?_).le, ?_⟩
   · have := Real.log_nonneg a

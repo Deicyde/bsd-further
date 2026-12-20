@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Rebase.ThroughPre
 public import OAI.NumberTheory.EllipticRank.Rebase.PrefixSplit
@@ -9,8 +10,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Square
 
 open NSA Growth HX
-set_option synthInstance.maxSize 4096
-open ScaleSeq
 
 open HX.Obj
 namespace Span
@@ -57,7 +56,6 @@ theorem suffix_rolls (g : s.t * p.log + h * s.b ≤ₐ[b.paper.sharp.v] a) :
   exact (down_mono _ (z.prefix_le_ey hs hp (b.width hx) (b.width ha) (b.near_le ax) hh
     (b.near_le g))).trans ((b.sends_ey hs hp hx).down_pre _)
 
-set_option maxHeartbeats 400000 in
 /-- Prefix comparison after rebasing. -/
 theorem full_read {e : ℕˢ} (he : a =ₐ[b.paper.sharp.v] b.paper.fare p e)
     (g : a + h * s.b ≤ₐ[b.paper.sharp.v] s.t * p.log) :

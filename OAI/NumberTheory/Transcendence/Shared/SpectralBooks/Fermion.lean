@@ -474,7 +474,6 @@ private theorem gram_pairing (H : ℕ) :
     intro k hk
     exact mem_range.mpr ((mode_lt_weight hk).trans_le (label_weight_le ⟨S,hS⟩))
   rw [pascal_gram_minor (hset i.property)]
-  change _ = ∑ a : Label H, pascalMinor i.val a.val * pascalMinor j.val a.val
   rw [Finset.sum_coe_sort ((states (H : ℤ)).erase ∅) (fun S ↦ pascalMinor i.val S * pascalMinor j.val S)]
   symm
   apply sum_subset (fun S hS ↦ mem_powerset.mpr (hset hS))

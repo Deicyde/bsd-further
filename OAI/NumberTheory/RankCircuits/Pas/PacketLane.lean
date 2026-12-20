@@ -7,7 +7,6 @@ public section
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Pas
 open NSA Growth ScaleSeq
-set_option synthInstance.maxSize 4096
 
 variable (z : Archive) {p : HPrime} {S : HFinset hPrimes}
 

@@ -12,8 +12,6 @@ namespace OAI.NumberTheory.RankCircuits.VF
 
 open NSA Growth ScaleSeq Square HX HX.Obj Igneous
 
-set_option synthInstance.maxSize 4096
-
 theorem pool_error_small {s} (l : Low s) : brisk.Tiny (HitSide.lo.error s hiSlot) := by
   unfold HitSide.error
   change brisk.Tiny (s.ell / hiSlot.ell + _ + _ + _ / s.ell)

@@ -11,8 +11,6 @@ open OAI.NumberTheory.RankCircuits Square
 
 open NSA HX Growth ScaleSeq
 
-set_option synthInstance.maxSize 4096
-
 instance (v : View) : v.level.Small Quota :=
   Scale.small_hFin (by trop [v.range])
 instance : View.high.level.Small Quota :=

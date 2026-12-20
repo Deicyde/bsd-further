@@ -10,7 +10,6 @@ public import OAI.NumberTheory.RankCircuits.Flags.Round
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.NSA.Grain
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale}
 

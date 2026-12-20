@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C08.Renew.RawTask
 public import OAI.NumberTheory.BSD.RADCOM.C08.Diagonal.PhaseTask
@@ -20,8 +21,6 @@ the asymptotic hypotheses of `LineInput`. This finishes the raw data
 portion of renewal.
 -/
 
-
-set_option linter.unusedSectionVars false
 
 noncomputable section
 open OAI.NumberTheory.BSD.RADCOM Sheet OAI.NumberTheory.HeckeWeil.AR Coh Renew PhaseRF

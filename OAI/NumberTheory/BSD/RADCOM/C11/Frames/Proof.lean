@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Frames.Album
 import OAI.NumberTheory.BSD.RADCOM.C11.Score.PowerLemmas
@@ -13,8 +14,6 @@ import OAI.NumberTheory.BSD.RADCOM.C11.World.Iso
 namespace OAI.NumberTheory.BSD.RADCOM.C11.Album
 
 open Sheet OAI.NumberTheory.HeckeWeil.AR MeasureTheory Frames Dimension
-
-set_option synthInstance.maxSize 1024
 
 variable {C : Sheet} [C.Length] [C.Complete]
 

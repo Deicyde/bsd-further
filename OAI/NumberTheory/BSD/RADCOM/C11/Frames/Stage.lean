@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Frames.Album
 public import OAI.NumberTheory.BSD.RADCOM.C11.Frames.Select
@@ -21,8 +22,6 @@ open C12 Frames StageE CategoryTheory Sheet OAI.NumberTheory.HeckeWeil.AR Measur
 open scoped Quaternion
 
 variable {I : Type} [Fintype I] {a : ℕ}
-
-set_option synthInstance.maxSize 1024
 
 section
 
@@ -147,7 +146,6 @@ private theorem high_opt_aux (h : L.Scored D f) (hd : D.Law) (m : MeasurableSet 
 end Bound
 
 omit [DecidableEq I] [Nonempty I] in
-open AG AG.Space C11EC in
 private theorem pairLine_eq (x y : I → ℤ) :
     pairLine x y = unaryLine (Sum.elim x y) := by
   suffices e : (left ≫ mark x) + (right ≫ mark y) = mark (Sum.elim x y) by

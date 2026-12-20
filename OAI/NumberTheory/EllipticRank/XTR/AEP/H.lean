@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.AEP.Studio
 public import OAI.NumberTheory.EllipticRank.XTR.AEP.Align
@@ -8,8 +9,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Ramp.Quartz
 open NSA Growth ScaleSeq Igneous Leaf Radio XTR.AEP
-open scoped Rack
-set_option synthInstance.maxSize 4096
 
 variable {A : Arena topS} {V : A.Obj} {E : EC.Env}
 

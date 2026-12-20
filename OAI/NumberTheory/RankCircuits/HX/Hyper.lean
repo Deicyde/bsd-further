@@ -7,7 +7,6 @@ public import OAI.NumberTheory.RankCircuits.HX.Join
 noncomputable section
 
 open OAI.NumberTheory.RankCircuits OAI.NumberTheory.RankCircuits.NSA OAI.NumberTheory.RankCircuits.HX
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {C : HX G} {s : Obs G} {I : NSA.Obj.{0}} [G.Small I]
 variable {X Y Z : C.Obj} {A B : I → C.Obj}

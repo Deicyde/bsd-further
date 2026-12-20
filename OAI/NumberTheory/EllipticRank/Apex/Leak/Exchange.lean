@@ -4,7 +4,6 @@ public import OAI.NumberTheory.EllipticRank.Apex.Leak.Cross
 public import OAI.NumberTheory.EllipticRank.LEX.Skim
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.EllipticRank.Apex

@@ -165,8 +165,6 @@ lemma tendsto_opt_side_above (f : ι → F L) (ha : 0 ≤ a)
   (h.tendsto_opt_side_iff ha (ha'.mono fun _ hj => ha.trans hj)
     tendsto_const_nhds ht).mpr (h.tendsto_s_side_above f ha ha' ht)
 
-variable {b : Side v ι}
-
 end EGrowth
 
 end OAI.NumberTheory.BSD.RADCOM.Deg

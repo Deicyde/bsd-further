@@ -70,7 +70,6 @@ lemma of_radial {x : ℝ → X}
   have he : dist (x s) (p s) ≤ ε / 2 * s :=
     le_of_tendsto (tendsto_const_nhds.dist (hp s))
       ((eventually_ge_atTop s).mono fun _ ht => hs' _ ht)
-  change dist (dist (x s) (p s) / s) 0 < ε
   rw [Real.dist_eq, sub_zero, abs_of_nonneg (by positivity)]
   exact lt_of_le_of_lt ((div_le_iff₀ hs).mpr he) (half_lt_self hε)
 

@@ -9,8 +9,6 @@ public import OAI.NumberTheory.RankCircuits.LT.Amp.Ledger
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.LT.Ade
 
-open XL.Auto GL2
-
 open Amp
 variable {K : Type} [Field K] [NumberField K]
 

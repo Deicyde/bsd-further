@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Lens.Local
 public import OAI.NumberTheory.EllipticRank.Rebase.Contract
@@ -8,8 +9,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Square
 
 open NSA Growth HX
-set_option synthInstance.maxSize 4096
-open ScaleSeq
 
 @[internal, trop_unfold] def Slot.Carve (s S : Slot) :=
   S.a ≤ s.a ∧ s.b ≤ S.b ∧ s.t = S.t

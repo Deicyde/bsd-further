@@ -6,7 +6,6 @@ public import OAI.NumberTheory.RankCircuits.Leaf.RV
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits
-set_option synthInstance.maxSize 4096
 
 namespace Cipher
 open Leaf

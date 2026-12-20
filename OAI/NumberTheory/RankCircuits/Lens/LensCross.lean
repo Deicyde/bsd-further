@@ -9,7 +9,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Square
 open NSA Growth
-set_option synthInstance.maxSize 4096
 
 /-- Regularity of lens thickness/length parameters through g (given alignment). -/
 @[trop_unfold] def HitReads (s t : Slot) (g : Scale) :=

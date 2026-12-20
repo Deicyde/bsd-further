@@ -24,7 +24,6 @@ generic, with as essential image exactly the bundles.
 -/
 
 -- Uniform hypotheses, mostly for typeclass parameters of the core structures.
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

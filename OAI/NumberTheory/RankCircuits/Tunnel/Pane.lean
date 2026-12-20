@@ -9,7 +9,6 @@ public import OAI.NumberTheory.EllipticRank.Oscillator.Crossing
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Archive
 open Square Igneous NSA Growth HX
-set_option synthInstance.maxSize 4096
 
 variable (z : Archive)
 

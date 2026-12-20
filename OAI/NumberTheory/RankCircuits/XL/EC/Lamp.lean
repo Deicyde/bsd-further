@@ -34,7 +34,6 @@ lemma downwind {D : WeierstrassCurve F} [D.IsShortNF] [D.IsElliptic]
     set d := (t+1)*z+1
     field_simp
     unfold d
-    clear * - e
     grind -zetaDelta only
   refine ⟨t,u,tt,?_,s,rel⟩
   intro alg
@@ -65,7 +64,6 @@ lemma mirage (d : F) (hd : d^2 = 13)
     field_simp
     rw [sq s,← e]
     unfold g
-    clear * - r hd
     grind -zetaDelta only
 
 lemma period (l : Lights F) :

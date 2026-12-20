@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Rebase.Print
 public import OAI.NumberTheory.EllipticRank.Rebase.ThroughImage
@@ -7,21 +8,15 @@ public import OAI.NumberTheory.EllipticRank.Rebase.Couple
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.Square
 
 open NSA Growth HX
-set_option synthInstance.maxSize 4096
 
 section
 open HX.Obj
 variable {G : Scale} {κ : Sig G} {C : HX G κ} {o : Obs G}
 variable {X Y Z X' Y' Z' : C.Obj}
 variable {r : Trace X X'} {s : Trace Y Y'} {t : Trace Z Z'}
-variable {L U : X.Sub} {K V : Y.Sub}
-variable {f : X ⟶ₕ Y} {f' : X' ⟶ₕ Y'}
 
 variable [C.Rolls]
 
@@ -56,7 +51,6 @@ theorem Mounts.cost {S T : X.Sub} {p : S.obj ⟶ₕ Y} {q : T.obj ⟶ₕ Z} {g}
 
 end
 
-open HX.Obj
 namespace Span
 attribute [local implicit_reducible] sheets
 variable {z : Plates true} [Rooted z] (b : Span z)

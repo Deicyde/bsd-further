@@ -6,7 +6,6 @@ public import OAI.NumberTheory.RankCircuits.NSA.RSum
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Engine
 open OAI.NumberTheory.RankCircuits NSA Growth
-set_option synthInstance.maxSize 4096
 
 namespace FiniteEnum
 

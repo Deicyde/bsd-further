@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Stack.Row
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Cut.Doubling
@@ -14,8 +15,6 @@ These are universal direct-sum inclusions for any Pen zero on this ray.
 public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Pen
 open Sheet
-
-set_option maxHeartbeats 60000
 
 variable {T : Tower} {D : HMat ℕ} {k : ℕ}
 

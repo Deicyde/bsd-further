@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import OAI.NumberTheory.RankCircuits.Dynamo.ZoomDial
@@ -7,7 +8,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Dynamo.Zoom
 open NSA Growth Tally Igneous ScaleSeq
-set_option synthInstance.maxSize 4096
 
 /-- Time offset for an arc position j relative to position r (arc goes
 from hot to cold). -/
@@ -57,7 +57,6 @@ position to an interior index. -/
 @[internal] def arc (K r : ℕˢ) (x : Template) :=
   Template.fork (arcGate K r) (x.shift (off r 0)) (x.shift (off r K))
 
-open Classical in
 @[internal] def pred (K r : ℕˢ) (x : Template) :=
   if 0 < r ∧ r < K then arc K r x else x
 

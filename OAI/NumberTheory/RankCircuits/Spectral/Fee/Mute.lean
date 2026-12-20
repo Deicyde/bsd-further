@@ -12,8 +12,6 @@ namespace OAI.NumberTheory.RankCircuits.Arena.Loss
 
 open NSA Dynamo Tally
 
-set_option synthInstance.maxSize 1024
-
 variable {G : Scale} {A : Arena G} {V : A.Obj} {S T : Set V.Aut}
   {L M : Loss V}
 

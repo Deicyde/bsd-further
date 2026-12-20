@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Symbols
 public import OAI.NumberTheory.RankCircuits.HX.Join
@@ -6,8 +7,6 @@ public import OAI.NumberTheory.RankCircuits.HX.Join
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Square.Plates
 open NSA Growth HX
-
-set_option synthInstance.maxSize 4096
 
 variable {plain : Bool} (z : Plates plain)
 variable (s : Slot) (p : HPrime) {I : NSA.Obj.{0}}

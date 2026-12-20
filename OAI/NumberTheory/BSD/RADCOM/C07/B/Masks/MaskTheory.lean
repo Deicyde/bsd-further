@@ -61,8 +61,6 @@ end Intensity
 namespace PhaseV
 open Sheet OAI.NumberTheory.HeckeWeil.AR
 
-set_option linter.unusedSectionVars false
-
 lemma clip_rank {C : Sheet} [C.Length] {p q r : C.Arr} {X Y : C.Ob}
     (hp : p.Proj X) (hq : q :ₒ Y ⟶ Y) (hr : r :ₒ X ⟶ Y) (epi : r.Epi)
     (stable : p.map r.ker ≤ r.ker) (sq : q ⊚ r = r ⊚ p) :

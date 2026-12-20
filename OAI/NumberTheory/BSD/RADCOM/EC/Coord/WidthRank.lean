@@ -11,7 +11,6 @@ Used for horizontal frames and literal multipliers etc.
 -/
 
 public section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.BSD.RADCOM.Curve
 

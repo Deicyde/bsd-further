@@ -10,7 +10,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Archive
 
 open Square NSA Growth Igneous Tally Arena Dynamo Harp Harp.Pool Harp.Arc ScaleSeq
-set_option synthInstance.maxSize 4096
 variable (z : Archive) [z.Ukulele]
 variable {I : NSA.Obj.{0}} {g : Scale}
   {P : Pool z.E I} {u : Query z.E I} {X Y : z.Z.Pt}
@@ -78,8 +77,6 @@ lemma margin (p : BeatPrice g w) (cu : P.Clear g u) (s : z.Stage g X)
   obtain ⟨W,r,left,right⟩ := z.screen_test s.gentle cu.soft (t:=t)
     (fun i => by rw [tv]; exact z.safe_slot _ (lt i)) inj base (d:=z.length u * m)
     (fun i => by rw [tv]; exact cap _ (lt i))
-  let a := topS.res n * z.length u
-  let r0 := Y.tr - X.tr
   rw [hcard_hFin,← mul_assoc] at left
   rw [hcard_hFin,← z.plunk_length cu,← mul_assoc,← mul_assoc] at right
   have h : g.Tiny r0.val := by rtrop +zetaDelta only [mod,p]

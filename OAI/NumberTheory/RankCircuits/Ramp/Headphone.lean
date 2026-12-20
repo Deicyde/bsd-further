@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank: trim to key identities.
 
@@ -12,8 +13,6 @@ namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous
 open Leaf Bands
-open scoped Rack
-set_option synthInstance.maxSize 4096
 
 private theorem salt_boil_eq {E : EC.Env} {n : ℕˢ} [NeZero n]
     (x : Packet E ⟶ᵢ HZMod n) (σ : ℝˢ) :

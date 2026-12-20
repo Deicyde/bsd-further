@@ -6,7 +6,6 @@ public import OAI.NumberTheory.RankCircuits.HX.Quotient
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.HX
 open NSA Obj
-set_option synthInstance.maxSize 4096
 attribute [local implicit_reducible] Knobs.prod Obj.Sub.prod
 
 variable {G : Scale} {kx : Sig G} {C : HX G kx} {X Y : C.Obj}

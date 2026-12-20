@@ -268,7 +268,6 @@ lemma surj_j : Function.Surjective j := by
     slash_action_eq' := by rintro _ ⟨γ,rfl⟩; exact hs γ
     zero_at_cusps' := by
       intro c' hc
-      rw [Subgroup.IsArithmetic.isCusp_iff_isCusp_SL2Z] at hc
       rw [OnePoint.isZeroAt_iff_forall_SL2Z hc]
       intro γ _
       change IsZeroAtImInfty (f ∣[(0:ℤ)] γ)

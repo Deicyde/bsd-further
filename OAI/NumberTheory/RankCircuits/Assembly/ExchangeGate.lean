@@ -15,8 +15,6 @@ open NSA Growth
 
 open HX HX.Obj
 
-set_option synthInstance.maxSize 4096
-
 namespace Exchange
 
 variable {G : Scale} {κC : HX.Sig G} {C : HX G κC} {V W : C.Obj}

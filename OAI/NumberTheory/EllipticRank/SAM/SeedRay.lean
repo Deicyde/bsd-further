@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.SAM.Ray
 
@@ -5,7 +6,6 @@ public import OAI.NumberTheory.EllipticRank.SAM.Ray
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.SAM
 open OAI.NumberTheory.RankCircuits NSA Growth Tally HX HX.Obj
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {kx : HX.Sig G} {C : HX G kx} {V : C.Obj}
 open scoped Clock
@@ -58,7 +58,6 @@ theorem bills (hx : fits P x) (l : P ≤ off) (r : off ≤ 2*P) :
   standardize with p a l r
   dsimp only
   push_cast at *
-  have z : 0 ≤ P := by linarith
   have n : 0 ≤ 2*P*capture * (x i + off) :=
     mul_nonneg (by positivity) (by linarith)
   refine ⟨sub_nonneg.mpr (Nat.floor_le n), sub_le_iff_le_add'.mpr (Nat.lt_floor_add_one _).le,

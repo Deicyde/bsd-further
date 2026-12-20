@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.ANG.Pads
@@ -13,12 +14,10 @@ namespace OAI.NumberTheory.EllipticRank.ANG
 
 open Wind
 variable {ι : Type} [Fintype ι] {E : Studio ι}
-variable {A B D : Type}
 
 open OAI.NumberTheory.RankCircuits DeskTheory DeskTheory.Proof
 open Flow (Test Ctx)
 open LEX.Env Filter
-open scoped NumberField
 
 variable {k : Sector ι} {f : Face ι} {m : ℕ} [NeZero m]
 

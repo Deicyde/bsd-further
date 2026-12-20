@@ -7,7 +7,6 @@ public import OAI.NumberTheory.EllipticRank.Inv.API.Scene
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Press
 open FQ Gems OAI.NumberTheory.RankCircuits NSA Growth Flow
-set_option synthInstance.maxSize 4096
 
 private theorem span {W : Type} {α : W → Type} {c : Ctx α} {K : Clock}
     {p : Db α K} {err} (h : p.Local c err) (v) (a) :

@@ -13,8 +13,6 @@ namespace OAI.NumberTheory.RankCircuits.Backpost.Wrap
 
 open Square Igneous NSA Growth HX HX.Obj
 
-set_option synthInstance.maxSize 4096
-
 private theorem nick {z : Station} {A : z.mat} {s : Slot} {g : Scale}
     (_l : g ≤ z.G) (src : s.Good z.u) (p : z.price A ≺ₐ[g.v] s.mu) :
     z.Cheap A ∧ z.price A + 1/z.n ≤ s.mu ∧

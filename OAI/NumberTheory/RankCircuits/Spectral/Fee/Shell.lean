@@ -13,7 +13,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Arena.Envelope
 
 open NSA Growth HX
-set_option synthInstance.maxSize 4096
 
 variable {G h g : Scale} {κ : HX.Sig G} {C : HX G κ} {V : C.View g} {e : g ≤ h ∧ h ≤ G}
   (E : Envelope (V.refine e)) {X Y : (V.refine e).Pt}

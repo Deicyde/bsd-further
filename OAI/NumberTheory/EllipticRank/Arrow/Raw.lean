@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Ambient.Scenery
 public import OAI.NumberTheory.EllipticRank.Arrow.Lane
@@ -5,9 +6,7 @@ public import OAI.NumberTheory.EllipticRank.Arrow.Lane
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Casting.Scenery
-open OAI.NumberTheory.RankCircuits NSA Growth
 open Gate Gems
-set_option synthInstance.maxSize 4096
 
 variable (s : Scenery) (r : Shard)
 

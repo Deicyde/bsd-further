@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- New/changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -6,13 +7,9 @@ public import OAI.NumberTheory.RankCircuits.Spectral.Entry
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.HX.Obj.Flag
 
 open NSA Growth
-set_option synthInstance.maxSize 4096
 variable {G g : Scale} {κ : HX.Sig G} {C : HX G κ} {V W : C.Obj}
   (X : V.Flag) (f : V ⟶ₕ W) (Y : W.Flag)
 
@@ -43,7 +40,6 @@ end OAI.NumberTheory.RankCircuits.HX.Obj.Flag
 namespace OAI.NumberTheory.RankCircuits.Arena.Pt
 
 open NSA Growth HX
-set_option synthInstance.maxSize 4096
 variable {G g : Scale} {κ : HX.Sig G} {C : HX G κ}
 variable {V W : (C.views g).Obj}
 variable {P : V.Pt} {Q : W.Pt}

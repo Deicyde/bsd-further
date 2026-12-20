@@ -254,7 +254,6 @@ lemma digit_local (i : Licit h) {r : Ledger S p α} [Token r]
     obtain ⟨U,a,u,m⟩ := hq c hc e
     exact ⟨⟨U,a.cell,a.not_zero,c⟩,m,u,le_rfl⟩) hε
   refine b.trans (add_le_add_left ?_ _)
-  clear b
   induction l with
   | nil => simpa
   | cons b l ih =>

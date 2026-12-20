@@ -9,7 +9,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Square.Station
 open NSA Growth HX Glaze
-set_option synthInstance.maxSize 4096
 variable (z : Station)
 
 abbrev strut := z.grid.strut

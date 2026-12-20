@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C14.Beacon.Lit
 public import OAI.NumberTheory.BSD.RADCOM.C14.Back.Reduction
@@ -86,8 +87,6 @@ private lemma zone_right (s : Zone none) (A B : W.C.Ob) :
 private lemma zone_disjoint {s t : Zone none} (A : W.C.Ob) (d : Disjoint s t) :
     zone s A ⊚ zone t A = (red W A).zero (red W A) := by
   unfold zone
-  have := W.project_on t (red W A).front
-  have := W.project_on s (red W A).front
   rwₒ [← back_comp, ← W.project_inf (red_local A), d.symm.eq_bot,
     W.project_bot (red_local A), back_zero_arr, Ob.back_front]
 
@@ -125,8 +124,6 @@ public lemma times_zero (p : ι × κ) (orth : Pairwise (Function.onFun Disjoint
     have := B'.resolves.typed p.2
     unfold f t
     rwₒ [zone_right,times_op,← comp_mul_comp,id_comp,zone,B'.sub]
-  have := zone_on s (A*A')
-  have := zone_on t (A*A')
   have hf : f :ₒ red W (A*A') ⟶ red W (A*A') := (times B B').resolves.typed p
   change f = _
   have hd : Disjoint s t := orth hne

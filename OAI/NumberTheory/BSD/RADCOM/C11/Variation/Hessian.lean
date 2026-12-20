@@ -226,7 +226,6 @@ lemma support (a b c d : Side) (i j k l : I)
   have h' := support_pair hp hc h
   rw [symm_diff hp] at h
   have h'' := support_pair hp hc h
-  clear h
   grind
 
 /-! ### Reindexing -/

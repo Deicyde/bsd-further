@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: identification. -/
 module
 public import OAI.NumberTheory.RankCircuits.Flags.Iso
@@ -9,9 +10,6 @@ namespace OAI.NumberTheory.RankCircuits.Archive
 open Square Igneous
 
 open NSA Growth
-
-open HX
-set_option synthInstance.maxSize 4096
 
 variable (z : Archive)
 

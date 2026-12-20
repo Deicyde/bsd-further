@@ -11,9 +11,6 @@ public import OAI.NumberTheory.HeckeWeil.T.Coffer.Close
 
 @[expose] public noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.HeckeWeil.T
 
 open OAI.NumberTheory.Transcendence Tensor Arith
@@ -29,8 +26,6 @@ private lemma fits [Ports K] {X : Type} [Fintype X]
     {t : ℝ} (ht : 0 < t) (w : Till K) (k : Coeff (listed w).val) (D : X → K) (b : ℝ)
     (h : (k.tariff ht).mass (k.emb ∘ D) ≤ ↑b) :
     Fits w D (b / (t * Real.log 2)) := by
-  have l : 0 < Real.log 2 := Real.log_pos (by norm_num)
-  let C := k.tariff ht
   rw [Tariff.mass, C.charge_le (C.F_nonneg _)] at h
   change C.F (k.emb ∘ D) ≤ Real.exp (t⁻¹ * b) at h
   rw [show Real.exp (t⁻¹ * b) = (2 : ℝ) ^ (b / (t * Real.log 2)) by

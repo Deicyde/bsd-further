@@ -10,8 +10,6 @@ import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.TotalTensor
 # The unary register
 -/
 
-set_option maxHeartbeats 70000
-
 public section
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -10,8 +11,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits
 
 open NSA Growth Square Curve Bundle HX HX.Obj
-open Tally
-set_option synthInstance.maxSize 4096
 
 
 open VF Square Igneous Freeze ScaleSeq Pas Assembly
@@ -46,7 +45,6 @@ lemma Ready.vol (z : Archive) : (z.fixture.bank s).vol ≺ flood z s := by
     z.fixture.vol_upper (s := s) (by trop)]
 
 omit [PlaceAPI] in
-set_option maxHeartbeats 600000 in
 private lemma dryCanon (z : Archive) :
     (z.main.slot s (2*s.mu) .canon).vol ≺ flood z s := by
   have h : z.main.Live s := by trop

@@ -165,7 +165,6 @@ theorem cloud_exists (B : Board D K) (hu : u.toFilter ≤ atTop) :
     disintegrate := hm }⟩
 
 namespace Cloud
-variable (C : Cloud B u)
 
 end Cloud
 end OAI.NumberTheory.BSD.RADCOM.TPM

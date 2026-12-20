@@ -79,7 +79,6 @@ theorem base : l.Endpoints x X :=
 theorem ends : m.Endpoints (fun i => (a i).total) A.total :=
   ⟨h.src, h.tgt⟩
 
-set_option linter.unusedSectionVars false in
 theorem card (i) : Nat.card (a i).I = Nat.card A.I :=
   Nat.card_congr (e i).symm
 

@@ -13,8 +13,6 @@ namespace OAI.NumberTheory.RankCircuits.Assembly
 
 open NSA Growth Square
 
-set_option synthInstance.maxSize 4096
-
 
 variable {G g : Scale}
 

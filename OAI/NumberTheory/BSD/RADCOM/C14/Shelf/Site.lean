@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C14.Shelf.Input
@@ -9,7 +10,6 @@ import OAI.NumberTheory.BSD.RADCOM.C14.Atlas.FlipExist
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C14.Shelf.Board
 open Sheet Atlas Crash OAI.NumberTheory.HeckeWeil.AR OAI.NumberTheory.ShaFiniteness
-open Addr
 
 variable {W : Coh} [W.Metric] {R ι κ : Type} [AddCommGroup R] [Fintype R]
   [Fintype ι] [Fintype κ]
@@ -65,7 +65,6 @@ theorem site_radius (j r i) :
 
 theorem site_coh (j) {r i k} (h : t.code r i = t.code r k) :
     dist (b.tip j r i) (b.tip j r k) ≤ tol p := by
-  have := b.torch.tags.test r
   have := b.torch.on i
   have := b.torch.on k
   rwₒ [tip_eq, tip_eq, dist_dil (inv_pos.mpr b.size_pos).le,
@@ -125,7 +124,6 @@ private theorem transport {j w} (h : b.SiteTests j w) (k) : b.SiteTests k w := b
     have := b.torch.test
     rwₒ [wick_eq, wick_eq, run_dil, run, F.send (b.loc_pair j), pair]
   have tip r i : run F.act (b.tip j r i) = b.tip k r i := by
-    have := b.torch.tags.test r
     have := b.torch.on i
     rwₒ [tip_eq, tip_eq, Torch.hit, run_dil, run, F.send (b.loc_pair j), pair]
   exact ⟨fun r i => by simpa only [run_dil, wick, tip] using (h.body r i).run F.act,

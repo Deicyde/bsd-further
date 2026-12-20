@@ -308,7 +308,6 @@ theorem stable_inf : X.Stable Q (fun w ↦ x w ⊓ y w) where
     rwₒ [(h.isogeny hp le).generic.mono.map_inf, s.map_eq hp le, t.map_eq hp le]
 
 -- Same arguments as stable_inf
-set_option linter.unusedSectionVars false in
 theorem stable_sup : X.Stable Q (fun w ↦ x w ⊔ y w) where
   reg w := (s.reg w).sup (t.reg w)
   map_eq hp u v le := by

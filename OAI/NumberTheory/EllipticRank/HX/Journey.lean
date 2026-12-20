@@ -23,7 +23,6 @@ theorem Legal.pay_steps {G : Scale} {n : ℕˢ} {f : ℕˢ → G.R} (hf : Legal 
 end NSA
 namespace HX.Hom
 open NSA Obj
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {kx : Sig G} {C : HX G kx} {X Y Z : C.Obj}
 

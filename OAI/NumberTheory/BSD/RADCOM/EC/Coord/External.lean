@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.EC.Coord.Condition
@@ -18,7 +19,6 @@ this avoids needing a Künneth theorem here.
 -/
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Frame
@@ -89,7 +89,6 @@ lemma coeff_bound (hM : M = ∑ i, (L i).pull (Space.proj X i))
       (∀ i ∈ S, f i = δ F i (k i) ∧ w i = 1) →
       (∀ i ∉ S, ∃ x, f i = (Fn.eval x).toLinearMap ∧ w i = (L i).gauge v x) →
       v.abs (tensorVal F a f) * (∏ i, w i) ≤ (∏ i ∈ S, C i) * B by
-    simpa [tensorVal_δ _ _ hb] using
       this Finset.univ _ (fun _ => 1) (by simp) (fun _ _ => ⟨rfl, rfl⟩) (by simp)
   intro S
   induction S using Finset.induction_on with

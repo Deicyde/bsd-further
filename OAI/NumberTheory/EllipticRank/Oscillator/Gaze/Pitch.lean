@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Wind.Notate
 public import OAI.NumberTheory.EllipticRank.Oscillator.Gaze.Tick
@@ -8,9 +9,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous Leaf
-open scoped Rack
-
-set_option synthInstance.maxSize 4096
 
 /-- A list of pitches covering locked values in [−Q 800, Q 800]. -/
 abbrev Fret := HFin (QN 805)

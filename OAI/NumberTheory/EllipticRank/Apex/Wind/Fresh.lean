@@ -1,9 +1,9 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Apex.Wind.Width
 public import OAI.NumberTheory.RankCircuits.DeskTheory.Crown
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 open scoped Classical
 
@@ -11,7 +11,6 @@ namespace OAI.NumberTheory.EllipticRank.Wind
 
 open OAI.NumberTheory.RankCircuits OAI.NumberTheory.RankCircuits.DeskTheory OAI.NumberTheory.RankCircuits.DeskTheory.Proof
 open Config Spectrum Aperture Filter MeasureTheory
-open scoped RealInnerProductSpace NumberField
 
 variable {S : Scene} {ι : Type} [Fintype ι]
   {F : Type} [Field F] [NumberField F]

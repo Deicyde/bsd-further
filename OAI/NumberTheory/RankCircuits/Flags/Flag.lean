@@ -18,7 +18,6 @@ end OAI.NumberTheory.RankCircuits
 
 namespace OAI.NumberTheory.RankCircuits.HX.Obj
 open NSA Growth
-set_option synthInstance.maxSize 4096
 variable {G : Scale} {κ : HX.Sig G} {C : HX G κ} {V : C.Obj}
 
 /-- Criterion for cuts to make a flag on score set s.

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality. -/
 module
 public import OAI.NumberTheory.RankCircuits.Lens.Cell
@@ -7,12 +8,8 @@ public import OAI.NumberTheory.RankCircuits.NSA.RSumMore
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.Square
 open NSA Growth
-set_option synthInstance.maxSize 4096
 
 /-- Choice of a side in a lens pair, often the narrow side. -/
 inductive HitSide
@@ -66,7 +63,6 @@ end OAI.NumberTheory.RankCircuits
 
 namespace OAI.NumberTheory.RankCircuits.Square
 open NSA Growth
-set_option synthInstance.maxSize 4096
 
 /-- Central frequency-ratio N in aggregate crossing. -/
 @[internal, trop_unfold] def hitRatio (L H : Slot) : ℝˢ := H.a / L.a

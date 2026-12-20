@@ -11,7 +11,6 @@ namespace OAI.NumberTheory.EllipticRank.Casting
 open OAI.NumberTheory.RankCircuits Square
 
 open NumberField DeskTheory Gate Gems FQ Spectrum
-set_option synthInstance.maxSize 4096
 
 namespace Flyer.Released
 variable [PrismAPI] {z : Scenery} {r : Shard} {p : z.Demo r}

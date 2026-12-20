@@ -15,7 +15,6 @@ ridge score. This lets us use the placement inclusions on individual steps.
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C14
 open Sheet Coh OAI.NumberTheory.HeckeWeil.AR Drum
-set_option linter.unusedSectionVars false
 
 variable {W : Coh} {D : Drum W} {A B : Box}
 

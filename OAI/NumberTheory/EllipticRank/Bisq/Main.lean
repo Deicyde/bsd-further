@@ -13,7 +13,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Archive
 open Square Igneous NSA Ramp XTR Tunnel Bisque Bisque.Relay
-set_option synthInstance.maxSize 4096
 
 attribute [local instance] avenue
 

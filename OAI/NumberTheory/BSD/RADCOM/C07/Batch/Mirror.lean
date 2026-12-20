@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.Batch.Rig
 import OAI.NumberTheory.BSD.RADCOM.Pencil.MapAdd
@@ -16,7 +17,6 @@ Used for fusion (batch vs singleton) and vertical naturality.
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 namespace OAI.NumberTheory.BSD.RADCOM.Trials
 
 open Sheet Pen Arr
@@ -42,8 +42,6 @@ def lift := if p.vert then L.raised p.t else L.slot
 def liftArr (s : T.A) := if p.vert then L.marker p.t s else L.slot.id
 
 end Arena
-
-set_option linter.unusedSectionVars false
 
 namespace Kit
 

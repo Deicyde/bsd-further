@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Rebase.Tide
 public import OAI.NumberTheory.EllipticRank.Rebase.Duo
@@ -9,14 +10,11 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Square
 
 open NSA Growth HX
-set_option synthInstance.maxSize 4096
 
 section
-open HX.Obj
 variable {G : Scale} {κ : Sig G} {C : HX G κ} {o : Obs G}
 variable {X Y Z X' Y' Z' : C.Obj}
 variable {r : Trace X X'} {s : Trace Y Y'} {t : Trace Z Z'}
-variable {L U : X.Sub} {K V : Y.Sub}
 variable {f : X ⟶ₕ Y} {f' : X' ⟶ₕ Y'}
 
 theorem Sends.neg (h : Sends r s f f') : Sends r s (-f) (-f') := by

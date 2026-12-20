@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Gaze.Urn
 public import OAI.NumberTheory.EllipticRank.Oscillator.Wind.Music
@@ -8,9 +9,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous Leaf
-open scoped Rack
-
-set_option synthInstance.maxSize 4096
 
 /-- Note-wise truncate toward zero. -/
 @[internal] def annotate (x : MVec) : MVec := opack fun i => notate (x i)

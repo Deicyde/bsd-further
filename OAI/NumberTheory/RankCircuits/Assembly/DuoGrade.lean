@@ -7,16 +7,12 @@ public import OAI.NumberTheory.RankCircuits.WFlags.Degree
 
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 @[expose] public section
 
 namespace OAI.NumberTheory.RankCircuits
 
 open NSA Growth
 open HX HX.Obj
-set_option synthInstance.maxSize 4096
 
 
 variable {G : Scale} {κC : HX.Sig G} {C : HX G κC} {κH : HX.Sig G} {H : HX G κH} {V W : C.Obj}

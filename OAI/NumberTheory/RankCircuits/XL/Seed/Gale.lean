@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Seed.Total
@@ -51,8 +52,6 @@ lemma rain_bound {s : ℂ} {u : ℝ} (h : s.re + 1 ≤ u) (p : Point K) :
   have b : |topHalf (H.b p)| ≤ 1 := by unfold topHalf; split_ifs <;> norm_num
   have e : exp (s.re * H.b p) * exp (H.b p) ≤ exp (u * H.b p) := by
     rw [← exp_add, exp_le_exp]; cash
-  have : H.b p * exp (s.re * H.b p) ≤ exp (u * H.b p) := by
-    cash [add_one_le_exp (H.b p), exp_pos (s.re * H.b p)]
   rw [abs_of_nonneg hn, ← mul_assoc (H.b p), mul_left_comm (H.b p)]
   constructor <;> refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _) <;>
     cash [add_one_le_exp (H.b p), exp_pos (s.re * H.b p),

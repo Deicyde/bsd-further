@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Reef.Brake
 public import OAI.NumberTheory.EllipticRank.XTR.Reef.Float
@@ -6,16 +7,12 @@ public import OAI.NumberTheory.EllipticRank.XTR.Stack
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.XTR.Reef
 open NSA Growth Tally
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {κ : HX.Sig G} {C : HX G κ} {V : C.Obj}
 open HX HX.Obj ScaleSeq OAI.NumberTheory.EllipticRank.SAM
 open Current
-open Kayak
 
 variable {I : NSA.Obj.{0}} [G.Small I] [Nonempty I]
 
@@ -102,7 +99,5 @@ theorem Weir.float (w : Weir g T X m) :
     intro i
     refine (((h.map _).shift _ _)).mono ?_ ?_
     all_goals
-      have u : ((min (hval (isnd i)) g.n : ℕˢ):ℝˢ)*g.h ≤ g.n*g.h :=
-        mul_le_mul_of_nonneg_right (by standardize; gcongr; exact min_le_right ..) g.nn
       unfold Bins.center
       trop [g.nn]

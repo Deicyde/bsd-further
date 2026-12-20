@@ -8,9 +8,6 @@ public import OAI.NumberTheory.RankCircuits.Pas.Mahler.Bounds
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 
 
 namespace OAI.NumberTheory.RankCircuits
@@ -36,7 +33,6 @@ end HX.Hom
 
 namespace Square.Plates
 open NSA Growth HX Params
-set_option synthInstance.maxSize 4096
 
 @[internal] def hdigit (p : HPrime) (n : ℕˢ) : ℕˢ := ★(padicValNat p.val n)
 
@@ -130,7 +126,6 @@ namespace Square.Plates
 
 open Params
 variable {plain : Bool} (z : Plates plain)
-set_option synthInstance.maxSize 4096
 
 lemma mah_digit_le (p) {k} (hk : 0 < k) :
     z.fare p (hdigit p (Pas.mahDenom k)) ≤ z.logSize k := by

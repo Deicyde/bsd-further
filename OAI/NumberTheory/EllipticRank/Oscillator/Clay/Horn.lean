@@ -6,14 +6,9 @@ public import OAI.NumberTheory.RankCircuits.Flags.Iso
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous Leaf
-
-set_option synthInstance.maxSize 4096
 
 open Igneous.Radio
 

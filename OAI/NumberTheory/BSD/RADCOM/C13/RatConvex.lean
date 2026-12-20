@@ -85,7 +85,6 @@ theorem MidConvex.chord (h : MidConvex a f) (hx : a ≤ x) (hxy : x ≤ y) (hyz 
   have my' : (m:ℝ) * t = y - (x:ℝ) := by exact_mod_cast my
   have nz' : (n:ℝ) * t = z - (x:ℝ) := by exact_mod_cast nz
   rw [← my', ← nz']
-  have tp' : 0 < (t:ℝ) := by exact_mod_cast tp
   linear_combination (t:ℝ) * H
 
 theorem MidConvex.adjacent (h : MidConvex a f)

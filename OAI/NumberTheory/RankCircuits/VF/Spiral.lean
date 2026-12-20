@@ -12,8 +12,6 @@ namespace OAI.NumberTheory.RankCircuits.VF
 
 open NSA Growth
 
-set_option synthInstance.maxSize 4096
-
 /-- Arc fitting a shell for p. -/
 def SliceOK (p : HPrime) (a b : ℝˢ) : Prop :=
   0 < a ∧ a ≤ b ∧ b ≤ a*p.num

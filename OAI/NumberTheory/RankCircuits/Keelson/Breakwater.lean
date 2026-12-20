@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 public import OAI.NumberTheory.RankCircuits.Keelson.Helm
@@ -6,7 +7,6 @@ public import OAI.NumberTheory.RankCircuits.Keelson.Helm
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits
-set_option synthInstance.maxSize 4096
 
 namespace Igneous.HighSeas
 open NSA Growth ScaleSeq Crystal.Deck Arena.Pt
@@ -35,7 +35,6 @@ theorem HarborLaw.distance (h : HarborLaw T w Loc) {x X y Y}
   have k := h.row.distance a b
   rw [s.separation t] at k
   have m := (h.near p).ch_c.hdist (h.near q).ch_c
-  have u : 0 ≤ hdist x y := by standardize; exact dist_nonneg
   xrtrop [h.weight,h.compare p s a q t b,dist_split (x:=x) (y:=y)]
 
 private theorem bend (X Y Z : W'.Pt)

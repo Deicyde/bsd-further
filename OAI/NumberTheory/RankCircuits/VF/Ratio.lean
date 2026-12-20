@@ -12,8 +12,6 @@ open VF
 
 open NSA Growth ScaleSeq Square HX HX.Obj Igneous
 
-set_option synthInstance.maxSize 4096
-
 variable (z : Archive) {s : Slot} (l : Low s)
 include l
 

@@ -7,7 +7,6 @@ public import OAI.NumberTheory.EllipticRank.Engine.Splice
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Engine
 open OAI.NumberTheory.RankCircuits NSA Growth Classical
-set_option synthInstance.maxSize 4096
 
 variable {s : AlphabetH} {a b : Target s}
 

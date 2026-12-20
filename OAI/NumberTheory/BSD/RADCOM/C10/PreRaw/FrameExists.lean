@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C10.PreRaw.Frame
 import OAI.NumberTheory.BSD.RADCOM.Cat.Tensor.GoodSplit
@@ -14,8 +15,6 @@ built up by `Grown` followed by column amplification.
 public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C10
 open Sheet C11 Word
-
-set_option linter.unusedSectionVars false
 
 namespace Pr
 variable {N G : Sheet} {Φ : N.Map G} {M : G.Ob}

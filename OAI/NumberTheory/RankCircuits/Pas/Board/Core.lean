@@ -6,14 +6,11 @@ public import OAI.NumberTheory.RankCircuits.HX.Iso
 
 @[expose] public section
 noncomputable section
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 
 namespace OAI.NumberTheory.RankCircuits.Pas
 open NSA Growth
 
 variable {G : Scale} {κC : HX.Sig G} {C : HX G κC}
-set_option synthInstance.maxSize 4096
 
 structure Board (S : Obj.{0}) (X : C.Obj) where
   seat : zMat S → X.End

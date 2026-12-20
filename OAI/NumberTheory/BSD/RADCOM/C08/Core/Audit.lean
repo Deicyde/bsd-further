@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C08.Core.Internal
@@ -15,8 +16,6 @@ discrepancy vanishing on fixed and cheap pairs. Conversely apply the
 germ integral criterion to read lower bounds on the degree surplus
 from discrepancy estimates.
 -/
-
-set_option maxHeartbeats 60000
 
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM

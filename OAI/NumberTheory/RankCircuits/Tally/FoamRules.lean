@@ -11,8 +11,6 @@ namespace OAI.NumberTheory.RankCircuits.Foam
 open Growth NSA
 open scoped Classical
 
-set_option synthInstance.maxSize 4096
-
 variable {G : Scale}
 
 /-- Hyperreal presents residue. -/

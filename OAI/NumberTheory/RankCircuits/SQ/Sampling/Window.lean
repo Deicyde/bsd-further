@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.SQ.Sampling.Principal
@@ -10,11 +11,7 @@ public import Mathlib.Algebra.Group.Pi.Units
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.SQ.Sampling
 
-set_option autoImplicit false
-set_option synthInstance.maxSize 4096
-
 open Square NumberField Real Module
-open scoped Classical
 
 private theorem quot_principal {R : Type} [CommRing R] [IsDedekindDomain R]
     {I : Ideal R} (h : I ≠ 0) : IsPrincipalIdealRing (R ⧸ I) := by

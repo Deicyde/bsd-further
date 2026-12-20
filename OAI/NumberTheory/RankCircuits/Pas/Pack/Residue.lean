@@ -11,8 +11,6 @@ public import OAI.NumberTheory.RankCircuits.HPerm
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-
 namespace OAI.NumberTheory.RankCircuits.Pas
 open NSA Growth
 

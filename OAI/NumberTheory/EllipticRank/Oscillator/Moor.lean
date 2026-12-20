@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Sampling
 public import OAI.NumberTheory.EllipticRank.Oscillator.Layer
@@ -7,9 +8,7 @@ public import OAI.NumberTheory.EllipticRank.Oscillator.Pier
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Butterfly
 open Square Station.Scope NSA Growth HX HX.Obj HX.Swatch Dice
-set_option synthInstance.maxSize 4096
 
-open scoped Classical
 variable {z : Station} {p : z.Scope} {n : ℕˢ}
 
 abbrev Inkpot (p : z.Scope) (A : NSA.Obj.{0}) :=

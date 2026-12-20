@@ -56,7 +56,6 @@ theorem ipred_small (h : alto.Small I) : heightS.Small (IPred I) := by
     let := Fintype.ofFinite I
     rw [Nat.card_eq_fintype_card,Nat.card_eq_fintype_card,Fintype.card_fun,
       Fintype.card_prop, Nat.cast_pow,Nat.cast_ofNat]
-    simpa [← Real.exp_nat_mul] using
       (pow_le_pow_left₀ (by norm_num) (show (2:ℝ) ≤ Real.exp 1 by linarith [Real.add_one_le_exp 1])
         (Fintype.card I))
   have b : hexp (hcard I) ≤ ScaleSeq.Cloud 649999990 := by

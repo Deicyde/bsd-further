@@ -9,7 +9,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Bisque
 open Square Igneous NSA Growth ScaleSeq HX HX.Obj Archive Tally
-set_option synthInstance.maxSize 4096
 
 variable {z : Archive}
 open Igneous.Radio Ramp

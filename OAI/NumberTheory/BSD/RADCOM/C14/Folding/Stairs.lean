@@ -126,7 +126,6 @@ end
 namespace Recipe
 
 -- Operations bundled under the recipe hypothesis for convenient dot notation
-set_option linter.unusedSectionVars false
 
 variable {v : W.Place} {b h s : ℝ} {A L : W.C.Ob} {D : ι → W.C.Back.Cut}
   {x : ι → Fl W} (r : Recipe v b h A L D x)

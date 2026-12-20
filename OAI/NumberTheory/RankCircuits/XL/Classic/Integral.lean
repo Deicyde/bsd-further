@@ -10,7 +10,6 @@ public import OAI.NumberTheory.RankCircuits.XL.Auto.Symbol
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.XL.Classic
-open Auto
 
 namespace Tone
 

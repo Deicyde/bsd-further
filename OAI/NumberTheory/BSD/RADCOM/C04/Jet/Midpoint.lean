@@ -49,7 +49,6 @@ lemma interval_measure {a : ℝ} (ha : 0 < a) {n : ℕ} (j : Fin n) :
 lemma dist_mid {a x : ℝ} (ha : 0 < a) {n : ℕ} (j : Fin n) (hx : x ∈ interval a j) :
     dist (Slot.mid a j) x ≤ a / n := by
   obtain ⟨hl, hr⟩ := hx
-  have h : 0 ≤ a / n := by positivity
   rw [Slot.mid, Real.dist_eq, abs_le]
   ring_nf at *
   constructor <;> linarith

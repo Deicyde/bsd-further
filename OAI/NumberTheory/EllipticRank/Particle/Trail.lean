@@ -8,8 +8,6 @@ public import OAI.NumberTheory.EllipticRank.Particle.Scroll
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Particle
 
-open OAI.NumberTheory.RankCircuits.NSA
-
 namespace Run
 open ShelfModel Oracle
 

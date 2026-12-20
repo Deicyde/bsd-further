@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.C.Unary.Remote
 
@@ -18,8 +19,6 @@ where parameters are pinned.
 namespace OAI.NumberTheory.BSD.RADCOM.Rot
 
 open Sheet
-
-set_option maxHeartbeats 60000
 
 variable {T : Tower} {N G H : Sheet}
 variable [N.Tensor] (η : N.Map G) (D : G.Map H)

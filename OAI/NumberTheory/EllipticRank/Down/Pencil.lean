@@ -5,12 +5,9 @@ public import OAI.NumberTheory.RankCircuits.HX.DimPi
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.HX
 open NSA Obj
 open scoped Classical
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {κ : Sig G} {C : HX G κ} {V U : C.Obj}
 variable {I : NSA.Obj.{0}} [G.Small I]

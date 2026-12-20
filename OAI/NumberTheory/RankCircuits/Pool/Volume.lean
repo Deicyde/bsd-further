@@ -13,14 +13,11 @@ namespace OAI.NumberTheory.RankCircuits.Square.Station
 open Tally
 open NSA Growth HX HX.Obj
 
-set_option synthInstance.maxSize 4096
-
 variable {z : Station} {L H : Slot} {p : HPrime}
 
 variable (z L H) in
 theorem sum_hitIdx (f : HPrime → z.G.R) (hf : Legal f := by legal) :
     Scale.sum (fun i : z.hitIdx L H => f (ival i)) = Scale.sumOn (z.hits L H) f := by
-  have := z.G.small_hFinite (z.hitIdx L H)
   exact Scale.sumOn_bij ival (by legal) (fun x _ => z.mem_hits_ival x)
     (fun _ _ _ _ => ival_inj)
     (fun i hi => ⟨isub i (HFinset.mem_pred.mpr hi),HFinset.mem_univ _,ival_isub ..⟩)

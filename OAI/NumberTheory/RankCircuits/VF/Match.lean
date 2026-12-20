@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.VF.DigitEy
@@ -10,8 +11,6 @@ namespace OAI.NumberTheory.RankCircuits.VF
 
 open NSA Growth ScaleSeq Square HX HX.Obj Igneous
 
-set_option synthInstance.maxSize 4096
-
 open Tally
 
 section
@@ -20,7 +19,6 @@ variable {G g : Scale} {κC : HX.Sig G} {C : HX G κC} {I : NSA.Obj.{0}} [G.Smal
 lemma eqAt_pi {F : I → C.Obj} (f : Legal F)
     {U V : ∀ i, (F i).Sub} (l : Legal U) (r : Legal V) (h : ∀ i, U i ≡ₐ[g] V i) :
     Sub.pi U ≡ₐ[g] Sub.pi V := by
-  have n := g.small_mod I
   constructor
   · rw [Sub.leAt_eye,Sub.leak_pi (U:=U) (V:=V)]
     vfocus_sum

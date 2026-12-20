@@ -9,12 +9,8 @@ public import OAI.NumberTheory.RankCircuits.Square.WC.Spec
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits
 open NSA Growth Tally HX HX.Obj
-set_option synthInstance.maxSize 4096
 
 namespace HX.CutMap
 
@@ -115,7 +111,6 @@ lemma dy_scale (x m) : a.dy p (F.scale x m) = (a.dy p F).scale x m := by
 omit hp
 
 variable {a b F}
-variable {f : X ⟶ₕ Y} {f' : X' p ⟶ₕ Y' p}
 
 lemma Spec.dy_move {u : X ≃ₕ Y} {v : X' p ≃ₕ Y' p}
     (h : a.Spec b p u.hom v.hom) (F : X.Flag) :

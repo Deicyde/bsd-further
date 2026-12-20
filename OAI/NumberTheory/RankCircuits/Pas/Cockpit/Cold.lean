@@ -8,11 +8,8 @@ public import OAI.NumberTheory.RankCircuits.Freeze.Wind
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits
 open NSA Growth Square Pas
-set_option synthInstance.maxSize 4096
 
 
 abbrev Archive.helm (z : Archive) (s : Slot) := z.hawser.cold s

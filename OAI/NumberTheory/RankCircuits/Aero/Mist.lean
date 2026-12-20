@@ -62,7 +62,6 @@ lemma mist_zone (ha : 0 < a) (hf : Gauge f) :
   rw [zero_mul] at h
   obtain ⟨r,hr,g⟩ := ((show ∀ᶠ r : ℝ in 𝓝[>] 0, 0 < r from self_mem_nhdsWithin).and
     (h.mono_left nhdsWithin_le_nhds |>.eventually_lt_const ha)).exists
-  change 0 < r at hr
   refine ⟨r,hr,fun t ht => ?_⟩
   refine ((integrableOn_exp_mul_Ioi (sub_neg.mpr g) 0).const_mul
     (a * Real.exp (r*C))).mono' ?_ ?_

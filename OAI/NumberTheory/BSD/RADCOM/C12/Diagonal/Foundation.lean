@@ -14,7 +14,6 @@ import OAI.NumberTheory.BSD.RADCOM.Pencil.Constant
 import OAI.NumberTheory.BSD.RADCOM.C03.Coh.Mul
 
 /-! # Based families and Gram of products -/
-set_option linter.unusedSectionVars false
 
 @[expose] public section
 noncomputable section

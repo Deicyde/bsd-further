@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Launch.Skew
 public import OAI.NumberTheory.EllipticRank.XTR.Lookup.Activate
@@ -5,12 +6,8 @@ public import OAI.NumberTheory.EllipticRank.XTR.Lookup.Activate
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.XTR.Player
 open NSA Growth ScaleSeq HX Lab
-set_option synthInstance.maxSize 4096
-open HX.Obj Tally
 
 /-- Number of blocks. -/
 @[scoped trop_unfold] abbrev repeats := QN 509700000

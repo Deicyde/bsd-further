@@ -7,7 +7,6 @@ public import OAI.NumberTheory.RankCircuits.Collision.Levy
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Assembly.Chart
 open NSA HX HX.Obj Growth
-set_option synthInstance.maxSize 4096
 
 
 variable {D : Dial} (C : Chart D)

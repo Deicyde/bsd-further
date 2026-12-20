@@ -94,7 +94,6 @@ theorem sparse_H [Finite B] [Nonempty B] (X : P → Option B) {x : ℝ}
     (r : (unif P).event (fun p => X p ≠ none) ≤ x) :
     H X ≤ log (Nat.card B) * x + 2*√x := by
   refine ((law X).sparse_entropy ((unif P).event_map ..)).trans ?_
-  have n : 0 ≤ log (Nat.card B) := log_nonneg (by exact_mod_cast Nat.card_pos)
   gcongr
 
 

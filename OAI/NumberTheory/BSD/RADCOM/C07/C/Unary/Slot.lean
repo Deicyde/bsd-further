@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.C.Rotate.Geo
 public import OAI.NumberTheory.BSD.RADCOM.C07.C.Link.Rank
@@ -19,8 +20,6 @@ a passive factor.
 namespace OAI.NumberTheory.BSD.RADCOM.Rot
 
 open Sheet Pen Filter LinkRay
-
-set_option maxHeartbeats 60000
 
 structure Slot where
   g : Geo

@@ -6,7 +6,6 @@ public import OAI.NumberTheory.EllipticRank.FQ.Press.Sink
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Press
 open FQ Gems OAI.NumberTheory.RankCircuits NSA Growth Flow
-set_option synthInstance.maxSize 4096
 
 variable {z : Input} (ω : Oracle.Eye)
 

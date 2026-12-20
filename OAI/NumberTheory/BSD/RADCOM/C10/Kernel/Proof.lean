@@ -6,7 +6,6 @@ import OAI.NumberTheory.BSD.RADCOM.C10.Kernel.Plate
 import OAI.NumberTheory.BSD.RADCOM.C10.Kernel.Critical
 
 @[expose] public noncomputable section
-set_option autoImplicit false
 namespace OAI.NumberTheory.BSD.RADCOM.C10
 
 theorem Kernel.service [Sweep.Service] : KernelService where

@@ -12,8 +12,6 @@ namespace OAI.NumberTheory.RankCircuits.Square
 
 namespace Boat
 
-set_option synthInstance.maxSize 4096
-
 variable [PrismAPI] (z : Boat) [Fair z]
 
 lemma digits : DigitPage z.press where

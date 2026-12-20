@@ -1,19 +1,16 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Launch.Stock
 
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.XTR.Player
 open NSA Growth ScaleSeq HX Lab
-set_option synthInstance.maxSize 4096
 open HX.Obj Tally
 
 namespace Stock
 
-open Classical in
 @[internal] def queue (j : ℕˢ) : HFinset Dot :=
   ★[f:=(inferInstance : HFinite Dot)](
     letI := f
@@ -25,7 +22,6 @@ theorem append (j : Block) :
     ∃ p, Rect (queue (hval j)) (queue (hval j+1))
       (himage p (ink full)) ∅ := by
   unfold Rect
-  let k := first
   let p : HPerm Dot := ★(Equiv.prodCongr (Equiv.swap k j) (Equiv.refl _))
   refine ⟨p,?_⟩
   standardize; rintro ⟨i,x⟩

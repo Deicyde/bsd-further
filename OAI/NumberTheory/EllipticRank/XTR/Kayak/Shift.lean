@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Kayak.Road
 
@@ -5,10 +6,8 @@ public import OAI.NumberTheory.EllipticRank.XTR.Kayak.Road
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XTR.Kayak
 open NSA Growth Tally
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {κ : HX.Sig G} {C : HX G κ} {V : C.Obj}
-open HX HX.Obj ScaleSeq OAI.NumberTheory.EllipticRank.SAM
 open Current
 
 namespace Core
@@ -26,8 +25,6 @@ theorem shift {U : Type} [Finite U] (A B L R : Finset U)
     else if n : i ∈ B then (b ⟨i,n⟩).val else i
   obtain ⟨p,k⟩ := extend (fun i => i ∈ A ∨ i ∈ B ∨ (i ∉ L ∧ i ∉ R)) f (by
     intro i j hi hj
-    have x (i : A) := (a i).property
-    have y (i : B) := (b i).property
     unfold f
     split_ifs <;> intro e
     all_goals

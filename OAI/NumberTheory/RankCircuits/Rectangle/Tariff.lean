@@ -41,7 +41,6 @@ theorem OK.mul {z} {A B} (h : OK z A) (j : z.OK B) : z.OK (A*B) := by
   have l := z.finite
   standardize with l
   rw [← add_div]
-  let := @Fintype.ofFinite _ l
   exact div_le_div_of_nonneg_right (rowHt_mul ..) (by positivity)
 
 @[simp,trop_trigger ht] theorem ht_neg (A) : z.ht (-A) = z.ht A := by

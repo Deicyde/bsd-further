@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -13,8 +14,6 @@ open NSA Growth HX HX.Obj Square Pas Collision
 
 variable {G g : Scale} {κC : HX.Sig G} {C : HX G κC} {κH : HX.Sig G} {H : HX G κH} {t : Roof G} {w : Curve C H t}
     {V : C.Obj} {V' : HPrime → H.Obj}
-
-set_option synthInstance.maxSize 4096
 
 namespace Laminate
 
@@ -113,7 +112,6 @@ lemma recover {e : G.R} (he : 0 < e ∧ e ≺ 1 ∧ 1 ≼ₐ[π] e)
     obtain ⟨Z,hZ,c,d⟩ := lane i
     have d' := pow_le_pow_left₀ (Z.nd_nonneg _) d 2
     have t := proxValue_le a q s f.q_ok.1 p (X (iconst S i)) hZ
-    have := hp.1
     linear_combination c + t + p*d'
   rw [eq] at b
   unfold p at b

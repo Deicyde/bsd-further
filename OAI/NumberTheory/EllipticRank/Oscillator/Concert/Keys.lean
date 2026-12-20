@@ -10,8 +10,6 @@ namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous Leaf
 
-set_option synthInstance.maxSize 4096
-
 /-- Channel word data: at the leaves, channels on Packet. -/
 abbrev Keys (E : EC.Env) := ℕˢ ⟶ᵢ HChannel (Packet E)
 

@@ -225,7 +225,6 @@ private lemma params (C H J cost : ℝ) {ε : ℝ} (hε : 0 < ε) :
 
 private lemma capBound {t : ℕ+} {m C v : ℝ} (hm : 0 ≤ m) (h : m*C ≤ log t / 2)
     (hv : v ≤ C * (1 + log t)) : m*v ≤ 2*t := by
-  have hL := log_nonneg (one_le_temp t)
   have h1 := add_one_le_exp (log t / 2)
   calc
     m*v ≤ m*(C*(1+log t)) := mul_le_mul_of_nonneg_left hv hm

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.Diagonal.Operator
 import OAI.NumberTheory.BSD.RADCOM.C04.Wall.Descend
@@ -37,13 +38,11 @@ theorem acts_transport [T.BasicLaws] (i : W.Iso (R p) V f)
     intro A H u ha hv hu
     have x := i.on ha
     have y := i.on (pc.valid ha hv)
-    have z := h.laws.on ha hv hu
     unfold transport
     wt
 
   have e : (transport f n).Intertwine (R p) (R r).Valid n f := by
     intro A H u ha hv hu
-    have x := i.on ha
     have y := i.on (pc.valid ha hv)
     have z := h.laws.on ha hv hu
     unfold transport
@@ -193,7 +192,6 @@ private theorem laws : (narrow U g.l B.D).MarkLaws (R p) (R g.r).Valid (I.inner 
     have hx := B.scope.strip ha
     have x := I.stamp_on U hx h hu
     have y := I.stamp_on U hx h hv
-    have z := B.correct_on U ha h
     unfold inner
     rwₒ [← comp_add]
     congr 1

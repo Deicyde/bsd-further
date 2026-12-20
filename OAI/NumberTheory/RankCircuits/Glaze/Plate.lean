@@ -9,7 +9,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Archive
 open Square Igneous NSA Growth HX Glaze
-set_option synthInstance.maxSize 4096
 variable (z : Archive)
 
 abbrev scope : z.main.Scope := ⟨hiSlot.mu, by trop⟩

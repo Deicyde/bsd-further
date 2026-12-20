@@ -7,7 +7,6 @@ public import OAI.NumberTheory.EllipticRank.Arrow.Concert
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Casting.Performance
 open OAI.NumberTheory.RankCircuits NSA Growth
-set_option synthInstance.maxSize 4096
 
 open HX Obj
 attribute [local implicit_reducible] Knobs.prod

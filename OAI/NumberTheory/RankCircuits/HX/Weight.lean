@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.ZoneDim
@@ -11,12 +12,8 @@ public import OAI.NumberTheory.RankCircuits.NSA.IPredSum
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.HX
 open NSA
-set_option synthInstance.maxSize 4096
 
 /-- A nonnegative weight which grades and is subadditive on products. -/
 structure IsWeight {G : Scale} {kx : Sig G} {C : HX G kx} (w : ∀ {A}, C.Zone A → G.R) : Prop where

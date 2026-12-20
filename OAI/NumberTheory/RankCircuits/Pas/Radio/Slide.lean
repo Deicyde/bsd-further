@@ -8,7 +8,6 @@ public import OAI.NumberTheory.RankCircuits.Pas.Block.Interpolate
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits
 open NSA Growth ScaleSeq Square Igneous Freeze HX Pas
-set_option synthInstance.maxSize 4096
 
 lemma Square.Station.MatchDepth.ok {z : Station} {p} {A B : z.localMat p} {e}
     (h : z.MatchDepth e A B) (k : z.OkLocal B) : z.OkLocal A := by

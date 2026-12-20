@@ -312,7 +312,6 @@ theorem incl : (W.sub Y U).Hom s rw p Y W (fun a => (W.grid a).incl (U a)) where
 private theorem ready_sub [C.Biexact] : (W.sub Y U).Ready s rw p Y where
   typed ha := (w.typed ha).sub _
   on j := by
-    have := w.on j
     simp only [PadGrid.sub, Grid.sub_X, Grid.incl]
     wt
   iso j := by
@@ -341,7 +340,6 @@ theorem proj : W.Hom s rw p Y (W.quot Y U) (fun a => (W.grid a).proj (U a)) wher
 private theorem ready_quot : (W.quot Y U).Ready s rw p Y where
   typed ha := (w.typed ha).quot _
   on j := by
-    have := w.on j
     simp only [PadGrid.quot, Grid.quot_X, Grid.proj]
     wt
   iso j := by

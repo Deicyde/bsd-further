@@ -33,7 +33,6 @@ private lemma many {d : ℝ} (hd : 0 < d) (k : ℕ) :
   have hn' : 0 < (n : ℝ) := by positivity
   have he : exp (2 * log n - d) = (n : ℝ)^2 / exp d := by
     rw [exp_sub, two_mul, exp_add, exp_log hn', sq]
-  have nonneg : 0 ≤ log n := log_nonneg (by exact_mod_cast hn)
   by_contra! h
   refine hmass.not_ge (le_trans ?_ hsmall.le)
   change ∑ p ∈ S, pWeight p ≤ 2 * k * exp d * (log n / n)

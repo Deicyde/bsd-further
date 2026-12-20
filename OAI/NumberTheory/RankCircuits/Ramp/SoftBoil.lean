@@ -15,7 +15,6 @@ namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous
 open Leaf
-set_option synthInstance.maxSize 4096
 
 variable {P A : Obj.{0}} {G : Scale}
 open HChannel

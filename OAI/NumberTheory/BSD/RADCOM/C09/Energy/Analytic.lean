@@ -60,7 +60,6 @@ lemma growth_right (f : ℝ → ℂ) {d K : ℝ}
   have hg : IntegrableOn g (Ioi 0) :=
     (hG.norm.const_mul _).add ((integrableOn_exp_mul_Ioi
       (show -(d/2)<0 by linarith) _).const_mul _)
-  have hD : 0 < D := exp_pos _
   refine ⟨∫ x in Ioi (0:ℝ), g x, fun s hs => ?_⟩
   rw [exp_add]
   have le_exp (a : ℝ) : a ≤ exp a := by linarith [add_one_le_exp a]

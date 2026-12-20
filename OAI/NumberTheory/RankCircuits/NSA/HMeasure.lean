@@ -8,10 +8,6 @@ public import OAI.NumberTheory.RankCircuits.NSA.Opack
 @[expose] public section
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-
-set_option backward.inferInstanceAs.wrap.reuseSubInstances false
-
 namespace OAI.NumberTheory.RankCircuits.NSA
 
 universe u v w
@@ -80,7 +76,6 @@ instance (s : HFinset I) : HFinite (ISub (pred s)) := by standardize; infer_inst
 theorem card_le [HFinite I] (s : HFinset I) : card s ≤ hcard I := by
   rw [← card_univ]
   standardize
-  let := Fintype.ofFinite I
   exact Finset.card_le_card (Finset.subset_univ _)
 
 end HFinset

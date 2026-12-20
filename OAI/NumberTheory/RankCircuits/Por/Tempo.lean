@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -13,8 +14,6 @@ namespace OAI.NumberTheory.RankCircuits.Por
 open Growth NSA St MeasureTheory Velo
 
 section
-open HX HX.Obj
-set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {κC : HX.Sig G} {C : HX G κC} {X : C.Obj} {A B U : X.Flag} {q : ℝ}
 
@@ -41,7 +40,6 @@ end
 
 open Square ScaleSeq Igneous Freeze HX HX.Obj Assembly
 open Pas (Deck Across)
-set_option synthInstance.maxSize 4096
 
 variable [PlaceAPI]
   {z : Archive} {F : Cab z} {ξ ε : ℝˢ} {r : Grove}

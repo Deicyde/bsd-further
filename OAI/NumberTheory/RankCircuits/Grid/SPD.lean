@@ -32,6 +32,4 @@ instance : Inv (HSPD I) := ⟨fun p => ★ᵢ[I](p⁻¹)⟩
 
 @[internal] def pscale (p : HSPD I) (c : ℝˢ) : HSPD I := ★ᵢ[I](p.scale c)
 
-variable (p q : HSPD I)
-
 end OAI.NumberTheory.RankCircuits.NSA

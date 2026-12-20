@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.Batch.Movement
 public import OAI.NumberTheory.BSD.RADCOM.C07.Batch.Fold
@@ -14,7 +15,6 @@ import OAI.NumberTheory.BSD.RADCOM.Pencil.Wall.WallPD
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 namespace OAI.NumberTheory.BSD.RADCOM.Trials
 
 open Sheet Arr Cones
@@ -51,7 +51,6 @@ theorem net_fold {C : Sheet} [C.Tensor] [C.Rectangle] {Λ : Type*}
   }
 
 namespace Kit
-set_option linter.unusedSectionVars false
 
 abbrev litPacket (T : Tower) (W : Coh) [W.Coords] (D : Finset Draw) (t : Draw) :=
   W.hdy T.E .E (scan D) t.z

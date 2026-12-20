@@ -24,7 +24,6 @@ universe u
 
 
 section
-set_option linter.unusedSectionVars false
 
 variable [TensorPressureTheory] {W : Coh} [W.Core]
 
