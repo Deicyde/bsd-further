@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Money.Parse
 
@@ -64,8 +65,6 @@ structure State extends Problem where
   /-- Reductions of `y * log x` at live `rpow` terms with `y` nonliteral,
   if `logs`. -/
   powers : Std.HashMap Nat Reduction := {}
-  /-- Extra rules (extensions can contribute). -/
-  extra : Array Rule := #[]
   deriving Inhabited
 
 abbrev M := StateM State

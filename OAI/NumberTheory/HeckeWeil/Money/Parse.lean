@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Money.Translate
 
@@ -18,24 +19,6 @@ attributes) and limitations.
 public meta section
 namespace OAI.NumberTheory.HeckeWeil.Money
 open Lean Meta Qq
-
-/-- Parsing options. -/
-structure ParseConfig where
-  /-- Unfold local context let-declarations at the head when parsing. -/
-  zeta : Bool := true
-  /-- Compare atoms by definitional equality (within a head symbol). -/
-  defeq : Bool := true
-  /-- Transparency for atom comparison. -/
-  transparency : TransparencyMode := .reducible
-  /-- Use unit-gap rules near zero at integer terms. -/
-  units : Bool := true
-  /-- Try to infer nonnegativity of norm/distance atoms. -/
-  norms : Bool := true
-  /-- Enable `money_add` triggers. -/
-  triggers : Bool := true
-  /-- Unfold reducible constants at unknown heads. -/
-  unfoldReducible : Bool := false
-  deriving Inhabited
 
 inductive Domain where | real | nat | int
   deriving Inhabited, BEq
@@ -110,7 +93,7 @@ structure Problem where
 
 namespace Parser
 
-structure Reader extends ParseConfig where
+structure Reader where
   ext : Ext
   focus : Bool := false
 
@@ -155,11 +138,10 @@ def atom (d : Domain) (e : Expr) : P Reduction := do
   let key := match e.getAppFn with
     | .const n _ => mkConst n
     | f => f
-  let cfg ← read
   let before := (← get).arena.terms.size
-  let r : Term ← if cfg.defeq then do
+  let r : Term ← do
     let ts := (← get).atoms.getD key []
-    let reuse ← withTransparency cfg.transparency do
+    let reuse ← withTransparency .reducible do
       ts.findM? fun (d', e', _) => do
         return d == d' && (← isDefEq e e')
     if let some (_, _, t) := reuse then pure t
@@ -167,8 +149,7 @@ def atom (d : Domain) (e : Expr) : P Reduction := do
       let t ← build (Build.mk (.atom (liftE d e)))
       modify fun s => { s with atoms := s.atoms.insert key ((d, e, t) :: ts) }
       pure t
-  else build (Build.mk (.atom (liftE d e)))
-  if r.id >= before && d == .real && cfg.norms then normSign r
+  if r.id >= before && d == .real then normSign r
   return .refl r
 
 /-- Head administrative reductions, shared on terms and propositions. -/
@@ -179,9 +160,7 @@ def head? (e : Expr) : P (Option Expr) := do
     | .lam .. => if e.isApp then pure (some e.headBeta) else pure none
     | .letE _ _ v b _ => pure (some (mkAppN (b.instantiate1 v) e.getAppArgs))
     | .fvar id => do
-      if (← read).zeta then
-        pure ((← id.getDecl).value? |>.map (mkAppN · e.getAppArgs))
-      else pure none
+      pure ((← id.getDecl).value? |>.map (mkAppN · e.getAppArgs))
     | .const n us => do
       if (← read).ext.unfold.contains n then
         let ci ← getConstInfo n
@@ -189,7 +168,7 @@ def head? (e : Expr) : P (Option Expr) := do
         let body := mkAppN (val.instantiateLevelParams ci.levelParams us) e.getAppArgs
         if ((← getEnv).getProjectionStructureName? n).isSome then
           let v := body.headBeta
-          let vfn? ← withTransparency (← read).transparency <| reduceProj? v.getAppFn
+          let vfn? ← withTransparency .reducible <| reduceProj? v.getAppFn
           pure (vfn?.map (mkAppN · v.getAppArgs))
         else pure (some body)
       else pure none
@@ -197,10 +176,6 @@ def head? (e : Expr) : P (Option Expr) := do
   | return none
   -- Zeta or projection reduction can expose assigned metavariables.
   return some (← instantiateMVars h)
-
-def reducible? (e : Expr) : P (Option Expr) := do
-  unless (← read).unfoldReducible && e.getAppFn.isConst do return none
-  withTransparency .reducible do unfoldDefinition? e
 
 def domain? (type : Expr) : P (Option Domain) := do
   let fromHead (t : Expr) : Option Domain :=
@@ -334,14 +309,13 @@ def action (d : Domain) (e : Expr) : P Action := do
 /-- Record reduction of a source expression. In particular, schedule `money_add` triggers. -/
 def record (d : Domain) (e : Expr) (r : Reduction) : P Unit := do
   let mut todo := #[]
-  if (← read).triggers then
-    if let .const f us := e.getAppFn then
-      for name in (← read).ext.add.getD f [] do
-        todo := todo.push (mkAppN (mkConst name us) e.getAppArgs)
+  if let .const f us := e.getAppFn then
+    for name in (← read).ext.add.getD f [] do
+      todo := todo.push (mkAppN (mkConst name us) e.getAppArgs)
   if d == .nat && r.id != 0 && r.term.posQ?.isNone then
     let pf := mkApp3 (mkConst ``nn) e r.e r.proof
     modify fun s => { s with inputs := s.inputs.push { x := 0, y := r.id, rel := some .le, pf } }
-  if d != .real && (← read).units && !((← get).whole.contains r.id) &&
+  if d != .real && !((← get).whole.contains r.id) &&
       ((← get).arena.rat? r.id).isNone then
     let n := if d == .nat then ``nWhole else ``zWhole
     modify fun s => { s with whole := s.whole.insert r.id (mkApp3 (mkConst n) e r.e r.proof) }
@@ -358,9 +332,7 @@ partial def parse (d : Domain) (e : Expr) : P Reduction := withIncRecDepth do
   if let some r := (← get).cache[e]? then return r
   let r ← if let some e' ← head? e then parse d e' else
     match ← action d e with
-    | .atom =>
-      if let some e' ← reducible? e then parse d e'
-      else atom d e
+    | .atom => atom d e
     | .cast a x => parse a x
     | .num n =>
       let t ← build (Build.rat (n : Rat))
@@ -439,7 +411,7 @@ def propStep? (type : Expr) : P (Option Expr) := do
       let t ← withTransparency .all do whnf type
       if t.isAppOf ``And then return some t
     return none
-  | _ => reducible? type
+  | _ => return none
 
 partial def conjunction? (type : Expr) : P (Option (Expr × Expr)) := withIncRecDepth do
   if let some t ← propStep? type then conjunction? t
@@ -494,21 +466,19 @@ structure Argument where
   pf : Expr
   focus : Bool := true
 
-def collect {α : Type} (reader : Reader) (args : Array Argument)
-    (hooks : Array Hook) (prepare : P α) : MetaM (Problem × α) := withNewMCtxDepth do
-  let m : P α := do
+def collect (reader : Reader) (args : Array Argument)
+    (hooks : Array Hook) : MetaM Problem := withNewMCtxDepth do
+  let m : P Unit := do
     for arg in args do
       withReader (fun r => { r with focus := arg.focus }) (proof arg.pf)
-    let a ← prepare
     drain
     for hook in hooks do
       let start := (← get).agenda.size
       let more ← hook (← get).sources
       for pf in more do proof pf
       drain start
-    return a
-  let (a, s) ← (m reader).run {}
-  return (s.toProblem, a)
+  let (_, s) ← (m reader).run {}
+  return s.toProblem
 
 end Parser
 end OAI.NumberTheory.HeckeWeil.Money

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Money.Lin
 
@@ -85,13 +86,6 @@ structure Model where
   bad? : Option Fact := none
   deriving Inhabited
 
-inductive Event where
-| conflict (cs : Array Fact)
-| learn (toLevel : Nat) (out : Fact) (from_ : Array Fact)
-| split (r : Rule)
-| decide (f : Fact)
-  deriving Inhabited
-
 structure Session where
   v : Env
   m : Model
@@ -101,13 +95,7 @@ structure Session where
   props : Std.HashMap Fact (List Rule) := {}
   /-- Number of successful oracle calls (splitters returned). -/
   steps : Nat := 0
-  events : Option (Array Event) := none
   deriving Inhabited
-
-@[inline] def Session.record (s : Session) (e : Unit → Event) : Session :=
-  match s.events with
-  | none => s
-  | some es => { s with events := some (es.push (e ())) }
 
 def Model.get (m : Model) (f : Fact) := m.trail[m.lookup[f]!]!
 
@@ -156,7 +144,7 @@ def Session.charge (s : Session) (extra : Nat) : Session :=
   s.setLP { s.m.lp with work := s.work + extra }
 
 def Session.propagate (s : Session) : Session := Id.run do
-  let ⟨v, m, stack, props, steps, events⟩ := s
+  let ⟨v, m, stack, props, steps⟩ := s
   let mut m := m
   while m.queue < m.trail.size && m.bad?.isNone do
     let f := m.trail[m.queue]!.f
@@ -167,13 +155,13 @@ def Session.propagate (s : Session) : Session := Id.run do
     m := { m with queue := m.queue + 1 }
     m := m.weaken v f
     for r in props.getD f [] do m := m.fire r
-  return ⟨v, m, stack, props, steps, events⟩
+  return ⟨v, m, stack, props, steps⟩
 
 def index (props : Std.HashMap Fact (List Rule)) (r : Rule) :=
   r.deps.foldl (fun p f => p.insert f (r :: p.getD f [])) props
 
-def start (v : Env) (n : Nat) (trace : Bool := false) : Session :=
-  { v, m := { lp := Simplex.init n }, events := if trace then some #[] else none }
+def start (v : Env) (n : Nat) : Session :=
+  { v, m := { lp := Simplex.init n } }
 
 /-- Initially add rules. Propagation (re)starts from the beginning. -/
 def add (s : Session) (rules : Array Rule) : Session :=
@@ -292,8 +280,6 @@ def Session.resolve (s : Session) (c : Conflict) : (Thunk Expr) ⊕ Session := I
           deps := deps.push d.f
           lev := max lev d.level
         let r := c.learn s.v steps n.f deps
-        let lev' := lev
-        let s := s.record (fun _ => .learn lev' r.out r.deps)
         let s := s.back lev
         return .inr { s with m := s.m.fire r, props := index s.props r }
     steps := n.reason :: steps
@@ -305,7 +291,6 @@ def Session.resolve (s : Session) (c : Conflict) : (Thunk Expr) ⊕ Session := I
   return .inl (Thunk.mk fun _ => c.prove all {})
 
 def Session.decide (s : Session) (f : Fact) : Session :=
-  let s := s.record (fun _ => .decide f)
   { s with
     stack := s.stack.push s.m
     m := s.m.push ⟨f, s.stack.size + 1, true, default⟩ }
@@ -325,7 +310,7 @@ def Session.probeOrDecide (s : Session) (f : Fact) : Session :=
 /-- Given a violated rule, assume all its premises (first try failed-literal
 probes). Then propagate. -/
 def Session.split (s : Session) (r : Rule) : Session := Id.run do
-  let mut st := s.record (fun _ => .split r)
+  let mut st := s
   for f in r.deps do
     if !st.m.lookup.contains f then
       st := st.probeOrDecide f
@@ -379,7 +364,6 @@ partial def run (oracle : Session → Option Splitter × Nat)
       if let some r := ans then run oracle (r.apply { s with steps := s.steps + 1 }) budget
       else (.stuck, s)
   | (.conflict c, s) =>
-    let s := s.record (fun _ => .conflict c.facts)
     match s.resolve c with
     | .inl e => (.proof e, s)
     | .inr s =>

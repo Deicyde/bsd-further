@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Money.Linear
 
@@ -257,11 +258,10 @@ def termRules (k : Nat) : M Unit := do
   | .log x =>
     imp (head ``logZero #[w.arena.v x]) #[.le 0 (ofId x), .le (ofId x) 0] (.eq z 0)
 
-/-- Generate basic theory, extra rules, and process inputs. -/
+/-- Generate basic theory and process inputs. -/
 def basic : M Unit := do
   let w ← read
   for i in w.live do termRules i
-  for r in w.extra do post r true
   for f in w.inputs do inputRules f
   units
   if let some l := w.l? 0 then tell (mkConst ``Real.log_zero) (.eq (ofId l) 0) true
