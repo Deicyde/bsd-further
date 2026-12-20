@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C13.Setup
 public import OAI.NumberTheory.BSD.RADCOM.C13.Vertical.Defs
@@ -34,7 +35,6 @@ s is its image under i (only a portion of this property stated here).
 We also have tests Q over W and their images Q'. -/
 structure Axis : Prop extends Setup T D R where
   pos : 0 < d
-  goodQ : Q.Good
   goodQ' : Q'.Good
   before : v.Primed (Y d) K R Q
   finalStage : s.Primed (Y d) K (R.push i) Q'

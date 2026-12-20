@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C13.CenterDefs
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Core
@@ -94,7 +95,6 @@ private lemma realize (sat : W.IsoSat v) (p : W.IsoSatParams)
 end
 
 public theorem provide [Pen.Steps] : Service where
-  degree e a ha t r := e.degree ha t r
   straight Y l α v hv sat p I F h a ha t := by
     choose ρ D c vert using h
     cases isEmpty_or_nonempty I with

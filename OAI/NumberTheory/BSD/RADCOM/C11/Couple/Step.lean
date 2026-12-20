@@ -83,9 +83,6 @@ structure OpStep (A : Assign s w)
   unc : Q.Valid w.unc.words
   rich : Q.Rich w.cen.words
 
-  comm (I : Type) [Fintype I] [DecidableEq I] [Nonempty I] (E) :
-    (Q.point I).Comm ((L.power I).event E)
-
   matchAt {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {v}
       (hv : PathRows v) :
     (A.word I).MatchAt (fun n => (P n).point I) (L.wordSel S I) wordBin (Q.point I) v

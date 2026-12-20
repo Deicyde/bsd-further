@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: install on a fair Boat. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Install.Casting
@@ -25,7 +26,6 @@ lemma masks : MaskPage z.press where
 
 abbrev air : Air z.press where
   fly₂ := z.carry₂
-  legal_fly₂ := by legal
 
 lemma wind : AirPage z.air where
   aux_spec s p e n t m l g := by

@@ -4,6 +4,7 @@ public import OAI.NumberTheory.BSD.RADCOM.C06.Frame.KernelRank
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Projector
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Cut.Exact
 import OAI.NumberTheory.BSD.RADCOM.EC.Tower.Ren
+import OAI.NumberTheory.BSD.RADCOM.Pencil.Cut.Rank
 
 @[expose] public noncomputable section
 
@@ -208,37 +209,11 @@ end
 
 open Filter Topology
 
-private lemma pen_limit [C.Length] [C.Ranked] {P : Pen T C} {x : ℕ → HMat ℕ → C.Cut}
-    (hx : ∀ n, P.FlatCut (x n))
-    (hl : ∀ ⦃w⦄, w ∈ P.dom → Tendsto (fun n => x n w) atTop (𝓝 (X w))) :
-
-    P.FlatCut X := by
-  have hm (f : C.Arr) {w} (hw : w ∈ P.dom) :
-      Tendsto (fun n => f.map (x n w)) atTop (𝓝 (f.map (X w))) :=
-    f.continuous_map.continuousAt.tendsto.comp (hl hw)
-  have hc (f : C.Arr) {w} (hw : w ∈ P.dom) :
-      Tendsto (fun n => f.comap (x n w)) atTop (𝓝 (f.comap (X w))) :=
-    f.continuous_comap.continuousAt.tendsto.comp (hl hw)
-  refine { le := fun hu => le_of_tendsto' (hl hu) (fun n => (hx n).le hu)
-           action := fun hu hv hs => le_of_tendsto_of_tendsto' (hm _ hu) (hl hv)
-             (fun n => (hx n).action hu hv hs)
-           detect := ?_, generate := ?_ }
-  · intro w d s t hu hv hd hp
-    unfold Pen.Detect
-    exact le_of_tendsto_of_tendsto'
-      ((hc (P.map w (w+d) s) hv).inf_nhds (hc (P.map w (w+d) t) hv))
-      (hl hu) (fun n => (hx n).detect hu hv hd hp)
-  · intro w d s t hu hv hw hd hp
-    unfold Pen.Generate
-    exact le_of_tendsto_of_tendsto' (hl hw)
-      ((hm (P.map (w+d) (w+d+d) s) hv).sup_nhds (hm (P.map (w+d) (w+d+d) t) hv))
-      (fun n => (hx n).generate hu hv hw hd hp)
-
 private lemma flat_limit [C.Length] [C.Ranked] {x : ℕ → HMat ℕ → C.Cut}
     (hx : ∀ n, F.Flat Ω (x n))
     (hl : ∀ ⦃w⦄, Good Ω w → Tendsto (fun n => x n w) atTop (𝓝 (X w))) :
     F.Flat Ω X where
-  pen hp := pen_limit (fun n => (hx n).pen hp) (fun _ hu => hl ⟨_,hp,hu⟩)
+  pen hp := Pen.flat_limit (fun n => (hx n).pen hp) (fun _ hu => hl ⟨_,hp,hu⟩)
   sw {a b w} hs hu := tendsto_nhds_unique_of_eventuallyEq
     ((F.sw a b w).continuous_map.continuousAt.tendsto.comp (hl hu)) (hl (hu.swap hs))
     (Eventually.of_forall fun n => (hx n).sw hs hu)

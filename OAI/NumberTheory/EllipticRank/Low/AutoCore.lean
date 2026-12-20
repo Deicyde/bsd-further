@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Low.Render
 
@@ -34,8 +35,6 @@ abbrev Key := Name × Name
 
 def left? (e : Expr) : Option (Name × Expr) := do
   let n ← e.getAppFn.constName?
-  if n == ``Portal.Gentle then
-    return (n, ← e.getAppArgs[6]?)
   if [``Portal, ``Portal.Matches, ``Portal.Maps, ``Tune.Span, ``Tune.Fix, ``Sends].contains n then
     let .app (.app _ l) _ := e | none
     return (n,l)

@@ -141,7 +141,6 @@ structure Valid (w : Step f β) (s : ℕ → Sample C β) : Prop where
   seq : Sample.WorldSeq u s w.e
   unc : w.unc.WithGood w.e
   cen : w.cen.Valid
-  scalars_unc : w.unc.words.Scalars ℂ
   scalars_cen : w.cen.words.Scalars ℂ
   link_unc : Plane.Link w.l (fun i => (s i).unc) w.unc
   link_cen : Plane.Link w.l (fun i => (s i).cen) w.cen

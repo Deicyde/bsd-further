@@ -85,7 +85,7 @@ theorem opStep [Chart.FreeTheory] [GaugeOp.SecService] [C11EC.PathFacts] [Label.
     (qr.toValid.fine (PProbe.arr 1 0)).comm_shift
       (hl.coupled.columnShift hw.cen.law hw.unc.law _ _) E
   have mets := ha.match_words hl xp xq m (fun I _ _ _ _ => comm I _)
-  refine ⟨ha,pv,pi,WordOps.valid_of_fine ?_,qr,comm,fun hv => mets _ hv,?_,?_⟩
+  refine ⟨ha,pv,pi,WordOps.valid_of_fine ?_,qr,fun hv => mets _ hv,?_,?_⟩
   · intro I _ _ _ x
     exact (qr.toValid.fine x).of_shift
       (hl.coupled.columnShift hw.cen.law hw.unc.law (PProbe.qs x) (PProbe.xs x))

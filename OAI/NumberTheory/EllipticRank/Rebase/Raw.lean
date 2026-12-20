@@ -51,9 +51,6 @@ end Plates
 structure Air (z : Plates true) where
   /-- Local action on double-bar slot vessels; used at the canonical order only. -/
   fly₂ (s : Slot) (p : HPrime) (A : z.localMat p) : z.Y₂ s p ⟶ₕ z.Y₂ s p
-  legal_fly₂ : Legal fly₂
-
-attribute [legal] Air.legal_fly₂
 
 /-- Extras on raw station: plus-slot hot reading rule for reduced cold
 kernel, and lattice actions on the double bar over live slots. -/

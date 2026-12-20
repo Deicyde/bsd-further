@@ -4,6 +4,7 @@ public import OAI.NumberTheory.BSD.RADCOM.Pencil.Cut.RankDefs
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Cut.Exact
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Cut.MonoBin
 import OAI.NumberTheory.BSD.RADCOM.Cat.LocLen.Objects
+public import OAI.NumberTheory.BSD.RADCOM.Cat.Length.Basic
 
 /-!
 # Rank variation in pencil modules
@@ -241,5 +242,35 @@ lemma image_mono [C.Coker]
   exact (ha.lexCut_ker hg hD).corank_mono hf hl hu hv huv
 
 end HomOn
+
+section
+open Filter Topology
+
+/-- Flat cuts are closed under pointwise limits. -/
+lemma flat_limit [C.Length] [C.Ranked] {P : Pen T C} {x : ℕ → HMat ℕ → C.Cut}
+    (hx : ∀ n, P.FlatCut (x n))
+    (hl : ∀ ⦃w⦄, w ∈ P.dom → Tendsto (fun n => x n w) atTop (𝓝 (X w))) :
+    P.FlatCut X := by
+  have hm (f : C.Arr) {w} (hw : w ∈ P.dom) :
+      Tendsto (fun n => f.map (x n w)) atTop (𝓝 (f.map (X w))) :=
+    f.continuous_map.continuousAt.tendsto.comp (hl hw)
+  have hc (f : C.Arr) {w} (hw : w ∈ P.dom) :
+      Tendsto (fun n => f.comap (x n w)) atTop (𝓝 (f.comap (X w))) :=
+    f.continuous_comap.continuousAt.tendsto.comp (hl hw)
+  refine { le := fun hu => le_of_tendsto' (hl hu) (fun n => (hx n).le hu)
+           action := fun hu hv hs => le_of_tendsto_of_tendsto' (hm _ hu) (hl hv)
+             (fun n => (hx n).action hu hv hs)
+           detect := ?_, generate := ?_ }
+  · intro w d s t hu hv hd hp
+    unfold Pen.Detect
+    exact le_of_tendsto_of_tendsto'
+      ((hc (P.map w (w+d) s) hv).inf_nhds (hc (P.map w (w+d) t) hv))
+      (hl hu) (fun n => (hx n).detect hu hv hd hp)
+  · intro w d s t hu hv hw hd hp
+    unfold Pen.Generate
+    exact le_of_tendsto_of_tendsto' (hl hw)
+      ((hm (P.map (w+d) (w+d+d) s) hv).sup_nhds (hm (P.map (w+d) (w+d+d) t) hv))
+      (fun n => (hx n).generate hu hv hw hd hp)
+end
 
 end OAI.NumberTheory.BSD.RADCOM.Pen

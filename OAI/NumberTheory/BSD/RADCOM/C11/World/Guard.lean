@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.World.Iso
 public import OAI.NumberTheory.BSD.RADCOM.C11.World.Raw
@@ -60,11 +61,6 @@ variable [C.Length] [C.Complete] [C.Rectangle]
 
 structure HV.Valid {σ : Type} [Finite σ]
     (v : HV W σ) (w : Raw W σ) (β : Beta) : Prop where
-  word_nonneg {I : Type} [Fintype I] [DecidableEq I] [Nonempty I]
-    (p : I → QCol σ) (c) :
-    (w.words.chart p).single.ChainReg c → 0 ≤ v.word p c
-  letter_nonneg (x) (c) :
-    (w.words.letter x).single.ChainReg c → 0 ≤ v.letter x c
   word_le {I : Type} [Fintype I] [DecidableEq I] [Nonempty I]
     (p : I → QCol σ) (c) :
     (w.words.chart p).single.ChainReg c → (w.words.chart p).single.withinV c ≤ v.word p c

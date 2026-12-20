@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Moment.Corridor
 public import OAI.NumberTheory.BSD.RADCOM.C11.Score.ChartAPI
@@ -94,7 +95,6 @@ theorem assay (A : ∀ i, ℕ → (r.s i).Frame) (ha : ∀ i k, z.Mod i k (A i k
   raw_rank := z.raw_rk
   raw_total := z.raw_total
   raw_fin := z.raw_fin
-  raw_net := z.tight.1
   raw_tight := z.tight.2
   stage i k := (ha i k).ei
   rank i k := (ha i k).rk

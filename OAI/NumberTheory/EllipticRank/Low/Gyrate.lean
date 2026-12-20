@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Low.Layers
 public import OAI.NumberTheory.EllipticRank.Low.Ruby
@@ -46,23 +47,5 @@ theorem gate_roll (e : i.gate.Matches W w) (k : b.t.Fix T t) :
   change Screens (b.glint _ _) _
   rw [eq,Sub.zone_roll]
   exact (e.screens.roll k).sup i.d.screens
-
-theorem gate_back (e : i.gate.Matches W w) (k : b.t.Fix T t) :
-    i.gate.Matches (W.back T) (w.back t) := by
-  replace e := i.test.mp e
-  apply i.test.mpr
-  refine ⟨i.has _,?_⟩
-  have eq : b.glint p (W.back T).zone =
-      b.glint p X.n ⊓ (b.glint p W.zone).back T := by
-    refine Film.byFrame fun j => ?_
-    rw [b.frame_glint (i.has _),Film.frame_inf_back (h := b.hot),b.frame_glint e.has,b.frame_glint i.n.has]
-    split
-    · rfl
-    · ext
-      rw [Zone.mem_rollPre]
-      exact (and_iff_left_of_imp (Zone.roll_mem _ T)).symm
-  change Screens (b.glint _ _) _
-  rw [eq]
-  exact i.n.screens.rollPre e.screens k
 
 end Booth

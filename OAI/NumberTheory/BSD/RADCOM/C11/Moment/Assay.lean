@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C05.Energy.EILimitDefs
 public import OAI.NumberTheory.BSD.RADCOM.Cat.FreeUl
@@ -101,7 +102,6 @@ structure Assay (raw : ∀ i, Deg (M i) ℝ) : Prop where
   raw_rank (i) : total (M i) = T.rank
   raw_total (i) : (raw i).deg ⊤ = 0
   raw_fin (i) : (raw i).EFin
-  raw_net : Deg.ENet u raw
   raw_tight : Deg.ETight u raw
   stage (i k) : (d i k).EI (e i)
   rank (i k) : total (L i k) = T.rank

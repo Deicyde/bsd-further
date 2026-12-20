@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -21,7 +22,6 @@ namespace Board
 structure Award [Fintype I] (Q : Board z I) (k : Setup z)
     (m : Scale) (ε lam b τ : ℝˢ) (X Y : k.space.Flag) (x y R : Q.Flags) : Prop where
   box (i) : (R i).box (10 * m.v)
-  cost (i) : m.Mod (k.energy (Q.s i) (R i)).val
   near (i) : ((R i).nd (y i)).val ≺ ε
   /-- Solo test. -/
   single (i : I) (T : (z.X (Q.s i)).Flag) (nudge : T.Nudged (R i) (Q.d i / 3)) :

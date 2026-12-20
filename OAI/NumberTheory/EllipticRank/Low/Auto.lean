@@ -1,6 +1,7 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Low.AutoCore
-public import OAI.NumberTheory.EllipticRank.Low.Smooth
+public import OAI.NumberTheory.EllipticRank.Low.Amounts
 
 @[expose] public section
 
@@ -19,7 +20,6 @@ attribute [relay] fix0 fix1 fix2 fix3 Fix.add Fix.sub Fix.mul Fix.max Fix.min
 end Tune
 namespace Portal
 attribute [relay] prod top bot dim id zero fst snd
-attribute [relay] Gentle.roll Gentle.back Gentle.obj Gentle.quo
 namespace Matches
 attribute [relay] obj quo dim prod inf sup inc proj
 end Matches
@@ -30,7 +30,6 @@ end Maps
 end Portal
 namespace Render
 attribute [relay] V V₂ Vy Y₂ Y Lens
-  gentle_V₂ gentle_Vy gentle_Y₂ gentle_Y gentle_Lens
   tray film cost double
   vx vy vy₂ ev br res rad ey resY radY fly ey₂
   ver₂ res₂ pour lo hi focus beam cut arc slice
@@ -77,11 +76,6 @@ variable {V : Y.Sub} {v : y.Sub}
   rintro ⟨s,e⟩
   exact ⟨(h.image hU).le hV s,
     (r.comp (h.subMap hU hV s _)).eq (k.comp l) e⟩
-
-@[relay] theorem free [C.Rolls] [D.Rolls] (h : a.Gentle) (k : a.Matches U u)
-    {B s M m} (d : t.Fix B s) (n : t.Span M m) :
-    Sends t (U.Free B M) (u.Free s m) :=
-  h.free k d n
 
 end Rules
 

@@ -25,7 +25,6 @@ private lemma hasse [Ells]
 
 theorem doneGlobal [Ells] : Global where
   isOpenMap := row_sum_open
-  hasseIdele := hasse
   hasse t := raw_bridge t (hasse t)
   normCharacter t := by
     obtain ⟨_,_,_,_,_,h⟩ := ready (Pennon.flag t)

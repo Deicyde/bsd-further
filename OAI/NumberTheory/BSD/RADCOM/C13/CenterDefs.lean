@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C13.MixedDefs
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Cut.PlaceDefs
@@ -53,11 +54,6 @@ structure Straight {α I : Type} (v : α → W.Place) (p : W.IsoSatParams)
     (v k).redArr h (S j) ⊚ f u = f w ⊚ (v k).redArr h (S i)
 
 class Service : Prop where
-  degree {T : Tower} [T.Laws] {W : Coh} [W.Strict] [W.Metric]
-      {d : ℕ} {Y : Fin d → ℕ} {l : ℕ} {F : Pen T W.C} {ρ D c} :
-      Vertical Y l F ρ D c →
-      ∀ {a}, (∀ i, 0 < a i) → ∀ t r,
-      W.d (F.obj (width Y l a t r)) = (∏ i, (a i : ℝ)) * (D + c * r)
   straight {T : Tower} [T.Laws] {W : Coh} [W.Strict] [W.Metric]
       {d : ℕ} (Y : Fin d → ℕ) (l : ℕ)
       {α : Type} {v : α → W.Place} :

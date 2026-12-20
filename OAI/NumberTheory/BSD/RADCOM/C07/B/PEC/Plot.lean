@@ -47,7 +47,6 @@ structure Plot : Prop where
   loc (B) : (F B).IsLocal ℓ
 
   hom {A B} : A ≤ B → (F B).Hom (F A) (ρ B A)
-  epi {A B} : A ≤ B → ∀ D, (ρ B A D).Epi
   comp {R A B} : R ≤ A → A ≤ B → ∀ D, ρ A R D ⊚ ρ B A D = ρ B R D
 
   law {D : HMat ℕ} : D.DP (y ∪ z) → ∀ B,

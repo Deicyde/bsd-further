@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Low.Frames
 public import OAI.NumberTheory.EllipticRank.Rebase.Raw
@@ -37,20 +38,6 @@ structure KitParts (p : Params) where
 abbrev KitParts.out {p} (b : KitParts p) : Plates true :=
   ⟨⟨⟨p,b.engine⟩,b.paper⟩,b.ink⟩
 
-section
-
-variable {G L : Scale} {kx : Sig G} {ky : Sig L} {C : HX G kx} {D : HX L ky}
-variable {X Y Z : C.Obj} {x y z : D.Obj}
-variable {t : Tune G L}
-
-variable [C.Rolls] [D.Rolls]
-
-structure Portal.Gentle (a : Portal t X x) : Prop where
-  roll {U u T l} : a.Matches U u → t.Fix T l → a.Matches (U.roll T) (u.roll l)
-  back {U u T l} : a.Matches U u → t.Fix T l → a.Matches (U.back T) (u.back l)
-
-end
-
 /-- Relating all the objects and maps of two stations by portals. -/
 structure Render (z : Plates false) (r : Scope z.toParams) (b : KitParts r.drop) where
   tune : Tune z.G r.L
@@ -58,15 +45,10 @@ structure Render (z : Plates false) (r : Scope z.toParams) (b : KitParts r.drop)
   one : b.out.unit = 1
   V (x) : Portal tune (z.V x) (b.out.V x)
   V₂ (x p) : Portal tune (z.V₂ x p) (b.out.V₂ x p)
-  gentle_V₂ (x p) : (V₂ x p).Gentle
   Vy (x p) : Portal tune (z.Vy x p) (b.out.Vy x p)
-  gentle_Vy (x p) : (Vy x p).Gentle
   Y₂ (s p) : Portal tune (z.Y₂ s p) (b.out.Y₂ s p)
-  gentle_Y₂ (s p) : (Y₂ s p).Gentle
   Y (s p m) : Portal tune (z.Y s p m) (b.out.Y s p m)
-  gentle_Y (s p m) : (Y s p m).Gentle
   Lens (s t p) : Portal tune (z.Lens s t p) (b.out.Lens s t p)
-  gentle_Lens (s t p) : (Lens s t p).Gentle
   tray (s p q m) : (Y₂ s p).Matches (z.tray s p q m) (b.out.tray s p q m)
   film (x p) : (V₂ x p).Matches (z.film x p) (b.out.film x p)
   cost (s p m) : tune.Span (z.cost s p m) (b.out.cost s p m)
@@ -96,7 +78,3 @@ structure Render (z : Plates false) (r : Scope z.toParams) (b : KitParts r.drop)
 
   double (x p) {U u} : (V x).Matches U u →
     (V₂ x p).Matches (z.onDouble p U) (b.out.onDouble p u)
-  red_pair (x y p) {U u} : ((V x).prod (V y)).Matches U u →
-    ((V₂ x p).prod (V₂ y p)).Matches
-      ((z.V₂ x p ×ₕ z.V₂ y p).hull (z.red₂ p U.zone))
-      ((b.out.V₂ x p ×ₕ b.out.V₂ y p).hull (b.out.red₂ p u.zone))

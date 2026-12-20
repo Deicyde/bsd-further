@@ -210,20 +210,12 @@ structure Anchor.Fits (a : Anchor p) (r : GRes p) : Prop where
   tr (g) : a.bar.tr g = r.tr g
   adequate : a.bar.Adequate ↔ r.Adequate
   mild : a.bar.Mild ↔ r.Mild
-  ur (q) : a.bar.Ur q ↔ r.Ur q
-  tame (q) : a.bar.Tame q ↔ r.Tame q
-  scalarI (q) : a.bar.ScalarI q ↔ r.ScalarI q
-  scalarW (q) : a.bar.ScalarW q ↔ r.ScalarW q
   packet (V : GRep p) : V.bar = r → ∃ z : Packet a, z.Fits V
 
 theorem Anchor.fits_of_tilt {u : (Mat (ZMod p))ˣ} (h : r.tilt u = a.bar) : a.Fits r where
   tr g := by rw [← h]; exact r.tilt_tr u g
   adequate := by rw [← h]; exact r.tilt_adequate u
   mild := by rw [← h]; exact r.tilt_mild u
-  ur q := by rw [← h]; exact (r.here q).tilt_ur u
-  tame q := by rw [← h]; exact (r.here q).tilt_tame u
-  scalarI q := by rw [← h]; exact (r.here q).tilt_scalarI u
-  scalarW q := by rw [← h]; exact (r.here q).tilt_scalarW u
   packet V e := by
     subst r
     obtain ⟨v, hv, hs, hu⟩ := Frames.normalize_lift V h
