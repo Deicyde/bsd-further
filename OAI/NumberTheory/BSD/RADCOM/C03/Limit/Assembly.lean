@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Limit.Tasks
 public import OAI.NumberTheory.BSD.RADCOM.C03.Envelope.Tasks
@@ -44,9 +45,6 @@ omit [UPTheory] in
 public theorem theory [Envelope.Available] [FreeReplacement] [ChartTheory] :
     Theory.{u} where
   complete := complete hFraction hCut hArrow hPlace hForm
-  exists_over U _ W _ _ _ _ _ _ _ _ _ _ _ _ g _ _ _ _ _ := by
-    obtain ⟨O, _, _, P, h⟩ := Ultra.over g
-    exact ⟨O, Ultra.core {g := g, Pass := P, passLaw := h}, P, h⟩
   exists_limit U _ W _ := by
     obtain ⟨V, _, _, _, ⟨L⟩⟩ := Ultra.exists_ultra U W
     have := L.core

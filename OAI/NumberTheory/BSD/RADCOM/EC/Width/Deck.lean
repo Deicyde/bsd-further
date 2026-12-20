@@ -60,22 +60,6 @@ theorem deck_mul (hn : 0 < n) (h : (W.lower n).Standard g c)
       HMat.lower_add, E.width_add I (k.raise hn), E.width_add I k, Line.pull_add]
   exact (E.ready_lower I hn h).shift_mul (E.ready_lower I hn k) ..
 
-/-- Deck intertwines linear substitutions, at doubled lower width. -/
-theorem widthPull_deck (hn : 0 < n) (h : (W.lower n).Doubled I.isSome c)
-    {B : QMat ι κ} (hb : B.Integral I.isSome c d)
-    {t : pt A ⟶ E.powX A d} (ht : n • t = 0) (s : (E.powX A c).Fn) :
-    E.widthPull I c d W B (E.deck I c W (t ≫ E.lin I c d B) s) =
-      E.deck I d (W.pull B) t (E.widthPull I c d W B s) := by
-  have ht' : n • (t ≫ E.lin I c d B) = 0 := by
-    rw [← (E.lin_additive ..).nsmul_comp, ht, (E.lin_additive ..).zero_comp]
-  have hk : ((W.pull B).lower n).Standard I.isSome d := by
-    rw [HMat.lower_pull]
-    exact (h.pull hb).standard
-  rw [E.deck_eq I hn h.standard ht', E.deck_eq I hn hk ht]
-  exact (E.ready_lower I hn hk).cpull_shift_nsmul
-    (E.ready_lower I hn h.standard) (E.lin_additive ..)
-    (by rw [HMat.lower_pull]; exact E.ready_lin I h hb) ht s
-
 theorem deck_widthPullN (hn : 0 < n) (h : W.Standard g c)
     (ht : n • t = 0) (s : (E.powX A c).Fn) :
     E.deck I c (n^2 • W) t (E.widthPullN I c W n s) =

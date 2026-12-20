@@ -20,10 +20,6 @@ theorem lower_add : (W+V).lower n = W.lower n + V.lower n :=
 theorem lower_nsmul : (k • W).lower n = k • W.lower n :=
   smul_comm ..
 
-theorem lower_pull (B : QMat ι κ) :
-    (W.pull B).lower n = (W.lower n).pull B :=
-  by apply HMat.ext; simp [lower]
-
 theorem lower_mul : W.lower (n*k) = (W.lower n).lower k := by
   simp only [lower, Nat.cast_mul, mul_pow, mul_inv_rev, mul_smul]
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Index
 public import OAI.NumberTheory.BSD.RADCOM.HMat.Det
@@ -138,7 +139,6 @@ end Frame
 /-- Ready to project: residual frame at a wall-list, in the coordinates
 used by the elliptic geometry. -/
 structure Ready (R : ℕ) (w : WI) (r : Frame g) : Prop extends r.Valid where
-  gpos : 0 < g
   Rpos : 0 < R
   legal : WI.Legal (Finset.range g) w
   balance :

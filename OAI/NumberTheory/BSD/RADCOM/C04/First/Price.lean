@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.First.Base
 public import OAI.NumberTheory.BSD.RADCOM.C04.First.Gal
@@ -30,8 +31,6 @@ variable (T : First) (C : ℝ)
 def slots (d : Dim T.M) (w : ℝ) (B : Box) : T.L d w := ⨆ g, T.slot d w B g
 
 structure Price : Prop where
-  nonneg : 0 ≤ C
-
   /-- Paint the *same row space* on each color of a fiber, at a price
   depending on F rather than K. -/
   paint {F : NF} [IsGalois ℚ F] (hF : NF.imag ≤ F) (hK : F ≤ T.K)

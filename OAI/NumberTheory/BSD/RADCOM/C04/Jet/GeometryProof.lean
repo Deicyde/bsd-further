@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Jet.Geometry
 public import OAI.NumberTheory.BSD.RADCOM.EC.Coord.RowAPI
@@ -20,7 +21,6 @@ lemma assemble_geometry {T : First} [T.Valid] {E : Curve}
     {p : Page T E ι} (hp : p.Valid) : p.Geometry where
   valid := hp
   portrait hP hU h := hp.portrait hP (Page.desc hU) h
-  rows_ratio := hp.rows_ratio
   event_congr := p.event_congr'
   len_event hw C _ _ hP hU := hp.len_event hw C hP hU
   len_packet hw := p.packet_len hw

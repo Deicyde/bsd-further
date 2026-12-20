@@ -120,6 +120,5 @@ public theorem diagTheory [Strong.BuildTheory] : DiagTheory where
   nonempty L F := by
     obtain ⟨_,_,_,_,_,_,h⟩ := L.exists_generic F
     exact ⟨h.exists_diag.choose⟩
-  given _ := fun h => h.exists_diag
 
 end OAI.NumberTheory.BSD.RADCOM.Coh.Limit

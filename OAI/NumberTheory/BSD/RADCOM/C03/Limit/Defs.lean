@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Limit.TLink
 public import OAI.NumberTheory.BSD.RADCOM.Cat.FreeUl
@@ -142,14 +143,6 @@ class Theory : Prop where
     {U : Ultrafilter ι} [FreeUl U] {W : ι → Coh} [∀ i, (W i).Core] {V : Coh} [V.Core]
     (L : Ultra U W V) :
     Complete L
-  exists_over {ι : Type u} [Small.{1} ι] [UPTheory]
-    (U : Ultrafilter ι) [FreeUl U] (W : ι → Coh) [∀ i, (W i).Core]
-    {G : Sheet} [G.Ab] [G.Tensor] [G.Biexact] [G.Rectangle] [G.StrictZero]
-      [G.Tag] [G.Length] [G.Ranked] [G.ProductLength] [G.FreeShape]
-    (g : (UP U (fun i => (W i).G)).Map G)
-      [g.Total] [g.PP] [g.Sym] [g.IsEquiv] [g.LengthPreserving] :
-    ∃ O : Coh.Over G, ∃ _ : O.coh.Core,
-      ∃ P, Ultra.PassLaw U W O.coh g P
   exists_limit {ι : Type u} [Small.{1} ι] [UPTheory]
     (U : Ultrafilter ι) [FreeUl U] (W : ι → Coh) [∀ i, (W i).Core] :
     ∃ V : Coh, ∃ _ : V.Core, Nonempty (Limit U W V)

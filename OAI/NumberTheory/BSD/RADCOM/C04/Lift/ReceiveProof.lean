@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.Lift.ReceiveComponent
@@ -39,7 +40,7 @@ variable {W : Coh} [W.Core] [W.Dense] [W.Trimmed]
 
 lemma trim :
     ∃ q : Receiver W h, ∀ v w, F.Places v w → ∀ δ, r.Matches w δ → q.Matches v δ := by
-  obtain ⟨A, a, e⟩ := F.liftBundle r.neutral.bundle
+  obtain ⟨A, -, e⟩ := F.liftBundle r.neutral.bundle
   choose! f reg eq using fun x (hx : V.Reg r.obj (r.cut x)) =>
     F.liftReg (e.symm ▸ hx : V.Reg (F.c.ob A) (r.cut x))
   have R {x} (hx : h x ≠ ⊤) := reg x (r.reg hx)
@@ -48,7 +49,7 @@ lemma trim :
   have U {x u} (hu : W.Reg A u) (he : F.g.cut u = r.cut x) : f x = u := by
     have hx : V.Reg r.obj (r.cut x) := by rw [← e, ← he]; exact F.reg hu
     exact (F.g.cut_inj d (reg x hx).le hu.le).mp ((eq x hx).trans he.symm)
-  refine ⟨⟨A, F.neutral_of (e.symm ▸ r.neutral), ?_, f, @R, ?_, ?_, ?_, ?_, ?_, ?_⟩, ?_⟩
+  refine ⟨⟨A, F.neutral_of (e.symm ▸ r.neutral), ?_, f, @R, ?_, ?_, ?_, ?_⟩, ?_⟩
   · rw [← F.r, e, r.rank]
   · intro x hx
     rw [← F.deg (R hx), e, E hx]
@@ -62,10 +63,6 @@ lemma trim :
   · intro x y hx hy
     apply U ((R hx).sup (R hy))
     rw [F.g.cut_sup, E hx, E hy, r.cut_inf hx hy]
-  · apply U a.reg_full
-    rw [F.g.cut_full d, ← F.eta_ob, e, r.cut_bot]
-  · apply U a.reg_bot
-    rw [F.g.cut_bot, r.cut_top]
   · intro v w p δ m t x y ht hx hy
     have lx := ((R hx).dom v).spec_le ht.le
     have ly := ((R hy).dom v).spec_le ht.le
@@ -178,12 +175,11 @@ lemma receives_trim
       (h : (B i).ht (C i) ≤ ↑(ε i * Λ i * len (C i) : ℝ)) =>
       restrictedRx hc h (scale i) (hr i hi)
     have s : RawRx.Series d r (fun i => (B i).restrictedCost (Λ i) (C i)) := by
-      refine ⟨hd, ?_, .of_forall fun i x y => ?_, .of_forall fun i => ?_, ?_⟩
+      refine ⟨hd, ?_, .of_forall fun i x y => ?_, ?_⟩
       · filter_upwards [hΛ, rk, ht] with i hi hc h using g i hi hc h
       · unfold Arith.restrictedCost
         rw [← mul_add, ← mul_add]
         exact mul_le_mul_right ((B i).eht_submod x y) _
-      · simp [Arith.restrictedCost, Arith.eht_bot]
       · have h := ENNReal.tendsto_ofReal hε
         rw [ENNReal.ofReal_zero] at h
         refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds h

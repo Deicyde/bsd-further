@@ -38,9 +38,6 @@ private lemma walls_zero : s.walls 0 = ⊥ := by
 private lemma stem_zero_wall (d : DI) :
     s.stem (0, d) = s.X.dcut d := by simp [stem, walls_zero]
 
-lemma stem_zero : s.stem 0 = ⊥ :=
-  (s.stem_zero_wall 0).trans s.dcut_zero
-
 private lemma walls_le {w : WI} {z : s.L} (h : ∀ l ∈ w.support,
     (s.sweep default l (w l)).cut ≤ z) : s.walls w ≤ z :=
   iSup_le fun l => h _ l.prop

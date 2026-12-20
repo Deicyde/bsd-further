@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C14.Detect.WallTest
 public import OAI.NumberTheory.BSD.RADCOM.Mix.Core
@@ -48,7 +49,6 @@ theorem on_horizontal (s) : (WallDom.horizontal .E s).On s where
     apply hA.add
     rw [Rat.cast_smul_eq_qsmul]
     exact (((HMat.Step.sq hv.integral.coeff).width hv.cols.sq).rat_smul r)
-  valid := HMat.Width.on
   cols := QMat.HorizontalRay.cols
   ne := QMat.HorizontalRay.ne
 

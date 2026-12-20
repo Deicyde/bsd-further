@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Lit.CoordTheory
 import OAI.NumberTheory.BSD.RADCOM.C03.Lit.Install
@@ -102,7 +103,7 @@ private lemma push_lit (L : W.Lit g) :
     ultra_le := L.ultra_le
     rank := fun a => by rw [len_arr]; exact L.rank a
     integral := fun a d p => by rwₒ [← F.c.ob_mul]; exact F.integral (L.integral a d p)
-  }, rfl, fun _ => rfl, fun _ => rfl, fun _ => rfl⟩
+  }, fun _ => rfl, fun _ => rfl, fun _ => rfl⟩
 
 /-! ## Lift lines through trim -/
 
@@ -236,7 +237,7 @@ private lemma trim_lit (M : V.Lit g) :
       have : map A = f := by rwₒ [← F.g.arr_injT, eqn (h.global p), ef]
       rw [this]
       exact hf
-  }, rfl, fun _ => fo _, eqn, l⟩
+  }, fun _ => fo _, eqn, l⟩
 
 public theorem coordTheory : CoordTheory where
   install := Lit.install

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Raster.MaskFlag
 import OAI.NumberTheory.BSD.RADCOM.C04.First.Cut
@@ -106,9 +107,6 @@ lemma dcut_tagged (hd : DI.Legal s.E.PGood d) :
   simp_rw [World.dcut, join_support _ s.Wpos.le, lim_join]
   exact Tagged.iSup (fun p =>
     s.pcut_tagged (hd.valid (Finsupp.mem_support_iff.mp p.prop)) (hd.nonneg _))
-
-lemma dcut_zero : s.X.dcut 0 = ⊥ := by
-  simp_rw [World.dcut, First.dcut_zero _ _ s.Wpos.le, RankCone.lim_bot]
 
 lemma dcut_mono (hd : 0 ≤ d) (h : d ≤ e) :
     s.X.dcut d ≤ s.X.dcut e :=

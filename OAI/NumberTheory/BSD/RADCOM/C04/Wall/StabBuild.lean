@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Wall.StabCone
 public import OAI.NumberTheory.BSD.RADCOM.Cat.LocLen.Objects
@@ -90,7 +91,6 @@ private theorem initial_iso (hA : D.Valid A) (n : ℕ) (i : (x n A).Iso) :
 
 theorem stabilize : W.Stabilize D r V (x 0) where
   toHom := h.initial
-  inverts := h.inverts
   iso hA := (h.iso hA).mono fun n i => by rw [add_comm]; exact h.initial_iso hA n i
 
 theorem marker [T.BasicLaws] (pc : D.MarkClosed P) (ml : W.MarkLaws D P m) :

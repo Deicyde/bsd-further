@@ -56,25 +56,6 @@ lemma eta_deck (ha : A.PD s) {x : pt KB ⟶ E.world} (hx : IsOfFinAddOrder x) :
 
 lemma bundle (ha : A.PD s) : W.Bundle (W.horiz E A) := (neutral_horiz W E ha).bundle
 
-section
-variable {W} {V : Coh} [V.Coords] (F : W.Map V) [F.Coords]
-
-lemma arr_hpull (hp : Coh.CanPull A P) :
-    F.c.arr (W.hpull E A P) = V.hpull E A P := by
-  obtain ⟨_, _, ha, hb, _⟩ := hp.pd
-  change F.c.arr (W.lift _ _ (W.hsend E A _ (pull E A P))) = _
-  rw [F.arr_lift (pull_int W E hp), (validPull E hp).arr_send F,
-    ob_horiz E F ha, ob_horiz E F hb]
-  rfl
-
-lemma arr_deck (ha : A.PD s) {x : pt KB ⟶ E.world} (hx : IsOfFinAddOrder x) :
-    F.c.arr (W.deck E A x) = V.deck E A x := by
-  change F.c.arr (W.lift _ _ (W.hsend E A A (deck E A x))) = _
-  rw [F.arr_lift (deck_int W E ha hx), (valid_deck E ha hx).arr_send F, ob_horiz E F ha]
-  rfl
-
-end
-
 variable [CubeLaw]
 
 lemma hpull_comp (hp : Coh.CanPull A P) (hq : Coh.CanPull (A.pull P) Q) :
@@ -120,45 +101,7 @@ private lemma pull_mul (ha : A.Allowed) (hb : B.Allowed) (hp : P.Integral True c
   rw [pull, smul_add]
   exact E.widthPull_mul kbI h k hp x y
 
-lemma hpull_tensor {s' t'} (ha : A.PD s) (hb : B.PD t) (h : Disjoint s t)
-    (hp : P.Integral True color color)
-    (ha' : (A.pull P).PD s') (hb' : (B.pull P).PD t') (h' : Disjoint s' t')
-    (hs : s.card = s'.card) (ht : t.card = t'.card) :
-    W.hpull E (A+B) P = W.hpull E A P * W.hpull E B P := by
-  have pa : Coh.CanPull A P := ⟨hp, _, _, ha, ha', hs⟩
-  have pb : Coh.CanPull B P := ⟨hp, _, _, hb, hb', ht⟩
-  have pab : Coh.CanPull (A+B) P := by
-    refine ⟨hp, _, s' ∪ t', ha.add_union hb, ?_, ?_⟩
-    · rw [HMat.add_pull]; exact ha'.add_union hb'
-    · rw [Finset.card_union_of_disjoint h, Finset.card_union_of_disjoint h', hs, ht]
-  have ty := W.hpull_on E (A+B) P
-  have vv := validPull E pab
-  rw [HMat.add_pull] at ty vv
-  refine (bundle W E (ha'.add_union hb')).ext ty ?_ ?_
-  · rw [horiz_add W E ha hb h, horiz_add W E ha' hb' h']
-    wt
-  · rw [W.η.arr_mulT, eta_hpull W E pab, eta_hpull W E pa, eta_hpull W E pb, HMat.add_pull]
-    apply vv.send_tensor W (validPull E pa) (validPull E pb) ha hb h ha' hb' h'
-    exact (pull_mul E ha.allowed hb.allowed hp).mono fun _ eq x _ y _ => eq x y
-
 variable {x y : pt KB ⟶ E.world}
-
-lemma deck_hpull (hp : Coh.CanPull A P) (hx : IsOfFinAddOrder x) :
-    W.deck E (A.pull P) x ⊚ W.hpull E A P =
-      W.hpull E A P ⊚ W.deck E A (x ≫ E.lin kbI color color P) := by
-  obtain ⟨_, _, ha, hb, _⟩ := hp.pd
-  obtain ⟨n, hn, hx'⟩ := isOfFinAddOrder_iff_nsmul_eq_zero.mp hx
-  have hy : IsOfFinAddOrder (x ≫ E.lin kbI color color P) := by
-    refine isOfFinAddOrder_iff_nsmul_eq_zero.mpr ⟨n, hn, ?_⟩
-    rw [← (E.lin_additive ..).nsmul_comp, hx', (E.lin_additive ..).zero_comp]
-  apply (bundle W E hb).ext (A := W.horiz E A) (by wt) (by wt)
-  rwₒ [W.η.arr_compT, W.η.arr_compT, eta_hpull W E hp, eta_deck W E hb hx,
-    eta_deck W E ha hy, (valid_deck E hb hx).send_comp W (validPull E hp),
-    (validPull E hp).send_comp W (valid_deck E ha hy)]
-  apply ((valid_deck E hb hx).comp (validPull E hp)).send_congr W
-  filter_upwards [HMat.eventually_lower_doubled ha.allowed.eventually_doubled_sq hn] with D h z _
-  rw [comp, deck, ← width_nsmul_pull]
-  exact (E.widthPull_deck kbI hn h hp.integral hx' z).symm
 
 omit [Kit] [FrameAPI] [Curve.WidthRank] in
 private lemma deck_mul (ha : A.Allowed) (hb : B.Allowed) (hx : IsOfFinAddOrder x) :
@@ -169,15 +112,6 @@ private lemma deck_mul (ha : A.Allowed) (hb : B.Allowed) (hx : IsOfFinAddOrder x
     HMat.eventually_lower_doubled hb.eventually_doubled_sq hn] with D h k a b
   rw [deck, smul_add]
   exact E.deck_mul kbI hn h.standard k.standard hx' a b
-
-lemma deck_tensor (ha : A.PD s) (hb : B.PD t) (h : Disjoint s t) (hx : IsOfFinAddOrder x) :
-    W.deck E (A+B) x = W.deck E A x * W.deck E B x := by
-  have hc := ha.add_union hb
-  refine (bundle W E hc).ext (W.deck_on ..) ?_ ?_
-  · rw [horiz_add W E ha hb h]; wt
-  · rw [W.η.arr_mulT, eta_deck W E hc hx, eta_deck W E ha hx, eta_deck W E hb hx]
-    apply (valid_deck E hc hx).send_tensor W (valid_deck E ha hx) (valid_deck E hb hx) ha hb h ha hb h
-    exact (deck_mul E ha.allowed hb.allowed hx).mono fun _ eq a _ b _ => eq a b
 
 omit [CubeLaw] in
 lemma deck_zero (ha : A.PD s) : W.deck E A 0 = (W.horiz E A).id := by

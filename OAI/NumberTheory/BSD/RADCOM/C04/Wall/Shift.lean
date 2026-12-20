@@ -169,7 +169,6 @@ theorem Freeze.shift (h : W.Freeze D' p W' f) (s : D.Shift D' B) :
 theorem Stabilize.shift (h : W.Stabilize D' p W' f) (s : D.Shift D' B) :
     (W.shift B).Stabilize D p (W'.shift B) (fun A => f (B + A)) where
   toHom := h.toHom.shift s
-  inverts := h.inverts.shift s
   iso hA := by simpa only [← add_assoc] using h.iso (s.valid hA)
 
 theorem Regular.shift {ℓ : C.LocLen} (h : W.Regular D' ℓ) (s : D.Shift D' B) :

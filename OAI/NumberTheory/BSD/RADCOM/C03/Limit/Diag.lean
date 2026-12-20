@@ -136,11 +136,6 @@ class DiagTheory : Prop where
     {W : ι → Coh} {V Z : Coh} [∀ i, (W i).Core] [V.Core] [Z.Core]
     (L : Limit U W V) (F : ∀ i, Z.Strong (W i)) :
     Nonempty (L.Diag F)
-  given {ι : Type u} [Small.{1} ι] [UPTheory] {U : Ultrafilter ι} [FreeUl U]
-    {W : ι → Coh} {V Z : Coh} [∀ i, (W i).Core] [V.Core] [Z.Core]
-    (L : Limit U W V) {F : ∀ i, Z.Strong (W i)}
-    {g : Z.G.Map V.G} [g.Total] [g.PP] [g.Sym] [g.Strict] {l} :
-    L.DiagLaw F g l → ∃ D : L.Diag F, D.Over g ∧ D.link = l
 
 variable {ι : Type u} [Small.{1} ι] [UPTheory] {U : Ultrafilter ι} [FreeUl U]
     {W : ι → Coh} {V Z : Coh} [∀ i, (W i).Core] [V.Core] [Z.Core] [DiagTheory.{u}]

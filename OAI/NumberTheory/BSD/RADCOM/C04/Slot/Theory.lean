@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.Slot.RFDefs
@@ -39,9 +40,6 @@ def crossKer {W : Coh} [W.Here] (F : W.C.RF) (p : Nat.Primes) (w : ℝ)
 variable {W : Coh} [W.Here]
 
 structure MaxEval (F : W.C.RF) : Prop where
-  joint_epi {w : ℝ} {ι : Type} [Fintype ι] {B : ι → Box}
-    (disj : Pairwise fun i j ↦ (B i).band.Disj (B j).band)
-    (mass : ∑ i, (B i).mass ≤ w) : (W.η.arr (F.joint B w)).Epi
   joint_mono {w : ℝ} {ι : Type} [Fintype ι] {B : ι → Box}
     (disj : Pairwise fun i j ↦ (B i).band.Disj (B j).band)
     (mass : w ≤ ∑ i, (B i).mass) : (W.η.arr (F.joint B w)).Mono

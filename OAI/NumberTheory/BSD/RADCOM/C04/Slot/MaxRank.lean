@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.Slot.Theory
@@ -132,7 +133,6 @@ private theorem period (hw : 0 < w) {p : Nat.Primes} (hp : p ∈ P) :
 
 private theorem paid (hw : 0 < w) :
     Paid (places P) F.ρ w (size F w) (pkt h w) where
-  rho_nonneg := F.ρ_nonneg
   width_pos := hw
   bot := sub_self _
   mono _ _ e := sub_le_sub_left (len_mono e) _
@@ -185,7 +185,6 @@ private theorem joint_mono {B : ι → Box}
     (W.η.arr_on (F.joint_on ..)).src, ← Coh.r, h.rank_T]
 
 public theorem maxEval : F.MaxEval where
-  joint_epi := joint_epi h pnt
   joint_mono := joint_mono h pnt
   eval_epi {B w} hw := h.valid.epi_arr_eval W.η
     (joint_epi h pnt (B := fun _ : Unit ↦ B) (by simp [Pairwise]) (by simpa)) ()

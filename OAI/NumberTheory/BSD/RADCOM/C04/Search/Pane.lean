@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Search.Plan
 
@@ -68,7 +69,6 @@ lemma len_stack_le (h : ∀ i, x ≤ P i) (s : Finset ι) :
     linarith only [ih, len_mono le, len_val (stack x P s) (P i)]
 
 structure Free (x : L) (P : ι → L) : Prop where
-  le (i) : x ≤ P i
   meet {s : Finset ι} {i} : i ∉ s → stack x P s ⊓ P i = x
 
 namespace Free
@@ -77,7 +77,7 @@ lemma of_rank [Fintype ι] (h : ∀ i, x ≤ P i)
     (full : len (stack x P Finset.univ) - len x = ∑ i, (len (P i) - len x)) :
     Free x P := by
   classical
-  refine ⟨h, ?_⟩
+  refine ⟨?_⟩
   intro s i hi
   symm
   refine eq_of_len (le_inf le_sup_left (h i)) ?_
@@ -107,7 +107,7 @@ lemma bot_iff [Fintype ι] : Free ⊥ P ↔ len (⨆ i, P i) = ∑ i, len (P i) 
     exact of_rank (fun _ => bot_le) (by simp [stack_univ, eq])
 
 lemma shrink (f : Free x Q) (h : ∀ i, x ≤ P i) (k : ∀ i, P i ≤ Q i) : Free x P := by
-  refine ⟨h, ?_⟩
+  refine ⟨?_⟩
   intro s i m
   have sub : stack x P s ≤ stack x Q s :=
     stack_le le_sup_left (fun i hi => (k i).trans (le_stack hi))
@@ -115,7 +115,7 @@ lemma shrink (f : Free x Q) (h : ∀ i, x ≤ P i) (k : ∀ i, P i ≤ Q i) : Fr
 
 lemma restrict {Q : κ → L} (f : Free x Q) (e : ι ↪ κ) (eq : ∀ i, Q (e i) = P i) :
     Free x P := by
-  refine ⟨fun i => (f.le _).trans_eq (eq i), ?_⟩
+  refine ⟨?_⟩
   intro s i m
   rw [← stack_map x P e eq, ← eq i]
   exact f.meet (by simpa)

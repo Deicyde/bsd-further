@@ -91,7 +91,6 @@ public lemma regular_of_ops
     (right : ∀ ⦃F : W.C.RF⦄ ⦃A⦄, F.IsRF P → W.Neutral A → (F.right A).IsRF P) :
     W.RRegular P where
   sd f g := sd_of_kd f g
-  balanced f h := (f.split h).1
   right := @right
   pack :=
     have wide : Table.Wide (fun F : W.C.RF => F.IsRF P) :=

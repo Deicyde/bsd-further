@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Join.Company
 public import OAI.NumberTheory.BSD.RADCOM.C02.Approximation
@@ -43,7 +44,7 @@ public theorem company [Approximation] [First.Factory] [BookData.Creation] :
     let e (n) : Engine := ⟨F n,T n⟩
     refine ⟨e, ?_, hF, ?_⟩
     · intro n
-      refine ⟨good n,refined n,prod n,?_⟩
+      refine ⟨refined n,prod n,?_⟩
       apply BookData.Creation.paged (fun i => Tape.n i * (M n).val i) _ (link n).some
       intro i
       dsimp only [WeightPlan.scale]

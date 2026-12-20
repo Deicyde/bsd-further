@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Horizontal.Core
 public import OAI.NumberTheory.BSD.RADCOM.C04.Horizontal.Marker
@@ -34,12 +35,6 @@ class MarkerAPI : Prop extends HorizontalAPI where
     W.hpull E (A.pull P) Q ⊚ W.hpull E A P = W.hpull E A (P * Q)
   hpull_diagId (W : Coh) [W.Coords] (E : Curve) {s A} :
     HMat.PD A s → W.hpull E A (.diagId s) = (W.horiz E A).id
-  hpull_tensor (W : Coh) [W.Coords] (E : Curve) {s t s' t' A B} {P : QMat ℕ ℕ} :
-    HMat.PD A s → HMat.PD B t → Disjoint s t →
-    P.Integral True color color →
-    (A.pull P).PD s' → (B.pull P).PD t' → Disjoint s' t' →
-    s.card = s'.card → t.card = t'.card →
-    W.hpull E (A+B) P = W.hpull E A P * W.hpull E B P
   hpull_act (W : Coh) [W.Coords] {E : Curve} {s t A B} {P : QMat ℕ ℕ} {m : LitMult E} :
     HMat.PD A s → HMat.PD B s → Adm (B-A) m →
     P.Integral True color color → s.card = t.card →
@@ -60,13 +55,6 @@ class MarkerAPI : Prop extends HorizontalAPI where
     W.deck E A (t+u) = W.deck E A t ⊚ W.deck E A u
   deck_iso (W : Coh) [W.Coords] (E : Curve) {s A} {t : pt KB ⟶ E.world} :
     HMat.PD A s → IsOfFinAddOrder t → (W.deck E A t).Iso
-  deck_hpull (W : Coh) [W.Coords] (E : Curve) {A P} {t : pt KB ⟶ E.world} :
-    CanPull A P → IsOfFinAddOrder t →
-    W.deck E (A.pull P) t ⊚ W.hpull E A P =
-      W.hpull E A P ⊚ W.deck E A (t ≫ E.lin kbI color color P)
-  deck_tensor (W : Coh) [W.Coords] (E : Curve) {s u A B} {t : pt KB ⟶ E.world} :
-    HMat.PD A s → HMat.PD B u → Disjoint s u → IsOfFinAddOrder t →
-    W.deck E (A+B) t = W.deck E A t * W.deck E B t
   deck_act (W : Coh) [W.Coords] {E : Curve} {s A B} {m : LitMult E} {t : pt KB ⟶ E.world} :
     HMat.PD A s → HMat.PD B s → Adm (B-A) m → IsOfFinAddOrder t →
     W.η.arr (W.deck E B t) ⊚ W.act E A B m =
@@ -79,19 +67,13 @@ class MarkerAPI : Prop extends HorizontalAPI where
       (T : OAI.NumberTheory.BSD.RADCOM.Tower) [T.Laws] [T.Levels] [T.Bridge] {s A B x} :
     HMat.PD A s → HMat.PD B s → x ∈ T.H (B-A) →
     F.c.arr (W.mark T A B x) = V.mark T A B x
-  arr_hpull {W V : Coh} [W.Coords] [V.Coords] (F : W.Map V) [F.Coords]
-      (E : Curve) {A P} :
-    CanPull A P → F.c.arr (W.hpull E A P) = V.hpull E A P
-  arr_deck {W V : Coh} [W.Coords] [V.Coords] (F : W.Map V) [F.Coords]
-      (E : Curve) {s A} {t : pt KB ⟶ E.world} :
-    HMat.PD A s → IsOfFinAddOrder t → F.c.arr (W.deck E A t) = V.deck E A t
 
 export MarkerAPI (marker_pd marker_isOne marker_product eta_mark hpull_comp hpull_diagId
-  hpull_tensor hpull_act hpull_mark deck_zero deck_add deck_iso deck_hpull deck_tensor
+  hpull_act hpull_mark deck_zero deck_add deck_iso
   deck_act deck_mark)
 
 namespace Map
-export MarkerAPI (arr_mark arr_hpull arr_deck)
+export MarkerAPI (arr_mark)
 end Map
 
 end OAI.NumberTheory.BSD.RADCOM.Coh

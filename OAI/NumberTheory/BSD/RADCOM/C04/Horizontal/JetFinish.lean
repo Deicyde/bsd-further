@@ -407,11 +407,8 @@ namespace OAI.NumberTheory.BSD.RADCOM.JetProof
 
 public theorem provideJetLaw [JetRowThm] [RowContact] [RowLocal.{0}] :
     JetLaw where
-  jetMat_global := fun _ _ _ _ _ _ hp => global_mat hp _ _ _
-  jet_eq := fun W _ _ t _ _ hb _ S _ hp => jet_eq W t S hp hb
   reg_jet := fun W _ _ t => reg_jet W t
   jet_antitone := fun W _ _ t => jet_anti W t
-  jet_bot := fun W _ _ t P _ _ h => jet_bot W t P h
   jet_full := fun W _ _ t w P _ h => jet_full W t w P h
   len_jet := fun W _ _ t => length_jet W t
   negative_deg_jet := fun W _ _ t P _ _ h => cost W t P h

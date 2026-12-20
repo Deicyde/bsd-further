@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Raster.Signature
 public import OAI.NumberTheory.BSD.RADCOM.EC.Jet.Sandwich
@@ -56,7 +57,6 @@ theorem here {x} (hx : s.p.Live s.E x) :
     s.wall hx hp v hm hb hr ht' hv hP ha.le
 
 theorem diagram_valid : s.D.Valid s.p s.X.cost s.X.delta s.Z t where
-  stem_zero := s.stem_zero
   stem_tagged := s.stem_tagged
   stem_sup := s.stem_sup
   stem_cost := s.stem_cost

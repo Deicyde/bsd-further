@@ -10,12 +10,11 @@ namespace OAI.NumberTheory.BSD.RADCOM
 open Sheet Sheet.Arr Sheet.Ob
 /-- A closed domain supported on given axes, rays nonzero. -/
 structure WallDom.On (D : WallDom) (s : Finset ℕ) : Prop extends D.Closed where
-  valid {A} : D.Valid A → A.On s
   cols {v} : D.Ray v → v.Cols s
   ne {v} : D.Ray v → v ≠ 0
 
 theorem WallDom.axes_on (s : Finset ℕ) (rw : Bool) : (axes s rw).On s :=
-  ⟨axes_closed .., fun h => h.on, fun h => h.cols, fun h => h.ne⟩
+  ⟨axes_closed .., fun h => h.cols, fun h => h.ne⟩
 
 namespace Wall
 

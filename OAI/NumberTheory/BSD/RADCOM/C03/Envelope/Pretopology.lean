@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Builder.SeedBasic
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Defs
@@ -59,8 +60,6 @@ structure Rep (S : Sheet) where
     arr (P.comp g f) = arr g ⊚ arr f
   arr_add {A B} (f g : Hom A B) : arr (f + g) = arr f + arr g
   obj_plus (A B) : obj (P.plus A B) = obj A ⊞ obj B
-  arr_inl (A B) : arr (P.inl A B) = (obj A).inl (obj B)
-  arr_inr (A B) : arr (P.inr A B) = (obj A).inr (obj B)
   arr_fst (A B) : arr (P.fst A B) = (obj A).fst (obj B)
   arr_snd (A B) : arr (P.snd A B) = (obj A).snd (obj B)
   epi {A B} (e : Hom A B) : T.Cover e → (arr e).Epi

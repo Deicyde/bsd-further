@@ -67,12 +67,11 @@ namespace PreservesLit
 variable [U.Strict] [W.Strict] [V.Strict] {g : Ground}
 
 lemma id (L : W.Lit g) : (Map.id W).PreservesLit L L :=
-  ⟨rfl, fun _ => rfl, fun _ => rfl, fun _ => rfl⟩
+  ⟨fun _ => rfl, fun _ => rfl, fun _ => rfl⟩
 
 lemma comp {G : W.Map V} {F : U.Map W} {L : U.Lit g} {M : W.Lit g} {N : V.Lit g}
     (hg : G.PreservesLit M N) (hf : F.PreservesLit L M) :
     (G.comp F).PreservesLit L N where
-  ultra := hf.ultra.trans hg.ultra
   obj x := by rw [comp_c_ob, hf.obj x, hg.obj x]
   map a := by rw [comp_g_arr, hf.map a, hg.map a]
   line d := by rw [comp_c_ob, hf.line d, hg.line d]
