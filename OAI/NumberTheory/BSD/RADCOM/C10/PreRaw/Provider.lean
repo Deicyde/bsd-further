@@ -1,7 +1,6 @@
 /- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C10.PreRaw.Service
-public import OAI.NumberTheory.BSD.RADCOM.C10.PreRaw.Pressure
 public import OAI.NumberTheory.BSD.RADCOM.C12.Diag.BareTheory
 import OAI.NumberTheory.BSD.RADCOM.C10.PreRaw.Cylinder
 import OAI.NumberTheory.BSD.RADCOM.C10.PreRaw.Ready
@@ -12,7 +11,7 @@ import OAI.NumberTheory.BSD.RADCOM.C10.PreRaw.Dual
 namespace OAI.NumberTheory.BSD.RADCOM.C10
 open Sheet Diag C11
 
-variable [Transfer.IntervalTheorems] [BareTheory.{1}] [Coh.ChartTheory]
+variable [BareTheory.{1}] [Coh.ChartTheory]
 
 namespace Engine
 
@@ -63,6 +62,6 @@ public theorem gatewayService : GatewayService := by
   intro _ ι U _ W V D _ _ _ _ _ d F here _ L _ _ G _ φ o M
     N _ _ _ _ _ _ _ n _ Φ _ _ _ _ lin ext S r β external law seated ready
   let E : Engine := { ι, U, W, V, D, F, L, G, N, Φ, ext, S, r, external, law, seated }
-  exact @Engine.gateway _ _ _ _ E here d n lin φ o M ready β
+  exact @Engine.gateway _ _ _ E here d n lin φ o M ready β
 
 end OAI.NumberTheory.BSD.RADCOM.C10

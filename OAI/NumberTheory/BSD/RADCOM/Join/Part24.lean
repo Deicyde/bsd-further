@@ -376,9 +376,6 @@ import OAI.NumberTheory.BSD.RADCOM.C10.Geo.Tower
 import OAI.NumberTheory.BSD.RADCOM.C10.Inking.Harness
 import OAI.NumberTheory.BSD.RADCOM.C10.Inking.Limit
 import OAI.NumberTheory.BSD.RADCOM.C10.Inking.Platen
-import OAI.NumberTheory.BSD.RADCOM.C10.Kernel.Proof
-import OAI.NumberTheory.BSD.RADCOM.C10.PP.Diamond
-import OAI.NumberTheory.BSD.RADCOM.C10.PreRaw.IntervalTheorems
 import OAI.NumberTheory.BSD.RADCOM.C10.PreRaw.Provider
 import OAI.NumberTheory.BSD.RADCOM.C10.Qry.Assemble
 import OAI.NumberTheory.BSD.RADCOM.C10.Qry.Moment

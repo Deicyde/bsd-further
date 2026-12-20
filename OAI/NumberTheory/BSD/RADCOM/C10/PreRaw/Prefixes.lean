@@ -3,6 +3,7 @@ module
 public import OAI.NumberTheory.BSD.RADCOM.C10.PreRaw.Display
 public import OAI.NumberTheory.BSD.RADCOM.C10.PreRaw.Pressure
 import OAI.NumberTheory.BSD.RADCOM.Pressure.Sliced
+import OAI.NumberTheory.BSD.RADCOM.C10.PreRaw.ReplayInside
 
 /-!
 # Prefix comparison on slot intervals
@@ -54,7 +55,6 @@ private theorem replays (y : E.Φ.Link) (a : A ↪ C) (x) (s) :
     rw [packs, Pack.shift_zero]
     exact replay_shift (E.whole_h ..) (E.whole_shift ..) (E.seated.replay y (pad a x))
 
-variable [IntervalTheorems]
 variable {E}
 
 private theorem Live.distance {a : A ↪ C} {p : E.P C}
@@ -68,7 +68,7 @@ private theorem Live.distance {a : A ↪ C} {p : E.P C}
   have du := h.reg hd hu s
   have fu := h.reg hf hu s
   have r := E.replays p.y a x s
-  have i := IntervalTheorems.replayInside r (p.s.pull_mono le)
+  have i := r.inside (p.s.pull_mono le)
     hu.vis.2 hv.vis.2 (d.pull du) (d.pull (h.reg hd hv s))
     (f.pull fu) (f.pull (h.reg hf hv s))
   intro t

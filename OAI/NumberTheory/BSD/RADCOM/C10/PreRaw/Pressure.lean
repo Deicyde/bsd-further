@@ -62,11 +62,4 @@ def FreezesInside (f : G.Arr) (d : Deg G.Cut ℝ) (r : G.Cut → Prop)
 
 end freeze
 
-class IntervalTheorems : Prop where
-  replayInside {G : Sheet} [G.Ab] [G.Length] [G.Complete] {X : G.Ob} {h v vis out} :
-    Replays X h v vis out → ReplayInside h v vis out
-  freezesInside {G : Sheet} [G.Ab] [G.Tensor] [G.Rectangle] [G.Length]
-      [G.Biexact] [G.ProductLength] [G.Complete] {X Y Z : G.Ob} {f d r g} :
-    Freezes X Y Z f d r g → FreezesInside f d r g
-
 end OAI.NumberTheory.BSD.RADCOM.C10.Transfer

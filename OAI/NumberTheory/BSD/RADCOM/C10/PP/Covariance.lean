@@ -2,7 +2,9 @@
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C10.PP.Observable
-public import OAI.NumberTheory.BSD.RADCOM.C10.PP.Theory
+public import OAI.NumberTheory.BSD.RADCOM.C10.Actual.AtomLaw
+public import OAI.NumberTheory.BSD.RADCOM.C10.PP.Ranks
+import OAI.NumberTheory.BSD.RADCOM.C10.PP.Diamond
 import OAI.NumberTheory.BSD.RADCOM.C10.PP.Critical
 import OAI.NumberTheory.BSD.RADCOM.C10.PP.Representation
 import OAI.NumberTheory.BSD.RADCOM.C10.PP.Retag
@@ -174,9 +176,12 @@ theorem rankLaws : RankLaws s I where
 
 end
 
-public theorem theory_of_geometry (g : Geometry) : PPTheory where
-  law s _ := law s
-  rank s _ _ := ⟨fun I _ => rankLaws s I g⟩
-  ll _ _ _ := ⟨ll g⟩
+/-- PP rank laws. -/
+public theorem ppRank (s : Kit) [s.AtomLaw] [s.RankLaw] : s.PPRank :=
+  ⟨fun I _ => rankLaws s I geometry⟩
+
+/-- PP local Lipschitz law. -/
+public theorem ppLL (s : Kit) [s.AtomLaw] [s.RankLaw] : s.PPLL :=
+  ⟨ll geometry⟩
 
 end OAI.NumberTheory.BSD.RADCOM.C10.PP

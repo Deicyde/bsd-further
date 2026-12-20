@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C10.Kernel.OfSky
 public import OAI.NumberTheory.BSD.RADCOM.C10.PP.Law
@@ -14,9 +15,5 @@ theorem Kit.sweepLaw [Sweep.Service] (s : Kit) [s.OfSky] :
   obtain ⟨_, S, _, h⟩ := Kit.OfSky.sky (s := s)
   rw [h.bareVol_eq]
   exact Sweep.Service.of_sky S
-
-class KernelService : Prop where
-  rankLaw (s : Kit) [s.OfSky] [s.AtomLaw] [s.Calib] : s.RankLaw
-  kernelLaw (s : Kit) [s.OfSky] [s.AtomLaw] [s.Calib] [s.PPLaw] : s.KernelLaw
 
 end OAI.NumberTheory.BSD.RADCOM.C10
