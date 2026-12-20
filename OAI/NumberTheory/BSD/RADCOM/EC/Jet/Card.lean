@@ -11,7 +11,6 @@ whose n-torsion has order |n|^d, the M-kernel has order |det(M)|^d.
 We use this with d=2 to get the kernel size for a change of elliptic variables.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM

@@ -9,8 +9,6 @@ public import Mathlib.Algebra.Field.Subfield.Basic
 
 @[expose] public noncomputable section
 
-set_option autoImplicit false
-
 open scoped Quaternion
 
 namespace OAI.NumberTheory.BSD.RADCOM

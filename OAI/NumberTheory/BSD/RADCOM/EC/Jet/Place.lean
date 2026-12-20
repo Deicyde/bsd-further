@@ -17,8 +17,6 @@ algebraic over that of A by the valuative description of integral closure.
 This tool lets us specialize zeros of sections on proper objects.
 -/
 
-set_option autoImplicit false
-
 namespace OAI.NumberTheory.BSD.RADCOM.Place
 
 open IsLocalRing

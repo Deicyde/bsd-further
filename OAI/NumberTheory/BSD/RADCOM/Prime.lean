@@ -1,9 +1,8 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import Mathlib.Data.Nat.Prime.Defs
 
 public section
-
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.BSD.RADCOM
 

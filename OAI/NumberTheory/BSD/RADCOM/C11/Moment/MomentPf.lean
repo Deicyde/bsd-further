@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Moment.Passage
 import OAI.NumberTheory.BSD.RADCOM.C11.GVal.Add
@@ -7,8 +8,6 @@ import OAI.NumberTheory.BSD.RADCOM.C05.EI.Cross
 /-!
 # Assemble the moment comparison
 -/
-
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.BSD.RADCOM.C11.Moment
 open Sheet Energy Filter MeasureTheory

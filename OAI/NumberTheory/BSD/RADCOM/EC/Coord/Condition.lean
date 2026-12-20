@@ -16,7 +16,6 @@ and small on the exponential scale of the problem elsewhere.
 -/
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Frame

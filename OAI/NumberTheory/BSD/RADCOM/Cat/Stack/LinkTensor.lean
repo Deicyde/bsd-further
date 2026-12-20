@@ -7,7 +7,6 @@ public import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.Tensor
 /-! Transport of tensor products across links. -/
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet

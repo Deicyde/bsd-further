@@ -17,8 +17,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.C06.PP
 
 open OAI.NumberTheory.HeckeWeil.AR Sheet
 
-set_option autoImplicit false
-
 open Filter Topology
 
 namespace Rep

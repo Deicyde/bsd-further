@@ -1,10 +1,9 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.Flats.Deploy.Ballot
 
 /-! # Recursive bisection -/
-
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section

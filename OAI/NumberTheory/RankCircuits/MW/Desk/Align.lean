@@ -9,7 +9,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.MW
 
 open NSA Growth HX HX.Obj Square Square.Curve
-set_option autoImplicit false
 set_option synthInstance.maxSize 4096
 set_option linter.unusedSectionVars false
 

@@ -10,7 +10,6 @@ Proof of `EmAPI` in BuildEm; see Answers for scoped instances
 -/
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

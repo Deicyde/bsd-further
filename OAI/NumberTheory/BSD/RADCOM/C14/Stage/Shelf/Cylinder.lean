@@ -5,8 +5,6 @@ public import OAI.NumberTheory.BSD.RADCOM.Rank.FMeet
 
 /-! # Meets of cylinders in finite tensors -/
 
-set_option autoImplicit false
-
 public section
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet.Cut
 

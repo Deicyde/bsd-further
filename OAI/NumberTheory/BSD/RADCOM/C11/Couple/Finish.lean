@@ -15,7 +15,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C11.Interp.Binary
 -/
 
 public section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.BSD.RADCOM.C11.Assign.Valid
 open Sheet Word GrAssign

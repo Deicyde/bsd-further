@@ -8,7 +8,6 @@ public import Mathlib.Data.Fintype.BigOperators
 /-! Refining stacks: nested decompositions flattened into one. -/
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet

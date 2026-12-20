@@ -5,7 +5,6 @@ public import OAI.NumberTheory.HeckeWeil.EN.HeatAction
 public import OAI.NumberTheory.HeckeWeil.AR.Busemann
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

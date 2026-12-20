@@ -11,8 +11,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.C15
 
 open Polynomial Finset Filter
 
-set_option autoImplicit false
-
 /-- Required properties: nonzero integral polynomial with bounded degree/coefficients,
 satisfying homogeneous ideal conditions up to given multiplicities. Our homogeneous
 variables are ordered **affine variable first**, homogenizing variable second. -/

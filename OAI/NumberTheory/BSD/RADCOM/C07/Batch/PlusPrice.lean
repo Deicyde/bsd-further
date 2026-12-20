@@ -17,7 +17,6 @@ cannot increase quotient cost. This reduces win prices to cone prices.
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 namespace OAI.NumberTheory.BSD.RADCOM.Trials
 
 open Sheet Pen Cones Eul

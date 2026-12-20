@@ -10,7 +10,6 @@ Shift each of the finitely many parts of the band into a single dial.
 Estimate the error to the ideal mesh dot.
 -/
 
-set_option autoImplicit false
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Rays
 

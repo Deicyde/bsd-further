@@ -12,7 +12,6 @@ namespace OAI.NumberTheory.RankCircuits.MW.Breeze
 open NSA Growth ScaleSeq HX HX.Obj Square Igneous Freeze
 
 set_option synthInstance.maxSize 4096
-set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
 open Assembly VF

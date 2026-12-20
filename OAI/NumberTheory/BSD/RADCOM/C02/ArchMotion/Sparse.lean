@@ -3,8 +3,6 @@ module
 
 public import OAI.NumberTheory.RankCircuits.PriceGeometry.Splice
 
-set_option autoImplicit false
-
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Geo

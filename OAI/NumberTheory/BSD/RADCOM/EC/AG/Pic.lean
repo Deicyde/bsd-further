@@ -7,7 +7,6 @@ public import Mathlib.GroupTheory.QuotientGroup.Basic
 /-! # Picard group and section maps -/
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

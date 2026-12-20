@@ -8,7 +8,6 @@ Measurability, integrability, sum formulas, basic germ limits.
 -/
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 open MeasureTheory Function Filter Topology Set
 open scoped ENNReal
 

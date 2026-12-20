@@ -16,7 +16,6 @@ from such a product by annihilating the discrepancy on the double overlap.
  -/
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

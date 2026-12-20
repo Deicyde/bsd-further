@@ -9,7 +9,6 @@ public import OAI.NumberTheory.BSD.RADCOM.Cat.Slice.TensorDefs
 namespace OAI.NumberTheory.BSD.RADCOM.Diag.Pack
 open Sheet Coh Filter Topology OAI.NumberTheory.HeckeWeil.AR
 universe u
-set_option autoImplicit false
 
 variable [UPTheory] {ι : Type u} [Small.{1} ι] {U : Ultrafilter ι}
 variable {W V D : Coh} [W.Here] [V.Here] [D.Here]

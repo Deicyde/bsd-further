@@ -17,7 +17,6 @@ public import OAI.NumberTheory.HeckeWeil.EN.Determinant
 -/
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

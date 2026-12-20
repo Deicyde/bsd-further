@@ -15,7 +15,6 @@ open NSA Growth HX HX.Obj Square Cabinet
 open scoped Square.CastFees Stage.Bounds Rotor.Hints
 
 set_option synthInstance.maxSize 4096
-set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
 variable [PlaceAPI] [SQ.Passage]

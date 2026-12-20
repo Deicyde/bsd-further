@@ -8,8 +8,6 @@ public import Mathlib.Analysis.Quaternion
 
 @[expose] public noncomputable section
 
-set_option autoImplicit false
-
 open scoped Quaternion
 
 namespace OAI.NumberTheory.BSD.RADCOM

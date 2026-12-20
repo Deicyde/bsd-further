@@ -6,8 +6,6 @@ public import OAI.NumberTheory.RankCircuits.W.Depth
 import Mathlib.Algebra.Module.PID
 import Mathlib.Data.ZMod.QuotientRing
 
-set_option autoImplicit false
-
 noncomputable section
 @[expose] public section
 

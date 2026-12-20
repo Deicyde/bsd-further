@@ -6,7 +6,6 @@ public import OAI.NumberTheory.BSD.RADCOM.EC.AG.Relative.Faithful
 /-! Bases of sections obtained from relative rows at a local-ring fiber. -/
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.AG

@@ -21,8 +21,6 @@ Combining unary interpolation with the transverse upgrade and
 extension to all words.
 -/
 
-set_option autoImplicit false
-
 namespace OAI.NumberTheory.BSD.RADCOM.C11
 open Sheet C11EC GrAssign
 

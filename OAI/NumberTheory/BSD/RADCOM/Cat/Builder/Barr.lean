@@ -5,7 +5,6 @@ import OAI.NumberTheory.BSD.RADCOM.Cat.Builder.SeedBasic
 import Mathlib.GroupTheory.QuotientGroup.Basic
 import Mathlib.Order.Filter.Basic
 
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Builder

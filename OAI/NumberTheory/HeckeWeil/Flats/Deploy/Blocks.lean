@@ -11,8 +11,6 @@ Compile `Dictionary` to one truth table (`keypad`) for validating
 guessed traces at block granularity, via one challenge per block.
 -/
 
-set_option autoImplicit false
-
 @[expose] public section
 noncomputable section
 

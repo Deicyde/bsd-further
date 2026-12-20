@@ -3,8 +3,6 @@ module
 
 public import OAI.NumberTheory.HeckeWeil.Flats.Deploy.Divide
 
-set_option autoImplicit false
-
 @[expose] public section
 noncomputable section
 

@@ -3,7 +3,6 @@ module
 public import OAI.NumberTheory.HeckeWeil.Flats.Press.Offer
 public import OAI.NumberTheory.HeckeWeil.Flats.Press.Digit
 
-set_option autoImplicit false
 @[expose] public section
 noncomputable section
 

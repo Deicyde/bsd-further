@@ -17,7 +17,6 @@ This file works with the pure cut content; no expressions yet.
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 namespace OAI.NumberTheory.BSD.RADCOM.Trials
 
 open Sheet Arr Pen

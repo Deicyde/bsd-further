@@ -7,8 +7,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.NSA
 
-set_option autoImplicit false
-
 variable {I : Obj.{3}} {α : I → Type*}
   {S : Space} [∀ i, Law (α i) S] {U : RSpace} [∀ i, RLaw (α i) U]
 

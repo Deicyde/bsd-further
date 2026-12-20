@@ -12,7 +12,6 @@ to reason about the kit volumes before bringing in the full room.
 -/
 
 @[expose] public noncomputable section
-set_option autoImplicit false
 namespace OAI.NumberTheory.BSD.RADCOM.C10
 
 open C09

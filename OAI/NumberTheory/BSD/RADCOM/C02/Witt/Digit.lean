@@ -6,8 +6,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C02.Witt.Mesh
 public import OAI.NumberTheory.BSD.RADCOM.C02.Tape.Positive
 public import OAI.NumberTheory.BSD.RADCOM.C02.Tape.Radix
 
-set_option autoImplicit false
-
 noncomputable section
 @[expose] public section
 namespace OAI.NumberTheory.BSD.RADCOM.Witt

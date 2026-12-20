@@ -10,8 +10,6 @@ Also offsets for interval allocation, and scatter. With near-linear
 circuit bounds via sorting.
 -/
 
-set_option autoImplicit false
-
 @[expose] public section
 noncomputable section
 

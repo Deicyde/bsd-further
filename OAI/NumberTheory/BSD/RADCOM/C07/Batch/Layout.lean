@@ -13,7 +13,6 @@ support separation calculus and the basepoint widths.
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 namespace OAI.NumberTheory.BSD.RADCOM.Trials
 
 open Eul

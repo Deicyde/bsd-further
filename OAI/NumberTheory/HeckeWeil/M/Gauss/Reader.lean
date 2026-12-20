@@ -4,7 +4,6 @@ public import OAI.NumberTheory.HeckeWeil.M.Gauss.Tilt
 
 /-! Events readable from a set of observables. -/
 
-set_option autoImplicit false
 @[expose] public section
 noncomputable section
 

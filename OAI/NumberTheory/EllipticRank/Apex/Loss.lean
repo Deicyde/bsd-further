@@ -4,7 +4,6 @@ public import OAI.NumberTheory.EllipticRank.Apex.Register
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Tag.Valuation
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 open scoped Classical
 

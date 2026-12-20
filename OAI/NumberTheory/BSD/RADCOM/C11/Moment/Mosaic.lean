@@ -18,7 +18,6 @@ Take the selector patch of all limit ribbons.
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 namespace OAI.NumberTheory.BSD.RADCOM.C11.Moment
 open Sheet C11EC
 

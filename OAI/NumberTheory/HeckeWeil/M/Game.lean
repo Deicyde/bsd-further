@@ -12,7 +12,6 @@ separately on each side. This allows adaptive score tests even on *differences*
 of scores, although our lattice operations only branch directly on
 one-sided thresholds of single coordinates. -/
 
-set_option autoImplicit false
 @[expose] public section
 noncomputable section
 

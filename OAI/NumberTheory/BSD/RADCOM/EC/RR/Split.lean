@@ -8,7 +8,6 @@ Used e.g. for Euler characteristic recursion in width RR.
 -/
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.AG.Space

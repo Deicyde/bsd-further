@@ -5,7 +5,6 @@ public import OAI.NumberTheory.HeckeWeil.AR.Sun
 public import OAI.NumberTheory.HeckeWeil.AR.Arith
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

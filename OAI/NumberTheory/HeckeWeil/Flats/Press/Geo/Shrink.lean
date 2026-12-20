@@ -10,8 +10,6 @@ One box per pack. Sites `a` with placement paths to cells. Old cables
 end up internal to cells. Supplies can use a new direction per edge.
 -/
 
-set_option autoImplicit false
-
 @[expose] public section
 noncomputable section
 

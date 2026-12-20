@@ -6,7 +6,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C09.Chart.Shapes
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Stack.Plus
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.C11.Op

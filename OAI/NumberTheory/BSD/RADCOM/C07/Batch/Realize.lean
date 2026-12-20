@@ -12,7 +12,6 @@ trial cells admitted via finite realization (`Rounds.laws`).
 -/
 
 noncomputable section
-set_option autoImplicit false
 namespace OAI.NumberTheory.BSD.RADCOM.Trials
 
 open Sheet MeasureTheory

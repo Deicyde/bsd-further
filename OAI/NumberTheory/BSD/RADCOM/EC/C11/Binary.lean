@@ -9,7 +9,6 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FinCases
 
 @[expose] public section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.BSD.RADCOM.C11EC
 

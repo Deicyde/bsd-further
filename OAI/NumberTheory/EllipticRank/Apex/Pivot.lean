@@ -7,7 +7,6 @@ public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 open scoped Classical
 

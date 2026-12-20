@@ -15,7 +15,6 @@ Main use: solar maps, the generic-to-local morphisms of a
 -/
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

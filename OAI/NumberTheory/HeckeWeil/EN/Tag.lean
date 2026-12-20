@@ -6,7 +6,6 @@ public import OAI.NumberTheory.HeckeWeil.EN.System
 public import OAI.NumberTheory.HeckeWeil.Information.Law
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

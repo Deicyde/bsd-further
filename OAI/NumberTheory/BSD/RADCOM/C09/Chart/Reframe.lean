@@ -10,7 +10,6 @@ can substitute in most facts about frames.
 -/
 
 public section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.BSD.RADCOM.Chart
 

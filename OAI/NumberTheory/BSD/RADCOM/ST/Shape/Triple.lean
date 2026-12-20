@@ -7,7 +7,6 @@ import Mathlib.Combinatorics.Pigeonhole
 import Mathlib.Data.Finset.Sort
 
 noncomputable section
-set_option autoImplicit false
 
 open Filter Set Topology MeasureTheory Real
 open scoped Quaternion

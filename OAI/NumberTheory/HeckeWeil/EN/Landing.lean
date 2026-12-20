@@ -16,7 +16,6 @@ We also check external optimizer closure.
 -/
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

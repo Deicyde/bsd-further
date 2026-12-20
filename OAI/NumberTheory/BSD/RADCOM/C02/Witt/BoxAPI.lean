@@ -5,7 +5,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C02.Witt.Box
 public import OAI.NumberTheory.BSD.RADCOM.C02.Tape.Maps
 public import OAI.NumberTheory.RankCircuits.Place.Frobenius
 
-set_option autoImplicit false
 public section
 namespace OAI.NumberTheory.BSD.RADCOM.Witt
 open Tape NumberField OAI.NumberTheory.RankCircuits Filter

@@ -5,7 +5,6 @@ public import OAI.NumberTheory.EllipticRank.Apex.Pivot
 public import OAI.NumberTheory.EllipticRank.Apex.Twist
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 open scoped Classical
 

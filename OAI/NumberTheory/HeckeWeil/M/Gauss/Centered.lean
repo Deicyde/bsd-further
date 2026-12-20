@@ -7,7 +7,6 @@ public import Mathlib.Probability.Moments.Tilted
 /-! Centered Gaussian variables, in particular passing from marginal laws on a positive
 cone to laws on differences by analytic continuation of MGFs. -/
 
-set_option autoImplicit false
 @[expose] public section
 noncomputable section
 

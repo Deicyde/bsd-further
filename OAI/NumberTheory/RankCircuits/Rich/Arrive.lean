@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.NSA.Range
 
@@ -5,8 +6,6 @@ public import OAI.NumberTheory.RankCircuits.NSA.Range
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.NSA
-
-set_option autoImplicit false
 
 open Growth
 variable {g : Scale}

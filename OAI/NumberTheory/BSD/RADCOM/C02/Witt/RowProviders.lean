@@ -4,8 +4,6 @@ module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Witt.RowAPI
 import OAI.NumberTheory.BSD.RADCOM.C02.Witt.Equations
 
-set_option autoImplicit false
-
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Witt
 

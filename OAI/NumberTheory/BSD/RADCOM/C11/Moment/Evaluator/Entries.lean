@@ -17,7 +17,6 @@ after applying gauges it evaluates to its literal scalar action.
 -/
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM

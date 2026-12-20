@@ -8,7 +8,6 @@ public import OAI.NumberTheory.RankCircuits.SQ.Sampling.Bits
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.SQ.Sampling
 
-set_option autoImplicit false
 set_option synthInstance.maxSize 4096
 
 open NSA Growth

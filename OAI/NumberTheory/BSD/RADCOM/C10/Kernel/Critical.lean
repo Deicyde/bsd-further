@@ -6,7 +6,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C10.Kernel.Service
 import OAI.NumberTheory.BSD.RADCOM.C10.Qry.Install
 
 @[expose] public noncomputable section
-set_option autoImplicit false
 namespace OAI.NumberTheory.BSD.RADCOM.C10
 
 open Sheet OAI.NumberTheory.HeckeWeil.AR Function

@@ -7,7 +7,6 @@ import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 /-! # Exact sequences of bundles, and duality -/
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

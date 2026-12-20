@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import Mathlib.Analysis.Quaternion
 public import Mathlib.MeasureTheory.Measure.Haar.Basic
@@ -10,8 +11,6 @@ Basic API for closed subgroups of the unit quaternions and their Haar probabilit
 -/
 
 @[expose] public noncomputable section
-
-set_option autoImplicit false
 
 open scoped Quaternion
 open MeasureTheory

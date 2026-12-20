@@ -4,7 +4,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C11.Fam.Maps
 import OAI.NumberTheory.BSD.RADCOM.EC.AG.Coeff
 
 public section
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.C11.Spot

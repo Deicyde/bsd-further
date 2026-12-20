@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C14.Stage.Shelf.Pure
@@ -5,8 +6,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C14.Stage.Shelf.Cylinder
 public import OAI.NumberTheory.BSD.RADCOM.Mix.TensorPackets
 public import OAI.NumberTheory.BSD.RADCOM.Mix.Register
 public import OAI.NumberTheory.BSD.RADCOM.Mix.Displace
-
-set_option autoImplicit false
 
 noncomputable section
 @[expose] public section

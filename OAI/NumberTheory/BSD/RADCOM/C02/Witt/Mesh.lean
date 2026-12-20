@@ -13,8 +13,6 @@ We use fixed mesh step data on [1,p), with mesh spacing 1/n, sample
 at left endpoints. The `avg` functional integrates with respect to dr/r².
 -/
 
-set_option autoImplicit false
-
 noncomputable section
 @[expose] public section
 namespace OAI.NumberTheory.BSD.RADCOM.Witt

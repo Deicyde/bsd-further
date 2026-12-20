@@ -7,7 +7,6 @@ public import Mathlib.Tactic.Ring
 
 /-! Lane spaces over F₂, dyadic packet combinatorics. -/
 
-set_option autoImplicit false
 @[expose] public section
 noncomputable section
 

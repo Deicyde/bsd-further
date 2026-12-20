@@ -8,7 +8,6 @@ Given widths `w` and an injective layout of their bits in scratch, produce a `Ta
 assignments (`page w`); `tape_get` reads a value using the `w i` bits there.
 -/
 
-set_option autoImplicit false
 @[expose] public section
 noncomputable section
 

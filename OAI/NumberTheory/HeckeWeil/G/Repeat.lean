@@ -12,7 +12,6 @@ Powers of center points in an appropriately rescaled stage.
 -/
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

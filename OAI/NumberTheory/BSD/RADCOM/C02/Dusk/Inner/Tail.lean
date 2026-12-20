@@ -1,8 +1,7 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.W.Digit
-
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section

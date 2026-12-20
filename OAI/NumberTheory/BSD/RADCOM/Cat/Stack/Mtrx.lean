@@ -8,7 +8,6 @@ public import Mathlib.Data.Matrix.Basic
 /-! Scalar matrices on columns. -/
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet

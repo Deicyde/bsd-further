@@ -6,7 +6,6 @@ import OAI.NumberTheory.EllipticRank.Apex.Bank.Earn
 import OAI.NumberTheory.EllipticRank.Apex.Burn.Hot
 
 public section
-set_option autoImplicit false
 noncomputable section
 open scoped Classical
 

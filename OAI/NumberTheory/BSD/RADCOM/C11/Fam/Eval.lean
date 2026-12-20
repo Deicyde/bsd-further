@@ -5,7 +5,6 @@ public import OAI.NumberTheory.BSD.RADCOM.Cat.Stack.Plus
 import OAI.NumberTheory.BSD.RADCOM.Cat.Stack.Matrix.Basic
 
 public section
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.C11

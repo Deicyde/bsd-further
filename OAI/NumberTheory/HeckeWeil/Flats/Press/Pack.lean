@@ -8,7 +8,6 @@ For reinterpreting old row on `B × Y × Vec k` after picking a mixer, preservin
 and contraction.
 -/
 
-set_option autoImplicit false
 @[expose] public section
 noncomputable section
 

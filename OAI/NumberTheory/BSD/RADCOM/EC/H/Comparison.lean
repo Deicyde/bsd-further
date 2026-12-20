@@ -12,7 +12,6 @@ Naturality for refinements, bundle morphisms, pullbacks and base change.
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.BSD.RADCOM.AG
 

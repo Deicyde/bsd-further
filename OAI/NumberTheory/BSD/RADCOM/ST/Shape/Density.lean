@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.ST.Shape.Statement
 import OAI.NumberTheory.BSD.RADCOM.ST.Shape.Triple
@@ -9,8 +10,6 @@ import OAI.NumberTheory.BSD.RADCOM.ST.QGroupOrder
 -/
 
 noncomputable section
-
-set_option autoImplicit false
 
 open Filter Set Topology MeasureTheory
 open scoped Quaternion

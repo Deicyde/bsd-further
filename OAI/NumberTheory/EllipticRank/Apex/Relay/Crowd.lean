@@ -5,7 +5,6 @@ public import OAI.NumberTheory.EllipticRank.ANG.Perm
 public import OAI.NumberTheory.EllipticRank.LEX.Deploy
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 open scoped Classical
 

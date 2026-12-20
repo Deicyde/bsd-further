@@ -3,7 +3,6 @@ module
 public import OAI.NumberTheory.HeckeWeil.EN.GradeGeometry
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

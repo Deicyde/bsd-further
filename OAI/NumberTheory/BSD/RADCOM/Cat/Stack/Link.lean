@@ -10,7 +10,6 @@ canonical link is called `s.link t p`. For canonical sums, see
 `Link.sum`. -/
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet

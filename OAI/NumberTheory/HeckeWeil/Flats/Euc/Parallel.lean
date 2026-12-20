@@ -3,7 +3,6 @@ module
 public import Mathlib.Analysis.Normed.Affine.AddTorsor
 public import OAI.NumberTheory.HeckeWeil.Flats.Euc.Cube
 
-set_option autoImplicit false
 @[expose] public section
 noncomputable section
 

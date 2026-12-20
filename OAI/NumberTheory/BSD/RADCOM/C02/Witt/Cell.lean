@@ -1,9 +1,8 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C02.Witt.Length
 public import OAI.NumberTheory.BSD.RADCOM.C02.Witt.Rows
-
-set_option autoImplicit false
 
 noncomputable section
 @[expose] public section

@@ -20,7 +20,6 @@ noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Curve.RowAux
 
 open Real Filter
-set_option autoImplicit false
 
 abbrev Seat (F : NF) := Σ r, Sector F r
 

@@ -4,7 +4,6 @@ public import OAI.NumberTheory.HeckeWeil.Flats.Euc.Frame
 public import OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic
 import OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Kirsz
 
-set_option autoImplicit false
 @[expose] public section
 noncomputable section
 

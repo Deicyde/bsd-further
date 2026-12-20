@@ -8,7 +8,6 @@ import Mathlib.Algebra.Group.Pi.Units
 /-! # Raw and regular functions -/
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

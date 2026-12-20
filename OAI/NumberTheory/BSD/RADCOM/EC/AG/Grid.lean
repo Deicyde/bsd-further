@@ -12,7 +12,6 @@ on sections, bundle maps, etc. localize to any finite covering family,
 not even required monic. -/
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

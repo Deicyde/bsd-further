@@ -11,7 +11,6 @@ relative to the floor (`len_inflate`, `len_inflate_zero`).
 -/
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

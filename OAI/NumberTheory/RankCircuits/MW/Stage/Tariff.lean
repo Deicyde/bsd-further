@@ -8,7 +8,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.MW
 
 open NSA Square
-set_option autoImplicit false
 
 @[internal] def tariffSpace (k : NF) : Obj := ★(Divisor k.K)
 abbrev Tariff (k : NF) : Type := tariffSpace k

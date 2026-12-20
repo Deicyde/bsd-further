@@ -15,7 +15,6 @@ Normalize the vertical asset family; tensor with neutral pads. Preserve all pair
 -/
 
 noncomputable section
-set_option autoImplicit false
 namespace OAI.NumberTheory.BSD.RADCOM
 
 namespace Renew

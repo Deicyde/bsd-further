@@ -17,7 +17,6 @@ The conversion to this model from an actual run is done separately.
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 namespace OAI.NumberTheory.BSD.RADCOM.Trials
 
 open Eul

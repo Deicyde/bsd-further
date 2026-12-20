@@ -13,7 +13,6 @@ A space presented over a different base. Properties may be checked there.
 -/
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 
