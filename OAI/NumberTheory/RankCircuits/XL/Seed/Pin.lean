@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Seed.Tag
@@ -8,8 +9,6 @@ import Mathlib.NumberTheory.PrimesCongruentOne
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Seed
-open NumberField
-open scoped Classical
 
 open North Filter
 variable {K : Type} [Field K] [NumberField K]

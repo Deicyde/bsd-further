@@ -17,8 +17,6 @@ open NSA Growth
 open NumberField WPrism
 set_option synthInstance.maxSize 4096
 
-open HX DeskTheory
-
 namespace Boat
 open Params
 set_option linter.unusedSectionVars false

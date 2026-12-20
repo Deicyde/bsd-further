@@ -15,8 +15,6 @@ open NSA Growth ScaleSeq Square HX HX.Obj Igneous
 
 set_option synthInstance.maxSize 4096
 
-open Tally
-
 variable [PlaceAPI] {z : Archive} {k : SQ.Setup z.main} {s : Slot} {g : Scale}
 variable {x : ℝˢ}
 variable {o : Output z}

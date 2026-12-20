@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Gate.Tag.Ink
 public import OAI.NumberTheory.EllipticRank.Gate.Tag.Competition
@@ -6,16 +7,12 @@ public import OAI.NumberTheory.EllipticRank.Gate.Tag.Competition
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Gate
 
-open Gems Apex
-
 open OAI.NumberTheory.RankCircuits DeskTheory DeskTheory.Proof
 open Flow (Test)
 open LEX LEX.Env LEX.Env.Trace
 open ANG hiding tap
 open Wind hiding Chart
-open scoped Classical
 
-open Theater Frame
 variable {t : Theater} {r : Shard}
 
 open OAI.NumberTheory.RankCircuits.Spectrum

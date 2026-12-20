@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.C.Cable.Engine
 import OAI.NumberTheory.BSD.RADCOM.C07.C.Cable.Tensor
@@ -10,8 +11,6 @@ import OAI.NumberTheory.BSD.RADCOM.C03.Loc.Killed
 
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Braid
-
-open Sheet
 
 /-- Multiply one coordinate. -/
 def stretch (c : Widths) (i : ℕ) (t : ℚ) : Widths :=

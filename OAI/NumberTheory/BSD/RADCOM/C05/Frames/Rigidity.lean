@@ -11,8 +11,6 @@ open scoped RealInnerProductSpace Topology
 
 namespace OAI.NumberTheory.BSD.RADCOM.Frames
 
-open OAI.NumberTheory.BSD.RADCOM.Gauss
-
 universe u v w
 
 /-! ## Quadratics via lines -/

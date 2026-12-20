@@ -9,8 +9,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Assembly
 
-open Filter Real
-open scoped Topology
 open Window MeasureTheory
 
 structure Picture (I : Type) (A : Set Nat.Primes) where

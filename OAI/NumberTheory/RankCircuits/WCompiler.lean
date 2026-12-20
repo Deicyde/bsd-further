@@ -10,7 +10,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Spectrum
 
 open scoped Pointwise
-open Set
 
 variable {S : Scene} {p : Nat.Primes} {α β : Type}
 

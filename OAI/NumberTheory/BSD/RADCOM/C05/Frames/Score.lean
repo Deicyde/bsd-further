@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Frames.Hat
@@ -7,15 +8,12 @@ public import OAI.NumberTheory.BSD.RADCOM.C05.Frames.Diagonal
 noncomputable section
 
 open Filter
-open scoped RealInnerProductSpace Topology
 
 namespace OAI.NumberTheory.BSD.RADCOM.Frames
 
 open OAI.NumberTheory.BSD.RADCOM.Gauss OAI.NumberTheory.RankCircuits.Growth
 
 universe u v w
-
-open scoped Fast
 
 /-- Score constants. -/
 structure Weights where

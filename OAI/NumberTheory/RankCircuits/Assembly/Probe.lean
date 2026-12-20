@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Flags.Curvature
@@ -8,11 +9,7 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Assembly
 
-open Filter Real
 open NSA Growth
-open scoped Topology
-
-open Arena
 
 variable {g : Scale} {A : Arena g} {V : A.Obj}
 variable (X Y T F : V.Pt) {m s opt cost : g.R}

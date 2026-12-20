@@ -11,8 +11,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.HeckeWeil.Flats.Speed.Radix
 
-open scoped Classical
-
 variable {I J K α β : Type}
 
 lemma pop_congr (e : I ≃ J) {a : I → Prop} {b : J → Prop}

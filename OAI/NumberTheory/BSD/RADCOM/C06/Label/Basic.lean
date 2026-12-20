@@ -19,7 +19,6 @@ noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM
 
 open Filter MeasureTheory Set
-open scoped ENNReal Topology
 open scoped Classical
 
 open scoped symmDiff

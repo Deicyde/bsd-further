@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Speed.Box.Post
 
@@ -13,8 +14,6 @@ Use one letter to certify the receivers' knowledge of packed addresses.
 noncomputable section
 
 namespace OAI.NumberTheory.HeckeWeil.Flats.Speed.Box
-open Stamp
-open scoped Classical
 
 namespace Mail
 

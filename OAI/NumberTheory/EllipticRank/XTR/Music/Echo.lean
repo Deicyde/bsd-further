@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Music.Audition
 public import OAI.NumberTheory.EllipticRank.XTR.Metric
@@ -68,7 +69,6 @@ theorem portion_eq (hx : X.On (grid G)) (hy : Y.On (grid G)) (i : Tile) :
     sub_div,sub_div,add_div]
   rfl
 
-open Classical in
 def priceTag (G : Scale) (b : Bit) (a : Key) (i : Tile) :=
   let x := G.res (row i)
   let y := G.res (col i)
@@ -79,7 +79,6 @@ def priceTag (G : Scale) (b : Bit) (a : Key) (i : Tile) :=
 @[scoped trop_trigger col] theorem col_mod (i : Tile) : receipt.Mod (col i) :=
   Grain.weight_mod _
 
-open Classical in
 @[legal] theorem legal_priceTag : Legal (priceTag G) := by
   change Legal (fun b a i =>
     let x := G.res' (row i) (by trop)

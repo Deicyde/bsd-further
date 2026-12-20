@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C08.Split.Slot
 
@@ -15,8 +16,6 @@ second precompose each with `Slot.revTest`.
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Split
-
-open Sheet
 
 variable {C : Sheet} [C.Tensor]
 

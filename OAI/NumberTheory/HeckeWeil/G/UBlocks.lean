@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.G.UWeb
 public import OAI.NumberTheory.HeckeWeil.G.UCopies
@@ -15,8 +16,6 @@ open OAI.NumberTheory.HeckeWeil.AR Filter
 open scoped Topology BigOperators
 
 namespace Ultra
-
-open Aux
 
 variable {ι : Type 1} {U : Ultrafilter ι} {F : ι → Frame}
 variable [∀ i, Copies (F i)] {W : ∀ i, Web (F i)}

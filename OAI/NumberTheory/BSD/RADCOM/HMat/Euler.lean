@@ -5,7 +5,6 @@ public import OAI.NumberTheory.BSD.RADCOM.HMat.Analysis
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM
 open scoped Quaternion RealInnerProductSpace
-open ContinuousLinearMap
 
 abbrev QEuler (ι : Type) := HMat ι →L[ℝ] HMat ι →L[ℝ] ℝ
 

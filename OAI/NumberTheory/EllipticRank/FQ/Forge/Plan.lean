@@ -10,7 +10,6 @@ noncomputable section
 set_option backward.isDefEq.respectTransparency false
 set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.EllipticRank.Forge
-open scoped OAI.NumberTheory.EllipticRank.FQ
 open FQ Gems OAI.NumberTheory.RankCircuits NSA Growth Flow Press Engine
 set_option synthInstance.maxSize 4096
 

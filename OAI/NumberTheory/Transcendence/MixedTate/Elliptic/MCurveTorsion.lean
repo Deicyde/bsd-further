@@ -228,8 +228,6 @@ lemma lambert_formula (N : ℕ) [NeZero N] [Weighted] : ∃ L, LambertFormula N 
   obtain ⟨-, hx, hy⟩ := h z _ _ _ _ he (ex_arg v z) e hu hu'
   rw [torsion, hx, hy]
 
-open Filter Topology
-
 lemma LambertFormula.pad {L : LambertData} (h : LambertFormula N L)
     (hk : k = 2 ∨ k = 3) (hv : v ≠ 0) (z : ℍ) :
     padDisk L N k (v 0).val (stdAddChar (v 1)) (q N z) =

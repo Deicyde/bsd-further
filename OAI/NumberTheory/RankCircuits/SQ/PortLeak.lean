@@ -10,7 +10,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.SQ.Correction.Port
 
 open Growth NSA Tally HX
-open scoped Classical
 
 set_option synthInstance.maxSize 4096
 

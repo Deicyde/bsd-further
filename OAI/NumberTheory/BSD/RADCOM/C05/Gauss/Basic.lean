@@ -11,7 +11,6 @@ import Mathlib.Probability.Distributions.Gaussian.Fernique
 
 noncomputable section
 open MeasureTheory ProbabilityTheory
-open scoped BigOperators ENNReal NNReal RealInnerProductSpace
 
 namespace OAI.NumberTheory.BSD.RADCOM.Gauss
 public section

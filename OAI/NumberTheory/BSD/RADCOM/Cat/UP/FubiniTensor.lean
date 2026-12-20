@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.UP.Fubini
 public import OAI.NumberTheory.BSD.RADCOM.Cat.UP.Rectangle
@@ -9,8 +10,6 @@ public import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.StrictBuilder
 
 @[expose] public section
 noncomputable section
-open Filter OAI.NumberTheory.HeckeWeil.AR
-open scoped Topology
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet.UP
 
 section

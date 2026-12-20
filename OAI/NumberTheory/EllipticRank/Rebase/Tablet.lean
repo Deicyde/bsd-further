@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Rebase.Slit
 public import OAI.NumberTheory.EllipticRank.Rebase.Glaze
@@ -18,7 +19,6 @@ variable {L U : X.Sub} {K V : Y.Sub}
 variable {f : X ⟶ₕ Y} {f' : X' ⟶ₕ Y'}
 
 section
-open Classical
 
 /-- Pair the chosen sector quotient with its descent relation. -/
 def tablet (h : L ≤ U) : Σ Y, Trace X Y :=
@@ -49,7 +49,6 @@ end
   unfold IsPredicate
   standardize; exact ⟨_,fun _ => Iff.rfl⟩
 
-open HX.Obj
 namespace Span
 attribute [local implicit_reducible] sheets
 set_option linter.unusedSectionVars false

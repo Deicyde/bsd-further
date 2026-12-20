@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Trop.Basic
@@ -16,8 +17,6 @@ mass is below the base.
 @[expose] public section
 
 namespace OAI.NumberTheory.RankCircuits.Tropic
-
-open OAI.NumberTheory.RankCircuits.Growth
 
 structure Pack where
   mass : Nat

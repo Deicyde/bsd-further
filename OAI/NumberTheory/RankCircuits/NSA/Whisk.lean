@@ -11,8 +11,4 @@ set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 
 namespace OAI.NumberTheory.RankCircuits.NSA
 
-open Filter Growth
-
-open scoped Whisk
-
 set_option synthInstance.maxSize 4096

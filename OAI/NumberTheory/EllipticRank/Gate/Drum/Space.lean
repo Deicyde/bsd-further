@@ -12,7 +12,6 @@ open Flow (Test)
 open LEX LEX.Env LEX.Env.Trace
 open ANG hiding tap
 open Wind hiding Chart
-open scoped Classical
 variable {ι : Type} [Fintype ι] {E : Studio ι}
 
 /-- Full rate (given cap target) and zero height. -/
@@ -61,7 +60,6 @@ open Flow (Test)
 open LEX LEX.Env LEX.Env.Trace
 open ANG hiding tap
 open Wind hiding Chart
-open scoped Classical
 variable {ι : Type} [Fintype ι] {E : Studio ι}
 
 variable (E) (A : Problem ι) (R I : Type) (k : ℕ)

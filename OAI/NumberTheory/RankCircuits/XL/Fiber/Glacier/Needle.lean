@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.Fiber.Glacier.Spring
 /- Following Taylor–Wiles et al. -/
@@ -6,8 +7,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Fiber.Glacier
 open Auto North
 open Nat (Primes)
-open Filter
-open scoped Topology
 
 open Auto.GL2
 

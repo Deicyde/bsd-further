@@ -13,8 +13,6 @@ public section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Coh
 
-open Sheet
-
 class FeeTheory : Prop where
   /-- Staircase: two opposing chains; the tensor rectangles between
   them, intersected, pay at most sum of normalized fee bounds. -/

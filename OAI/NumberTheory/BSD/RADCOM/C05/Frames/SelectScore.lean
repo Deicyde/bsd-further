@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Frames.Finish
@@ -12,9 +13,6 @@ The finite-sample constraints; their expected infinitesimal cost.
 
 @[expose] public section
 noncomputable section
-
-open Filter
-open scoped RealInnerProductSpace Topology
 
 namespace OAI.NumberTheory.BSD.RADCOM.Frames
 

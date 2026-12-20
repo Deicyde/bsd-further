@@ -10,7 +10,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits
 open Real (exp)
-open Filter Topology
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 

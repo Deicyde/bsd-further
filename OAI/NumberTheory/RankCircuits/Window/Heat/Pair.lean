@@ -10,7 +10,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Window
 
 open Filter MeasureTheory Real
-open scoped Topology
 
 
 def phase (x : ℝ) : ℂ := Complex.exp (x * Complex.I)

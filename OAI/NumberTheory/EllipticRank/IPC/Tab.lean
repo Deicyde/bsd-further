@@ -10,7 +10,6 @@ namespace OAI.NumberTheory.EllipticRank.IPC
 open Gems _root_.OAI.NumberTheory.EllipticRank.Inv LEX LEX.Env
 open OAI.NumberTheory.RankCircuits DeskTheory DeskTheory.Proof
 open Flow (Test Read)
-open scoped Classical
 open Inv.Palette Inv.Palette.Wallet
 open Trace
 

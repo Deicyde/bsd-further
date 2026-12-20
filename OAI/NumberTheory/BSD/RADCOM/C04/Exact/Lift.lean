@@ -32,7 +32,6 @@ theorem isEquiv_of_surjective [D.Reg] [F.PP] [F.Full] [F.Reflects]
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Map
 
 namespace OAI.NumberTheory.BSD.RADCOM.Coh.Strong
-open Sheet
 variable [RFTransport] {W V : Coh} [W.Here] [V.Here]
     (F : W.Strong V) [F.Here] (P : GoodSet) [W.RRegular P] [V.RRegular P]
 

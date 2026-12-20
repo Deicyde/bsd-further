@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C05.Post.WorldBasic
 public import OAI.NumberTheory.BSD.RADCOM.C05.Grid.Restrict
@@ -8,9 +9,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C05.Grid.Restrict
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.C05.Generation
-
-open Sheet
-open scoped Classical
 
 /-- Wall domain. -/
 abbrev wd (k : Kinds) (s : Finset ℕ) := k.dom s true

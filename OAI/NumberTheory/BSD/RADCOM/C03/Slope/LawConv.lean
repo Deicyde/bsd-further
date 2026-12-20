@@ -10,7 +10,6 @@ public section
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.SLaw
 open MeasureTheory Set Filter
-open scoped ENNReal NNReal Topology
 
 variable (a b : SLaw) {s t : ℝ}
 

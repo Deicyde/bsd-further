@@ -13,7 +13,6 @@ namespace OAI.NumberTheory.HeckeWeil.Flats.Barrier
 
 open OAI.NumberTheory.Transcendence Tensor OAI.NumberTheory.HeckeWeil.T
 open OAI.NumberTheory.ExtendedRiemannHypothesis (View scaleBot)
-open scoped Classical
 
 variable {k : ℕ}
 variable {X : Type} [Finite X]

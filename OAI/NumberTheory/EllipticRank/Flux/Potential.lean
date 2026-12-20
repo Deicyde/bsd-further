@@ -13,7 +13,6 @@ attribute [local implicit_reducible] HX.Knobs.prod HX.Knobs.pi
 
 variable {z : FQ.Input}
 
-open ScaleSeq
 variable [Regime z] {m : Mill z}
 namespace Job
 variable {p : Job m} {I J : NSA.Obj.{0}} [z.G.Small I] [z.G.Small J]

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.Exact.UI.Period
@@ -17,8 +18,6 @@ open Sheet Filter Topology
 variable {ι : Type*} {U : Ultrafilter ι}
   {W : ι → Coh} [∀ i, (W i).Here] {V : Coh} [V.Here]
   {P : GoodSet} {X : ∀ i, (W i).C.RF} {R : V.C.RF} {c : ℝ}
-
-open OAI.NumberTheory.HeckeWeil.AR
 
 variable (h : TestRF U P X R c)
 include h

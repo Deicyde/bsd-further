@@ -148,8 +148,6 @@ theorem sharp (uw : u ≤ w) (hi : s.M.highDepth s.p (w-u) = s.D) :
 
 end Scene
 
-open Coh Sheet Table
-
 /-- Obtain slot sharpness after completion. -/
 theorem upgrade {W : Coh} [W.Here] [W.TorComplete] {P : GoodSet} {F : W.C.RF}
     (h : F.PeriodRF P)

@@ -12,7 +12,6 @@ public import OAI.NumberTheory.BSD.RADCOM.Cat.UP.LinkArr
 @[expose] public noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet.UP
-open Filter Topology
 
 universe v
 variable {ι : Type*} [Small.{1} ι] [UPTheory] {U : Ultrafilter ι}

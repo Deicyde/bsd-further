@@ -195,7 +195,6 @@ theorem renR_renL_comm (A : QMat ι κ) (f : ι → γ) (g : κ → δ) :
     (unitCol i).renL f = unitCol (f i) := by
   rw [renL, adj_unitCol, renR_unitRow, adj_unitRow]
 
-open Filter in
 @[simp] theorem renR_add (A B : QMat ι κ) (g : κ → γ) :
     (A+B).renR g = A.renR g + B.renR g := by
   obtain ⟨t, hA, hB⟩ := (A.eventually_cols.and B.eventually_cols).exists

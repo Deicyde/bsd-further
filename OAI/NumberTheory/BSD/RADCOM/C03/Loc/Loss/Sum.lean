@@ -116,8 +116,6 @@ theorem tendsto_cutDefect :
 end
 end Place
 
-open Filter Topology
-
 section
 variable (v : ι → W.Place) (c : Pairwise fun i j => (v i).Coprime (v j))
   (hf : f :ₒ A ⟶ B) (a : W.Reg A X) (b : W.Reg B Y)

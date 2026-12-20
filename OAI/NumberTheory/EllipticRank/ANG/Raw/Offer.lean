@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.ANG.Raw.Solo
@@ -10,8 +11,6 @@ namespace OAI.NumberTheory.EllipticRank.ANG
 open OAI.NumberTheory.RankCircuits
 open Config DeskTheory DeskTheory.Proof
 open Flow (Test)
-open Filter
-open scoped Topology
 
 variable {S : Scene} {K : Type} [Field K] [NumberField K] {C : Costs S K}
 variable {α A B D : Type}

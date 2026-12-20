@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- New/changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -16,8 +17,6 @@ variable (z : Archive) [z.Ukulele]
 variable {I C : NSA.Obj.{0}}
 variable {c : ToneSpace z.E ⟶ᵢ C} {x : Book z.E I} {w : Weight I}
   {P Q : z.Z.Pt}
-
-open ScaleSeq
 
 /-- A low batch with tiny leakage at each nominal tilt offset. -/
 structure Buffered (P : z.Z.Pt) (x : Book z.E I) (w : Weight I) : Prop where

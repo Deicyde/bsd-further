@@ -96,8 +96,6 @@ lemma part_bound (x : ℂ) (hx : E.slack w ^ 4 < w.v x) {A : ℝ}
     mist only [p,q,congrArg w.v e,w.v_sub (E.probeSum c P) (E.probeSum c (-P)),
       E.v_two w,E.y_big w hx]
 
-open Filter Topology
-
 lemma cauchy_delta {A : ℝ}
     (h : ∀ P, P ≠ 0 → w.v (E.probeSum c P) * (E.delta w P)^d ≤ A)
     (i : Weight d) : w.v (c i) ≤ E.slack w ^ 2 * (A * (E.slack w ^ 4)^d) := by

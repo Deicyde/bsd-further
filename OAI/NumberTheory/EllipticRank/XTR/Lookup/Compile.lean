@@ -8,7 +8,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.XTR.Lookup
 open Equiv
-open scoped Classical
 
 /-! Addressed permutation families, respecting arbitrary partitions.
 Program uses controlled moves, and scratch bits with no initialization. -/

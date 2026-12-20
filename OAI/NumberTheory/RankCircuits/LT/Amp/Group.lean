@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Auto.GL2Topology
@@ -7,9 +8,6 @@ public import Mathlib.MeasureTheory.Group.Measure
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.LT
 
-open Filter Topology
-
-open MeasureTheory
 open XL.Auto
 
 scoped instance unitsSecond (M : Type*) [Monoid M] [TopologicalSpace M]

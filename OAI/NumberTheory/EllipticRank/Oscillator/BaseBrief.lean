@@ -12,7 +12,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits
 
 open NSA Growth ScaleSeq
-open scoped Igneous.Rack
 
 namespace Igneous
 open Ramp

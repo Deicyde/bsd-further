@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.QMat.Analysis
@@ -12,8 +13,6 @@ Compactness and the faithful isometric action on columns.
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.QMat
-
-open scoped RealInnerProductSpace
 
 variable {ι κ : Type}
 

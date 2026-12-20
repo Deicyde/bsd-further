@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Freeze.Museum
@@ -20,8 +21,6 @@ variable [z.Weld] [z.RichHarp]
 
 set_option linter.unusedSectionVars false
 variable [SQ.Passage]
-
-open HX.Obj
 
 private theorem shelf_small (lo : gS ≤ g) (hi : g ≤ Camp.main.G) (good : s.Good gS)
     {u : Camp.main.G.R} {w δ : g.R} (b : g.res ((Q 8000)⁻¹) ≤ δ)

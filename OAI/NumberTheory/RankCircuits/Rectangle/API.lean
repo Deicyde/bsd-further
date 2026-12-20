@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Port
@@ -9,7 +10,5 @@ public import OAI.NumberTheory.RankCircuits.Rectangle.Cinders
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Square
-
-open NSA Growth
 
 end OAI.NumberTheory.RankCircuits.Square

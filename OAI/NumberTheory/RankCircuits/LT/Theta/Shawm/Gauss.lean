@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.LT.Theta.Shawm.Reed
 
@@ -16,10 +17,7 @@ namespace Duet
 variable (t : Duet K L)
 
 open Auto GL2 MeasureTheory
-open scoped ComplexOrder
 variable (v : Spot K (some p))
-
-open scoped IsUltrametricDist
 
 scoped instance : IsUltrametricDist (t.J v) where
   dist_triangle_max x y z := by

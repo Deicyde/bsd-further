@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Virtual.Pool
@@ -12,13 +13,11 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Virtual
 
 open Spectrum Set Filter Topology
-open scoped Classical RealInnerProductSpace
 open Real (exp)
 
 variable {S : Scene} {L : Type} [NormedField L]
 
 
-open Chip
 variable {K α β : Type} [Field K] [NumberField K] {p : Nat.Primes} {v : FinEmb K p}
   {C : Config.Costs S K}
   {ts : Multiset (Test S (Cp p) α)} {us : Multiset (Test S (Cp p) β)}

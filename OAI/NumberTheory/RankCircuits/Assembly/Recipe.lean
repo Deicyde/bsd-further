@@ -11,7 +11,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Assembly
 
 open Filter Real
-open scoped Topology
 
 /-- Game-global parameters. -/
 structure Recipe where

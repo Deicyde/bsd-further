@@ -7,7 +7,6 @@ import OAI.NumberTheory.BSD.RADCOM.Region.Tangent
 
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM
-open Sheet Sheet.Arr Sheet.Ob
 open HMat
 
 namespace WallRep.DetRay

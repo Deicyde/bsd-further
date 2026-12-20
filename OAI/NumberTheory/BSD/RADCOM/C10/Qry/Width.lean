@@ -16,8 +16,6 @@ pins, and zero costs on unused anchors.
 
 namespace OAI.NumberTheory.BSD.RADCOM.C10
 
-open scoped Classical
-
 private lemma sum_more {I I' R : Type} [Fintype I] [Fintype I'] [AddCommMonoid R]
     (f : I ↪ I') {a : I → R} {b : I' → R}
     (h : ∀ i, b (f i) = a i) (h0 : ∀ i ∉ Set.range f, b i = 0) :

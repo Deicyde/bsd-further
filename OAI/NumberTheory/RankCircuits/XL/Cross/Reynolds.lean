@@ -8,7 +8,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.XL.Cross
 open Auto
-open scoped OnePoint
 
 open Nat (Primes)
 

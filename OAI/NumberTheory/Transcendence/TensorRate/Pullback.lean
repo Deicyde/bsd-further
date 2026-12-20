@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.Transcendence.TensorRate.DiagonalLaw
@@ -164,7 +165,6 @@ when sites collide or approach the boundary of a convex patch.
 
 namespace DiagonalPrice
 
-open Filter Set
 open scoped Classical Topology
 section
 
@@ -234,7 +234,6 @@ noncomputable section
 
 section
 
-open Filter
 open scoped Topology Classical
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {C : Set E}

@@ -13,7 +13,6 @@ needed.
 @[expose] public section
 namespace OAI.NumberTheory.BSD.RADCOM.Deg
 open OAI.NumberTheory.HeckeWeil.AR
-open scoped DistRank
 
 variable {L M : Type*} {D : Deg L ℝ} {E : Deg M ℝ} {f : L → M} {x : L} {t : ℝ}
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: fair boat, sparse, mass scaling -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Lens.Shrink
@@ -34,8 +35,6 @@ def duet (s t : Stamp) (M N : Msg k₀ p I) :=
 
 end Atlas
 end
-
-open HX
 
 namespace Boat
 open Params

@@ -16,8 +16,6 @@ The obstruction uses only the height inequality over ℚ.
 namespace OAI.NumberTheory.HeckeWeil.Flats.Barrier
 
 open OAI.NumberTheory.Transcendence Arith OAI.NumberTheory.HeckeWeil.T
-open Filter
-open scoped Classical
 
 private lemma save {k n E d m s : ℕ} (h : E ≤ n + d) (pos : 0 < E)
     (l : E * (2 * k * d + 3 * (4 * k + 2)) + (m + k * n) ≤ E * s) :

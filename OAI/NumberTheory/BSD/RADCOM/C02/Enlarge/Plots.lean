@@ -14,7 +14,6 @@ noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Enlarge
 
 open OAI.NumberTheory.HeckeWeil.G OAI.NumberTheory.HeckeWeil.AR C02 Exp Filter Graph
-open scoped Topology
 
 variable {F : Frame}
 

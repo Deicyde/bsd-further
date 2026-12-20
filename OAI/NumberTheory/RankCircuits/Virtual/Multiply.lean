@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Virtual.Band
@@ -51,8 +52,6 @@ lemma split_threshold (hu : IsOpen U) (hv : IsOpen V) (nu : U.Nonempty) (nv : V.
     exact e.trans_le (le_sub_comm.mp (csSup_le sn (fun _ h => ub hw h)))
 
 end Separation
-
-open Chip
 
 variable {K α : Type} [Field K] [Finite α] [Nonempty α] {v : K →+* L} {W : World S v α}
   {z w : Sig S L α}

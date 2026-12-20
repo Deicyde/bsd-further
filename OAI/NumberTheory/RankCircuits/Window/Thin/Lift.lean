@@ -12,7 +12,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Window
 
 open Filter MeasureTheory Real
-open scoped Topology
 
 
 open Finset (univ)

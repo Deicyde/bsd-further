@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.SAM.Clock
 public import OAI.NumberTheory.EllipticRank.SAM.Balance
@@ -11,8 +12,6 @@ set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.EllipticRank.SAM
 open OAI.NumberTheory.RankCircuits NSA Growth
 set_option synthInstance.maxSize 4096
-
-open HX.Obj
 
 variable {G : Scale} {kx : HX.Sig G} {C : HX G kx} {V : C.Obj}
 variable {I J : NSA.Obj.{0}}

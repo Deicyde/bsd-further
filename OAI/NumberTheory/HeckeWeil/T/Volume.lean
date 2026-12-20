@@ -11,8 +11,6 @@ public import OAI.NumberTheory.HeckeWeil.T.Volume.Sum
 
 namespace OAI.NumberTheory.HeckeWeil.T
 
-open scoped Classical
-
 instance : VolAPI where
   rules := {
     vol_limit L r _ hg := L.net_lim r hg

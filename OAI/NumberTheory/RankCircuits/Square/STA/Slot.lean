@@ -15,7 +15,6 @@ set_option synthInstance.maxSize 4096
 
 open scoped CastFees
 namespace Station
-open Params Chassis Sheets Plates Trial Factory
 
 variable (z : Station)
   {s t : Slot} {x y : ℝˢ} {p : HPrime} {M N : Swatch}

@@ -29,7 +29,6 @@ lemma map_leanBy (E : WeierstrassCurve R) (a) (f : R →+* S) :
 
 section
 
-open WeierstrassCurve
 variable {F : Type*} [Field F] {E : WeierstrassCurve F}
 
 variable {x y a b : F}
@@ -96,7 +95,6 @@ lemma Hinge.flatten (h : Hinge E) (hc : E.c₄ = 0) (ha : Root E a) :
 end
 
 
-open WeierstrassCurve
 variable {q : Nat.Primes} (D : WeierstrassCurve (ZMod q.val))
   (K : Type*) [Field K] [CharP K q.val]
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C13.Conservation.JointService
 public import OAI.NumberTheory.BSD.RADCOM.C13.Conservation.TensorDefs
@@ -15,8 +16,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.C13.Conservation
 
-open Sheet OAI.NumberTheory.HeckeWeil.AR Filter Function
-open scoped RealInnerProductSpace Topology
 open QMat (unitRow)
 
 variable {T : Tower} {W : Coh} [W.Linear KB] {d : ℕ} {M : Marks d}

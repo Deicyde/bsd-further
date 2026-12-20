@@ -11,7 +11,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.Sheet.Map.UPLink
 
 open Filter MeasureTheory Set
 open scoped Topology ENNReal
-open Sheet.UP
 
 variable {ι : Type*} [Small.{1} ι] [UPTheory] {U : Ultrafilter ι}
 variable {C : ι → Sheet} [∀ i, (C i).Length] [∀ i, (C i).Ranked]

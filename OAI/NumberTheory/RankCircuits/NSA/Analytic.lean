@@ -9,7 +9,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.NSA
 
 universe u v w
-open Filter
 
 @[internal] def hexp (x : ℝˢ) : ℝˢ := ★(Real.exp x)
 @[internal] def hlog (x : ℝˢ) : ℝˢ := ★(Real.log x)

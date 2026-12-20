@@ -12,8 +12,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble
 
-open scoped Classical
-
 /-- Column loads differ by at most an item weight bound. -/
 lemma column_compare {m n M : ℕ} (v : Fin (m * n) → ℕ)
     (mono : Monotone v) (max : ∀ i, v i ≤ M) (a b : Fin n) :

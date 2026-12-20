@@ -13,7 +13,6 @@ public noncomputable section
 
 namespace OAI.NumberTheory.HeckeWeil.T
 
-open OAI.NumberTheory.Transcendence Tensor
 open OAI.NumberTheory.ExtendedRiemannHypothesis (View)
 open scoped Classical
 

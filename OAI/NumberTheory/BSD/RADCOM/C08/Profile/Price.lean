@@ -9,8 +9,6 @@ import OAI.NumberTheory.BSD.RADCOM.C08.Profile.Mass
 
 public section
 
-open Set Filter
-open scoped Topology
 open OAI.NumberTheory.BSD.RADCOM.Profile
 
 namespace OAI.NumberTheory.BSD.RADCOM.KernelPrice

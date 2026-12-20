@@ -20,7 +20,6 @@ the chord point dominates the t-rescaling, but lengths agree.
 noncomputable section
 
 open MeasureTheory Filter Set Topology OAI.NumberTheory.HeckeWeil.AR OAI.NumberTheory.HeckeWeil.AR.ELat
-open scoped ENNReal
 
 namespace OAI.NumberTheory.ShaFiniteness.FrameFlags
 

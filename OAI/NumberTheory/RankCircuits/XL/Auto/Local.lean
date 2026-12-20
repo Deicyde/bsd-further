@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Auto.GL2Topology
@@ -14,8 +15,6 @@ namespace OAI.NumberTheory.RankCircuits.XL.Auto
 
 
 open Nat (Primes)
-open Filter
-open scoped Topology
 
 variable (q : Primes)
 

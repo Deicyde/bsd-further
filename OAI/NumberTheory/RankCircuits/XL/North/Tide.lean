@@ -7,7 +7,6 @@ public import OAI.NumberTheory.RankCircuits.XL.North.Chill
 public section
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.North
-open Function Filter Topology
 
 variable (p : Nat.Primes)
 

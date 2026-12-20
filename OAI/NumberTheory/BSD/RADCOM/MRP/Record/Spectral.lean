@@ -16,7 +16,6 @@ decomposition, the squared motion is a weighted sum of squared sign motions.
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM
 open Sheet OAI.NumberTheory.HeckeWeil.AR Finset
-open scoped Classical
 variable {C : Sheet} {J : Type}
 
 

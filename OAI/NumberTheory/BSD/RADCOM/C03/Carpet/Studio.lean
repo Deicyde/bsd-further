@@ -12,8 +12,6 @@ Calculations with transports, isomorphisms and biproducts.
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Studio
 
-open Builder
-
 variable (S : Studio) {A B C D : S.Obj}
 
 @[simp] lemma transport_refl (h : A = A) : S.transport h = S.id A := rfl

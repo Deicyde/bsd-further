@@ -16,7 +16,6 @@ an estimate for pullbacks.
 namespace OAI.NumberTheory.BSD.RADCOM.C05.Sat
 
 open OAI.NumberTheory.HeckeWeil.AR Sheet
-open scoped Classical
 
 variable {C : Sheet}
 

@@ -111,7 +111,6 @@ theorem code_pi [topS.Small J] {f : I → J → α}
     unfold e at t; standardize with t; exact congrFun t x
   simpa using m _ _ this
 
-open Classical in
 theorem encodeTest (p : I → Prop)
     (h : IsPredicate p := by unfold IsPredicate; standardize; exact ⟨_, fun _ => Iff.rfl⟩) :
     Code p := by

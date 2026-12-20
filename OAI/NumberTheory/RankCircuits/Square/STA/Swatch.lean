@@ -76,7 +76,6 @@ theorem twist_add (p e f) : M.twist p (e+f) = (M.twist p e).twist p f := by
 end Swatch
 
 namespace Station
-open Params Chassis Sheets Plates Trial Factory
 
 /-- Valid at all retained primes. -/
 def Worn (z : Station) (M : Swatch) : Prop := ∀ p, z.Has p → z.Valid (M p)

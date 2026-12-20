@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Stamp.Raw
 public import OAI.NumberTheory.HeckeWeil.T.WidthAPI
@@ -13,8 +14,6 @@ open OAI.NumberTheory.Transcendence.Tensor (Plane)
 open OAI.NumberTheory.ExtendedRiemannHypothesis (View)
 open Filter
 open OAI.NumberTheory.HeckeWeil.T
-open scoped Classical
-open OAI.NumberTheory.BSD.RADCOM.Layout
 
 namespace OAI.NumberTheory.HeckeWeil.T.Gen
 

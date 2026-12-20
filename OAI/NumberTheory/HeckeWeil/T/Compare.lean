@@ -15,8 +15,6 @@ namespace OAI.NumberTheory.HeckeWeil.T
 
 open OAI.NumberTheory.Transcendence Tensor
 open OAI.NumberTheory.ExtendedRiemannHypothesis (View)
-open MeasureTheory Filter Topology
-open scoped Classical
 
 variable {S X I R K : Type}
 

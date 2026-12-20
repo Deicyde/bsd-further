@@ -9,7 +9,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.NSA
 
 universe u v w
-open Filter
 
 namespace Scale
 open Growth

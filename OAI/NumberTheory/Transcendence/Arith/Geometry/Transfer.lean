@@ -8,8 +8,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.Transcendence.Arith
 
-open Matrix
-
 class TransferLaws : Prop where
   /-- Coordinate formulation (sup norm). -/
   real {ι : Type} [Fintype ι]

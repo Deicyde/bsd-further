@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Hub.Sat.Defs
 public import OAI.NumberTheory.BSD.RADCOM.C03.Strong.Comp
@@ -16,8 +17,6 @@ We'll supply via those imports separately.
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Coh.Alias
-
-open Sheet
 
 class Reflection : Prop where
   reg {W V : Coh} [W.Core] [V.Core] (F : Strong W V) {A U} :

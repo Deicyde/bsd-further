@@ -15,7 +15,6 @@ set_option synthInstance.maxSize 4096
 set_option allowUnsafeReducibility true
 attribute [local reducible] HX.Knobs.prod HX.Knobs.pi FQ.Input.pair FQ.Input.pairShape
   FQ.Input.reg FQ.Input.many Performance.padWire Performance.rawWire
-open scoped OAI.NumberTheory.EllipticRank.FQ
 
 namespace Run
 variable (z : Run) {R S T : z.Reg}

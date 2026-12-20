@@ -14,7 +14,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.LT.Match
 
 open XL.Auto Amp Filter Topology
-open scoped Classical
 
 variable {K E : Type} [Field K] [NumberField K] [Field E] [NumberField E]
   {S : Set Nat.Primes} {m : Score E S}

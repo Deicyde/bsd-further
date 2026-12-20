@@ -15,8 +15,6 @@ open ScaleSeq
 namespace Params
 variable (z : Params)
 
-open Classical
-
 theorem OkB.mul {z : Params} {A B} (h : z.OkB A) (k : z.OkB B) : z.OkB (A*B) := by
   zstd z with h k
   intro σ

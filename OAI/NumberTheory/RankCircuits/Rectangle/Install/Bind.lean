@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: install on a fair Boat. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Install.Digits
@@ -12,11 +13,8 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Square
 
-open NSA Growth
-
 namespace Boat
 
-open HX Flow
 set_option synthInstance.maxSize 4096
 
 variable [PrismAPI] (z : Boat) [Fair z]

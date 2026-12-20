@@ -8,7 +8,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C03.Strong.Defs
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C13
-open Sheet
 
 /-- Vertical system. -/
 structure Vertical (T : Tower) (D : Coh) where

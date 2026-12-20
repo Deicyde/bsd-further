@@ -11,7 +11,6 @@ open scoped Classical
 
 variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] {r : Row}
 open MeasureTheory MeasureTheory.Measure
-open scoped ENNReal
 
 
 instance (r : Row) : Geo.JacGround (Ground r) := by

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Rebase.Invoice
 
@@ -11,7 +12,6 @@ namespace OAI.NumberTheory.RankCircuits.Square
 
 open NSA Growth HX
 set_option synthInstance.maxSize 4096
-open ScaleSeq
 
 namespace Params
 variable (z : Params)
@@ -30,7 +30,6 @@ theorem safe_unwind (p) {q} (hq : z.Seat q) : z.Valid (z.unwind p q .canon) := b
 
 end Params
 
-open HX.Obj
 namespace Span
 attribute [local implicit_reducible] sheets
 variable {z : Plates true} [Rooted z] (b : Span z)

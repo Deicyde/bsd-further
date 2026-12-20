@@ -15,7 +15,6 @@ namespace OAI.NumberTheory.RankCircuits.XL.Auto
 
 open Nat (Primes)
 open Filter
-open scoped Topology
 
 variable {X Y : Type*}
   [AddCommGroup X] [DistribMulAction GA X]

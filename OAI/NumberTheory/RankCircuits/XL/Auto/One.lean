@@ -14,8 +14,6 @@ namespace OAI.NumberTheory.RankCircuits.XL.Auto
 
 
 open Nat (Primes)
-open Filter
-open scoped Topology
 
 
 lemma Level.FullDet.cover_one {L : Level} (h : L.FullDet) :

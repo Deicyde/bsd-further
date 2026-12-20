@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.LT.Finite.Pad.Round
@@ -6,8 +7,6 @@ public import OAI.NumberTheory.RankCircuits.LT.Finite.Pad.Round
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.LT
-open XL Auto
-open Filter Topology
 
 namespace Pad
 
@@ -15,7 +14,6 @@ variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L]
     {s : Finset Nat.Primes}
 
 namespace Tandem
-open Bin
 
 variable {t : Flight K L} {C : Carpet K s} {D : Carpet L s}
     (P : Tandem t C D)

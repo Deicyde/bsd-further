@@ -179,8 +179,6 @@ lemma len_part_of_mem (a : (W.place r).Local A) (h : ω.focus ∈ S)
 
 /-! ## Zone probabilities and integrals -/
 
-open MeasureTheory
-
 variable (W)
 
 end Coh.Place.Ev

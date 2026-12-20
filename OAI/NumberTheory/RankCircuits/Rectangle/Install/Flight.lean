@@ -10,8 +10,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Square
 
-open NSA Growth
-
 namespace Boat
 
 open HX Flow

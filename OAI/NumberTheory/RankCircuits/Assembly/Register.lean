@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Assembly.Price
@@ -7,9 +8,6 @@ noncomputable section
 @[expose] public section
 
 namespace OAI.NumberTheory.RankCircuits.Assembly
-
-open Filter Real
-open scoped Topology
 
 
 namespace Recipe

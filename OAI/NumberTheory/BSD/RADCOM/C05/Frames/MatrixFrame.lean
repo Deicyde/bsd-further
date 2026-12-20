@@ -12,7 +12,6 @@ import OAI.NumberTheory.BSD.RADCOM.C05.Gauss.Projection
 noncomputable section
 open MeasureTheory Filter
 open scoped BigOperators ENNReal NNReal RealInnerProductSpace
-open Topology
 open OAI.NumberTheory.BSD.RADCOM OAI.NumberTheory.BSD.RADCOM.Gauss
 open scoped Matrix Matrix.Norms.Frobenius
 

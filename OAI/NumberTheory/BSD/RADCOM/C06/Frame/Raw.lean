@@ -7,7 +7,6 @@ public import OAI.NumberTheory.BSD.RADCOM.EC.Tower.DiagPart
 namespace OAI.NumberTheory.BSD.RADCOM.SF
 
 open scoped Quaternion
-open Sheet
 
 /-- Square increment, phase on first index. -/
 def step (i j : ℕ) (q : ℍ) : HMat ℕ :=

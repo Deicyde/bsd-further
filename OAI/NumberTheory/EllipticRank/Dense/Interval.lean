@@ -5,7 +5,6 @@ public import OAI.NumberTheory.RankCircuits.NSA.RSum
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.NSA.Dense
-open Growth
 
 variable {G : Scale} {n : ℕˢ}
 

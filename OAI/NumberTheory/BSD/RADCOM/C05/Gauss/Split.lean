@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Gauss.Avg
@@ -8,9 +9,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C05.Gauss.Avg
 
 noncomputable section
 open MeasureTheory Filter
-open scoped BigOperators ENNReal NNReal RealInnerProductSpace
-open Topology
-open OAI.NumberTheory.BSD.RADCOM OAI.NumberTheory.BSD.RADCOM.Gauss
 
 namespace OAI.NumberTheory.BSD.RADCOM.Gauss
 public section

@@ -14,7 +14,6 @@ Flights, forgetting trimming data.
 
 open Filter OAI.NumberTheory.RankCircuits
 open OAI.NumberTheory.Transcendence.Tensor (Plane)
-open scoped Classical
 
 namespace OAI.NumberTheory.BSD.RADCOM.Flight
 open Dusk

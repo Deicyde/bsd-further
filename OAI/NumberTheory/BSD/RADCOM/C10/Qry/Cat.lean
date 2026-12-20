@@ -13,7 +13,6 @@ separation hypotheses only.
 
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C10
-open C09
 open scoped Classical
 
 /-! ## Embedding pairs, colors -/

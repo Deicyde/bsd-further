@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Analytic.ExpAvg
@@ -46,8 +47,6 @@ def rhs (x : ℝ) :=
   -s.r * x - s.u * gauge s.g (x/s.u) + s.u * (2*exp (-s.g))
 
 def fee := s.b.feeG s.w + 100 / s.b.a * exp (-s.g)
-
-open scoped NNReal
 
 private lemma lip (c : ℝ) : LipschitzWith ‖c‖₊ (fun x ↦ c * x) :=
   lipschitzWith_smul (β := ℝ) c

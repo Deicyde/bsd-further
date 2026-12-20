@@ -10,7 +10,6 @@ namespace OAI.NumberTheory.RankCircuits.XL.Sys
 
 open Nat (Primes)
 open Auto Filter
-open scoped Topology
 
 /-- Central good levels. -/
 structure Stock (L : Level) : Prop where

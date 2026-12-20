@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble.Solve
 public import OAI.NumberTheory.HeckeWeil.Flats.Deploy.Code
@@ -10,8 +11,6 @@ public import OAI.NumberTheory.HeckeWeil.Flats.Deploy.Code
 noncomputable section
 
 namespace OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble
-
-open scoped Classical
 
 namespace End
 

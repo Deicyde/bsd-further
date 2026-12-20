@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Track.Dil
 public import OAI.NumberTheory.EllipticRank.Oscillator.Track.Decouple
@@ -11,7 +12,6 @@ set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.Ramp.Track
 
 open NSA Growth ScaleSeq Igneous Leaf
-open scoped Rack
 
 set_option synthInstance.maxSize 4096
 
@@ -24,7 +24,6 @@ instance : HFinite (Omit j) := by standardize; infer_instance
 
 abbrev Others (E : EC.Env) := Omit j ⟶ᵢ Tone E
 
-open Classical in
 @[internal] def isolate : HEquiv (Marks E) (Tone E ×ᵢ Others j E) :=
   ★(Equiv.funSplitAt j _)
 

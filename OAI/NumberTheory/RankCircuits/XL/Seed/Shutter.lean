@@ -6,7 +6,6 @@ public import OAI.NumberTheory.RankCircuits.XL.Seed.Airy
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Seed
-open scoped Classical
 
 open Function Dance
 

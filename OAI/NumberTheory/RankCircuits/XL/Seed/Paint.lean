@@ -9,7 +9,6 @@ public import OAI.NumberTheory.RankCircuits.XL.Seed.Primary
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Seed
-open NumberField
 open scoped Classical
 
 /-! Prime paint: echo of an ideal ray character. -/

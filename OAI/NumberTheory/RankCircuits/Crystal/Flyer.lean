@@ -8,7 +8,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Crystal.Deck
 open NSA Igneous ScaleSeq Growth Ramp
-open scoped Rack
 
 set_option synthInstance.maxSize 4096
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.LT.Finite.Terraces
@@ -10,10 +11,8 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.LT
 open XL Auto
-open Filter Topology
 
 namespace Spot
-open GL2 Amp
 
 variable {K : Type} [Field K] [NumberField K] {p : Nat.Primes}
     (v : Spot K (some p))

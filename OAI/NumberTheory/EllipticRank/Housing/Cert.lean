@@ -1,14 +1,13 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Housing.Block
 
 @[expose] public section
 noncomputable section
-open scoped Classical
 namespace OAI.NumberTheory.EllipticRank.Housing
 
 namespace Pack
-open OAI.NumberTheory.EllipticRank Wind Apex ACT
 
 variable {e : Env} {S : Stock e.d} (M : Pack e S) {U : Type} [Finite U] (h : U → ℝ)
 

@@ -14,7 +14,6 @@ import OAI.NumberTheory.BSD.RADCOM.Cat.Tensor.Cross
 
 public section
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet
-open Cut Ob Arr
 
 variable {C : Sheet} [C.Length] [C.Complete]
   {ι : Type*} {X Y : C.Ob} {U V : C.Cut} {x y : ι → C.Cut}

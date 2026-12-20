@@ -41,7 +41,6 @@ lemma line_sup (hd : d.Over g) (he : e.Over g) :
 end OAI.NumberTheory.BSD.RADCOM.Coh.Twist
 
 namespace OAI.NumberTheory.BSD.RADCOM.Coh.Twist
-open Sheet
 
 variable {W : Coh} (T : W.Twist ⊤)
 

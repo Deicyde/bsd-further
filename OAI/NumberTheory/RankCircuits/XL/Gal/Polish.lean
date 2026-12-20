@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Gal.Pool
@@ -13,8 +14,6 @@ open North
 
 variable {p q : Nat.Primes} {ι : Type}
 variable {G : Type} [Group G] [TopologicalSpace G] {χ : G →* ℤ_[p]ˣ} {r : Resid χ}
-
-open scoped Matrix
 
 lemma adjugate_eq {A : Type*} [CommRing A] (x : Mat A) :
     x.adjugate = x.trace • 1 - x := by

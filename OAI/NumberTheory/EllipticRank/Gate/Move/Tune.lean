@@ -18,7 +18,6 @@ open Flow (Test)
 open LEX LEX.Env LEX.Env.Trace
 open ANG hiding tap
 open Wind hiding Chart
-open scoped Classical
 
 variable (t : Theater) {r : Shard} (a : Shape (t.g r))
 

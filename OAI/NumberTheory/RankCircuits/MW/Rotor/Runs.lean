@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.MW.Joint.Refined
@@ -31,8 +32,6 @@ private theorem zero_left (D : Tariff C.k) : (0 : Tariff C.k).Apart D := by
 
 private theorem zero_right (D : Tariff C.k) : D.Apart 0 := by
   standardize; exact inf_le_right
-
-open IPred
 
 theorem fence (i : I) (α : I ⟶ᵢ P.Sheet) : u.mill.Fence i α := by
   classical

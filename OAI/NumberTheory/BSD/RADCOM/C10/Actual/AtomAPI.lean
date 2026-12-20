@@ -5,7 +5,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C10.Actual.BoardProducts
 
 public section
 namespace OAI.NumberTheory.BSD.RADCOM.C10.Kit
-open Sheet Ob Arr
 open scoped Classical
 
 variable (s : Kit) {I I' : Type} [Fintype I] [Fintype I']

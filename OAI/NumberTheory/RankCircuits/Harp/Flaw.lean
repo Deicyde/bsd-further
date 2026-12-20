@@ -18,8 +18,6 @@ set_option synthInstance.maxSize 4096
 
 namespace Harp
 
-open ScaleSeq
-
 /-- Working scale beyond all tilt powers. -/
 @[trop_unfold] abbrev bass := Scale.of S (by trop)
 
@@ -62,7 +60,6 @@ end Harp
 namespace Archive
 
 open Arena Dynamo Harp
-open Pool ScaleSeq
 variable {I : NSA.Obj.{0}}
 
 /-- Condition for propagating tilt: resonance at gS plus exact pass on the

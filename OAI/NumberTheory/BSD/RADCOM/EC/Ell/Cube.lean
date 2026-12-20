@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Width.Poincare
 import OAI.NumberTheory.BSD.RADCOM.EC.Ell.Four
@@ -6,8 +7,6 @@ import Mathlib.Tactic.LinearCombination
 /-! Cube law from the four-wall identity. -/
 
 namespace OAI.NumberTheory.BSD.RADCOM
-
-open CategoryTheory AG AG.Space
 
 public theorem cubeLaw : CubeLaw where
   pic_add_right := by

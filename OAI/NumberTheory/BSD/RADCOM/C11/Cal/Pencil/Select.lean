@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C11.Match.StageA
@@ -9,8 +10,6 @@ public import OAI.NumberTheory.BSD.RADCOM.Cat.Length.ProductDefs
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.C11
-
-open Sheet
 
 variable {C : Sheet} [C.Linear KB] [C.Length] [C.Complete] [C.Tensor] (A : StageA C)
 

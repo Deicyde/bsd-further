@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.Analysis.Normed.Group.Ultra
@@ -10,7 +11,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.LT
 open XL Auto
-open Filter Topology
 
 namespace Threader
 
@@ -37,7 +37,6 @@ private theorem sample {G H J : Type*} [Group G] [Group H] [Group J] [Fintype J]
   · intro i hi; fun_prop
 
 section
-open GL2
 variable {R S : Type*} [CommRing R] [CommRing S]
   (s : R →+* R) (t : S →+* S)
   (q : R →+* S)

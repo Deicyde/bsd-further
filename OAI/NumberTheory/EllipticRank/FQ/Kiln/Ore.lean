@@ -53,7 +53,6 @@ end
 
 set_option allowUnsafeReducibility true
 attribute [local reducible] HX.Knobs.prod HX.Knobs.pi FQ.Input.pair FQ.Input.pairShape FQ.Input.reg
-open HX.Knobs
 
 variable {z : Input} {a b : z.sig.Wire}
 

@@ -26,7 +26,6 @@ open scoped Classical
 variable {C : Sheet} {J : Type}
 
 namespace MRP
-open Arr
 variable {R Λ : Type} [Fintype R] [Fintype Λ]
 
 structure Grid (X : C.Stack Λ) (Y : R → C.Stack Λ) where

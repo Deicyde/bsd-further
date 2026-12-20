@@ -8,7 +8,6 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.XTR.AEP
-open Equiv
 open scoped Classical
 open Leaf
 

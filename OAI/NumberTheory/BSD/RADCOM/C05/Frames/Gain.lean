@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Frames.Money
@@ -6,9 +7,6 @@ import OAI.NumberTheory.BSD.RADCOM.C05.Frames.Noise
 
 @[expose] public section
 noncomputable section
-
-open Filter
-open scoped RealInnerProductSpace Topology
 
 namespace OAI.NumberTheory.BSD.RADCOM.Frames
 

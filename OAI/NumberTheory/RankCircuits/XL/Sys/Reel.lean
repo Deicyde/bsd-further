@@ -11,7 +11,6 @@ namespace OAI.NumberTheory.RankCircuits.XL.Sys
 
 open Nat (Primes)
 open Auto Filter
-open scoped Topology
 open Iw Module
 
 variable (p : Primes) (H : Type) [AddCommGroup H]

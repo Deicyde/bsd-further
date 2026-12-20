@@ -14,8 +14,6 @@ Representation independence, scaling by a spectator cable.
 public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Braid
 
-open Sheet
-
 variable {T : Tower} [T.Laws] {S U : Finset ℕ} {b : ℚ}
 
 namespace Cable.Rep

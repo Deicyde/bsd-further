@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Track.Peal
 public import OAI.NumberTheory.EllipticRank.Oscillator.Wind.Music
@@ -8,7 +9,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Ramp.Track
 
 open NSA Growth ScaleSeq Igneous Leaf
-open scoped Rack
 
 set_option synthInstance.maxSize 4096
 
@@ -26,7 +26,6 @@ theorem aligned (c : Console E V) {t} (a : t ≤ endTime) (x : Notes) :
     wind (c.stringAt (note E j)) t x.val = c.rise (voice (lead j) (buy t x.val)) := by
   rw [c.wind_bow,voice,loop_lead,(stamped a x).1,(stamped a x).2]
 
-open Classical in
 @[internal] private def pinch (p : Pass) : Line :=
   ★[z := buy endTime 0](fun i => if i=j then p else z)
 

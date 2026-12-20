@@ -78,7 +78,6 @@ theorem prod_tape (hv : Tendsto v S.u (𝓝 0)) (s t) :
     simp [record_T, ite_and]
     split_ifs <;> rfl
 
-open OAI.NumberTheory.HeckeWeil.G
 variable [F.Core]
 
 end Printer

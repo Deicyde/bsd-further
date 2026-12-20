@@ -15,7 +15,6 @@ import OAI.NumberTheory.BSD.RADCOM.C03.Coh.Map
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Coh.Strong
-open Sheet
 
 variable {W V : Coh} [W.Strict] [V.Strict] (F : W.Strong V)
 variable [V.Metric]

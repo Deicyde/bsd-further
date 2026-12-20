@@ -17,7 +17,6 @@ namespace OAI.NumberTheory.RankCircuits.Zeta
 
 
 open DirSeries PNT NumberField Real
-open scoped ENNReal
 
 variable (K : Type*) [Field K]
 

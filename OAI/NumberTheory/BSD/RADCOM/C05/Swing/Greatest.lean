@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Swing.PulseBounds
@@ -161,9 +162,6 @@ lemma covers {K : ℝ} (hK : 0 < K) (hc : K * Form.dot (1:Form v) 1 < c) (hk : N
   refine ⟨?_, ?_, neg_lt_zero.mpr hc0, add_pos_of_nonneg_of_pos hn hc0⟩
   · rw [hz, zero_sub]; exact neg_lt_neg hc'
   · rw [hz, charge_size, zero_add]; exact add_lt_add_right hc' _
-
-open Filter
-open scoped Topology
 
 public theorem best (hO : O.Basic) (hp : Pulsates H) : H.Best where
   toBasic := hO

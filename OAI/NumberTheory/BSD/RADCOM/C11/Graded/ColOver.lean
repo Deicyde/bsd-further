@@ -14,7 +14,6 @@ for canonical stacks.
 -/
 
 public section
-open Filter
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet.Map.UPLink
 
 variable {ι : Type*} {U : Ultrafilter ι} [Small.{1} ι] [UPTheory]

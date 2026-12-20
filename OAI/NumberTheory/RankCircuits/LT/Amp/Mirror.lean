@@ -7,8 +7,6 @@ public import OAI.NumberTheory.RankCircuits.LT.Amp.Product
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.LT.Amp
 
-open Filter Topology
-
 variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
 variable {A B D : Amp X} {s t : Set X} {f g : X → ℂ} {C C' : ℝ}
 

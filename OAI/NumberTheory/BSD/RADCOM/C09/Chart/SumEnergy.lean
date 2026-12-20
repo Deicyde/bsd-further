@@ -16,7 +16,6 @@ Energy scaling under amplification including the possibility of infinite energy.
 
 namespace OAI.NumberTheory.BSD.RADCOM.Chart
 open Sheet OAI.NumberTheory.HeckeWeil.AR Set MeasureTheory
-open scoped ENNReal
 noncomputable section
 
 variable {C : Sheet} [C.Length]

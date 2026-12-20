@@ -12,8 +12,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.LT
 
-open MeasureTheory Set Filter Topology
-open scoped ContDiff ComplexConjugate
 open XL.Auto GL2
 
 namespace Arch

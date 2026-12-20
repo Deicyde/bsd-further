@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Segment.Face
 
@@ -239,8 +240,6 @@ lemma dist_act_le (D : ℕ) [NeZero D] (g : (fins D).GLQ)
   refine add_le_add (dist_comm ..).le ?_
   exact le_of_eq (((congrArg (fun u => dist u _) ((H.passive_rep _ x).act g)).symm.trans
     ((H.actRow _ g).dist_eq _ _)))
-
-open OAI.NumberTheory.Transcendence.Schanuel.CAT
 
 variable {H} in
 lemma Passive.dp_chord {x : H.Pt (d.prod i)} (hx : H.Passive x)

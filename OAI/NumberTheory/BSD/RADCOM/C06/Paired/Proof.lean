@@ -10,8 +10,6 @@ import Mathlib.NumberTheory.LSeries.PrimesInAP
 
 namespace OAI.NumberTheory.BSD.RADCOM.Paired
 
-open SF Filter
-
 lemma inert (P : GoodSet) : ∃ q ∈ P, q.val % 4 = 3 := by
   have inf := Nat.infinite_setOfPred_prime_and_modEq (q := 4) (a := 3) (by decide) (by decide)
   obtain ⟨q,⟨prime,mod⟩,good⟩ := (inf.sdiff (P.cofinite.image Subtype.val)).nonempty

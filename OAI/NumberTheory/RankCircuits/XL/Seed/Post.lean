@@ -9,7 +9,6 @@ import OAI.NumberTheory.RankCircuits.XL.North.Spot
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Seed
-open NumberField
 open scoped Classical
 
 open North Filter

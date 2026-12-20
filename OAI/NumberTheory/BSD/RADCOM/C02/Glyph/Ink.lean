@@ -18,7 +18,6 @@ noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Graph
 open OAI.NumberTheory.HeckeWeil AR G
 open Sheet Filter
-open scoped Topology
 
 
 open C03.Casting

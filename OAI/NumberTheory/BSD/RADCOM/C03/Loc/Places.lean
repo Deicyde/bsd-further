@@ -18,7 +18,6 @@ at the place. Also `p.coprime`, `p.bound`, `p.spec_reg`.
 
 public section
 namespace OAI.NumberTheory.BSD.RADCOM.Coh.Map
-open Sheet Arr Ob
 
 variable {W V Z : Coh} [W.Strict] [V.Strict] [Z.Strict]
 variable {v : W.Place} {w : V.Place} {z : Z.Place}

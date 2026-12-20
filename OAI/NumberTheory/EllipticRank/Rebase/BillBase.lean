@@ -9,7 +9,6 @@ namespace OAI.NumberTheory.RankCircuits.Square
 
 open NSA Growth HX
 set_option synthInstance.maxSize 4096
-open ScaleSeq
 
 open OAI.NumberTheory.RankCircuits.HX.Obj
 

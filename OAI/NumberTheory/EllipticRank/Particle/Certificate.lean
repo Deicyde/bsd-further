@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Particle.Bill
 public import OAI.NumberTheory.EllipticRank.Particle.Thin
@@ -5,10 +6,6 @@ public import OAI.NumberTheory.EllipticRank.Particle.Thin
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Particle
-
-open OAI.NumberTheory.RankCircuits.NSA
-open Finset
-open scoped Classical
 
 namespace Game
 

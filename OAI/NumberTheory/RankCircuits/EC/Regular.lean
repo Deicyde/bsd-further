@@ -14,8 +14,6 @@ namespace OAI.NumberTheory.RankCircuits.EC
 
 namespace Theta
 
-open Filter
-
 variable {T : Theta} {d e : ℤ} {z w : Z} {S S' : Set Z} {f g : Z → ℂ}
 
 lemma Regular.restrict (hf : T.Regular d z S f) (h : S' ⊆ S) :

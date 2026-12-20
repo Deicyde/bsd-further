@@ -10,7 +10,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.HW.VC
 
-open WeierstrassCurve
 variable {K : Type*} [Field K]
 
 open WeierstrassCurve.Affine

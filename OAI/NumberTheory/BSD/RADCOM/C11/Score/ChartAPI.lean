@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C11.Score.Defs
@@ -11,8 +12,6 @@ Transport scores by isomorphisms; to event pieces; direct sums.
 -/
 
 public section
-
-open MeasureTheory OAI.NumberTheory.HeckeWeil.AR
 
 namespace OAI.NumberTheory.BSD.RADCOM.Label.Scored
 

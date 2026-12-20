@@ -13,7 +13,6 @@ import Mathlib.Analysis.Matrix.Order
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Energy.SymMat
 open Matrix
-open scoped Matrix.Norms.Frobenius
 variable {ι : Type*} [Fintype ι]
 
 omit [Fintype ι] in

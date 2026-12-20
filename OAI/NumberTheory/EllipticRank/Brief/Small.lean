@@ -8,7 +8,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.NSA
 
 universe u v w
-open Growth
 
 variable {b : Budget} {X : Obj.{u}} {Y : Obj.{v}}
 

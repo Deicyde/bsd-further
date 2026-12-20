@@ -10,7 +10,6 @@ public import OAI.NumberTheory.RankCircuits.XL.Seed.Dance
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Seed
-open scoped Classical
 
 /-! Defects in cyclic cohomology. -/
 

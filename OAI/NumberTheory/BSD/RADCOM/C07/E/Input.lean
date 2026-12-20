@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C07.E.Ready
@@ -13,8 +14,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C08.Core.Rotor
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.PhaseRF
-
-open Sheet OAI.NumberTheory.HeckeWeil.AR
 
 variable {W : Coh} {S : GoodSet} {G : QGroup} (F : PhaseRF W S G)
 

@@ -17,8 +17,6 @@ open Filter MeasureTheory Set
 open scoped ENNReal Topology
 open scoped Classical
 
-open scoped RankedRing symmDiff
-
 namespace Label
 variable {R S : Type*} [Ring R] [MetricSpace R] [Ring S] [MetricSpace S]
   {α β γ : Type*} [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ]

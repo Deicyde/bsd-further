@@ -19,7 +19,6 @@ it need not come from a geometric tensor product.
 
 namespace OAI.NumberTheory.BSD.RADCOM.Coh
 open Sheet OAI.NumberTheory.HeckeWeil.AR MeasureTheory Filter
-open scoped Topology
 
 public section
 /-- Input to PCylinder. -/

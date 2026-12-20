@@ -16,11 +16,9 @@ Use the spectrum bound from the analytic input directly in the integrated explic
 noncomputable section
 
 open Filter Set
-open scoped Topology
 
 namespace OAI.NumberTheory.BSD.RADCOM.C09.Energy.Scalar
 
-open OAI.NumberTheory.HeckeWeil.E1
 open OAI.NumberTheory.RankCircuits OAI.NumberTheory.RankCircuits.HW OAI.NumberTheory.RankCircuits.Window
 open OAI.NumberTheory.RankCircuits.HW.Scalar
 

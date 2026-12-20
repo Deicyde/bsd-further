@@ -10,7 +10,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C02.Sync.Vocal
 namespace OAI.NumberTheory.BSD.RADCOM.C02.Sync
 
 open OAI.NumberTheory.HeckeWeil AR G Filter
-open scoped Topology
 
 variable {F : Frame} [Copies F] {S : Signals F}
 variable {P : Type} {ν : P → ℝ}

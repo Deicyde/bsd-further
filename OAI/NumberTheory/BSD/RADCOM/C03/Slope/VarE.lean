@@ -14,7 +14,6 @@ It adds under convolution with mass factors, allowing infinity.
 
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.SLaw
-open scoped ENNReal
 
 def VarE (a : SLaw) : EReal :=
   (a.shift (-(a.moment / a.mass))).moment2

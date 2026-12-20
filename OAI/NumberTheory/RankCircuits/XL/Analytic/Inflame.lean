@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Analytic.Spool
@@ -14,9 +15,7 @@ namespace OAI.NumberTheory.RankCircuits.XL.Analytic
 
 open Auto FieldChart
 open Nat (Primes)
-open UpperHalfPlane Filter
 open OAI.NumberTheory.Transcendence.MixedTate.Elliptic MCurve
-open scoped Manifold
 
 
 variable [Weighted] [Germs]

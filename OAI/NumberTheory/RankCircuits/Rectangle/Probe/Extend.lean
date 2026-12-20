@@ -12,7 +12,6 @@ open Flow (Ctx Ports Read Test)
 
 variable {p : Nat.Primes} {S : Scene} {α : Type}
 
-open Pane
 variable {K : Type} [Field K] [NumberField K]
   {ν : FinEmb K p} {J : ℤ} {P : WPrism ν J}
 variable {ι : Type} [Fintype ι]

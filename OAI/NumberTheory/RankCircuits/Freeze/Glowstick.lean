@@ -9,7 +9,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Igneous.Freeze
 open NSA Growth ScaleSeq
 open EC Square Arena
-open scoped Surf
 
 variable {E : Env}
 variable {g : Scale} {A : Arena g} {V : A.Obj}

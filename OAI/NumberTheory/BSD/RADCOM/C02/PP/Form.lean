@@ -8,8 +8,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C02.PP.TileBasic
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.PP
 
-open Layout
-
 variable {ι : Type 1} {τ : Type} {X : Tile ι τ}
 variable {A B C D S T Z Z' : Rows ι} {L M N : Layout τ}
 

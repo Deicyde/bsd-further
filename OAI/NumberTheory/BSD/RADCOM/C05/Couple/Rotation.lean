@@ -9,7 +9,6 @@ noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C05.Couple
 
 open OAI.NumberTheory.HeckeWeil.AR Sheet
-open scoped Classical
 
 variable {k : Kinds} {a b z w : AtomPair k} {s t d : ℚ} {T : Tower} {C : Sheet}
   {P : Grid T C → Slot k → Prop} {r : Round} {h : ℚ → ℝ}

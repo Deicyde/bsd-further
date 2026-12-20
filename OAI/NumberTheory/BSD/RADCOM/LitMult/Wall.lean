@@ -20,7 +20,6 @@ Naming:
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM
-open AG CategoryTheory AG.Space
 
 namespace Curve
 

@@ -10,7 +10,6 @@ Also record translation covariance of jets.
 -/
 
 @[expose] public noncomputable section
-open CategoryTheory
 
 namespace OAI.NumberTheory.BSD.RADCOM
 open AG Space

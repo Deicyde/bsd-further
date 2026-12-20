@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Analytic.Wired
@@ -18,13 +19,11 @@ namespace OAI.NumberTheory.RankCircuits.XL.Analytic
 
 namespace FieldChart
 
-open Auto
 open Nat (Primes)
 open OAI.NumberTheory.Transcendence.MixedTate.Elliptic MCurve
 
 open UpperHalfPlane ModularForm
 open OAI.NumberTheory.Transcendence.Exponential.ME.Modular
-open scoped Manifold
 
 open Derivative EisensteinSeries
 

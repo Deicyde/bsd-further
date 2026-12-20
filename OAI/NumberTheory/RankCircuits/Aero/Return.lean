@@ -9,8 +9,6 @@ public import OAI.NumberTheory.RankCircuits.Aero.Gate
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Aero
-open OAI.NumberTheory.Transcendence.Tensor OAI.NumberTheory.ExtendedRiemannHypothesis ScoreSector Bose Device
-open scoped Classical
 
 open Filter Topology Config NumberField
 open scoped Pointwise

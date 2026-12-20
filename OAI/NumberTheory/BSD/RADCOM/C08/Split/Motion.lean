@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C08.Split.Label
 public import OAI.NumberTheory.BSD.RADCOM.C08.Split.Reindex
@@ -154,7 +155,6 @@ theorem fixed_im (x : V.Patch X) (a : V.obj.End)
 end OAI.NumberTheory.BSD.RADCOM.Split.Venue
 
 namespace OAI.NumberTheory.BSD.RADCOM.Split.Venue
-open Sheet
 
 variable {C : Sheet} [C.Tensor] [C.Rectangle] [C.Length] [C.Ranked]
   {ι : Type} {V : Venue C ι} {X : C.Ob}
@@ -199,7 +199,6 @@ end Shift
 end OAI.NumberTheory.BSD.RADCOM.Split.Venue
 
 namespace OAI.NumberTheory.BSD.RADCOM.Split.Venue
-open Sheet
 
 /-- Descent for invariant label. -/
 theorem fixed_lab {C : Sheet} [C.Tensor] [C.Rectangle] [C.Length] [C.ProductLength]

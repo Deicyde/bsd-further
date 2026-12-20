@@ -1,10 +1,10 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Apex.Leak.Exchange
 
 @[expose] public section
 set_option autoImplicit false
 noncomputable section
-open scoped Classical
 
 namespace OAI.NumberTheory.EllipticRank.Apex
 
@@ -12,7 +12,6 @@ open OAI.NumberTheory.RankCircuits DeskTheory DeskTheory.Proof
 open Flow (Test)
 open LEX.Env LEX.Env.Trace
 open ANG hiding tap
-open Gate Drum
 
 variable {ι : Type} [Fintype ι] {E : Studio ι} {A : Problem ι}
 variable {τ : E.lex.Trace} {G : Exact E.Ω}

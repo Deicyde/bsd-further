@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.LT.Base.Fixed
 public import OAI.NumberTheory.RankCircuits.LT.Base.Product
@@ -5,8 +6,6 @@ public import OAI.NumberTheory.RankCircuits.LT.Base.Product
 public section
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.LT
-open XL Seed North Filter Topology
-open scoped Classical
 
 variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] {r : Row}
 

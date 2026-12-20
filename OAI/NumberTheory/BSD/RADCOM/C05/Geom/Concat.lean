@@ -13,8 +13,6 @@ noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.FChain
 open OAI.NumberTheory.HeckeWeil.AR OAI.NumberTheory.ShaFiniteness
 
-open Filter Topology
-
 variable {L : Type*} [RankLat L] (c : FChain L)
 
 theorem aligned_bot : c.Aligned ⊥ := c.edge_bot.aligned

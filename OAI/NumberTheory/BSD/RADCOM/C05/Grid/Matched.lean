@@ -19,7 +19,6 @@ is independent of the level.
 
 namespace OAI.NumberTheory.BSD.RADCOM.C05.PadGrid
 
-open Sheet
 open scoped Classical
 
 variable {T : Tower} {C : Sheet} [C.Tensor] {k : Kinds}

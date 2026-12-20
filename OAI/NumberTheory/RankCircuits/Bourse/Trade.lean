@@ -11,8 +11,6 @@ set_option synthInstance.maxSize 4096
 
 namespace Bourse
 open NSA Growth ScaleSeq Igneous Square Harp Leaf Hearth Ramp Tunnel Arena.Pt
-open scoped Rack
-open Cipher
 variable
   {z : Archive} [z.Ukulele] [z.RichHarp] [z.Printer] [z.PrinterOK] [z.Weld]
 set_option linter.unusedSectionVars false

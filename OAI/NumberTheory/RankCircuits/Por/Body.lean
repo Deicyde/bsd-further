@@ -83,7 +83,6 @@ def Plays (A : Plane b.focus.Tang) : Prop :=
 
 def Ready : Prop := ∃ A, b.Plays A
 
-open Classical in
 def car (h : b.Ready) : Car X := ⟨b.focus, h.choose⟩
 
 open Classical in

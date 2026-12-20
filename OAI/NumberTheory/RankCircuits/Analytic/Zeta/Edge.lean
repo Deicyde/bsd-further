@@ -14,7 +14,6 @@ namespace OAI.NumberTheory.RankCircuits.Zeta
 
 
 open Complex Filter DirSeries
-open scoped Topology
 
 variable (K : Type*) [Field K] [NumberField K] [IsGalois ℚ K]
 

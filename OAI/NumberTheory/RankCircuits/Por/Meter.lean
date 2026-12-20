@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -40,9 +41,6 @@ lemma Span.dart (s : Span F ξ ε) (a x) :
     s.wave a x = (F.dart a (x*ε)).scale ε⁻¹ s.mod := by
   rw [s.wave_eq,angle,Cab.dart,mul_assoc]
 
-
-open Filter
-open scoped Topology
 
 namespace Stage.Cruise
 

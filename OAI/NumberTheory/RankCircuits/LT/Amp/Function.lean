@@ -8,7 +8,6 @@ public import Mathlib.MeasureTheory.Integral.Prod
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.LT.Amp
 
-open Filter Topology
 open MeasureTheory
 
 variable {X Y : Type*}

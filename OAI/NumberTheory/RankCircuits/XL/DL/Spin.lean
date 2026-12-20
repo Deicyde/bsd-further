@@ -141,8 +141,6 @@ theorem expand_T [CharZero K] [IsAlgClosed K] (h : T ^ n = 1) (i : ℕ) :
   rw [← sum_spin T n,mul_sum]
   exact sum_congr rfl fun _ ha => pow_mul_spin h ha i
 
-open LinearMap
-
 local notation "Tr" => LinearMap.trace K V
 variable [FiniteDimensional K V]
 

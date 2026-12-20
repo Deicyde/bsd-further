@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- New/changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -14,8 +15,6 @@ variable (z : Archive) [z.Ukulele]
 variable {I : NSA.Obj.{0}} {g : Scale}
   {P : Pool z.E I} {u : Query z.E I} {X Y : z.Z.Pt}
 variable {w : ℝˢ}
-
-open Pattern
 
 abbrev Trials : ℕˢ := QN 1250000
 

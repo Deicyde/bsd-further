@@ -6,7 +6,6 @@ public import OAI.NumberTheory.RankCircuits.XL.Seed.Crisp
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Seed
-open scoped Classical
 
 open Gal Function Dance
 

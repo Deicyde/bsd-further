@@ -16,7 +16,6 @@ over fresh randomness at a slot. -/
 abbrev Deck (n : ℕˢ) (J : Obj.{0}) := HFin n ⟶ᵢ J
 
 namespace Deck
-open Classical
 
 @[internal] def write (x : Deck n J) (t : ℕˢ) (j : J) : Deck n J :=
   ★(fun i => if i.val = t then j else x i)

@@ -11,7 +11,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Find.Search
 open OAI.NumberTheory.HeckeWeil.AR OAI.NumberTheory.ShaFiniteness OAI.NumberTheory.HeckeWeil.M.Gauss MeasureTheory Set
-open scoped BigOperators
 
 variable [FlagTheory.{1}] {g n k : ℕ} {j : Scale g} {L R : Type 1}
   [RankLat L] [RankLat R] {C : Type}

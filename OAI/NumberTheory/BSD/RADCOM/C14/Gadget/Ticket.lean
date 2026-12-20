@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C14.Gadget.Motion
@@ -72,8 +73,6 @@ theorem pull (h : g.Ticket Z v err A b ctrl f) (e : Equiv.Perm α) :
   refine h.cheap.act (by wt) (by wt) (fun _ => by wt) (fun _ => by wt)
     (fun r => ?_)
   rwₒ [← k, mul_assoc, ← id_mul_comp, ← g.pull_shift, id_mul_comp]
-
-open scoped BigOperators
 
 /-- Ticket on pair of boxes. Redeem on second box if first can absorb the
 difference in controls. The ticket flag must also nearly come from

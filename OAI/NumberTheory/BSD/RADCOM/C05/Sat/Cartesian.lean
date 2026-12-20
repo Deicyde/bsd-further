@@ -31,7 +31,6 @@ structure Cartesian (D : GridDom) (S P Q R : Grid T C)
   sq {F A} : D.Node F → D.Valid A → IsPullback (f F A) (g F A) (i F A) (j F A)
 
 section
-open Arr Ob
 variable {f g i j : Face → HMat ℕ → C.Arr} [C.Linear KB]
 
 theorem Cartesian.smooth [T.Laws] (c : Cartesian D S P Q R f g i j)

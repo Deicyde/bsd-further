@@ -12,7 +12,6 @@ namespace OAI.NumberTheory.RankCircuits.XL.Sys
 
 open Nat (Primes)
 open North Gal Auto Module Filter
-open scoped Topology
 
 lemma ink_continuousSMul (p : Primes) : ContinuousSMul ℤ_[p] (QL p) := by
   constructor

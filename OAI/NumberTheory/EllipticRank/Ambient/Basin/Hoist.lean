@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Rebase.Raw
@@ -5,8 +6,6 @@ public import OAI.NumberTheory.EllipticRank.Rebase.Raw
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Square
-
-open NSA Growth
 
 set_option synthInstance.maxSize 4096
 

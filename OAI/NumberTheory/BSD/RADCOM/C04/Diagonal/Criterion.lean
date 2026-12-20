@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.Diagonal.Series
@@ -13,8 +14,6 @@ labels.
 
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C04.Diagonal
-
-open Sheet
 
 variable {W : Coh} [W.Coords] {E : Curve}
 

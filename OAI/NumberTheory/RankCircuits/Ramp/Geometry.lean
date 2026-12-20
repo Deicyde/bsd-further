@@ -10,7 +10,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA
-open Arena.Pt
 variable {g : Scale} {A : Arena g} {V : A.Obj}
 
 theorem discount {f : ℕˢ → g.R} (hf : Legal f)

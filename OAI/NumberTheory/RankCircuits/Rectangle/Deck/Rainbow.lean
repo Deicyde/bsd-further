@@ -42,8 +42,6 @@ lemma carve_id {q : X ⟶ₕ X} (h : q.Projector) (d : q.range.dim = X.dim) :
 
 end
 
-open HX DeskTheory
-
 namespace Boat
 open Params
 set_option linter.unusedSectionVars false

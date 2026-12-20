@@ -25,8 +25,6 @@ for each removed field, with a sign determined by its position.
 
 namespace Fermion
 
-open scoped BigOperators
-
 variable {α k E : Type*} [CommRing k] [Ring E] [Algebra k E]
 
 /-- Normal ordering puts the creator part of the first field on the left and
@@ -96,8 +94,6 @@ scalar is central, and its sign counts the intervening fields.
 -/
 
 namespace Fermion
-
-open scoped BigOperators
 
 variable {α : Type*}
 
@@ -443,7 +439,6 @@ Inserting or erasing a mode has the sign of sorting it past the smaller occupied
 namespace Fermion
 
 open Finset
-open scoped BigOperators
 
 abbrev FockState (N : ℕ) := ↥((range N).powerset)
 
@@ -626,8 +621,6 @@ section -- Fermion/WickFiniteExpansion
 
 noncomputable section
 namespace Fermion
-
-open scoped BigOperators
 
 theorem creationField_anticommute (N : ℕ) (f g : FieldLabel) :
     creationField N f * creationField N g + creationField N g * creationField N f = 0 :=

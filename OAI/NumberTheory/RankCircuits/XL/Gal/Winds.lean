@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Gal.Motion
@@ -6,8 +7,6 @@ public import OAI.NumberTheory.RankCircuits.XL.Gal.Motion
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.XL.Gal
-
-open North
 
 namespace Still
 

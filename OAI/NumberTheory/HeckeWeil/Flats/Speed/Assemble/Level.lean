@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Speed.BoxSpec
 
@@ -5,8 +6,6 @@ public import OAI.NumberTheory.HeckeWeil.Flats.Speed.BoxSpec
 noncomputable section
 
 namespace OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble
-
-open scoped Classical
 
 /-- At a level:
 * `d` is the remaining arity logarithm (`h` down to `s`).

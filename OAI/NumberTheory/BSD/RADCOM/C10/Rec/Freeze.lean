@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C10.Var.Service
@@ -17,8 +18,6 @@ clear return at its scalar offset.
 
 namespace OAI.NumberTheory.BSD.RADCOM.C10
 namespace Stage
-open Filter Topology
-open scoped RealInnerProductSpace
 
 private lemma exists_slope {w g : ℝ → ℝ} {τ c : ℝ} (ht : 0 < τ)
     (hw : ContinuousOn w (Set.Icc 0 τ))

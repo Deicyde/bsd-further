@@ -13,7 +13,6 @@ public import OAI.NumberTheory.Transcendence.Basic
 noncomputable section
 
 open CongruenceSubgroup ModularForm UpperHalfPlane
-open scoped MatrixGroups
 
 namespace OAI.NumberTheory.Transcendence.MixedTate.Modular
 

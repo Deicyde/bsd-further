@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.Batch.Workbench
 public import OAI.NumberTheory.BSD.RADCOM.C07.Batch.Tone
@@ -218,8 +219,6 @@ variable {T : Tower} [T.Laws] [T.Levels] [T.Bridge]
   {P : GoodSet} [W.RRegular P] {k : Kit T W P}
   {L : Arena T W P} {D : Finset Draw}
   [FrameLaw] [Coh.MarkerAPI] [Pen.Laws]
-
-open OAI.NumberTheory.HeckeWeil.AR
 
 namespace Active
 

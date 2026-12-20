@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse). -/
 module
 
@@ -12,7 +13,6 @@ set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.SQ.Setup.Sweep
 
 open Growth NSA Tally HX HX.Obj Square Square.Curve Meter
-open scoped Classical
 
 set_option synthInstance.maxSize 4096
 
@@ -44,8 +44,6 @@ structure Walk (Z : ℝˢ → k.space.Sub) : Prop where
 end Sheet
 
 variable {B : NSA.Obj.{0}} [Testable B]
-
-open Rail
 
 theorem walks (x : B → q.Sheet) (l : Legal x := by legal) :
     ∃ Z : B → ℝˢ → k.space.Sub, Legal Z ∧ ∀ b, (x b).Walk (Z b) := by

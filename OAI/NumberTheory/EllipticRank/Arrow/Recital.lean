@@ -7,7 +7,6 @@ public import OAI.NumberTheory.EllipticRank.Arrow.Concert
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Casting.Performance
 open OAI.NumberTheory.RankCircuits NSA Growth
-open Gate Gems Arrow
 set_option synthInstance.maxSize 4096
 
 open HX Obj

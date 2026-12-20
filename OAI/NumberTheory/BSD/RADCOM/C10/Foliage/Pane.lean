@@ -10,7 +10,6 @@ import OAI.NumberTheory.BSD.RADCOM.Cat.Length.Map
 
 namespace OAI.NumberTheory.BSD.RADCOM.C09.Weaver
 open Sheet OAI.NumberTheory.HeckeWeil.AR
-open scoped Classical
 
 structure Portion where
   l : ℝ

@@ -18,7 +18,6 @@ to present them.
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM
 open Sheet OAI.NumberTheory.HeckeWeil.AR Finset
-open scoped Classical
 variable {C : Sheet} {J : Type}
 
 

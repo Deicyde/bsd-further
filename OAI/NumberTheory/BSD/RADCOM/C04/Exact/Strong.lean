@@ -15,7 +15,6 @@ commuting with vertex evaluations.
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM
-open Sheet
 
 /-- Transport of restriction laws. -/
 class RFTransport : Prop where

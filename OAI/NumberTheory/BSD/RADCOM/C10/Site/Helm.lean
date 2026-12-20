@@ -18,7 +18,6 @@ import OAI.NumberTheory.BSD.RADCOM.HMat.Tactic
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C10
 open Isle MeasureTheory Filter Topology
-open scoped RealInnerProductSpace
 
 variable {s : Kit} {C : Type} [Fintype C]
 

@@ -12,7 +12,6 @@ namespace OAI.NumberTheory.EllipticRank.Geo
 
 open scoped Classical
 open Finset
-open OAI.NumberTheory.EllipticRank.Housing
 open scoped BigOperators
 
 def yn (p : Prop) : ℝ := if p then 1 else 0

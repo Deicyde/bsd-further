@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -15,8 +16,6 @@ namespace Archive
 
 open Arena Dynamo Harp
 variable (z : Archive) [z.Ukulele]
-
-open ScaleSeq
 
 /-- Same sharp instrument, new bandwidth. -/
 abbrev volume (s : Score z.E) (b : ℝˢ) := z.harp.band (topAudible b) s

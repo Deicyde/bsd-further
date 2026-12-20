@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Bisq.Fife.Loft
 public import OAI.NumberTheory.EllipticRank.Bisq.Fife.Signal
@@ -11,8 +12,6 @@ open Square Igneous NSA Growth ScaleSeq HX HX.Obj Archive Tally
 set_option synthInstance.maxSize 4096
 
 variable {z : Archive}
-open Igneous.Radio Ramp
-open scoped Rack
 
 /-- Ear-only arrays. Their `play` takes them into piles by repetition,
 then uses `plant` as usual. -/

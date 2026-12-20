@@ -93,7 +93,6 @@ end BLink.Arr
 namespace TLink.Arr
 
 variable [L.FractionLaws] [L.CutLaws]
-open Sheet.Ob Sheet.Arr
 
 variable [V.Linear k] [L.Linear k]
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.Analysis.Normed.Group.Tannery
@@ -146,7 +147,6 @@ lemma cesaro_zero {F : Type} [RCLike F] {s : F} (hs : ‖s‖ ≤ 1) (ne : s ≠
   rw [norm_pow,norm_one]
   cash [pow_le_one₀ (norm_nonneg _) hs (n := k)]
 
-open Classical in
 lemma cesaro {s : ℂ} (hs : ‖s‖ ≤ 1) :
     Tendsto (fun k => 𝔼 n ∈ Finset.range k, s^n) atTop (𝓝 (if s = 1 then 1 else 0)) := by
   split
@@ -162,7 +162,6 @@ lemma norm_mean_le {s : Finset I} {f : I → ℂ} {b : ℝ} (ne : s.Nonempty)
     div_le_iff₀ (by exact_mod_cast Finset.card_pos.mpr ne), mul_comm,← nsmul_eq_mul]
   exact (norm_sum_le ..).trans (Finset.sum_le_card_nsmul _ _ _ h)
 
-open Classical in
 def extracted (c z : I → ℂ) (t : ℝ) (s : ℂ) :=
   ∑' i, if z i = s then c i * pulse (z i) t else 0
 

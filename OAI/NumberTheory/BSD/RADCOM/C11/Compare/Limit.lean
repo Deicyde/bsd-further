@@ -9,7 +9,6 @@ import OAI.NumberTheory.BSD.RADCOM.C05.Energy.Boundary
 import OAI.NumberTheory.BSD.RADCOM.C05.Energy.EIOpt
 
 namespace OAI.NumberTheory.BSD.RADCOM.Deg
-open OAI.NumberTheory.HeckeWeil.AR OAI.NumberTheory.ShaFiniteness Energy Filter Topology
 
 public theorem compareLimit_service [CompareCalls.{1}] : CompareLimit := by
   constructor

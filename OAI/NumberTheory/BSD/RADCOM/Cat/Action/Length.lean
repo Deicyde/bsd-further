@@ -9,7 +9,6 @@ public import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.Sub
 
 public section
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet.Action
-open OAI.NumberTheory.HeckeWeil.AR
 
 variable {R N : Sheet} [R.Ab] [N.Ab] [N.Tensor] [N.Rectangle]
     [R.Length] [N.Length] [N.ProductLength]

@@ -7,7 +7,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C05.Gauss.Quadratic
 @[expose] public section
 noncomputable section
 
-open Filter
 open scoped RealInnerProductSpace Topology
 
 namespace OAI.NumberTheory.BSD.RADCOM.Frames

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Speed.Radix.Mixer
 public import Mathlib.Data.Fin.Tuple.Sort
@@ -16,8 +17,6 @@ noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
 namespace OAI.NumberTheory.HeckeWeil.Flats.Speed.Radix
-
-open scoped Classical
 
 /-- Pad/truncate records to a payload width. -/
 def pad (W : ℕ) {α : Type} [Bus α] [Finite (Pin α)] (x : α) : Bits W :=

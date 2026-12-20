@@ -19,8 +19,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.PhaseRF
 
-open Sheet OAI.NumberTheory.HeckeWeil.AR
-
 variable {W : Coh} [W.Here] {S : GoodSet} {G : QGroup} [EvalTheory]
   (F : PhaseRF W S G)
 

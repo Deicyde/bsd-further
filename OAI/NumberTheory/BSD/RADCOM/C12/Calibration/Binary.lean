@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C12.Calibration.Rigidity
@@ -8,8 +9,6 @@ import OAI.NumberTheory.BSD.RADCOM.C12.Line.Height
 import Mathlib.Tactic.Module
 
 /-! # Binary domination for quaternion readings -/
-
-open CategoryTheory
 
 namespace OAI.NumberTheory.BSD.RADCOM.C12.CalBase
 open scoped Quaternion

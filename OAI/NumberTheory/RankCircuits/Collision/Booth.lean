@@ -44,7 +44,6 @@ lemma Dark.unison {X Y : V.Flag} (h : Dark g X Y)
 end
 
 namespace Compass
-open Pas
 
 include R
 lemma zoom : Zoom z.main.G ε := by trop [R.tangent]

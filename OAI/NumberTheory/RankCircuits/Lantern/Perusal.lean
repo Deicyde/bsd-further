@@ -11,7 +11,6 @@ set_option synthInstance.maxSize 4096
 
 namespace Igneous
 open NSA
-open scoped Rack
 
 namespace Rack
 

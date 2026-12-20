@@ -14,7 +14,6 @@ variable {z : FQ.Input}
 
 abbrev lawTarget (α : Sort*) {S : Space} [Law α S] := S
 
-open ScaleSeq
 variable [Regime z] {m : Mill z}
 
 /-- A valid request, its pool, and injectivity of doubling. -/

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.DAG.Focus
 public import OAI.NumberTheory.EllipticRank.XTR.DAG.Prefix
@@ -12,8 +13,6 @@ open NSA Growth HX HX.Obj
 set_option synthInstance.maxSize 4096
 variable {G H D : Scale} {κ : HX.Sig G} {C : HX G κ} {κ₂ : HX.Sig H} {E : HX H κ₂}
 variable {V : E.Obj} {O : C.Obj} (v : Vertical D V O)
-
-open ScaleSeq
 
 theorem iter_mod : ledgerD.Mod iterCap := by unfold ledgerD iterCap; trop
 

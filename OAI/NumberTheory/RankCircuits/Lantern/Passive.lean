@@ -14,7 +14,6 @@ set_option synthInstance.maxSize 4096
 
 namespace Igneous
 open NSA Leaf
-open scoped Rack
 
 namespace Rack
 
@@ -42,7 +41,6 @@ end Igneous
 
 namespace Archive
 open NSA Growth ScaleSeq Igneous Square Ramp Tunnel Arena.Pt
-open scoped Rack
 set_option linter.unusedSectionVars false
 
 variable (z : Archive) [z.Ukulele] [z.Printer]

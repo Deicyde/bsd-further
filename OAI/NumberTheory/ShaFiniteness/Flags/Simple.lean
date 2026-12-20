@@ -13,7 +13,6 @@ noncomputable section
 namespace OAI.NumberTheory.ShaFiniteness
 
 open OAI.NumberTheory.HeckeWeil.AR Set Filter MeasureTheory
-open scoped unitInterval
 
 variable {X : Type*} [Flags X] {x y : X}
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.Pit.Tip
 public import OAI.NumberTheory.RankCircuits.XL.Pit.Count
@@ -11,8 +12,6 @@ open North Gal Function
 variable {p : Nat.Primes}
 
 variable {σ : G p →* F p}
-
-open Filter Topology
 
 lemma char_wild (hc : Continuous σ) {g} (hg : g ∈ wild p) : σ g = 1 := by
   obtain ⟨k,hk⟩ := (wild_tendsto hg).eventually

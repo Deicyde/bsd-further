@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Low.Screens
 public import OAI.NumberTheory.EllipticRank.Low.Read
@@ -14,13 +15,10 @@ set_option synthInstance.maxSize 4096
 attribute [local instance] topSmall
 
 variable {r : Reel} {h : Hall r} {a b c : r.sig.Wire}
-open Obj Cable
 
 variable {t : Tune r.G r.L}
 
 variable {s : Spool h} [Sized h t] [s.Ready t]
-
-open Spool
 
 /-- Glue over an internal partition. -/
 theorem paste {I : NSA.Obj} (p : IPred I) {α : I → Sort*}

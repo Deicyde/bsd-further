@@ -14,7 +14,6 @@ noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C09
 
 
-open Filter
 open scoped Topology Classical
 
 variable {ι κ : Type} {G : QGroup} {a : ℕ}

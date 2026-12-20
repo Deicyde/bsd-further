@@ -6,7 +6,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C05.Frames.Compass
 @[expose] public section
 noncomputable section
 
-open Filter
 open scoped RealInnerProductSpace Topology
 
 namespace OAI.NumberTheory.BSD.RADCOM.Frames

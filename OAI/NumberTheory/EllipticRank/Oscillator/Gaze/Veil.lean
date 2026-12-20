@@ -60,7 +60,6 @@ theorem beads_free : hIndep (beads E) (singers E) := by
 
 namespace Console
 
-open Arena.Pt HChannel
 variable {E} {A : Arena topS} {V : A.Obj} [Oven V] (c : Console E V)
 
 private theorem iridesce {F} (b : Briefly F)

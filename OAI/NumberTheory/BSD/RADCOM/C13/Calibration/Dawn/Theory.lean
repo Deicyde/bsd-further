@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C13.Calibration.Dawn.Defs
 
@@ -14,8 +15,6 @@ class DawnTheory : Prop where
   law {b : Bank} (x : Target b) : x.Law
 
 namespace Target
-
-open Sheet Cones
 
 variable {b : Bank} (x : Target b)
 

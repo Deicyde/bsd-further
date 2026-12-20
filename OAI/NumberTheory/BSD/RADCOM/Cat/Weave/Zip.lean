@@ -142,8 +142,6 @@ theorem zip_iso (hs : S.Good) (ht : T.Good)
   rw [hs.zip_singleton ht f (hf i hi)]
   exact h i hi
 
-open scoped Function
-
 end Good
 end
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Weave

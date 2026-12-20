@@ -121,7 +121,6 @@ using independent marginals and the two-block identity.
 
 namespace OAI.NumberTheory.BSD.RADCOM.C11
 open MeasureTheory Filter Energy
-open scoped ENNReal
 
 set_option synthInstance.maxSize 1024
 

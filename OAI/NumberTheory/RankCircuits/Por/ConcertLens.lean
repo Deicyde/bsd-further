@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -99,9 +100,6 @@ lemma crawl {c} (hc : r.Tag ε j c) (ij : i < j)
     rw [q.bar_price, q.bar_price] at p
     linarith only [p,j]
 
-
-open Filter
-open scoped Topology
 
 lemma lens_law (narrow : ξ ≺ 1) (ha : r.Tag ε i a) (hb : r.Tag ε j b) (ij : i < j) :
     (S.lens ha hb ij).law = S.hall.law := by

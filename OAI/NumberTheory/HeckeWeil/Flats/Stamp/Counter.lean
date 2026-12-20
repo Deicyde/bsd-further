@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Stamp.Fuel
 
@@ -8,8 +9,6 @@ public import OAI.NumberTheory.HeckeWeil.Flats.Stamp.Fuel
 @[expose] public noncomputable section
 
 namespace OAI.NumberTheory.HeckeWeil.Flats.Stamp
-
-open scoped Classical
 
 namespace Engine
 

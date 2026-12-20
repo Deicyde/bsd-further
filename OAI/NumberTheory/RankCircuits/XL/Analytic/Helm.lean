@@ -116,8 +116,6 @@ structure Fleet (ι : Xcyc →+* ℂ) (T : EC.Theta) : Prop where
   coords {N : ℕ} [NeZero N] (P : Col N) :
     T.x (EC.Grid.pair P) ∈ ι.fieldRange ∧ T.y (EC.Grid.pair P) ∈ ι.fieldRange
 
-open PeriodPair
-
 lemma fleet : ∃ ι T, Fleet ι T := by
   obtain ⟨ι,τ,a,h⟩ := weight_field
   have := tatePeriod_ne_zero

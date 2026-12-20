@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Compare.Production
 
@@ -8,8 +9,6 @@ Records, cash, duo and matrix hit protocols.
 -/
 
 @[expose] public noncomputable section
-
-open OAI.NumberTheory.RankCircuits Filter Topology
 
 namespace OAI.NumberTheory.BSD.RADCOM.CT
 open Fan Rostrum Dusk

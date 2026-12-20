@@ -22,7 +22,6 @@ these amplified endpoints, directly producing the `raw` correction.
 -/
 
 namespace OAI.NumberTheory.BSD.RADCOM.C10.Gallery
-open Sheet OAI.NumberTheory.HeckeWeil.AR
 attribute [local instance_reducible] Scale.raw
 
 variable {s : Kit} {G : Sheet} {Φ : s.N.Map G}

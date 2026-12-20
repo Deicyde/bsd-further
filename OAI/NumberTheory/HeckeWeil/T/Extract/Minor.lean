@@ -17,7 +17,6 @@ namespace OAI.NumberTheory.HeckeWeil.T
 open OAI.NumberTheory.Transcendence Tensor
 open OAI.NumberTheory.ExtendedRiemannHypothesis (soft logBot scaleBot)
 open Filter
-open scoped Classical
 
 variable {E K : Type} [Field K]
 

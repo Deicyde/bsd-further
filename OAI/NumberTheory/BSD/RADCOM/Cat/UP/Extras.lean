@@ -11,7 +11,6 @@ public import OAI.NumberTheory.BSD.RADCOM.Cat.Length.Biexact
 public section
 noncomputable section
 open Filter OAI.NumberTheory.HeckeWeil.AR
-open scoped Topology
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet.UP
 
 variable {ι : Type*} {U : Ultrafilter ι}

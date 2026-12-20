@@ -14,7 +14,6 @@ row known to be monic.
 
 namespace OAI.NumberTheory.BSD.RADCOM
 namespace WallRep.OneRay
-open Sheet Sheet.Arr Sheet.Ob
 
 variable {J : Type} {C : Sheet} {W : WallRep C J} {D : WallDom}
   {A G H : HMat ℕ} {p q : Wall J} {ℓ : C.LocLen} {v : QRow ℕ}

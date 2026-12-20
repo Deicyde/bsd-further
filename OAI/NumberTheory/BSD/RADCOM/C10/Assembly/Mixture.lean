@@ -15,7 +15,6 @@ proved through the call formula and pin additivity in blends.
 
 public section
 namespace OAI.NumberTheory.BSD.RADCOM.C10.Gallery
-open Sheet OAI.NumberTheory.HeckeWeil.AR
 attribute [local instance_reducible] Scale.raw
 
 variable {s : Kit} {G : Sheet} {Φ : s.N.Map G}

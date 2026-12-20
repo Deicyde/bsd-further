@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Marker.Plane
 public import OAI.NumberTheory.RankCircuits.Marker.Dilation
@@ -6,8 +7,6 @@ public import OAI.NumberTheory.RankCircuits.Marker.Dilation
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.NSA
-
-open Matrix
 
 variable {I : Obj} [HIdx I]
 

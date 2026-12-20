@@ -13,7 +13,6 @@ set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.NSA
 
 universe u v w
-open Filter
 
 open Growth HMeasure
 

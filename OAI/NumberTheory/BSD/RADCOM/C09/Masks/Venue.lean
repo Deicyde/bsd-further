@@ -16,7 +16,6 @@ Also: transporting trials along isomorphisms of center tapes.
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C09.Masks
 open Sheet Ob Arr Cut OAI.NumberTheory.HeckeWeil.AR
-open scoped Classical
 
 variable {W : Coh} {G : QGroup} {L : Weaver W G} {I J : Type}
 

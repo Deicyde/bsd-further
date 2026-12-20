@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C05.Sat.Service
 import OAI.NumberTheory.BSD.RADCOM.C05.Sat.UL
@@ -11,8 +12,6 @@ open OAI.NumberTheory.HeckeWeil.AR Sheet
 open scoped Classical
 
 variable {T : Tower} {C : Sheet} {k : Kinds}
-
-open Filter Topology
 
 variable {d : Dial k} {s : Finset ℕ} {W : Grid T C} {V : ℕ → Grid T C}
     [C.Length] [C.Linear KB]

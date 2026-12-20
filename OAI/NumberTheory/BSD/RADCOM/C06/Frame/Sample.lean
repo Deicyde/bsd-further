@@ -14,7 +14,6 @@ perturbation not known to be allowed: `Sample.v`.
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.SF
 
-open Sheet
 open scoped Classical
 
 /-- Space of readouts of frame probes. -/

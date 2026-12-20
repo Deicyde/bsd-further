@@ -12,8 +12,6 @@ noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet.Stack
 open OAI.NumberTheory.HeckeWeil.AR OAI.NumberTheory.ShaFiniteness
 
-open scoped Classical
-
 variable {C : Sheet} {ι : Type*}
 
 variable [Fintype ι] (s : C.Stack ι) [C.Length] [C.Complete]
@@ -73,7 +71,5 @@ theorem exists_width_support (c : ι → ℝ) :
   · rw [LinearMap.sub_apply, LinearMap.sub_apply]
     exact abs_le.mpr ⟨by linarith [abs_le.mp (la x y r), abs_le.mp (lb x y r)],
       by linarith [abs_le.mp (la x y r), abs_le.mp (lb x y r)]⟩
-
-open scoped BigOperators NNRat
 
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Stack

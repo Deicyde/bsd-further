@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C11.Sec.Surface.Spec
@@ -22,8 +23,6 @@ open Sheet Energy
 variable {I Λ : Type} [Fintype I] [DecidableEq I] [Fintype Λ]
   {C : Sheet} [C.Linear KB] [C.Length] [C.Complete] {V : C.Ob}
   {g : Grid V I Λ} {A : Atlas I Λ}
-
-open scoped ENNReal
 
 namespace SurfaceData
 

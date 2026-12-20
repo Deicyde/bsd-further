@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.Analysis.Real.Pi.Bounds
@@ -14,7 +15,6 @@ namespace OAI.NumberTheory.RankCircuits.XL.GK
 open Nat (Primes)
 
 open OAI.NumberTheory.Transcendence.MixedTate.Elliptic.MCurve
-open scoped Manifold
 open UpperHalfPlane
 open Real (pi)
 open Metric
@@ -58,7 +58,6 @@ lemma pre_q_circle {z : ℂ} (hz : ‖z‖ = circleR N) :
     (norm_ne_zero_iff.mp (hz ▸ (Real.exp_pos _).ne')) (hz ▸ circleR_lt)
   exact ⟨τ,rfl,(circleR_eq τ).mp hz⟩
 
-open ModularGroup in
 lemma arc_high {τ : ℍ} (hy : τ.im = 1/N^5) (hx : |τ.re - 1/N| ≤ 1/N^5) :
     (N:ℝ)^3/2 ≤ (skew N • τ).im := by
   have np := level_pos N

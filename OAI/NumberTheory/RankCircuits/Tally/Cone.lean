@@ -43,6 +43,5 @@ instance (k) : Ascend (reval (G:=G) μ) (TotLittle k) := (TotLittle.cone k).asce
 end OAI.NumberTheory.RankCircuits.Tally
 
 namespace OAI.NumberTheory.RankCircuits.Tally
-open NSA Growth
 
 end OAI.NumberTheory.RankCircuits.Tally

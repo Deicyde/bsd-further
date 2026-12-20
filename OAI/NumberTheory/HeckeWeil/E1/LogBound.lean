@@ -12,7 +12,6 @@ public import Mathlib.Analysis.Calculus.LogDeriv
 noncomputable section
 
 open Set Filter Topology
-open scoped Classical
 namespace OAI.NumberTheory.HeckeWeil.E1
 
 open Complex Metric

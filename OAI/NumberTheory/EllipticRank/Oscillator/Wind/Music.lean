@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Wind.Change
 public import OAI.NumberTheory.RankCircuits.Ramp.Scalar
@@ -8,13 +9,10 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous Leaf
-open scoped Rack
 
 set_option synthInstance.maxSize 4096
 
 namespace Drift
-
-open Arena.Pt
 
 variable {A : Arena topS} {V : A.Obj}
 

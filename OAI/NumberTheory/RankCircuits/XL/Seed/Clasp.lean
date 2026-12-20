@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Seed.Defect
@@ -5,8 +6,6 @@ public import OAI.NumberTheory.RankCircuits.XL.Seed.Defect
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Seed
-
-open scoped Classical
 
 namespace Dance
 

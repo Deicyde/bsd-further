@@ -20,7 +20,6 @@ open Auto FieldChart
 open Nat (Primes)
 open UpperHalfPlane Filter
 open OAI.NumberTheory.Transcendence.MixedTate.Elliptic MCurve
-open scoped Manifold
 
 variable {p : Primes} {w v : V p} {f g : QG → Divs p}
 variable {N k : ℕ} {x y : X} {F G : ℍ → ℂ}

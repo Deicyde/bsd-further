@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Analytic.Near
@@ -17,9 +18,7 @@ namespace OAI.NumberTheory.RankCircuits.XL.Analytic
 
 namespace FieldChart
 
-open Auto
 open Nat (Primes)
-open OAI.NumberTheory.Transcendence.MixedTate.Elliptic MCurve
 
 open UpperHalfPlane
 open OAI.NumberTheory.Transcendence.Exponential.ME.Modular
@@ -167,8 +166,6 @@ lemma tube_order (hn : n ≠ 0) {x : ℂ} (hf : AnalyticAt ℂ f x) (m : ℕ)
   obtain ⟨r,hr,d⟩ := Metric.mem_nhds_iff.mp (ak.eventually_analyticAt.and ek)
   exact ⟨_,Metric.isOpen_ball,convex_ball x r,⟨k, fun _ h => (d h).1, fun _ h => (d h).2⟩,
     Metric.mem_ball_self hr,Metric.mem_ball_self hr⟩
-
-open Complex
 
 lemma proportional (hn : n ≠ 0) {F G : ℍ → ℂ} (hF : MDiff F) (hG : MDiff G)
     (he : F^n = G^n) :

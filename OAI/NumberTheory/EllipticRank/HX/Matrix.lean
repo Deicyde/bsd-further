@@ -29,7 +29,6 @@ abbrev Sub.pow {X : C.Obj} (U : X.Sub) (I : NSA.Obj.{0}) [G.Small I] : (X.pow I)
 end Obj
 
 namespace Hom
-open Obj
 
 variable {X Y Z : C.Obj}
 

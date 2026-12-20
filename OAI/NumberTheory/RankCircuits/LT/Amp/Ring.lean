@@ -7,8 +7,6 @@ public import OAI.NumberTheory.RankCircuits.LT.Amp.Mirror
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.LT.Amp
 
-open Filter Topology
-
 open scoped Pointwise
 variable {G H : Type*}
   [Group G] [TopologicalSpace G]

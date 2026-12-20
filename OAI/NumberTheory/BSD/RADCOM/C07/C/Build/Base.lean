@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.C.Cross.Task
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Cut.PlaceDefs
@@ -10,8 +11,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C04.Horizontal.Marker
 
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Braid
-
-open Sheet
 
 section
 variable [EvalTheory] {T : Tower} {W : Coh} [W.Strict] [W.C.Linear KB] {v : W.Place}

@@ -20,7 +20,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM
 open OAI.NumberTheory.HeckeWeil T
-open scoped Classical
 
 variable {A B E F G H : Type}
 variable {x : QBox A E} {y : QBox A F} {z : QBox A G}

@@ -12,7 +12,6 @@ public import Mathlib.Topology.Instances.ZMod
 noncomputable section
 open MeasureTheory Filter
 open scoped BigOperators ENNReal NNReal RealInnerProductSpace
-open Topology
 
 namespace OAI.NumberTheory.BSD.RADCOM.Gauss
 public section

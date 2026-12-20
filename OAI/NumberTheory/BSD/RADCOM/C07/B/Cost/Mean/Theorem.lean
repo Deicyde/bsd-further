@@ -15,7 +15,6 @@ with overlap two; p-differences integrate to boundary terms.
 
 namespace OAI.NumberTheory.BSD.RADCOM.Coh.Mean
 open MeasureTheory Filter Set
-open scoped ENNReal
 
 private def scale (T : ℝ) (n : ℕ) := T * (1/2)^n
 

@@ -16,7 +16,6 @@ open NumberField WPrism
 set_option synthInstance.maxSize 4096
 section
 
-open NumberField
 variable {K : Type} [Field K] [NumberField K] {p : Nat.Primes}
   {v : FinEmb K p} {J : ℤ} (P : WPrism v J)
 

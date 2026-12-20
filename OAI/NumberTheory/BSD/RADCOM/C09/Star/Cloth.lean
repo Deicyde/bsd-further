@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C09.Volume.Edges
@@ -6,8 +7,6 @@ public import OAI.NumberTheory.BSD.RADCOM.Cat.Tensor.Ten
 
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C09
-open Sheet
-open scoped Classical
 
 /-- Tape data at every width. -/
 structure Weaver (W : Coh) (G : QGroup) where

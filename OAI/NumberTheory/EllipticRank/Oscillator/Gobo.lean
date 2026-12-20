@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Raw
 
@@ -8,8 +9,6 @@ open Square Igneous NSA Growth HX
 set_option synthInstance.maxSize 4096
 
 variable {z : Archive} {I : NSA.Obj.{0}} {tag : Span z.E ⟶ᵢ I} {x : z.Z.Pt}
-
-open Arena
 
 theorem Gobo.projected (h : z.Gobo tag x) :
     z.Projected (z.scrKey tag) (z.Zdrop x) := by

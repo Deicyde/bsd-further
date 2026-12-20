@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C11.Spectrum.Scene
@@ -14,8 +15,6 @@ This does not assume the scene centered.
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C11.Spectrum
-
-open C11EC
 
 variable {C : Sheet} [C.Ab] [C.Length] [C.Complete] [C.Linear KB]
 variable {S : Shell C} {β : Beta} {I : Type} [Fintype I] [DecidableEq I]

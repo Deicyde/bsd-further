@@ -12,7 +12,6 @@ In particular literal idempotence, including out-of-domain arrows.
 
 namespace OAI.NumberTheory.BSD.RADCOM.C05.Grid
 
-open Sheet
 open scoped Classical
 
 variable {T : Tower} {C : Sheet}

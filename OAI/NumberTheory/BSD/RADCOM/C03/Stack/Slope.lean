@@ -10,7 +10,6 @@ import OAI.NumberTheory.BSD.RADCOM.C03.Slope.LawTail
 public section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Coh
-open Sheet
 variable {W : Coh} [W.Metric] {A : W.C.Ob}
 variable {I : Type*} {a : I → W.C.Ob}
 

@@ -16,7 +16,6 @@ namespace OAI.NumberTheory.RankCircuits.XL.Auto
 
 open Nat (Primes)
 open Filter
-open scoped Topology
 
 lemma rat_integer (x : ℚ) (h : ∀ q : Primes, ‖(x : ℚ_[q])‖ ≤ 1) :
     ∃ a : ℤ, ↑a = x := by

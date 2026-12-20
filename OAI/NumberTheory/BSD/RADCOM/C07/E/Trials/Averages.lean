@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
@@ -166,8 +167,6 @@ lemma inner_av (n) (x : E) (f) :
 
 variable [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
     {μ : Measure Ω'} [IsFiniteMeasure μ]
-
-open scoped ENNReal
 
 omit [InnerProductSpace ℝ E] in
 private lemma ae_sum {f : ℕ → Ω' → E} (hf : ∀ n, RV (f n)) {C : ℝ}

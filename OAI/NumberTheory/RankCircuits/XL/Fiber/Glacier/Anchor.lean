@@ -7,8 +7,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Fiber.Glacier
 open Auto North
 open Nat (Primes)
-open Filter
-open scoped Topology
 
 open Auto.GL2
 

@@ -7,8 +7,6 @@ public import OAI.NumberTheory.EllipticRank.Geo.Frames
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Geo
 
-open FW
-
 /-- Tape rewrite interface (projected values coded as bounded naturals). -/
 structure Medium (p : Stage) where
   Tape : Type

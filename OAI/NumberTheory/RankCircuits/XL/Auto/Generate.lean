@@ -15,8 +15,6 @@ namespace OAI.NumberTheory.RankCircuits.XL.Auto
 
 
 open Nat (Primes)
-open Filter
-open scoped Topology
 
 
 lemma pos_unit_mem (H : Subgroup ℚˣ) (p : ∀ q, primeRat q ∈ H)

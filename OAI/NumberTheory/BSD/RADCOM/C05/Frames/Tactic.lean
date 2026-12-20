@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Frames.Line
@@ -6,11 +7,7 @@ public import OAI.NumberTheory.BSD.RADCOM.C05.Frames.Line
 # Germ trop tactic
 -/
 
-open Filter
-
 namespace OAI.NumberTheory.BSD.RADCOM.Frames
-
-open OAI.NumberTheory.RankCircuits.Growth
 
 open Lean Elab Tactic Meta
 

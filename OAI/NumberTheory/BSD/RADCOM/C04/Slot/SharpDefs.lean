@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C03.Loc.Loss.Defs
@@ -5,8 +6,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C03.Loc.Loss.Defs
 @[expose] public section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Coh.Place
-
-open Sheet
 
 variable {W : Coh} (v : W.Place)
 

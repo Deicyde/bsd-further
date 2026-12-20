@@ -14,8 +14,6 @@ universally in the base algebra. Stable under arbitrary products.
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.AG.Space
 
-open CategoryTheory
-
 variable {A B : Type} [CommRing A] [CommRing B] {X Y : Space A} {R S : LR A}
 
 def Dense (X : Space A) (T : Set (pt A ⟶ X)) : Prop :=

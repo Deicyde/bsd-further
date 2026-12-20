@@ -5,9 +5,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C06.Label.Link
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet.Map
 
-open Filter MeasureTheory Set
-open scoped Topology
-
 variable {C D : Sheet} [C.Length] [D.Length] [C.Ranked] [D.Ranked]
 variable {F : C.Map D} {X X' : C.Ob} {Y Y' : D.Ob}
 variable {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]

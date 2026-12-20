@@ -13,7 +13,6 @@ set_option synthInstance.maxSize 4096
 attribute [local instance] topSmall
 
 variable {r : Reel} {h : Hall r} {a b c : r.sig.Wire}
-open Obj Cable
 
 variable {t : Tune r.G r.L}
 

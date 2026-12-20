@@ -13,8 +13,6 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 namespace OAI.NumberTheory.BSD.RADCOM
 open scoped Quaternion
 
-open scoped ContDiff
-
 variable {ι κ γ δ : Type} {n : WithTop ℕ∞}
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 

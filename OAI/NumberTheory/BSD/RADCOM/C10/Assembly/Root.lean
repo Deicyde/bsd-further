@@ -23,7 +23,6 @@ canonical wires, as a product. Not in general.
 
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C10
-open Sheet
 
 /-- Single slot starting data. -/
 structure Root (s : Kit) where

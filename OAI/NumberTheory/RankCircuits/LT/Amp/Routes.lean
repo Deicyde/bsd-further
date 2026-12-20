@@ -8,7 +8,6 @@ public import OAI.NumberTheory.RankCircuits.LT.Base.Signal
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.LT
 
-open Filter Topology
 open XL.Auto GL2
 
 variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] {r : Row}

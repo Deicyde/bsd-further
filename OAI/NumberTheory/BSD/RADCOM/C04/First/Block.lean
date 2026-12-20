@@ -134,7 +134,6 @@ namespace First.IMat
 
 variable {d e f : Dim M} {K : NF}
 
-open scoped Classical in
 def select (s : ∀ i, d.idx i → e.idx i) : IMat d e :=
   fun i => (one e i).submatrix (s i) id
 

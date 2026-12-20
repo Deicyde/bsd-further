@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Word.Equiv
 public import OAI.NumberTheory.BSD.RADCOM.C10.Assembly.Ends
@@ -13,7 +14,6 @@ on slots.
 
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C10
-open Sheet
 
 variable {N G : Sheet} {Φ : N.Map G}
 variable {C C' J : Type} [Fintype C] [Fintype C'] [Fintype J]
@@ -55,7 +55,6 @@ inductive Grown (C : Type) [Fintype C] (M : G.Ob) (y : Φ.Link) (E : Ends G.Cut)
 end OAI.NumberTheory.BSD.RADCOM.C10
 
 namespace OAI.NumberTheory.BSD.RADCOM.C10
-open Sheet
 
 variable {N G : Sheet} {Φ : N.Map G} [G.Length]
 

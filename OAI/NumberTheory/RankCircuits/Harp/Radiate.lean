@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -16,8 +17,6 @@ namespace Archive
 
 open Arena Dynamo Harp
 variable (z : Archive) [z.Ukulele]
-
-open ScaleSeq
 
 theorem descend_through {g G : Scale} (hg : g ≤ G) {n : ℕˢ} (hn : g.Mod n)
     (f : ℕˢ → G.R) (h : ∀ i < n, f (i+1) ≤ₐ[g.v] f i) (lf : Legal f := by legal) :

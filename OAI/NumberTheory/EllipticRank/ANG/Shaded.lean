@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.ANG.Paint.Wash
@@ -13,11 +14,8 @@ variable {ι : Type} [Fintype ι] {E : Studio ι}
 variable {A B D : Type}
 
 open OAI.NumberTheory.RankCircuits DeskTheory DeskTheory.Proof
-open LEX.Env Filter
 
 variable {k : Sector ι} {m : ℕ} [NeZero m]
-
-open Spectrum
 
 variable {τ : E.lex.Trace} {X : Exact E.Ω}
 

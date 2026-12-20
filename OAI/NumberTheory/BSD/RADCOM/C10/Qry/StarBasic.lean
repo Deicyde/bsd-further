@@ -13,7 +13,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C10.PP.Ops
 
 public section
 namespace OAI.NumberTheory.BSD.RADCOM.C10
-open Sheet
 
 variable (s : Kit) {ι I I' : Type} [Fintype I] [Fintype I']
   {P : Pins I} {P' : Pins I'} {Y : s.N.Ob}

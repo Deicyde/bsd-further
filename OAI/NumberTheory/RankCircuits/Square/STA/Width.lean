@@ -31,7 +31,6 @@ theorem Shrink.bill {b : z.curve.Bundle X Y'} {i} (h : a.Shrink b i) :
 end Curve.Bundle
 
 namespace Station
-open Params Chassis Sheets Plates Trial Factory
 
 variable (z : Station)
   {s t : Slot} {x y : ℝˢ} {p : HPrime} {M N : Swatch}

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Seed.Amplifier
@@ -8,9 +9,7 @@ import OAI.NumberTheory.RankCircuits.XL.Seed.Puff
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Seed
 open NumberField
-open scoped Classical
 
-open Filter
 variable {K : Type} [Field K] [NumberField K]
 
 lemma over_mono {S T : Finset Nat.Primes} (h : S ⊆ T) : over K S ⊆ over K T :=

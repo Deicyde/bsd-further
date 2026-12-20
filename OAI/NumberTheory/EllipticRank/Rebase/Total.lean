@@ -9,9 +9,7 @@ namespace OAI.NumberTheory.RankCircuits.Square
 
 open NSA Growth HX
 set_option synthInstance.maxSize 4096
-open ScaleSeq
 
-open HX.Obj
 namespace Span
 attribute [local implicit_reducible] sheets
 variable {z : Plates true} [Rooted z] (b : Span z)

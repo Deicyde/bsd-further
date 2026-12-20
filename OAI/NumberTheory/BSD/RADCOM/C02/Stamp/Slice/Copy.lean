@@ -12,7 +12,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.Stamp.Slice
 open Filter
 open OAI.NumberTheory.ExtendedRiemannHypothesis (View soft)
 open OAI.NumberTheory.HeckeWeil.T
-open OAI.NumberTheory.BSD.RADCOM.Layout
 open OAI.NumberTheory.Transcendence.Tensor (Plane)
 open scoped Topology Classical
 

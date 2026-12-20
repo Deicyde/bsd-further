@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.C.Rebase.Stencil
 import OAI.NumberTheory.BSD.RADCOM.Pencil.SoundProduct
@@ -24,8 +25,6 @@ open Sheet Pen Filter
 open scoped Quaternion
 
 variable {T : Tower} {W : Coh} [W.Coords] {P : GoodSet} [W.RRegular P] {G : QGroup}
-
-open HMat
 
 namespace Coupon
 variable [T.Laws] [Laws] {c : Coupon T W.G} {F Q : Pen T W.G}

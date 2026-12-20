@@ -9,7 +9,6 @@ namespace OAI.NumberTheory.EllipticRank.Casting
 open OAI.NumberTheory.RankCircuits DeskTheory Proof.Fieldwork
 
 open NumberField Spectrum Real Filter
-open scoped Topology
 
 variable {K : Type} [Field K] [NumberField K] [IsGalois ℚ K]
   {S : Scene} {α I J : Type} [Fintype I] [Fintype J]

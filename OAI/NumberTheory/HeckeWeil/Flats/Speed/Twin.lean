@@ -7,8 +7,6 @@ public import OAI.NumberTheory.HeckeWeil.Flats.Scale
 noncomputable section
 namespace OAI.NumberTheory.HeckeWeil.Flats.Speed
 
-open scoped Classical
-
 @[oom_inline] abbrev Ticks := Bool → ℕ
 /-- All four counters (phase × low/high). -/
 @[oom_inline] abbrev Meter := Bool → Ticks

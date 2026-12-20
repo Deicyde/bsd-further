@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Pas.Remote.Sonar
@@ -12,7 +13,6 @@ set_option synthInstance.maxSize 4096
 namespace Assembly.Cab
 variable [PlaceAPI]
 variable {z : Archive}
-open Shore
 variable {F : Cab z} {s : Slot} {p : HPrime} {q r : HParam}
 
 variable {e : ℕˢ}
@@ -22,7 +22,6 @@ local notation "Ω" => z.main.G
 local notation "Y" => emb (F.lamp s q)
 
 namespace Sonar
-open Compression
 variable (h : F.Sonar s p e q)
 local notation "G" => h.ear.gun F.torch
 local notation "span" => shearBase * hsqrt s.a

@@ -84,7 +84,6 @@ end Label
 
 namespace C11
 open Filter MeasureTheory ProbabilityTheory
-open scoped Matrix.Norms.Frobenius ENNReal
 
 private lemma meanSum {α : Type*} [MeasurableSpace α] {μ : Measure α}
     {f : I → α → ℝ} {u : I → ℝ} (h : ∀ i, AtMean μ (f i) (u i)) :

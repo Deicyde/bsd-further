@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Flux.Rich
 public import OAI.NumberTheory.EllipticRank.Gate.Cast
@@ -30,8 +31,6 @@ theorem Gems.Shape.finite_code (g : Grid) (h : ∀ c, 0 < g.mass c) (x : ℝ) :
     Σ i : Fin N, Fin i.val → g.C)) (fun _ _ e => Subtype.ext (congrArg p e))
 
 namespace Inv.Roll
-
-open scoped BigOperators
 
 /-- Dyadic rolls; total bit width `bits+1` (includes fair bit). -/
 def dyadic (bits : ℕ) : Roll where

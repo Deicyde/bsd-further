@@ -12,7 +12,6 @@ public import OAI.NumberTheory.BSD.RADCOM.HMat.Block
 
 namespace OAI.NumberTheory.BSD.RADCOM.C09
 
-open Filter
 open scoped Quaternion Topology Classical
 
 variable {ι κ : Type} {a : ℕ}

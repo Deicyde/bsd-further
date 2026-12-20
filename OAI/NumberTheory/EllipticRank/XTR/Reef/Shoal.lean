@@ -11,8 +11,6 @@ set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {κ : HX.Sig G} {C : HX G κ} {V : C.Obj}
 open HX HX.Obj ScaleSeq OAI.NumberTheory.EllipticRank.SAM
-open Current
-open Kayak
 
 /-- Cut arrays, preordered by low expected leakage. -/
 structure Fish (V : C.Obj) (I : NSA.Obj.{0}) (_ : G.R) where

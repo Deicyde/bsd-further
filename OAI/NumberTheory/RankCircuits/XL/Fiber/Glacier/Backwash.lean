@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.Fiber.Glacier.Falls
 public import OAI.NumberTheory.RankCircuits.XL.North.Eddy
@@ -7,8 +8,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Fiber.Glacier
 open Auto North
 open Nat (Primes)
-open Filter
-open scoped Topology
 
 lemma wild_mirror {q : Primes} {t} (ht : t ∈ wild q) :
     mirror q t ∈ ball q 1 := by

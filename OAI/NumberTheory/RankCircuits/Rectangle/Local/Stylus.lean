@@ -6,7 +6,6 @@ public import OAI.NumberTheory.RankCircuits.Rectangle.Local.Rack
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.WPrism
 
-open NumberField
 variable {K : Type} [Field K] [NumberField K] {p : Nat.Primes}
   {v : FinEmb K p} {J : ℤ} (P : WPrism v J)
 

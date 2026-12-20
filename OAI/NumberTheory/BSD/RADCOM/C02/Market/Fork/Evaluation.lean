@@ -217,13 +217,10 @@ end OAI.NumberTheory.RankCircuits.Virtual
 
 namespace OAI.NumberTheory.RankCircuits.Virtual
 
-open Spectrum Set Filter Topology
-open scoped Classical RealInnerProductSpace
 open Real (exp)
 
 variable {S : Scene} {L : Type} [NormedField L]
 
-open Chip
 variable {K α β γ : Type} [Field K] {v : K →+* L} {z w : Sig S L α}
   {t u : Tape S L α} {f : β → α} {g : γ → β}
 
@@ -435,8 +432,6 @@ open scoped Classical RealInnerProductSpace
 open Real (exp)
 
 variable {S : Scene} {L : Type} [NormedField L]
-
-open Chip
 
 variable {K α : Type} [Field K] [Finite α] [Nonempty α] {v : K →+* L} {W : XWorld S v α}
   {z w : Sig S L α}

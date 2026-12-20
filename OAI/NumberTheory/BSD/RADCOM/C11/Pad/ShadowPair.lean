@@ -10,7 +10,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C03.Slope.BundleSplit
 
 @[expose] public section
 namespace OAI.NumberTheory.BSD.RADCOM.Coh
-open Sheet
 
 structure ShadowCut (D : Coh) (S : D.G.Ob) (A B : D.C.Ob)
     (x : D.G.Cut) : Prop where

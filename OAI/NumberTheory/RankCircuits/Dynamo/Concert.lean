@@ -39,8 +39,6 @@ local notation "ρ" => topS.res
 
 variable {A : Arena topS} [A.BoxCompact] {E : EC.Env} {V : A.Obj} (D : Instrument E V)
 
-open RP
-
 open Crystal.Deck
 
 variable {D} {S : V.Pt} {P : Sync.Play V} {f : Ramp.Profile}

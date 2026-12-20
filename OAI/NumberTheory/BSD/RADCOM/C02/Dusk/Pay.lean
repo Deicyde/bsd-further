@@ -11,7 +11,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.Dusk
 
 
 open Filter OAI.NumberTheory.RankCircuits Spectrum Momentum MeasureTheory NumberField
-open scoped RealInnerProductSpace
 open Witt
 
 variable {p : Nat.Primes} {D D' : Type} [AddCommGroup D] [AddCommGroup D']

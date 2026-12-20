@@ -19,7 +19,6 @@ noncomputable section
 namespace OAI.NumberTheory.Transcendence.Analytic
 
 open Set Metric Filter
-open scoped Topology
 
 abbrev Bdy (r : ℝ) := ↥(sphere (0 : ℂ) r)
 variable {r : ℝ}

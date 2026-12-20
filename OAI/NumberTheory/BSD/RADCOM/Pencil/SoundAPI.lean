@@ -18,7 +18,6 @@ For common usage patterns, in particular Gram calculations.
 
 public section
 namespace OAI.NumberTheory.BSD.RADCOM.Pen
-open Sheet
 variable {T : Tower} {C D : Sheet}
 variable {F G H : Pen T C} {P : C.Ob → Prop} {R : D.Ob → Prop}
 

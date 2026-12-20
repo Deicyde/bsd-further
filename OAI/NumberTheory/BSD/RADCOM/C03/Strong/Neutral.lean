@@ -17,7 +17,6 @@ Coherent morphisms reflect semistability; strong morphisms also preserve it.
 
 public section
 namespace OAI.NumberTheory.BSD.RADCOM.Coh
-open Sheet OAI.NumberTheory.HeckeWeil.AR
 
 variable {W V : Coh} [W.Strict] [V.Strict] {A : W.C.Ob} {s : ℝ}
 

@@ -12,7 +12,6 @@ Most statements about `ℓ.gap U V` only need locality on the first cut.
 
 public section
 noncomputable section
-open Set OAI.NumberTheory.HeckeWeil.AR
 
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet.LocLen
 

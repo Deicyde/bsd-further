@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Ambient.Sections.LastSeat
 public import OAI.NumberTheory.EllipticRank.Ambient.Sections.SectionSeal
@@ -10,8 +11,6 @@ open OAI.NumberTheory.RankCircuits Square
 set_option synthInstance.maxSize 4096
 
 open NSA Growth HX ScaleSeq
-open Gate Gems FQ
-open scoped Performance
 attribute [local implicit_reducible] HX.Knobs.prod HX.Knobs.pi
 
 namespace Run

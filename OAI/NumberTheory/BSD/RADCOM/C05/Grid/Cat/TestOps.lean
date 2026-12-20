@@ -20,7 +20,6 @@ Kernel lengths add under stacking and scale under tensor amplification.
 namespace OAI.NumberTheory.BSD.RADCOM.C05
 
 open Sheet Grid
-open scoped Classical
 
 variable {C : Sheet}
 

@@ -9,7 +9,6 @@ import OAI.NumberTheory.BSD.RADCOM.HMat.LDLDet
 
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C04.FA
-open Filter
 
 variable {A A' : HMat ℕ} {s t : Finset ℕ} {v : QRow ℕ}
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Glaze.Congruence
 public import OAI.NumberTheory.RankCircuits.Harp.Shield
@@ -32,8 +33,6 @@ abbrev tinSounds : Set z.Z.Aut := {i | ∃ a, i = z.sound (noteLine a)}
 
 theorem mute_tinDense (s) : Loss.Mute z.tinSounds (z.harp.dense s) :=
   z.range_mute _ (fun i _ => ⟨i,rfl⟩)
-
-open SQ
 
 private theorem sky_free {A} {i : z.Z.carrier.Aut} (e : i.hom = z.main.ver hiSlot A)
     (price : topS.Tiny (z.main.price A)) : z.harpStage.Free topS i := by

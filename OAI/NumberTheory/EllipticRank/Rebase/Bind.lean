@@ -12,7 +12,6 @@ namespace OAI.NumberTheory.RankCircuits.Square
 
 open NSA Growth HX
 set_option synthInstance.maxSize 4096
-open ScaleSeq
 
 theorem image_identity {G : Scale} {kx : Sig G} {C : HX G kx} {X : C.Obj} (U : X.Sub) :
     (Hom.id X).image U = U := by

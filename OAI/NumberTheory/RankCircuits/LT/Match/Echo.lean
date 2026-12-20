@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.LT.Base.Dispatch
 
@@ -7,8 +8,6 @@ public import OAI.NumberTheory.RankCircuits.LT.Base.Dispatch
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.LT.Match
-
-open Filter Topology
 
 variable {E : Type} [Field E] [NumberField E]
 

@@ -13,7 +13,6 @@ namespace OAI.NumberTheory.RankCircuits.NSA
 namespace RichMeta
 universe u v w
 
-open GermKit
 open Transfer.Prog
 
 variable {I : Obj}

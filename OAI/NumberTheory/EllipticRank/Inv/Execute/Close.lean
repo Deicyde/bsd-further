@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Inv.Execute.Run
@@ -7,17 +8,14 @@ public import OAI.NumberTheory.EllipticRank.Inv.Execute.Redeem
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Inv.Palette
-open Gems OAI.NumberTheory.RankCircuits.Flow
 
 variable {P : Palette}
 
-open Wallet
 variable {E : P.Extra} {W : Bank E} {B : P.Book}
 
 namespace Seal
 variable {s : Seal W B} {x : State W}
 
-open Book.Play
 variable {r : B.Play}
 
 variable (s) (σ : r.Schedule)

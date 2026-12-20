@@ -5,7 +5,6 @@ public import OAI.NumberTheory.RankCircuits.Cash.L
 
 @[expose] public section
 noncomputable section
-open scoped Classical
 namespace OAI.NumberTheory.EllipticRank.Housing
 
 /-- One-sided logarithmic comparison for nonnegative reals. -/

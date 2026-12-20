@@ -19,9 +19,7 @@ Calculus for `Gen.Cheaper`. Also tools for `Gen.pin`, via
 open OAI.NumberTheory.Transcendence.Tensor (Plane)
 open OAI.NumberTheory.ExtendedRiemannHypothesis (View)
 open Filter
-open OAI.NumberTheory.HeckeWeil.T
 open scoped Classical
-open OAI.NumberTheory.BSD.RADCOM.Layout
 
 namespace OAI.NumberTheory.HeckeWeil.T.Gen
 

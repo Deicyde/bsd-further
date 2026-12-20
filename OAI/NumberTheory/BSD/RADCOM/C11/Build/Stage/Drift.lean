@@ -11,7 +11,6 @@ import OAI.NumberTheory.BSD.RADCOM.C03.Slope.Law
 public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C11.Sample
 open Energy Filter Topology MeasureTheory
-open scoped NNReal
 variable {β : Beta} {C : Sheet} [C.Tensor] [C.Length] [C.Complete]
   {I : Type} [Fintype I] [DecidableEq I]
   (s : Sample C β) (x : I × Fin 2 → ℝ)

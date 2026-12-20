@@ -17,7 +17,6 @@ system. For true kind we can do this with marker as well.
 namespace OAI.NumberTheory.BSD.RADCOM.C05
 
 open Sheet Sheet.Arr Kinds
-open scoped Classical
 
 def side (k : Kinds) (c : Bool) (pool : Set ℕ) : Set ℕ :=
   {i ∈ pool | k i = c}

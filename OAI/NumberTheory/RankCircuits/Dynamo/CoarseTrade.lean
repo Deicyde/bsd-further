@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality port. -/
 module
 public import OAI.NumberTheory.RankCircuits.Dynamo.Stationary
@@ -16,8 +17,6 @@ local notation "ρ" => topS.res
 variable {A : Arena topS} [A.BoxCompact] {E : EC.Env} {V : A.Obj} (D : Instrument E V)
 
 open RP
-
-open Crystal.Deck
 
 variable {B : Arena gS} {P : B.Obj}
 

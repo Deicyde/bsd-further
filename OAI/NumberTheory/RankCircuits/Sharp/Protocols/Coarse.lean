@@ -11,7 +11,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits
 
 open DeskTheory
-open scoped NumberField
 
 variable {F : Type} [Field F] [NumberField F] {S : Scene} {P : Setup F S}
 

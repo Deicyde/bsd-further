@@ -10,7 +10,6 @@ namespace OAI.NumberTheory.RankCircuits.XL.Sys
 
 open Nat (Primes)
 open North Gal Auto Module Filter
-open scoped Topology
 open Patch Iw
 
 abbrev shoal (q : Primes) (L : Level) := L.set q (flag q 1)

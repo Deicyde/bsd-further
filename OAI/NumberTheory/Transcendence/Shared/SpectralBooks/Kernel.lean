@@ -161,7 +161,6 @@ these two presentations, and their coefficients stabilize in each degree.
 noncomputable section
 namespace Fermion
 open Filter PowerSeries LaurentPolynomial
-open scoped Polynomial PowerSeries BigOperators
 
 def poleEmbed (rev : Bool) (k : ℕ) (P : Polynomial ℤ) : LaurentPolynomial ℤ :=
   if rev then LaurentPolynomial.C ((-1)^k) * (T (-(k:ℤ)) * invert P.toLaurent)

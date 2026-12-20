@@ -12,7 +12,6 @@ set_option synthInstance.maxSize 4096
 variable {G : Scale} {κ : HX.Sig G} {C : HX G κ} {V : C.Obj}
 
 namespace Stage
-open Classical
 variable {X Y : V.Flag} {s : Stage X Y}
 variable {A B : V.Flag} {f g : Fn} {a b : V.Sub} {p q : Pred}
 

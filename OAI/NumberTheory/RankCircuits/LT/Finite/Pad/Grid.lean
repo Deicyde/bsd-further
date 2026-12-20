@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.LT.Finite.Pad.Carpet
@@ -15,8 +16,6 @@ namespace Pad
 
 variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L]
     {s : Finset Nat.Primes}
-
-open scoped Matrix
 
 abbrev Mat (K : Type) [Field K] [NumberField K] (s : Finset Nat.Primes) :=
   Matrix (Fin 2) (Fin 2) (Bin K s)

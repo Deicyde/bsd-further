@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Wind.Epoch
 public import OAI.NumberTheory.EllipticRank.Oscillator.Wind.Pool
@@ -9,13 +10,10 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous Leaf
-open scoped Rack
 
 set_option synthInstance.maxSize 4096
 
 namespace Drift
-
-open Disk
 
 variable {A : Arena topS} {V : A.Obj} {f : ℝˢ → V.Pt}
 

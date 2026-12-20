@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble.GridCalc
 public import OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble.GridView
@@ -10,8 +11,6 @@ public import OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble.GridView
 noncomputable section
 
 namespace OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble
-
-open scoped Classical
 
 namespace Splice
 -- large instance terms with `Hidden`

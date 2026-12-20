@@ -13,7 +13,6 @@ import OAI.NumberTheory.RankCircuits.XL.Seed.Treillage
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Seed
-open scoped Classical
 
 /-- Starting the lifting machine. -/
 theorem octagon [Might] [Analytic.Lantern] : Octagon := by

@@ -14,7 +14,6 @@ public section
 namespace OAI.NumberTheory.BSD.RADCOM.MRP.Initial
 
 open C05 Post Energy Sheet OAI.NumberTheory.HeckeWeil.AR
-open scoped Classical
 
 open QMat (unitRow unitCol)
 

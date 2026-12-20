@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Ambient.Basin.Fair
@@ -8,9 +9,6 @@ public import OAI.NumberTheory.RankCircuits.Rectangle.Gauges
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Square
 
-open NSA Growth
-
-open NumberField WPrism
 set_option synthInstance.maxSize 4096
 
 /-- Sweep target: complete the printing on every fair boat.

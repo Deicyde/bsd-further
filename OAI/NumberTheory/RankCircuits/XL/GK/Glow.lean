@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.GK.Arc
@@ -9,10 +10,8 @@ namespace OAI.NumberTheory.RankCircuits.XL.GK
 open Nat (Primes)
 
 open OAI.NumberTheory.Transcendence.MixedTate.Elliptic.MCurve
-open scoped Manifold
 open UpperHalfPlane
 open Real (pi)
-open Metric
 
 open scoped LaurentSeries PowerSeries
 open PowerSeries hiding X

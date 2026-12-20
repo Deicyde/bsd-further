@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.C.Link.Width
 public import OAI.NumberTheory.BSD.RADCOM.C07.C.Link.Ray
@@ -13,8 +14,6 @@ if known on split widths.
 
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.LinkRay
-
-open Sheet Filter Topology Pen
 
 variable {T : Tower} {C : Sheet} {ℓ : C.LocLen}
   {L : LinkRay} {F G F' G' : Pen T C} {u : HMat ℕ}

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Ell.Mono
 public import OAI.NumberTheory.BSD.RADCOM.EC.Ell.Affine
@@ -21,8 +22,6 @@ open CategoryTheory AG AG.Space
 variable {E : Curve} {A : Type} [CommRing A] {n : ℕ}
 
 namespace Coord
-
-open scoped Polynomial
 
 /-- Coefficient at pole index p ≠ 1. -/
 def coeff (p : ℕ) : E.Coord A →ₗ[A] A :=

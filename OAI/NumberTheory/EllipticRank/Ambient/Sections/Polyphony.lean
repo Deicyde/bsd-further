@@ -10,8 +10,6 @@ namespace OAI.NumberTheory.EllipticRank.Casting
 open OAI.NumberTheory.RankCircuits Square
 set_option synthInstance.maxSize 4096
 
-open Gate Gems DeskTheory Real
-
 namespace Production.Panel
 variable {z : Production} {S : z.Shape} (p : z.Panel S)
 

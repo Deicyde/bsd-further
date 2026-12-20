@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Deliver.Mark
 public import OAI.NumberTheory.HeckeWeil.T.ScoreAPI
@@ -6,9 +7,7 @@ import OAI.NumberTheory.BSD.RADCOM.C02.Stamp.Raw
 @[expose] public noncomputable section
 
 open OAI.NumberTheory.RankCircuits Bose Filter Topology
-open scoped Classical
 namespace OAI.NumberTheory.BSD.RADCOM.CT.Deliver
-open Dusk
 open Fan Stamp
 open OAI.NumberTheory.Transcendence.Tensor (Plane)
 

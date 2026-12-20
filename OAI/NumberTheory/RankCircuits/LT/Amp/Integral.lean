@@ -7,7 +7,6 @@ public import OAI.NumberTheory.RankCircuits.LT.Amp.Coordinates
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.LT.GL
 
-open Filter Topology
 open XL.Auto GL2
 variable {R : Type*} [CommRing R]
 

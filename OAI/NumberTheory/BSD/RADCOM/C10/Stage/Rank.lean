@@ -19,7 +19,6 @@ import OAI.NumberTheory.BSD.RADCOM.Cat.Length.Basic
 public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C10
 open MeasureTheory Filter Topology Sheet OAI.NumberTheory.HeckeWeil.AR
-open scoped NNReal
 
 variable {Ω : Samples}
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Launch.Rack
 
@@ -9,7 +10,6 @@ set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.XTR.Player
 open NSA Growth ScaleSeq HX Lab
 set_option synthInstance.maxSize 4096
-open HX.Obj Tally
 
 namespace Notch
 
@@ -91,7 +91,6 @@ def hard : Curve G where
   mod := by intros; xtrop +cash
   legal := by legal
 
-open Classical in
 def pose (s : Bit) (f : Curve G) :=
   if s = plus then f else f.flip
 

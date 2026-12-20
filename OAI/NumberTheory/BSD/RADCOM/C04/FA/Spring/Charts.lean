@@ -20,7 +20,6 @@ noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C04.FA.Spring
 
 open Lift OAI.NumberTheory.HeckeWeil.AR
-open scoped ENNReal
 
 variable [OAI.NumberTheory.ShaFiniteness.FlagTheory.{1}] {E : Curve} {p : Triple} {T : Tariff E} {M : Bay}
 
@@ -336,7 +335,6 @@ noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C04.FA.Spring
 
 open OAI.NumberTheory.HeckeWeil.AR Budget
-open scoped ENNReal
 
 /-- Cover plus independence modulo x implies intersection pieces cover. -/
 lemma cover_meets {L : Type*} [RankLat L] {J : Type*} [Fintype J]

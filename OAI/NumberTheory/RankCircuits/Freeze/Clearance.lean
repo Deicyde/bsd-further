@@ -111,7 +111,6 @@ theorem clearance : Clearance U where
     exact .linv (by rw [← NF.pm_mul,inv_mul_cancel,NF.pm_one])
       (pm_integral f) (pm_integral f⁻¹)
 
-open HX
 variable [PlaceAPI]
 
 theorem freight {s : Slot} (hs : s.Mod z.main.u) :

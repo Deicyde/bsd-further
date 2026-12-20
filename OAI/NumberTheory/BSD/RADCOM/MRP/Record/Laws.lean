@@ -12,12 +12,10 @@ import OAI.NumberTheory.BSD.RADCOM.Cat.Tensor.Reg
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM
 open Sheet OAI.NumberTheory.HeckeWeil.AR Finset
-open scoped Classical
 variable {C : Sheet} {J : Type}
 
 namespace MRP
 open OAI.NumberTheory.ShaFiniteness
-open Arr
 variable [C.Tensor] [C.Rectangle] [Fintype J] {Λ : Type} [Fintype Λ]
 variable {t : Test C J} {X : C.Stack Λ} {π : Λ → Equiv.Perm J} {d : Display t X π}
 namespace Display.Valid

@@ -16,7 +16,6 @@ import Mathlib.Topology.Algebra.Star.Unitary
 
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Split
-open Sheet
 
 
 private theorem unitary_compact (A : Type) [NormedRing A] [StarRing A] [CStarRing A]

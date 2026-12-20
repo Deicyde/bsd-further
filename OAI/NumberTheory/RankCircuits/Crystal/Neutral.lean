@@ -7,7 +7,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Square.NF
 open NSA
 
-open Growth
 variable {k : NF} {I J L : Obj.{0}}
 
 /-- Local entry bound. -/

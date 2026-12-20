@@ -15,7 +15,6 @@ set_option synthInstance.maxSize 4096
 
 namespace Archive
 open NSA Growth ScaleSeq Igneous Square Ramp Tunnel Arena.Pt
-open scoped Rack
 set_option linter.unusedSectionVars false
 
 open Leaf

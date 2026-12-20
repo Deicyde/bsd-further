@@ -10,7 +10,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.NSA
 
 universe u v w
-open Growth
 
 /-- Budget for descriptions of internal data (Briefs). -/
 structure Budget where

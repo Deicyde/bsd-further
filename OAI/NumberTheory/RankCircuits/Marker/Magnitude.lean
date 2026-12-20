@@ -15,9 +15,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.NSA
 
-open Growth
-open Matrix
-
 namespace MatTrop
 
 attribute [scoped trop_trigger hfrob] hfrob_nonneg hfrob_zero hfrob_neg hfrob_htrans

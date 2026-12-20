@@ -223,8 +223,6 @@ structure Good (H : W.C.Map V.C) [H.Sym] : Prop where
   unit : H.unit = 1
   split {A B : W.C.Ob} : W.Bundle A → W.Bundle B → H.split A B = (H.ob A * H.ob B).id
 
-open AbelTheory
-
 theorem good [AbelTheory] :
     ∃ (H : W.C.Map V.C) (_ : H.Total) (_ : H.PP) (_ : H.Sym), r.Good H := by
   obtain ⟨H, _, _, h⟩ := AbelTheory.extend (j W) r.F

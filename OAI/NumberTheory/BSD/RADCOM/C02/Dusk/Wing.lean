@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Dusk.Realize
 public import OAI.NumberTheory.BSD.RADCOM.C02.Dusk.Launch
@@ -161,8 +162,6 @@ lemma index (k : ℕ) (C : ℝ) :
 
 end Wing
 
-
-open Spectrum Momentum
 
 theorem realize_provider [CellAPI] : RealizeAPI := by
   constructor

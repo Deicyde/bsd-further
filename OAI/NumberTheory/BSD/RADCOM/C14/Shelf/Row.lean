@@ -9,7 +9,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C14.Shelf.Site
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C14.Shelf.Board
 open Sheet Atlas Crash OAI.NumberTheory.HeckeWeil.AR OAI.NumberTheory.ShaFiniteness
-open Addr
 
 variable {W : Coh} [W.Metric] {R ι κ : Type} [AddCommGroup R] [Fintype R]
   [Fintype ι] [Fintype κ]

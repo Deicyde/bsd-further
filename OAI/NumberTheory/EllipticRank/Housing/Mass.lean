@@ -6,7 +6,6 @@ public import OAI.NumberTheory.EllipticRank.Housing.Ratio
 
 @[expose] public section
 noncomputable section
-open scoped Classical
 namespace OAI.NumberTheory.EllipticRank.Housing
 
 open OAI.NumberTheory.EllipticRank.Wind MeasureTheory Set

@@ -16,7 +16,6 @@ namespace OAI.NumberTheory.RankCircuits.XL.Auto
 
 open Nat (Primes)
 open Filter
-open scoped Topology
 
 /-- A subgroup at each prime. -/
 abbrev Level := ∀ q : Primes, Subgroup (Kq q)

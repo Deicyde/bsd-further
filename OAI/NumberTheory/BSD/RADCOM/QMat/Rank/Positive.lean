@@ -78,8 +78,6 @@ end HMat
 
 namespace QMat
 
-open HMat
-
 variable {X : QMat ι κ}
 
 end QMat

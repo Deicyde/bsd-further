@@ -19,7 +19,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Deg
 open OAI.NumberTheory.HeckeWeil.AR OAI.NumberTheory.ShaFiniteness Set MeasureTheory Filter
-open scoped unitInterval Topology ENNReal
 
 variable {L V W ι κ : Type*} [RankLat L] [Fintype ι] [Fintype κ]
 

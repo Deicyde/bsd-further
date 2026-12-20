@@ -13,7 +13,6 @@ noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Graph
 open OAI.NumberTheory.HeckeWeil AR G
 open Sheet Filter
-open scoped Topology
 
 open scoped Classical
 variable {X Y Z T : Mold} {n m k : ℕ} {W : Coh} {F : NF}

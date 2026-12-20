@@ -9,7 +9,6 @@ import OAI.NumberTheory.RankCircuits.XL.North.Current
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Seed
-open scoped Classical
 
 /-! From a realized meromorphic setup to Octagon. -/
 open North Gal Filter Topology

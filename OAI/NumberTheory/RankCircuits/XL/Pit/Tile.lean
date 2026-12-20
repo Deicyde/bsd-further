@@ -1,14 +1,12 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.Patch.Wash
 
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Pit
-open Function
 
 variable {p : Nat.Primes}
-
-open Wash
 
 variable {α ρ : Type}
 

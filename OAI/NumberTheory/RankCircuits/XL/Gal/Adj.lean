@@ -8,8 +8,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.XL.Gal
 
-open North
-
 /-- Trace-zero matrices over the residue field. -/
 def sl (p : Nat.Primes) : Submodule (ZMod p) (Mat (ZMod p)) :=
   LinearMap.ker (Matrix.traceLinearMap _ _ _)

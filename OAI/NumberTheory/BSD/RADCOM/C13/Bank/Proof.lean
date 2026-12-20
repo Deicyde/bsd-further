@@ -32,7 +32,6 @@ import OAI.NumberTheory.BSD.RADCOM.Pencil.Wall.WallPD
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.C13.Opening
-open Sheet Ob Arr Cut
 open Translation Cube
 
 section

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Jet.Kernel
 import OAI.NumberTheory.BSD.RADCOM.EC.H.Exact
@@ -12,8 +13,6 @@ Implementation via long exact sequence for restriction and for a split sequence.
 noncomputable section
 set_option autoImplicit false
 namespace OAI.NumberTheory.BSD.RADCOM.AG.Kernel
-
-open Space
 
 private lemma split_koszul {R : Type*} [CommRing R] {u v : R} (h : IsCoprime u v) :
     let f : Matrix (Fin 2) Unit R := .of fun i _ => ![-v,u] i

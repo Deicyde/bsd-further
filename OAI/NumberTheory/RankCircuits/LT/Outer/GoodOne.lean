@@ -10,7 +10,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.LT.Outer
 
 open Nat (Primes)
-open XL Filter
 
 abbrev triPrime : Primes := ⟨3, by decide⟩
 

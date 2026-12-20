@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Frames.Room
@@ -5,12 +6,9 @@ public import OAI.NumberTheory.BSD.RADCOM.C05.Frames.Room
 @[expose] public section
 noncomputable section
 
-open Filter
 open scoped RealInnerProductSpace Topology
 
 namespace OAI.NumberTheory.BSD.RADCOM.Frames.Arena
-
-open OAI.NumberTheory.BSD.RADCOM.Gauss
 
 universe u v w
 

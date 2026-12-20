@@ -14,7 +14,6 @@ import OAI.NumberTheory.BSD.RADCOM.C04.Slot.BoxBasic
 namespace OAI.NumberTheory.BSD.RADCOM.C04.FA.Orchard
 
 open Filter Sheet OAI.NumberTheory.HeckeWeil.AR
-open scoped Topology
 
 variable {V : Coh} [V.Zonal] {P : GoodSet} {E : Curve}
 variable (o : Orchard V P E)

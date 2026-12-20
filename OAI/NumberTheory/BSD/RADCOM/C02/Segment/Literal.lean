@@ -14,8 +14,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.Sep.Hall
 
 open OAI.NumberTheory.HeckeWeil AR G
 
-open OAI.NumberTheory.BSD.RADCOM.C02
-
 variable {H : Hall} {i j k : Slots}
 
 lemma Pattern.addSlope {x : ℝ → H.Pt i} (hx : H.Pattern i x) (c : ℝ) :

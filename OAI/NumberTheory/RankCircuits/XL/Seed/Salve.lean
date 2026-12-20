@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Seed.Might
@@ -7,11 +8,9 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Seed
-open scoped Classical
 
 /-! Twisting utilities for mirrors. -/
 open North Filter
-open scoped ComplexConjugate
 
 variable {p : Nat.Primes}
 

@@ -64,8 +64,6 @@ private theorem nl_plus (n : P.NL) (m : Q.NL) : (P + Q).NL := by
   rw [a,b]
   exact (F.c.ob_plusT ..).symm
 
-open Sheet.Arr
-
 variable [Price.Laws F L]
 
 public theorem lawsNL : NL.Laws F L where

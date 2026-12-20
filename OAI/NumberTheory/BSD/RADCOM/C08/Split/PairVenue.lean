@@ -11,8 +11,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C08.Split.Venue
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Split.Venue.Patch
 
-open Sheet
-
 variable {C : Sheet} [C.Tensor] [C.Rectangle] [C.Length] {ι : Type} {V : Venue C ι}
 variable {B H : C.Ob} {x y z : V.Patch B} {u v : V.Patch H}
 

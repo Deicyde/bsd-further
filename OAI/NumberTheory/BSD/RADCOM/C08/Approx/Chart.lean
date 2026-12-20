@@ -12,7 +12,6 @@ noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C08.Approx
 
 open Split Sheet Ob Arr OAI.NumberTheory.HeckeWeil.AR
-open scoped Classical
 
 variable {C : Sheet} [C.Tensor] [C.Length]
 

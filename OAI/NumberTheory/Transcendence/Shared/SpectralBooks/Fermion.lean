@@ -85,7 +85,6 @@ noncomputable section
 namespace Fermion
 
 open Finset
-open scoped BigOperators Classical
 
 abbrev ModeMatrix := State → ℤ → State → State → ℤ
 
@@ -524,7 +523,6 @@ This recurrence computes every coefficient using only finite sums of integers.
 namespace Fermion
 
 open Finset
-open scoped BigOperators
 
 /-- Sign for creation or deletion in the ordered basis of finite mode sets. -/
 def wedgeSign (r : ℕ) (S : State) : ℤ := (-1) ^ (S.filter (· < r)).card
@@ -600,7 +598,6 @@ coefficients, including cutoffs below zero.
 namespace Fermion
 
 open Finset Filter
-open scoped BigOperators
 
 /-- The entrywise field identity after a sufficiently large finite cutoff
 on occupied modes. The threshold may depend on the specific coefficients. -/
@@ -806,7 +803,6 @@ section -- Fermion/FermionBalanced
 namespace Fermion
 
 open Finset
-open scoped BigOperators
 
 /-- The finite supercommutator entry, including its binomial multiplier. -/
 noncomputable def truncatedRhs (i j α β : State) (s : ℤ) (N : ℕ) : ℤ :=

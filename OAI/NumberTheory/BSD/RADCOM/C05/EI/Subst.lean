@@ -233,8 +233,6 @@ theorem norm_pull_le (A : Form v) : ‖S.pull A‖ ≤ ‖S‖ ^ 2 * ‖A‖ := 
 theorem norm_push_le (X : Form w) : ‖S.push X‖ ≤ ‖S‖ ^ 2 * ‖X‖ := by
   simpa only [norm_transpose, pull_transpose] using S.transpose.norm_pull_le X
 
-open Filter Topology
-
 variable {α : Type*} [TopologicalSpace α] {s : α → Subst v w}
 
 end OAI.NumberTheory.BSD.RADCOM.Energy.Subst

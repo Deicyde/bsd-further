@@ -8,7 +8,6 @@ import OAI.NumberTheory.RankCircuits.XL.Seed.Scouts
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Seed
-open scoped Classical
 
 open UpperHalfPlane hiding I
 open OAI.NumberTheory.Transcendence.MixedTate.Modular ModularForm SlashAction

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Bisq.Force
 public import OAI.NumberTheory.RankCircuits.Tunnel.Cast
@@ -10,8 +11,6 @@ open Square Igneous NSA Growth ScaleSeq HX HX.Obj Archive Tally
 set_option synthInstance.maxSize 4096
 
 variable {z : Archive}
-open Igneous.Radio
-open scoped Rack
 
 section
 variable {r : Rack} {E : EC.Env} {j : EC.Job E}

@@ -61,6 +61,5 @@ abbrev PairBound (m : ℕˢ) := ISub (pairBound m)
     (dewPair s t m)
 
 end Atlas
-open Atlas
 
 end OAI.NumberTheory.RankCircuits.Harp

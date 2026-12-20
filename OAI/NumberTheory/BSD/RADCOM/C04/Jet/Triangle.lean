@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Jet.Measure
 import OAI.NumberTheory.BSD.RADCOM.C04.Age.Triangle
@@ -9,8 +10,6 @@ import OAI.NumberTheory.BSD.RADCOM.C04.Age.Triangle
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Jet
-
-open MeasureTheory Filter Set
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 

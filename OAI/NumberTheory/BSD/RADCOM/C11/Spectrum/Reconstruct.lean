@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C11.Spectrum.Resolution
@@ -19,8 +20,6 @@ mass after restricting to any flat recovers its deterministic mass.
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.C11.Spectrum
-
-open Energy Sheet OAI.NumberTheory.HeckeWeil.AR C11EC
 
 variable {C : Sheet} [C.Ab] [C.Length] [C.Complete] [C.Linear KB]
 variable {S : Shell C} {β : Beta} {I : Type} [Fintype I] [DecidableEq I]

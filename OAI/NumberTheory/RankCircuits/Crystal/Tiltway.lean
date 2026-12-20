@@ -39,7 +39,6 @@ def poolSlam (s : Slot) (a : Duet) (k : ℤˢ) := z.poolPerm s (rivet z.E a k)
 
 def lunge (s : Slot) (a : Duet) (k : ℤˢ) := z.rally s (latchR a k)
 
-open Classical in
 /-- Spatial push for Deck angle θ; `b` chooses remote (true) vs real (false). -/
 def thrust (s : Slot) (a : Duet) (b : Hy Bool) (θ : ℝˢ) :=
   if b = std true then z.lunge s a (shearAmount s.a θ)

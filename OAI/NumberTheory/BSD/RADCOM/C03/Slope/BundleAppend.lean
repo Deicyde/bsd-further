@@ -46,7 +46,6 @@ lemma Deg.Good.seg_project {L : Type*} [ValLat L] [OrderBot L] [LenZero L]
     linear_combination i + j
 
 namespace Coh
-open Sheet
 
 variable {W : Coh} [W.Metric] {A B : W.C.Ob} {X X' Y Y' : W.G.Cut}
 

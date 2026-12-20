@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
@@ -9,9 +10,6 @@ noncomputable section
 @[expose] public section
 
 namespace OAI.NumberTheory.RankCircuits.Window
-
-open Filter MeasureTheory Real
-open scoped Topology
 
 
 /-- Saturation to `[-a,a]` for nonnegative `a`, extended oddly. -/

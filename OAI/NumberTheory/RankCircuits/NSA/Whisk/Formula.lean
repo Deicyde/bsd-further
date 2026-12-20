@@ -144,4 +144,3 @@ scoped macro "whisk" : tactic =>
 
 end Whisk
 
-open Whisk

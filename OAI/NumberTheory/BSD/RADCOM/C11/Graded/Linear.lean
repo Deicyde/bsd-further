@@ -10,7 +10,6 @@ public import OAI.NumberTheory.BSD.RADCOM.Cat.Linear.Basic
 public section
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM
-open Sheet
 variable {C : Sheet} {γ : Type} [Finite γ] {f g : C.Fil γ}
     {K : Type*} [Field K] [C.Linear K]
 

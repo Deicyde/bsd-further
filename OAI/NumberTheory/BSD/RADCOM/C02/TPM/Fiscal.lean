@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C02.TPM.Rate
@@ -194,8 +195,6 @@ lemma balance (l : t.D → ℕ) {s} (hs : (0,0) ∈ s)
       (fun _ _ => IsIntegral.prod _ (fun _ _ => it _)))
 
 end Bench
-
-open Filter Topology
 
 lemma Balance.closed {Z : Type} {T : Z → K} {price : (Z → K) → ℝ} {p stamp}
     (bal : Balance T (fun y => price y - p) stamp)

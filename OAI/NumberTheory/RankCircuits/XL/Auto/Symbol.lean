@@ -23,8 +23,6 @@ abbrev Symb (W : Type*) [AddCommGroup W] := Sect (Paths W)
 
 namespace Symb
 
-open scoped OnePoint
-
 variable {W V : Type*} [AddCommGroup W] [AddCommGroup V]
 
 lemma ext {s t : Symb W} (h : ∀ g x y, s g x y = t g x y) : s = t :=

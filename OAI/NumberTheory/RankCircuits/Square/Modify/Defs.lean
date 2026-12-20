@@ -28,7 +28,6 @@ theorem Roof.res_double {G : Scale} (t : Roof G) :
   rtrop
 
 namespace Curve
-open Bundle
 
 variable {G : Scale} {κC : HX.Sig G} {C : HX G κC} {κH : HX.Sig G} {H : HX G κH} [H.Rolls] {t : Roof G} {W : Curve C H t.double}
   {X Y Z : C.Obj} {X' Y' Z' : HPrime → H.Obj} {p : HPrime}

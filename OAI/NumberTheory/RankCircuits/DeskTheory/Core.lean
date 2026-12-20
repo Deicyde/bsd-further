@@ -36,7 +36,6 @@ namespace DeskTheory
 
 open Spectrum Filter
 open Flow (Ctx Ports Test Read Request)
-open scoped NumberField RealInnerProductSpace Topology
 
 variable {K : Type} [Field K] [NumberField K] {S : Scene}
 variable {P : Setup K S} {α β γ A B : Type}

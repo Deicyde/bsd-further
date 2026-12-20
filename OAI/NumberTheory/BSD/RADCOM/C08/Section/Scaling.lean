@@ -18,7 +18,6 @@ import OAI.NumberTheory.BSD.RADCOM.Pressure.Slice
 public section
 namespace OAI.NumberTheory.BSD.RADCOM
 open Sheet OAI.NumberTheory.HeckeWeil.AR Set Filter
-open scoped Topology
 
 variable {W : Coh} {G : QGroup} {Φ : CoreAction W G}
   {A : W.C.Ob} {a b x : W.G.Cut}

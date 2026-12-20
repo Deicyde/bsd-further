@@ -10,7 +10,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C05.Gauss.HasMom
 
 noncomputable section
 open MeasureTheory Filter
-open scoped ENNReal NNReal RealInnerProductSpace
 
 namespace OAI.NumberTheory.BSD.RADCOM.Gauss
 public section

@@ -22,8 +22,6 @@ noncomputable section
 namespace OAI.NumberTheory.HeckeWeil.AR
 
 universe u
-open Filter Set
-open scoped Topology ENNReal
 
 namespace ELat
 

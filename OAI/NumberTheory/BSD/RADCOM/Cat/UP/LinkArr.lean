@@ -9,7 +9,6 @@ public import OAI.NumberTheory.BSD.RADCOM.Cat.UP.LinkCut
 @[expose] public section
 noncomputable section
 open Filter OAI.NumberTheory.HeckeWeil.AR
-open scoped Topology
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet.Map.UPLink
 
 variable {ι : Type*} {U : Ultrafilter ι}
@@ -193,7 +192,6 @@ theorem eq_of_mono (h : l.src = m.src) (i : l.Arr n f a) (j : m.Arr n f a)
   · exact (tgt_iso m).trans j.src.symm
 
 section
-open Sheet.Arr Ob
 
 theorem cmp_iso (h : ∀ᶠ i in (U : Filter _), l.src i = m.src i) :
     l.cmp m ⊚ l.iso = m.iso := Link.cmp_iso _ _ (src_ae_iff.mp h)

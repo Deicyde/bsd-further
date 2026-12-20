@@ -11,7 +11,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C02.Zoom
 namespace OAI.NumberTheory.BSD.RADCOM.C02.Sync
 
 open OAI.NumberTheory.HeckeWeil AR G Filter
-open scoped Topology
 
 variable {F : Frame} [Copies F] {S : Signals F} {A : F}
 variable {σ : Type*} {r : σ → Room S}

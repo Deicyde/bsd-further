@@ -43,7 +43,6 @@ lemma jetCost_le {w b : ℝ} (hw : 0 < w) (hb : 0 < b) (P : E.Point KB) :
 end Curve
 
 namespace Coh
-open Sheet
 
 variable (W : Coh) [W.Coords] (E : Curve)
 

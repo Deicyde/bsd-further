@@ -18,7 +18,6 @@ noncomputable section
 namespace OAI.NumberTheory.ShaFiniteness.Blocks
 open OAI.NumberTheory.HeckeWeil.AR
 open Set (Iic)
-open scoped unitInterval
 
 universe u
 variable {L : Type u} [RankLat L] {ι : Type} [Fintype ι]

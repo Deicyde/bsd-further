@@ -12,7 +12,6 @@ public import OAI.NumberTheory.HeckeWeil.T.Gets.Supply
 namespace OAI.NumberTheory.HeckeWeil.T
 
 open OAI.NumberTheory.Transcendence Tensor
-open scoped Classical
 
 variable {K R : Type} [Field K] [Finite R]
 

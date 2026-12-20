@@ -9,8 +9,6 @@ public import OAI.NumberTheory.BSD.RADCOM.HMat.Analysis
 -/
 
 noncomputable section
-open MeasureTheory Filter
-open scoped ENNReal NNReal RealInnerProductSpace
 open OAI.NumberTheory.BSD.RADCOM OAI.NumberTheory.BSD.RADCOM.Gauss Topology
 
 namespace OAI.NumberTheory.BSD.RADCOM

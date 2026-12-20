@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.PP.Cost
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.Trans
@@ -43,8 +44,6 @@ structure Raw [R.Length] [C.Length] (e : Rep Q R) (c : Rep Q C) : Prop
 
 
 namespace Syntax
-
-open Builder
 
 variable {e : Rep Q R} {h : e.Valid} (F : (seed h).Display C)
 

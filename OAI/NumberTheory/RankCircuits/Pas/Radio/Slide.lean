@@ -90,7 +90,6 @@ end Pas
 
 
 namespace Assembly.Cab.Boiler
-open scoped Radio
 variable [PlaceAPI] {z : Archive} {p : HPrime}
 variable {X : z.main.H.Obj} {F : Cab z} {K : Deck z p X} (B : Boiler F K)
 local notation "T" => F.torch

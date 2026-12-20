@@ -9,7 +9,6 @@ public import OAI.NumberTheory.RankCircuits.Flags.VolView
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Archive
-open VF
 
 open NSA Growth ScaleSeq Square HX HX.Obj Igneous
 

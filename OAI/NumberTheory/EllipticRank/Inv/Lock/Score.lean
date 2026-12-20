@@ -12,7 +12,6 @@ open Gems OAI.NumberTheory.RankCircuits.Flow
 
 variable {P : Palette}
 
-open Wallet
 variable {E : P.Extra} {W : Bank E}
 
 namespace State

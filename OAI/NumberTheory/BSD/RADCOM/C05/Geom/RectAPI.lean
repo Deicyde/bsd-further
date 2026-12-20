@@ -221,8 +221,6 @@ private def scores (x x' : F L) (ω : F L → ℝ) : ℝ × ℝ := (ω x, ω x')
 private theorem mscores (x x' : F L) : Measurable (scores x x') :=
   (measurable_pi_apply x).prodMk (measurable_pi_apply x')
 
-open Filter
-
 private theorem pair_box {X : Set (F L)} {μ} (hX : MaxFlat X) (hμ : ScoreLaw X μ)
     {x x'} (hx : x ∈ X) (hx' : x' ∈ X) (a b : ℝ) :
     ind (X := F L) (cut x a ⊓ cut x' b) ∈ X ∧

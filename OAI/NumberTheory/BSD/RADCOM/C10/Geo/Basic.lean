@@ -14,8 +14,6 @@ Variation, positive shifts of covariance, and changing the probe basis.
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C10.Geo
 
-open Filter Topology
-
 variable {Ω : Samples} {D C : Type} {a : D → C} (G : Geo Ω a) {Z : HMat D}
 
 private theorem legal_of_le {I : Type} [Finite I] {P : Pins I} {X Y : HMat I}

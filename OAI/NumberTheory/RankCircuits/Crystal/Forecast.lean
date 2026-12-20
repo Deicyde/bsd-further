@@ -7,7 +7,6 @@ public import OAI.NumberTheory.RankCircuits.EC.Froben
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Crystal.Forecast
-open NSA
 
 open EC Square Deck
 variable {E : Env} {J : Job E}

@@ -12,10 +12,7 @@ noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.TPM
 
-open OAI.NumberTheory.Transcendence.Tensor
 open OAI.NumberTheory.Transcendence.Schanuel.TensorPrice (Raw Obj)
-open OAI.NumberTheory.RankCircuits
-open scoped Classical
 
 open Filter Topology
 

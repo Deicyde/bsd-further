@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: retain ordinary sale syntax only. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Lanes
@@ -7,8 +8,6 @@ public import OAI.NumberTheory.RankCircuits.Sharp.Batch
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Square
-
-open NSA Growth
 
 open NumberField DeskTheory Sharp
 

@@ -17,7 +17,6 @@ open NSA Growth ScaleSeq Stairs HX HX.Obj
 set_option synthInstance.maxSize 4096
 
 namespace Station
-open Params Chassis Sheets Plates Trial Factory
 variable (z : Station) (s : Slot) (p : HPrime) (m : Mode)
 
 def suffixY (r : ℝˢ) : (z.Y s p m).Sub := (z.resY s (s.thin r) p m).ker

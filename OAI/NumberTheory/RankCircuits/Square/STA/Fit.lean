@@ -71,7 +71,6 @@ end Yard.Stage
 end
 
 namespace Station
-open Params Chassis Sheets Plates Trial Factory
 
 variable (z : Station)
   {x y : ℝˢ} {A : z.mat}

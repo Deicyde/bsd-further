@@ -18,7 +18,6 @@ namespace Duet
 variable (t : Duet K L)
 
 open Auto GL2 MeasureTheory
-open scoped ComplexOrder
 variable (v : Spot K (some p))
 
 section
