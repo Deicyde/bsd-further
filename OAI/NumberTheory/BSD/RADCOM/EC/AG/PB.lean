@@ -7,7 +7,6 @@ public import OAI.NumberTheory.BSD.RADCOM.EC.AG.Biprod
 /-! # Split pullback squares -/
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

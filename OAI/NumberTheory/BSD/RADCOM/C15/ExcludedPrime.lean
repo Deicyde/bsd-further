@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.KB
 public import OAI.NumberTheory.BSD.RADCOM.Prime
@@ -20,8 +21,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.C15
 
 open Filter Topology MulAction
 open OAI.NumberTheory.RankCircuits.XL.North
-
-set_option autoImplicit false
 
 private lemma jordan_finite (G X : Type) [Group G] [MulAction G X] [IsPretransitive G X]
     [Nontrivial X] [Finite X] [Finite G] :

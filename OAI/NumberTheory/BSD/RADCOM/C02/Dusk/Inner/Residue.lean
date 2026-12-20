@@ -7,8 +7,6 @@ import OAI.NumberTheory.BSD.RADCOM.C02.Dusk.Inner.Decode
 import OAI.NumberTheory.BSD.RADCOM.C02.Dusk.Settle
 import OAI.NumberTheory.BSD.RADCOM.C02.Dusk.Extend
 
-set_option autoImplicit false
-
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Dusk.Inner
 

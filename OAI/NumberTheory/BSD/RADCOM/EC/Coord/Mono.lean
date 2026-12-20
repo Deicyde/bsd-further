@@ -21,7 +21,6 @@ The sharp coefficient estimates in monomial coordinates.
 -/
 
 public section
-set_option autoImplicit false
 
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Curve

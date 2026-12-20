@@ -16,7 +16,6 @@ samples on one factor, using finite-dimensionality and detection.
 -/
 
 public section
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM

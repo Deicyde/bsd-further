@@ -11,7 +11,6 @@ by the lemmas in GradeAPI.
 -/
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

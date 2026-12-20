@@ -14,7 +14,6 @@ Extend matrix score certificate from primitive integer squares to all PSD tests.
 -/
 
 noncomputable section
-set_option autoImplicit false
 namespace OAI.NumberTheory.BSD.RADCOM.Label.Scored
 open MeasureTheory Energy Filter
 

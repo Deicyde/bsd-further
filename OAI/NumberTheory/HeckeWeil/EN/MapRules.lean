@@ -10,7 +10,6 @@ From MapLimits: order characterizations and anchor identities for
 -/
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

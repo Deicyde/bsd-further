@@ -9,7 +9,6 @@ import Mathlib.LinearAlgebra.Matrix.Vec
 /-! # Tensor and internal Hom -/
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

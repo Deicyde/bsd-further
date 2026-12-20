@@ -6,7 +6,6 @@ public import OAI.NumberTheory.HeckeWeil.Flats.Sort.Batch
 
 /-! Circuit library instances for the planner types. -/
 
-set_option autoImplicit false
 @[expose] public section
 noncomputable section
 

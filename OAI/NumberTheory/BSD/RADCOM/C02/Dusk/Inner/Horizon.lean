@@ -1,11 +1,10 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C02.Dusk.Inner.Core
 import OAI.NumberTheory.BSD.RADCOM.C02.Dusk.Extend
 import OAI.NumberTheory.BSD.RADCOM.C02.Dusk.Inner.Sensor
 import OAI.NumberTheory.RankCircuits.WCompiler
-
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section

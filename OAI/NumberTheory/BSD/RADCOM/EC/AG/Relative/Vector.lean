@@ -9,7 +9,6 @@ import Mathlib.RingTheory.Localization.BaseChange
 /-! Vector families and linear algebra for their realization. -/
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.AG

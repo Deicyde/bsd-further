@@ -3,7 +3,6 @@ module
 public import OAI.NumberTheory.HeckeWeil.M.Gauss.Reader
 public import OAI.NumberTheory.HeckeWeil.M.Gauss.Mills
 
-set_option autoImplicit false
 @[expose] public section
 noncomputable section
 

@@ -18,7 +18,6 @@ by finitely many sections for large `n`, and `V` embeds as a subbundle of a sum 
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.BSD.RADCOM.AG
 

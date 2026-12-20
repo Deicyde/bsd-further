@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.RR.API
 public import OAI.NumberTheory.BSD.RADCOM.EC.RR.WidthInput
@@ -12,8 +13,6 @@ Still over an algebraically closed field. For nonsingular width, cohomology
 is concentrated in one degree. Proof by diagonalizing with a good (p-safe)
 matrix B, pulling by B and applying the doubled calculation.
 -/
-
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.BSD.RADCOM.RRAux
 open CategoryTheory AG AG.Space

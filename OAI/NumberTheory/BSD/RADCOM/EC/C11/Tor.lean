@@ -6,7 +6,6 @@ public import OAI.NumberTheory.BSD.RADCOM.EC.Local.Grid
 /-! The torsion subgroup of the auxiliary elliptic curve. -/
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM

@@ -9,7 +9,6 @@ public import OAI.NumberTheory.ShaFiniteness.Flags.Push
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.ShaFiniteness
 

@@ -13,7 +13,6 @@ of n replicas in parallel. The corresponding map on points
 -/
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

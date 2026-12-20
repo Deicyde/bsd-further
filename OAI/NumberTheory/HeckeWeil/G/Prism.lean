@@ -4,7 +4,6 @@ public import OAI.NumberTheory.HeckeWeil.G.Latitude
 public import OAI.NumberTheory.HeckeWeil.AR.Bnd
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

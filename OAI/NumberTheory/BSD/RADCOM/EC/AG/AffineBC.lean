@@ -10,7 +10,6 @@ import Mathlib.LinearAlgebra.TensorProduct.Pi
 /-! # Base change of sections on affines -/
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

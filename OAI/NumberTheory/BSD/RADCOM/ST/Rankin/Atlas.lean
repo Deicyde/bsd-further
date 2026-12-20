@@ -13,8 +13,6 @@ import Mathlib.Analysis.Fourier.AddCircle
 
 noncomputable section
 
-set_option autoImplicit false
-
 open Filter Set Topology MeasureTheory
 open OAI.NumberTheory.RankCircuits.XL.Classic
 open scoped UpperHalfPlane

@@ -16,7 +16,6 @@ both flat change of base ring and Künneth with a flat module of sections.
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.BSD.RADCOM.AG
 open Function TensorProduct

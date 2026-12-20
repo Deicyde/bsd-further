@@ -6,7 +6,6 @@ public import OAI.NumberTheory.BSD.RADCOM.Cat.Tensor.Wt
 /-! Distributing tensor over stacks. -/
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet

@@ -15,7 +15,6 @@ Direct sum of slides; constant presentation.
 -/
 
 noncomputable section
-set_option autoImplicit false
 namespace OAI.NumberTheory.BSD.RADCOM
 
 open Sheet Coh Filter

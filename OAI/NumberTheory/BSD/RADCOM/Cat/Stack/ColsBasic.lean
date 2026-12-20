@@ -6,7 +6,6 @@ import OAI.NumberTheory.BSD.RADCOM.Cat.Stack.Mat
 /-! The diagonal action on columns. -/
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet

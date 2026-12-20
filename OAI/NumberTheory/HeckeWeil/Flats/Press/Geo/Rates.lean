@@ -1,10 +1,9 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.Flats.Press.Geo.Energy
 
 /-! # Convert price certificates to retention bounds -/
-
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section

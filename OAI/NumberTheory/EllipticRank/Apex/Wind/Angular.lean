@@ -6,7 +6,6 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 open scoped Classical
 

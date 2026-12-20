@@ -5,7 +5,6 @@ public import OAI.NumberTheory.HeckeWeil.G.Padding
 public import OAI.NumberTheory.HeckeWeil.AR.Idempotent
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

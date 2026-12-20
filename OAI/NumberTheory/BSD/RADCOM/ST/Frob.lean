@@ -14,7 +14,6 @@ finite Galois subextensions commutes with our choice.
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 open Function Filter Topology Set
 
 namespace OAI.NumberTheory.BSD.RADCOM

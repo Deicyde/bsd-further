@@ -16,7 +16,6 @@ import OAI.NumberTheory.BSD.RADCOM.Cat.Length.ProductTopology
 import OAI.NumberTheory.BSD.RADCOM.HMat.LDL
 
 noncomputable section
-set_option autoImplicit false
 namespace OAI.NumberTheory.BSD.RADCOM.C10
 
 /-!

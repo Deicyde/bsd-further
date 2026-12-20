@@ -4,7 +4,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C07.Batch.Engine
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 namespace OAI.NumberTheory.BSD.RADCOM.Trials
 
 open Sheet MeasureTheory OAI.NumberTheory.HeckeWeil.AR

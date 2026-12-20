@@ -5,7 +5,6 @@ public import OAI.NumberTheory.BSD.RADCOM.Pencil.Word
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 namespace OAI.NumberTheory.BSD.RADCOM.Tests
 
 open Sheet Eul

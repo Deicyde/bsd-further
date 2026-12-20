@@ -4,7 +4,6 @@ public import OAI.NumberTheory.BSD.RADCOM.LogPrime
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 open MeasureTheory Function Filter Topology Set
 open scoped ENNReal
 

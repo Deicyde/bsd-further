@@ -25,7 +25,6 @@ padding compensates for put-prices at those lower endpoints.
 -/
 
 noncomputable section
-set_option autoImplicit false
 namespace OAI.NumberTheory.BSD.RADCOM
 
 namespace Diag

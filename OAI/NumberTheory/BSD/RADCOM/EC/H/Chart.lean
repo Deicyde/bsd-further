@@ -14,7 +14,6 @@ space is affine. Consequences for admissibility and `ChartAffine`.
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.BSD.RADCOM.AG
 

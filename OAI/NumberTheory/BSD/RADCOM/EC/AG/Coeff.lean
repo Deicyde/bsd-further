@@ -7,7 +7,6 @@ public import OAI.NumberTheory.BSD.RADCOM.EC.AG.Affine
 /-! # Coefficient readback on affine spectra -/
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

@@ -10,7 +10,6 @@ import OAI.NumberTheory.ShaFiniteness.Green.Embeddings
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 open Function Filter Topology Set
 
 namespace OAI.NumberTheory.BSD.RADCOM

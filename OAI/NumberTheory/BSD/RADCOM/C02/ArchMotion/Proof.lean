@@ -1,10 +1,9 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C02.ArchMotion.Defs
 import OAI.NumberTheory.BSD.RADCOM.C02.ArchMotion.Grid
 import OAI.NumberTheory.BSD.RADCOM.C02.ArchMotion.Sparse
-
-set_option autoImplicit false
 
 noncomputable section
 

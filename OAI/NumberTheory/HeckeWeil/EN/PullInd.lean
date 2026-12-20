@@ -10,7 +10,6 @@ valuation then shows its lower truncation agrees with its shrink.
 -/
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

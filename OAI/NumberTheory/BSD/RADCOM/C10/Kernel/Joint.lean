@@ -23,7 +23,6 @@ No legality assumption.
 -/
 
 @[expose] public noncomputable section
-set_option autoImplicit false
 namespace OAI.NumberTheory.BSD.RADCOM.C10
 
 open Sheet OAI.NumberTheory.HeckeWeil.AR C09 Function

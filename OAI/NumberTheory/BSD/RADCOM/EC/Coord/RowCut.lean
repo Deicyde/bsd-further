@@ -11,7 +11,6 @@ at most the matrix size.
 -/
 
 @[expose] public section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.BSD.RADCOM
 

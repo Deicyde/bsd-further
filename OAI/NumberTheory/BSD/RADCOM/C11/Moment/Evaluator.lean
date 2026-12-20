@@ -16,7 +16,6 @@ also separately per grade in the limit.
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.BSD.RADCOM
 open Sheet C11 C11EC

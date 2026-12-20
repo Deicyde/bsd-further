@@ -4,7 +4,6 @@ public import OAI.NumberTheory.HeckeWeil.EN.Ops
 public import OAI.NumberTheory.HeckeWeil.EN.Value
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

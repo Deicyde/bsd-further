@@ -2,7 +2,6 @@
 module
 public import OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Basic
 
-set_option autoImplicit false
 @[expose] public section
 noncomputable section
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.Flats.Deploy.Worker
@@ -9,8 +10,6 @@ public import OAI.NumberTheory.HeckeWeil.Flats.Deploy.Scan
 `eval_eq`: with good keypad, evaluation of the roster can be achieved
 exactly by a worker command. Circuits: `compile_gates`.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section

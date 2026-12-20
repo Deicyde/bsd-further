@@ -5,8 +5,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C02.Witt.DigitAPI
 import OAI.NumberTheory.BSD.RADCOM.C02.Witt.Coordinates
 import OAI.NumberTheory.BSD.RADCOM.C02.Witt.Active
 
-set_option autoImplicit false
-
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Witt
 open Tape OAI.NumberTheory.HeckeWeil.Ent Filter Topology

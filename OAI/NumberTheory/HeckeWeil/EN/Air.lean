@@ -11,7 +11,6 @@ distances; height may drop.
 -/
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

@@ -15,7 +15,6 @@ We give criteria on these coordinates for satisfying `Liftable`.
 -/
 
 public section
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.C11

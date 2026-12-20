@@ -13,8 +13,6 @@ call then unique. Verification, *excluding* validity, has cost linear
 in size of call (`verify`; `test_gates`, `records_zero`).
 -/
 
-set_option autoImplicit false
-
 @[expose] public section
 noncomputable section
 

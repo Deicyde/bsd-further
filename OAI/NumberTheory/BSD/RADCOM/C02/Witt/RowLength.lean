@@ -5,8 +5,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C02.Witt.Cell
 public import OAI.NumberTheory.BSD.RADCOM.C02.Witt.Ambient
 public import OAI.NumberTheory.BSD.RADCOM.C02.Witt.RowAPI
 
-set_option autoImplicit false
-
 noncomputable section
 @[expose] public section
 namespace OAI.NumberTheory.BSD.RADCOM.Witt

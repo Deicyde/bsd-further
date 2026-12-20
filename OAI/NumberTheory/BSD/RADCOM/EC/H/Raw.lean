@@ -12,7 +12,6 @@ equal bundles: the raw data do not depend on the bundle.
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.BSD.RADCOM.AG
 

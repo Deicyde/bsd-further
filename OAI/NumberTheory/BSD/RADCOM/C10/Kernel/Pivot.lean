@@ -13,7 +13,6 @@ the prefix; later we use it to peel the base together with that prefix.
 -/
 
 @[expose] public noncomputable section
-set_option autoImplicit false
 namespace OAI.NumberTheory.BSD.RADCOM.C10
 
 open Function

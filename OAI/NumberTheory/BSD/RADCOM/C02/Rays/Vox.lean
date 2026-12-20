@@ -16,7 +16,6 @@ A `Vox` on one local prime is a sequence of lines over the tape.
 The `Close` condition ensures the legs are near in normalized units.
 -/
 
-set_option autoImplicit false
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Rays
 open Filter Topology OAI.NumberTheory.RankCircuits

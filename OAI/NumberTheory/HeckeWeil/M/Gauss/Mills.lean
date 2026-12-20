@@ -4,7 +4,6 @@ public import Mathlib.Probability.Distributions.Gaussian.Real
 
 /-! Mills and stop-loss bounds for standard normal. -/
 
-set_option autoImplicit false
 @[expose] public section
 noncomputable section
 

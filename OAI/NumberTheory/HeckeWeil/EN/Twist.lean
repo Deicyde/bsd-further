@@ -4,7 +4,6 @@ public import OAI.NumberTheory.HeckeWeil.EN.QuasiEmit
 public import OAI.NumberTheory.HeckeWeil.EN.Image
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

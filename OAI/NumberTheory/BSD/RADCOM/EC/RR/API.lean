@@ -5,7 +5,6 @@ public import OAI.NumberTheory.BSD.RADCOM.EC.H.Defs
 public import OAI.NumberTheory.BSD.RADCOM.HMat.Complex
 
 @[expose] public section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.BSD.RADCOM.Curve
 open AG Module

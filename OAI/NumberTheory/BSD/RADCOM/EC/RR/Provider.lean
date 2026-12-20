@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.RR.API
 public import OAI.NumberTheory.BSD.RADCOM.EC.RR.WidthInput
@@ -5,8 +6,6 @@ import OAI.NumberTheory.BSD.RADCOM.EC.RR.Concentration
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 
 /-! Descent of width RR to arbitrary bases. -/
-
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.BSD.RADCOM.RRAux
 open AG AG.Space

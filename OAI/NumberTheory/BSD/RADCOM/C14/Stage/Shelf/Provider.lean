@@ -1,10 +1,9 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C14.Stage.Shelf.Cost
 public import OAI.NumberTheory.BSD.RADCOM.C14.Stage.Shelf.Transfer
 import OAI.NumberTheory.BSD.RADCOM.C14.Terrain.Layer
-
-set_option autoImplicit false
 
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C14.Stage.Shelf

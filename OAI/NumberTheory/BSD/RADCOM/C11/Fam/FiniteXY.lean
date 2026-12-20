@@ -6,7 +6,6 @@ import OAI.NumberTheory.BSD.RADCOM.EC.AG.Coeff
 import OAI.NumberTheory.BSD.RADCOM.EC.Ell.Affine
 
 public section
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.C11

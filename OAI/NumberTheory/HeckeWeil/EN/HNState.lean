@@ -12,7 +12,6 @@ emitters, by continuity to handle uncapped points.
 -/
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

@@ -4,7 +4,6 @@ public import OAI.NumberTheory.HeckeWeil.Flats.Press.Tape
 
 /-! Private metadata records: table indexing and scratch placement. -/
 
-set_option autoImplicit false
 @[expose] public section
 noncomputable section
 

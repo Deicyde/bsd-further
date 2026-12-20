@@ -1,10 +1,9 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.ST.Trace
 public import OAI.NumberTheory.BSD.RADCOM.ST.Full
 
 @[expose] public noncomputable section
-
-set_option autoImplicit false
 
 open Filter Set Topology MeasureTheory
 open scoped Quaternion

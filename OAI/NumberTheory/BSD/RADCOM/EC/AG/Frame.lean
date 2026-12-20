@@ -8,7 +8,6 @@ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 /-! # Frames over products of local rings -/
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

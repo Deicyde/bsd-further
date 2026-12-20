@@ -1,10 +1,9 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C14.Stage.Shelf.Systems
 import OAI.NumberTheory.BSD.RADCOM.C14.Back.Spans
 import OAI.NumberTheory.BSD.RADCOM.C14.Lodge.Basic
-
-set_option autoImplicit false
 
 noncomputable section
 @[expose] public section

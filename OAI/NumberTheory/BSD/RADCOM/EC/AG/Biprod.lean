@@ -6,7 +6,6 @@ public import OAI.NumberTheory.BSD.RADCOM.EC.AG.Split
 /-! # Sums and indexing of bundles -/
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

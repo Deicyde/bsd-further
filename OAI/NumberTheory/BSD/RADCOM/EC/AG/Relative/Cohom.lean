@@ -12,7 +12,6 @@ import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 /-! Vector bundles realizing relative cohomology. -/
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.AG

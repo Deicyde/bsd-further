@@ -12,7 +12,6 @@ set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.MW
 
 open NSA Growth HX HX.Obj
-set_option autoImplicit false
 set_option synthInstance.maxSize 4096
 
 variable {G : Scale}

@@ -4,7 +4,6 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.Convex.Topology
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 open scoped Classical
 

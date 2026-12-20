@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.Defs
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Length
@@ -23,8 +24,6 @@ noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C06.PP
 
 open OAI.NumberTheory.HeckeWeil.AR Sheet
-
-set_option autoImplicit false
 
 /-- A small quiver. -/
 structure Shape where

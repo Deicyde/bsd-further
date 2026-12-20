@@ -1,9 +1,8 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C02.Dusk.Inner.Cell
 public import OAI.NumberTheory.BSD.RADCOM.C02.Witt.RowAPI
-
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section

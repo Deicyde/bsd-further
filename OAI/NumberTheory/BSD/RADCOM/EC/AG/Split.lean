@@ -8,7 +8,6 @@ import Mathlib.RingTheory.LocalRing.Module
 /-! # Split sequences of matrices -/
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

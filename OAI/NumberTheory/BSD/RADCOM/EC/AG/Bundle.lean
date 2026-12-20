@@ -10,7 +10,6 @@ Frames are chosen at every point; a bundle is its transition cocycle
 on grid tests, and bundle maps are raw matrices satisfying naturality. -/
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

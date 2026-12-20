@@ -1,10 +1,9 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.Flats.Deploy.Layout
 
 /-! # Pack a roster from assigned ticks -/
-
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section

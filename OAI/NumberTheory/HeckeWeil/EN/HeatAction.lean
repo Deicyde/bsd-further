@@ -4,7 +4,6 @@ public import OAI.NumberTheory.HeckeWeil.EN.Heat
 public import OAI.NumberTheory.HeckeWeil.EN.Caps
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

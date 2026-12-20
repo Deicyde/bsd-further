@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.Flats.Press.Geo.Probe
@@ -10,8 +11,6 @@ into subpacks, so non-singleton subpacks have bounded forecast.
 Smoothing ensures comparable sizes at neighbors. Still a good bound
 on the number of subpacks over live bases.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section

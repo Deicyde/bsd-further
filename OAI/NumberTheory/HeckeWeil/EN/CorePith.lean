@@ -15,7 +15,6 @@ points (`tailDense`): project core approximants to fitting core, still tail fixe
 -/
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

@@ -6,7 +6,6 @@ public import OAI.NumberTheory.BSD.RADCOM.EC.AG.Biprod
 /-! # Finite families of bundles -/
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

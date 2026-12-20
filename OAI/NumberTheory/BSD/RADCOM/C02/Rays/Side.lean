@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Rays.Density
 
@@ -10,8 +11,6 @@ and remember the one-sided *vertical* heights, for centering.
 This file integrates them against the momentum law. The kernels
 at this level are at one index, in physical units.
 -/
-
-set_option autoImplicit false
 
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Rays

@@ -6,7 +6,6 @@ import OAI.NumberTheory.BSD.RADCOM.C06.QGram.Tools
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 namespace OAI.NumberTheory.BSD.RADCOM.Trials
 
 open Eul

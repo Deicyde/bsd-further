@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.PP.Defs
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Length.ProductDefs
@@ -20,8 +21,6 @@ noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C06.PP
 
 open OAI.NumberTheory.HeckeWeil.AR Sheet
-
-set_option autoImplicit false
 
 variable {Q : Shape} [Monoid Q.Lane]
 

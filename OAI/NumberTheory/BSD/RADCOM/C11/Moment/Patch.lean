@@ -18,7 +18,6 @@ commuting squares) and preserves constant frames and arrows literally.
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.BSD.RADCOM.C11.Moment
 open Sheet

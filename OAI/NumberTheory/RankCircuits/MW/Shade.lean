@@ -10,7 +10,6 @@ public import OAI.NumberTheory.RankCircuits.NSA.RTrop
 namespace OAI.NumberTheory.RankCircuits.MW
 
 open NSA Growth
-set_option autoImplicit false
 
 variable {G g : Scale}
 

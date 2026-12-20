@@ -5,7 +5,6 @@ public import OAI.NumberTheory.HeckeWeil.M.Gauss.Centered
 /-! Centered Gaussian model on coordinate space, given its law on linear forms. Also
 deducing this from marginal laws on cone. -/
 
-set_option autoImplicit false
 @[expose] public section
 noncomputable section
 

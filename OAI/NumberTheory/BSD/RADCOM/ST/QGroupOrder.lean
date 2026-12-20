@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.ST.QGroup
 
@@ -6,8 +7,6 @@ public import OAI.NumberTheory.BSD.RADCOM.ST.QGroup
 -/
 
 @[expose] public noncomputable section
-
-set_option autoImplicit false
 
 open scoped Quaternion
 open MeasureTheory

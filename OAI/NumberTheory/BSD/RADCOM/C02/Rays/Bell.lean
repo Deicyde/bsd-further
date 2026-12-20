@@ -14,7 +14,6 @@ under control; a `Cross` on two echoes then measures exact printed distance
 and bounds the exponential moment.
 -/
 
-set_option autoImplicit false
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Rays
 open OAI.NumberTheory.RankCircuits Filter Topology

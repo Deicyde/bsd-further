@@ -12,7 +12,6 @@ passes to metric spaces. Crossings with one's self and origin as in
 `Echo` will yield alignment and hence printed points.
 -/
 
-set_option autoImplicit false
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Rays
 open Filter Topology OAI.NumberTheory.RankCircuits

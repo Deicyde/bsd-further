@@ -5,7 +5,6 @@ public import OAI.NumberTheory.BSD.RADCOM.Cat.Stack.Box
 /-! Split cuts in a stack. -/
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet

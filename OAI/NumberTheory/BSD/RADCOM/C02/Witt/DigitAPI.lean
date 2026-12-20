@@ -3,8 +3,6 @@ module
 
 public import OAI.NumberTheory.BSD.RADCOM.C02.Witt.Digit
 
-set_option autoImplicit false
-
 public section
 namespace OAI.NumberTheory.BSD.RADCOM.Witt
 open Tape OAI.NumberTheory.HeckeWeil.Ent Filter Topology

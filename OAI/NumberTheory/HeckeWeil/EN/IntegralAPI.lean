@@ -12,7 +12,6 @@ public import OAI.NumberTheory.HeckeWeil.AR.Present
 public import OAI.NumberTheory.HeckeWeil.AR.Ind
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

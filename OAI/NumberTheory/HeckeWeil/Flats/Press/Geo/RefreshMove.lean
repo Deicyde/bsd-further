@@ -1,11 +1,10 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.Flats.Press.Geo.Rates
 public import OAI.NumberTheory.HeckeWeil.Flats.Press.Geo.RefreshRoutes
 
 /-! # Refresh price bound and certificate -/
-
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section

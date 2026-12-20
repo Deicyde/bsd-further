@@ -5,8 +5,6 @@ import Mathlib.Analysis.PSeries
 
 noncomputable section
 
-set_option autoImplicit false
-
 open Filter Topology MeasureTheory
 open scoped Quaternion
 

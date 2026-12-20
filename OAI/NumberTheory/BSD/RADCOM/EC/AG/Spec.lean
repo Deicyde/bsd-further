@@ -6,7 +6,6 @@ public import OAI.NumberTheory.BSD.RADCOM.EC.AG.Fn
 /-! # Affine spaces and their universal property -/
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

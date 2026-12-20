@@ -4,8 +4,6 @@ module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Witt.BoxAPI
 public import OAI.NumberTheory.BSD.RADCOM.C02.Witt.JetLength
 
-set_option autoImplicit false
-
 noncomputable section
 @[expose] public section
 namespace OAI.NumberTheory.BSD.RADCOM.Witt

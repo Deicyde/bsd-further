@@ -16,8 +16,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.C06.PP
 
 open OAI.NumberTheory.HeckeWeil.AR Sheet
 
-set_option autoImplicit false
-
 variable {Q : Shape} {C D : Sheet} {X Y Z : Tree Q}
 
 namespace Rep

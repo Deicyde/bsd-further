@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.Flats.Press.Geo.Diffuse
@@ -8,8 +9,6 @@ public import OAI.NumberTheory.HeckeWeil.Flats.Press.Geo.Diffuse
 Subpack defines a box. Each role subdivides it into bundles.
 Each bundle gets its own mesh port in the box.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section

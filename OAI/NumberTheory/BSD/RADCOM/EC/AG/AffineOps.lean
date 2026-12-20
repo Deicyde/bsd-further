@@ -9,7 +9,6 @@ import Mathlib.Algebra.Group.Pi.Units
 /-! # Operations on affine spaces -/
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

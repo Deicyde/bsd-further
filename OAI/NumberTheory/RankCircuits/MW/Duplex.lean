@@ -11,7 +11,6 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 namespace OAI.NumberTheory.RankCircuits.MW
 
 open Growth
-set_option autoImplicit false
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 

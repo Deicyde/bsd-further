@@ -4,7 +4,6 @@ public import OAI.NumberTheory.EllipticRank.Apex.Wind.Chart
 public import Mathlib.Probability.Distributions.Gaussian.Multivariate
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 open scoped Classical
 

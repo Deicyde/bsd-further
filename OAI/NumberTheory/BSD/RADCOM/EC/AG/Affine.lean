@@ -15,7 +15,6 @@ Apply to show the ideal of denominators clearing a regular function on
 an affine spectrum is not contained in any maximal ideal. -/
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

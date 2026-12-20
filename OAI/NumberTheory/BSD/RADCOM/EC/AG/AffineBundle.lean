@@ -15,7 +15,6 @@ localization at maximal ideals, where there is a universal point.
  -/
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

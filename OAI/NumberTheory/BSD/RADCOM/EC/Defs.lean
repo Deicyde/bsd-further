@@ -15,7 +15,6 @@ with RankCircuits.EC (especially Atlas and Standard).
 -/
 
 @[expose] public section
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM

@@ -6,7 +6,6 @@ public import OAI.NumberTheory.HeckeWeil.G.Relative
 public import OAI.NumberTheory.HeckeWeil.G.WebConvolution
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

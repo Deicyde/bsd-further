@@ -10,7 +10,6 @@ public import Mathlib.Basic.Finite.Sum
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.BSD.RADCOM.AG.Cech
 open CategoryTheory Function Space

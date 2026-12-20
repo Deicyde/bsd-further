@@ -6,7 +6,6 @@ public import Mathlib.Probability.Process.FiniteDimensionalLaws
 
 /-! Families: uniqueness from laws of scalar linear combinations. Gaussian process law. -/
 
-set_option autoImplicit false
 @[expose] public section
 noncomputable section
 

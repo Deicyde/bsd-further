@@ -13,7 +13,6 @@ The argument works for other costs as well (such as the restricted prices).
 -/
 
 @[expose] public section
-set_option autoImplicit false
 
 noncomputable section
 

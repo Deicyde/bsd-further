@@ -21,8 +21,6 @@ First finite axes: diagonal by tensor products, general by isogeny.
 Then global axes, and assemble `FrameAPI`.
 -/
 
-set_option autoImplicit false
-
 namespace OAI.NumberTheory.BSD.RADCOM.Curve
 open CategoryTheory AG AG.Space Filter
 
