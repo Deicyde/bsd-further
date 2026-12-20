@@ -1,10 +1,10 @@
 import Lean
 /-!
-A linter, loaded with `lean --plugin`, that reports tactic steps whose only effect is to add hypotheses that
-the finished proof never uses.
+A linter, loaded with `lean --plugin`, that reports tactic steps whose effect the finished proof never uses:
+steps that add hypotheses, put a rewritten hypothesis in place of an old one, or clear hypotheses.
 
-A step is reported when it replaces the main goal by one goal with the same target and a larger context, and
-no added hypothesis is needed by the proof of the new goal.  "Needed" follows the term: the value of a `have`
+A step is reported when it replaces the main goal by one goal with the same target and the proof of the new
+goal needs no hypothesis that the step added, renamed or changed.  "Needed" follows the term: the value of a `have`
 or `let`, or the argument of a beta-redex, counts only when its variable is needed in turn, so chains of
 steps that only feed each other are all reported.
 
@@ -95,8 +95,12 @@ structure Acc where
   seen : Std.HashSet (Nat × Nat) := {}
   refs : Array (FVarId × Lean.Syntax.Range) := #[]
 
-/-- Is this step one that only adds unused hypotheses?  `final` is the metavariable context at the end of
-the enclosing tactic block. -/
+/-- Is this step one whose effect the finished proof never uses?  `final` is the metavariable context at the
+end of the enclosing tactic block.  The step must leave one main goal with the same target, and the proof of
+the new goal must need none of the hypotheses that are new (added, or put in place of an old one).  Then that
+proof is a proof
+of the old goal as it stands.  A hypothesis that keeps its identity under a new name or type counts as new.
+A step that only clears hypotheses, or changes nothing, qualifies too. -/
 def check (ti : TacticInfo) (final : MetavarContext) : Option (Array (FVarId × Name)) := do
   let g :: restB := ti.goalsBefore | none
   let g' :: restA := ti.goalsAfter | none
@@ -106,14 +110,35 @@ def check (ti : TacticInfo) (final : MetavarContext) : Option (Array (FVarId × 
   let (t, _) := instantiateMVarsCore final d.type
   let (t', _) := instantiateMVarsCore final d'.type
   if strip t != strip t' then none
-  -- nothing of the old context was replaced
-  for ld in d.lctx do
-    if !d'.lctx.contains ld.fvarId then none
+  -- A step that puts a hypothesis in a new place takes the later ones out and in again, under new identities.
+  -- Such a hypothesis counts as kept when an old one of the same name and type has gone.
   let mut added : Array (FVarId × Name) := #[]
-  for ld in d'.lctx do
-    if !d.lctx.contains ld.fvarId && !ld.isImplementationDetail then
-      added := added.push (ld.fvarId, ld.userName)
-  if added.isEmpty then none
+  let mut newIds : Array Expr := #[]
+  let mut oldIds : Array Expr := #[]
+  let mut taken : FVarIdSet := {}
+  for ld' in d'.lctx do
+    match d.lctx.find? ld'.fvarId with
+    | some ld =>
+      -- same identity under a new name or type (rename, change at): dead only if the proof does not need it
+      let (a, _) := instantiateMVarsCore final ld.type
+      let (b, _) := instantiateMVarsCore final ld'.type
+      if ld.userName != ld'.userName || strip a != strip b then
+        added := added.push (ld'.fvarId, ld'.userName)
+    | none =>
+      let (b, _) := instantiateMVarsCore final ld'.type
+      let b := strip (b.replaceFVars newIds oldIds)
+      let mut found := false
+      for ld in d.lctx do
+        if found then break
+        if ld.userName == ld'.userName && !d'.lctx.contains ld.fvarId && !taken.contains ld.fvarId
+            && !ld.userName.hasMacroScopes then
+          let (a, _) := instantiateMVarsCore final ld.type
+          if strip a == b then
+            found := true
+            taken := taken.insert ld.fvarId
+            newIds := newIds.push (.fvar ld'.fvarId)
+            oldIds := oldIds.push (.fvar ld.fvarId)
+      if !found then added := added.push (ld'.fvarId, ld'.userName)
   let (v, _) := instantiateMVarsCore final (.mvar g')
   if v.hasMVar then none
   let marks : FVarIdSet := added.foldl (fun acc (f, _) => acc.insert f) {}
@@ -155,11 +180,12 @@ def deadSteps : Linter where
       -- a step nested in a reported step is covered by it
       if acc.steps.any fun o => (o.range.start < s.range.start && s.range.stop ≤ o.range.stop) ||
           (o.range.start ≤ s.range.start && s.range.stop < o.range.stop) then continue
-      let names := s.added.map fun (_, n) => toString n
+      let names := ",".intercalate (s.added.map fun (_, n) => toString n).toList
       let mut refs : Array String := #[]
       for (f, r) in acc.refs do
         if s.added.any (·.1 == f) && r.start ≥ s.range.stop then refs := refs.push (show_ r)
-      logWarningAt s.stx m!"DEADSTEP {show_ s.range} kind={s.stx.getKind} names={names} refs={refs}"
+      let refList := ",".intercalate refs.toList
+      logWarningAt s.stx (.ofFormat (.text s!"DEADSTEP {show_ s.range} kind={s.stx.getKind} names=[{names}] refs=[{refList}]"))
 
 initialize addLinter deadSteps
 
