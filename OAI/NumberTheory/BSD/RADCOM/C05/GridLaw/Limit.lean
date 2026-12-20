@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.GridLaw.Law
@@ -98,7 +99,7 @@ theorem Bounds.limit (h : Bounds k p n M l D g) :
   let : ProperSpace E := FiniteDimensional.proper ℝ _
   let f i : E := ⟨g (C.index i) (C.draw i), h.valid ..⟩
   have hx x : ∃ y, Tendsto f (C.u x) (𝓝 y) := by
-    obtain ⟨B,hB⟩ := ((hC 1).tends x).isBoundedUnder_le
+    obtain ⟨B,hB⟩ := (C.tends (hC 1) x).isBoundedUnder_le
     obtain ⟨y,_,hy⟩ := (isCompact_closedBall (0:E) B).ultrafilter_le_nhds' ((C.u x).map f)
       (by
         rw [Ultrafilter.mem_map]

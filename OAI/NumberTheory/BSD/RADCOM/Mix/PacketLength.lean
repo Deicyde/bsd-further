@@ -84,7 +84,7 @@ theorem len_packet (hq : b.OK Q) (hv : b.Row v) (hr : 0 ≤ r) :
     (fun _ => Cut.len_nonneg _) ?_ hr
   intro t ht hp
   have hf := (hq.fits_iff_mass hv).mpr hp
-  rw [M.packet_rat P hv ht hf, Arr.len_im, (M.wall_mono P hv ht hf).len_eq,
+  rw [M.packet_rat P hv ht hf, Arr.len_im, (Transfer.wall_mono (M := M) P hv ht hf).len_eq,
     Frame.mass, Rat.cast_smul_eq_qsmul, hf.sub.pd.restr.detP_eq, ← M.rank hf.sub]
   simp [wallMult,Coh.r]
 

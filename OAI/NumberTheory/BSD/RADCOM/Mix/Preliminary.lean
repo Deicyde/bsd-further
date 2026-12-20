@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Mix.Core
 public import OAI.NumberTheory.BSD.RADCOM.Mix.Split
@@ -20,7 +21,7 @@ class Preliminary : Prop extends M.Laws, M.Linear where
   front (b) : Frame.Valid b → M.pen b.front = W.marker T b.mark
 
 theorem preliminary [M.Core] : M.Preliminary where
-  front _ h := M.pen_marker h.apart.left rfl
+  front _ h := Core.pen_marker (M := M) h.apart.left rfl
 
 variable [M.Preliminary]
 

@@ -56,7 +56,6 @@ alias VMark.Valid.right := PhaseV.OperationTheory.valid_right
 alias VMark.Valid.push := PhaseV.OperationTheory.valid_push
 alias PhaseV.Masks.right := PhaseV.OperationTheory.masks_right
 alias PhaseV.Masks.push := PhaseV.OperationTheory.masks_push
-alias PhaseV.Calibration.right := PhaseV.OperationTheory.calibration_right
 alias PhaseV.Calibration.push := PhaseV.OperationTheory.calibration_push
 
 end OAI.NumberTheory.BSD.RADCOM

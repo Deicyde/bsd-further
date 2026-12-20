@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Hub.Alias.Signature
 public import OAI.NumberTheory.BSD.RADCOM.Hub.Alias.Services
@@ -59,7 +60,7 @@ variable [F.g.IsoFib]
 theorem bundle {B} (b : V.Bundle B) : ∃ A, W.Bundle A ∧ F.c.ob A = B := by
   obtain ⟨A, f, a, hf, i⟩ := h.ess b
   have k := V.isom_eta (F.bundle a) hf i
-  obtain ⟨g, s, j, e⟩ := F.g.lift_iso (k.on.src.trans (F.eta_ob A)) k.iso
+  obtain ⟨g, s, j, e⟩ := Map.IsoFib.lift (F := F.g) (k.on.src.trans (F.eta_ob A)) k.iso
   have p := W.transport_isom a s j
   have q := F.isom p
   rw [e] at q
@@ -116,7 +117,7 @@ theorem surj : Function.Surjective F.c.ob := by
     fun a => b ((F.bundle a).of_iso hj i)
   -- Lift generic relabeling and adjust.
   have src : (V.η.arr j).src = F.g.ob (W.η.ob (X.quot U)) := by rw [← F.eta_ob]; wt
-  obtain ⟨g, srcg, ig, eg⟩ := F.g.lift_iso src (by wt)
+  obtain ⟨g, srcg, ig, eg⟩ := Map.IsoFib.lift (F := F.g) src (by wt)
   obtain ⟨f, sf, iso, p, r⟩ := W.rename (f := X.proj U) (by wt) (by wt) x ig srcg
   have z : V.roof (F.c.ob f.tgt) = F.c.arr f ⊚ F.c.arr (X.proj U) := by
     rwₒ [← F.roof, ← r nb, Map.arr_comp]
@@ -134,6 +135,6 @@ theorem upgrade [W.Dense] [W.Trimmed] : F.Trim where
       ⟨F.c.link X, by wt⟩ }
   surj := h.surj
   liftCut := h.liftCut
-  liftIso := F.g.lift_iso
+  liftIso := Map.IsoFib.lift (F := F.g)
 
 end OAI.NumberTheory.BSD.RADCOM.Coh.Strong.WeakTrim

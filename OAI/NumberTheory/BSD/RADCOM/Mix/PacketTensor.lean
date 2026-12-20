@@ -66,8 +66,8 @@ variable [W.Here] [M.Action] [Arithmetic] {v : QRow ℕ} (P : T.E.dyadic)
 lemma wallMult_tensor (hd : b.Apart c) (hr : c.OK R)
     (hv : b.Row v) {s : ℚ} (hs : 0 ≤ s) (hf : b.Fits Q (s • v.sq)) :
     M.wallMult (b ⊔ c) (Q+R) v P s = M.wallMult b Q v P s * (W.η.ob (M.obj c R)).id := by
-  simpa only [add_zero, mul_one, M.mult_one hr] using
-    M.mult_tensor hd hf hr.fits_zero (hv.adm P hs) .one
+  simpa only [add_zero, mul_one, Action.mult_one (M := M) hr] using
+    Action.mult_tensor (M := M) hd hf hr.fits_zero (hv.adm P hs) .one
 
 variable [M.Laws]
 

@@ -60,7 +60,7 @@ lemma Stage.exists_bound [SlotAffine] (h : L.Stage P) (f : F.WeakRF P)
   refine ⟨K, fun B w => ?_⟩
   calc
     _ = W.d (L.S B B.mass) + L.ρ * B.vol * (w - B.mass) := by
-      rw [← h.degree_slope]; ring
+      rw [← SlotAffine.slope h]; ring
     _ ≤ F.ρ * B.vol * (B.allowance + k * B.allowance) + L.ρ * B.vol * w := by
       refine add_le_add ((le B).trans ((bd ..).trans (mul_le_mul_of_nonneg_left ?_ ?_)))
         (mul_le_mul_of_nonneg_left (sub_le_self _ B.mass_nonneg) (mul_nonneg pos.le B.vol_nonneg))

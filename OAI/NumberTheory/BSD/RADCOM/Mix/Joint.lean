@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Mix.Defs
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.ProdDefs
@@ -41,7 +42,7 @@ lemma joint (hd : b.Apart c) :
   mem hu hv :=
     (((M.mem_dom hd.left).mp hu).add ((M.mem_dom hd.right).mp hv) hd).mem _
   obj hu hv := M.obj_add hd ((M.mem_dom hd.left).mp hu) ((M.mem_dom hd.right).mp hv)
-  map hu hu' hv hv' := M.map_mul hd
+  map hu hu' hv hv' := Laws.map_mul (M := M) hd
     ((M.mem_dom hd.left).mp hu) ((M.mem_dom hd.left).mp hu')
     ((M.mem_dom hd.right).mp hv) ((M.mem_dom hd.right).mp hv')
 

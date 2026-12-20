@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C15.Endpoint.Desk
 public import OAI.NumberTheory.BSD.RADCOM.LitMult.API
@@ -56,8 +57,8 @@ lemma Support.left (hs : s.Support d m) (ha : b.Apart c) :
   adm := hs.adm
   fits := hs.fits.add_right t.ok ha
   kill := by
-    have e := M.mult_tensor ha hs.fits t.ok.fits_zero hs.adm .one
-    rw [mul_one, add_zero, M.mult_one t.ok] at e
+    have e := Mix.Action.mult_tensor (M := M) ha hs.fits t.ok.fits_zero hs.adm .one
+    rw [mul_one, add_zero, Mix.Action.mult_one (M := M) t.ok] at e
     change _ ≤ (W.η.arr (s.p * t.p)).ker
     rwₒ [W.η.arr_mul]
     rw [e, Arr.im_mul, Ob.im_id]
@@ -69,8 +70,8 @@ lemma Support.right (ht : t.Support d m) (ha : b.Apart c) :
   adm := ht.adm
   fits := ht.fits.add_left s.ok ha
   kill := by
-    have e := M.mult_tensor ha s.ok.fits_zero ht.fits .one ht.adm
-    rw [one_mul, zero_add, M.mult_one s.ok] at e
+    have e := Mix.Action.mult_tensor (M := M) ha s.ok.fits_zero ht.fits .one ht.adm
+    rw [one_mul, zero_add, Mix.Action.mult_one (M := M) s.ok] at e
     change _ ≤ (W.η.arr (s.p * t.p)).ker
     rwₒ [W.η.arr_mul]
     rw [e, Arr.im_mul, Ob.im_id]

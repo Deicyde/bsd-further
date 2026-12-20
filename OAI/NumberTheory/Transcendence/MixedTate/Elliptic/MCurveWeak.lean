@@ -44,12 +44,9 @@ lemma period_of_gamma1 (h : InvAt k (Gamma1 N) f) : Period 1 f :=
 lemma slash_weight_zero (f : ℍ → ℂ) (γ : SL(2, ℤ)) (z : ℍ) :
     (f ∣[(0 : ℤ)] γ) z = f (γ • z) := by simp [SL_slash_apply]
 
-lemma one_slash (γ : SL(2, ℤ)) : (1 : ℍ → ℂ) ∣[(0 : ℤ)] γ = 1 := by
-  funext z; rw [slash_weight_zero]; rfl
-
 lemma inv_slash (k : ℤ) (γ : SL(2, ℤ)) (f : ℍ → ℂ) :
     f⁻¹ ∣[-k] γ = (f ∣[k] γ)⁻¹ := by
-  simpa only [zero_sub, one_div, one_slash] using div_slash_SL2 0 k γ 1 f
+  simpa only [zero_sub, one_div, is_invariant_one] using div_slash_SL2 0 k γ 1 f
 
 namespace Weak
 
@@ -80,9 +77,9 @@ lemma zero : Weak N k 0 where
   expansions _ := by rw [SlashAction.zero_slash]; exact HasExpansion.zero.expands
 
 lemma one : Weak N 0 1 where
-  fixed γ _ := one_slash γ
+  fixed γ _ := is_invariant_one γ
   holo := mdifferentiable_const
-  expansions _ := by rw [one_slash]; exact HasExpansion.one.expands
+  expansions _ := by rw [is_invariant_one]; exact HasExpansion.one.expands
 
 lemma add (hf : Weak N k f) (hg : Weak N k g) : Weak N k (f + g) where
   fixed := hf.fixed.add hg.fixed

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Mix.Shorten
 public import OAI.NumberTheory.BSD.RADCOM.C14.Back.Bpjt
@@ -28,7 +29,7 @@ lemma kill (hd : b.Fits Q d) (hm : Adm d m)
     (hu : ∀ i, U ≤ (M.short b Q (e i) (t i)).ker) :
     U ≤ (M.short b Q d m).ker := by
   rw [short, ← Ob.orth_le_orth_iff hU, (M.mult_on ..).orth_ker]
-  apply le_trans (M.im_le hd hm he ht him)
+  apply le_trans (Transfer.im_le (M := M) hd hm he ht him)
   refine Finset.sup_le fun i _ => ?_
   rw [← (M.mult_on ..).orth_ker]
   exact Ob.orth_anti _ (hu i)
@@ -45,7 +46,7 @@ lemma kill_zone (hp : T.E.Good p) (hh : 0 ≤ h) {S : Zone (some p)}
     (W.bpjt S ((v).bred h (M.obj b Q))).map U ≤ (M.redShort v h b Q d m).ker := by
   rw [Coh.Place.bred, W.bpjt_back, ← (W.project_on ..).map_le_orth_iff,
     redShort, (M.redMult_on ..).orth_ker]
-  apply le_trans (M.im_le_at hp hh hd hm he ht him)
+  apply le_trans (Transfer.im_le_at (M := M) hp hh hd hm he ht him)
   refine Finset.sup_le fun i _ => ?_
   rw [← (M.redMult_on ..).orth_ker]
   exact Ob.orth_anti _ (hu i)

@@ -81,28 +81,4 @@ class Transfer : Prop where
       (M.redMult (W.place (some p)) h b Q d m).im ≤
       Finset.univ.sup fun i => (M.redMult (W.place (some p)) h b Q (e i) (t i)).im
 
-variable [M.Transfer]
-lemma im_le {ι : Type} [Fintype ι] {b Q d m} {e : ι → HMat ℕ} {t : ι → LitMult T.E} :
-    Frame.Fits b Q d → Adm d m →
-    (∀ i, b.Fits Q (e i)) → (∀ i, Adm (e i) (t i)) →
-    ImgLE (Q.onSet b.mark) d m e t →
-    (M.mult b Q d m).im ≤ Finset.univ.sup fun i => (M.mult b Q (e i) (t i)).im :=
-  Transfer.im_le (M := M)
-
-lemma wall_mono {b Q v r} (P : T.E.dyadic) :
-    Frame.Row b v → 0 ≤ r → b.Fits Q ((r : ℚ) • v.sq) →
-    (M.wallMult b Q v P r).Mono :=
-  Transfer.wall_mono (M := M) P
-
-lemma im_le_at {p h} {S : Zone (some p)}
-      {ι : Type} [Fintype ι] {b Q d m} {e : ι → HMat ℕ} {t : ι → LitMult T.E} :
-    T.E.Good p → 0 ≤ h →
-    Frame.Fits b Q d → Adm d m →
-    (∀ i, b.Fits Q (e i)) → (∀ i, Adm (e i) (t i)) →
-    (∀ v ∈ S, ImgLEAt v h (Q.onSet b.mark) d m e t) →
-    W.part S ((W.place (some p)).red h (M.obj b Q))
-      (M.redMult (W.place (some p)) h b Q d m).im ≤
-      Finset.univ.sup fun i => (M.redMult (W.place (some p)) h b Q (e i) (t i)).im :=
-  Transfer.im_le_at (M := M)
-
 end OAI.NumberTheory.BSD.RADCOM.Mix

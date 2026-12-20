@@ -162,7 +162,7 @@ private lemma restoring [T.Laws] [M.Action] [M.Energy] [W.Linear ℂ]
         F.map u (u+D) w ⊚ M.mult b u d m =
         M.mult b (u+D) d m ⊚ F.map (u-d) (u-d+D) w := by
       rw [sub_add_eq_add_sub]
-      exact M.mult_natural hf (hf.add_aux hw) hm (by simpa)
+      exact Action.mult_natural (M := M) hf (hf.add_aux hw) hm (by simpa)
     exact combo_comm x (by wt) (by wt) (e s hst.left) (e t hst.right)
 
 private lemma reach_add [T.Laws] [M.Action] [M.Energy] [W.Linear ℂ] [Pen.Steps] [BackAPI]
@@ -202,7 +202,7 @@ private lemma reach_add [T.Laws] [M.Action] [M.Energy] [W.Linear ℂ] [Pen.Steps
     dsimp only [f, L]
     rwₒ [Arr.map_comp, ← e, ← Arr.map_comp _ (r u), (iso hu).iso.inv_comp, Ob.map_id,
       inf_eq_left.mpr (by wt),
-      ← Arr.im_comp, M.mult_natural hy hq hm (hw i), Arr.im_comp]
+      ← Arr.im_comp, Action.mult_natural (M := M) hy hq hm (hw i), Arr.im_comp]
     exact Arr.map_le_im ..
   · intro U hU hker
     let Y := W.η.ob (M.obj b Q)

@@ -35,7 +35,7 @@ variable {ι : Type u} {κ : ι → Type v} {Ω : Type w}
 namespace Taut
 
 theorem pass (h : Taut ν P m Q) : L.Pass (fun i => (P i).tgt) m Q.tgt := by
-  refine (h.glue.pass_iff ?_).mp Q.b.pass
+  refine (ν.glue_pass h.glue ?_).mp Q.b.pass
   filter_upwards [h.src] with i hi
   exact (P i).b.pass.congr (hi.mono fun _ => Eq.symm)
 

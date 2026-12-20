@@ -33,7 +33,7 @@ lemma spec_mult (p : Nat.Primes) {h} (hh : 0 ≤ h) (hf : b.Fits Q d) (hm : Adm 
     (W.place p).Specializes h (M.obj b (Q-d)) (M.obj b Q)
       (M.mult b Q d m) (M.redMult (W.place p) h b Q d m) := by
   obtain ⟨_,hm⟩ := hm
-  exact ((M.integral hf hm).specializable_of_shift
+  exact ((Action.integral (M := M) hf hm).specializable_of_shift
     (W.coprime (by simp)) (W.extended p) hh).specializes
 
 section
@@ -64,21 +64,21 @@ lemma redMult_mul (hh : 0 ≤ h) (hd : b.Fits Q d) (he : b.Fits (Q-d) e)
     (hm : Adm d m) (hn : Adm e n) :
     M.redMult v h b Q (d+e) (m*n) =
       M.redMult v h b Q d m ⊚ M.redMult v h b (Q-d) e n := by
-  rw [redMult, M.mult_mul hd he hm hn, ← sub_sub]
+  rw [redMult, Action.mult_mul (M := M) hd he hm hn, ← sub_sub]
   exact ((M.spec_mult p hh hd hm).comp (M.spec_mult p hh he hn) (W.extended p)).shadow
 
 variable [M.Laws]
 
 lemma redMult_one (hh : 0 ≤ h) (hq : b.OK Q) :
     M.redMult v h b Q 0 1 = ((v).red h (M.obj b Q)).id := by
-  rw [redMult, M.mult_one hq, sub_zero]
+  rw [redMult, Action.mult_one (M := M) hq, sub_zero]
   exact ((v).specializes_id hh (M.bundle hq)).shadow
 
 lemma redMult_tensor (hh : 0 ≤ h) (ha : b.Apart c) (hd : b.Fits Q d) (he : c.Fits R e)
     (hm : Adm d m) (hn : Adm e n) :
     M.redMult v h (b ⊔ c) (Q+R) (d+e) (m*n) =
       M.redMult v h b Q d m * M.redMult v h c R e n := by
-  rw [redMult, M.mult_tensor ha hd he hm hn,
+  rw [redMult, Action.mult_tensor (M := M) ha hd he hm hn,
     M.obj_add ha hd.ok he.ok, add_sub_add_comm, M.obj_add ha hd.sub he.sub]
   exact ((M.spec_mult p hh hd hm).mul (M.spec_mult p hh he hn) (W.extended p)).shadow
 
@@ -88,7 +88,7 @@ section
 
 lemma short_congr (hf : b.Fits Q d) (hm : Adm d m) (he : m =ᶠ[divFilter] n) :
     M.short b Q d m = M.short b Q d n :=
-  congrArg Arr.back (M.mult_congr hf hm he)
+  congrArg Arr.back (Action.mult_congr (M := M) hf hm he)
 
 variable [BackAPI]
 
@@ -96,19 +96,19 @@ lemma short_mul (hd : b.Fits Q d) (he : b.Fits (Q-d) e)
     (hm : Adm d m) (hn : Adm e n) :
     M.short b Q (d+e) (m*n) =
       M.short b (Q-d) e n ⊚ M.short b Q d m := by
-  rw [short, M.mult_mul hd he hm hn, Arr.back_comp]
+  rw [short, Action.mult_mul (M := M) hd he hm hn, Arr.back_comp]
   rfl
 
 lemma short_one (hq : b.OK Q) :
     M.short b Q 0 1 = (M.H b Q).id := by
-  rw [short, M.mult_one hq, Ob.back_id]
+  rw [short, Action.mult_one (M := M) hq, Ob.back_id]
   rfl
 
 lemma short_tensor (ha : b.Apart c) (hd : b.Fits Q d) (he : c.Fits R e)
     (hm : Adm d m) (hn : Adm e n) :
     M.short (b ⊔ c) (Q+R) (d+e) (m*n) =
       M.short b Q d m * M.short c R e n := by
-  rw [short, M.mult_tensor ha hd he hm hn, Arr.back_mul]
+  rw [short, Action.mult_tensor (M := M) ha hd he hm hn, Arr.back_mul]
   rfl
 
 lemma short_left (ha : b.Apart c) (hd : b.Fits Q d) (hr : c.OK R)

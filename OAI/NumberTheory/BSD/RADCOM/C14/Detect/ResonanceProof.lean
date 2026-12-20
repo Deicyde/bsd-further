@@ -124,7 +124,7 @@ variable [M.Restores] [Kernel] [LitMult.Arithmetic]
 theorem sends_center :
     Sends (M.obj d.hall d.initial) (d.start M)
       (M.obj d.hall d.pivot) (d.center M) := by
-  obtain ⟨s, reach⟩ := M.reaches d.initial_ok d.pivot_fits.ok
+  obtain ⟨s, reach⟩ := Mix.Restores.reaches (M := M) d.initial_ok d.pivot_fits.ok
     d.D_step d.D_width.on d.D_free d.dominate
   intro X hx ne
   have exists_f : ∃ f ∈ s, ¬ X ≤ f.ker := by

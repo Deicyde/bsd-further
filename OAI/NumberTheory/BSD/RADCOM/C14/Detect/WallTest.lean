@@ -108,7 +108,7 @@ private theorem short_mul {d e m n}
     M.short b Q (d+e) (m*n) =
       M.short b (Q-d) e n ⊚ M.short b Q d m := by
   unfold Mix.short
-  rw [M.mult_mul hd he hm hn, Arr.back_comp]
+  rw [Mix.Action.mult_mul (M := M) hd he hm hn, Arr.back_comp]
 
 variable [Arithmetic]
 
@@ -127,8 +127,8 @@ theorem short_tensor {c : Frame a} {R}
     (apart : b.Apart c) (hq : b.OK Q)
     (fv : f.Valid c.mark) (hf : c.Fits R f.dec) :
     f.short M (b ⊔ c) (Q+R) = (M.H b Q).id * f.short M c R := by
-  have h := M.mult_tensor apart hq.fits_zero hf Adm.one fv.adm
-  rw [zero_add, one_mul, M.mult_one hq] at h
+  have h := Mix.Action.mult_tensor (M := M) apart hq.fits_zero hf Adm.one fv.adm
+  rw [zero_add, one_mul, Mix.Action.mult_one (M := M) hq] at h
   unfold short Mix.short
   rw [h, Arr.back_mul, Ob.back_id]
   rfl
@@ -148,7 +148,7 @@ private theorem test [Fintype ι] [Nonempty ι] {d m} {e : ι → HMat ℕ} {n :
       (M.mult b Q d m).im ≤ (W.η.ob (M.obj b Q)).orth X := by
     rw [Mix.short, ← (M.mult_on ..).perp_im]
     exact Ob.le_perp_iff (by simpa using (M.mult b Q d m).im_le_full) xt
-  exact (iff ..).mpr ((M.im_le hd had he hae hit).trans
+  exact (iff ..).mpr ((Mix.Transfer.im_le (M := M) hd had he hae hit).trans
     (Finset.sup_le fun i _ => (iff ..).mp (hx i)))
 
 variable [T.Laws] [M.Laws] [M.Energy] [PacketAPI]

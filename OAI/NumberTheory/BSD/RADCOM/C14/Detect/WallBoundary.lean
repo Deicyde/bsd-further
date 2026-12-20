@@ -63,7 +63,7 @@ theorem orth_packet (he : b.slots = ∅) {f : Step T.E} (fv : f.Valid b.mark)
   have hm : f.wall.multiplier T.E .E = f.m :=
     Wall.multiplier_mk T.E .E _ _ _
   rw [packet_eq M fv hf, short, Mix.short, (M.mult_on ..).orth_ker,
-    M.mult_marker hf he fv.adm,
+    Mix.Core.mult_marker (M := M) hf he fv.adm,
     WallRep.im, WallRep.into, wt, W.hwalls_d _ _ _ _ (pd hf.sub he),
     hm, wt, sub_add_cancel]
 

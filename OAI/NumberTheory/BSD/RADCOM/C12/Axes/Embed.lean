@@ -65,7 +65,7 @@ section
 omit [One Z]
 include g in
 lemma diagonal (i ρ) : D.Diagonal (c.F i ρ) := by
-  apply D.unary ⟨g.family i ρ, g.rk i ρ, g.neutral i ρ⟩ (g.supp ..)
+  apply Diary.Laws.unary (D := D) ⟨g.family i ρ, g.rk i ρ, g.neutral i ρ⟩ (g.supp ..)
     (by decide : (1:ℕ) ≠ 3) color13
   change W.d ((c.pair ..).obj _) = _
   rw [g.sum, g.unary, ← two_smul ℝ, norm_smul]

@@ -61,7 +61,7 @@ variable [T.CoreBridge] [W.Coords] [M.Core] {m : LitMult T.E}
 lemma redMult_marker (p : Nat.Primes) (h : ℝ) (hf : b.Fits Q d)
     (he : b.slots = ∅) (hm : Adm d m) :
     M.redMult (W.place p) h b Q d m = W.actAt T.E p h (Q-d) Q m := by
-  rw [redMult, M.mult_marker hf he hm, M.obj_marker hf.valid he,
+  rw [redMult, Core.mult_marker (M := M) hf he hm, M.obj_marker hf.valid he,
     M.obj_marker hf.valid he]
   rfl
 
@@ -74,9 +74,9 @@ lemma mult_split (hs : b.Split Q) (hf : b.Fits Q d) (hm : Adm d m) :
     M.mult b Q d m =
       W.act T.E (Q.onSet b.mark-d) (Q.onSet b.mark) m *
         (W.η.ob (M.obj b.rear (Q.onSet b.aux))).id := by
-  have k := M.mult_tensor hf.valid.apart hf.mark hf.ok.aux.fits_zero hm .one
-  rwa [add_zero, mul_one, hs, b.front_rear, M.mult_marker hf.mark rfl hm,
-    M.mult_one hf.ok.aux] at k
+  have k := Action.mult_tensor (M := M) hf.valid.apart hf.mark hf.ok.aux.fits_zero hm .one
+  rwa [add_zero, mul_one, hs, b.front_rear, Core.mult_marker (M := M) hf.mark rfl hm,
+    Action.mult_one (M := M) hf.ok.aux] at k
 
 lemma redMult_split (p : Nat.Primes) {h : ℝ} (hh : 0 ≤ h)
     (hs : b.Split Q) (hf : b.Fits Q d) (hm : Adm d m) :

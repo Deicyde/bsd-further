@@ -22,13 +22,9 @@ variable {A B D A' B' : S.F} {X Y : G.Ob} {f : G.Arr}
 theorem Isom.src_eq (h : c.Isom A B X.id) : S.η A = X :=
   h.on.src.symm
 
-theorem Isom.symm_id (h : c.Isom A B X.id) (hc : c.Law) : c.Isom B A X.id := by
-  have hi : X.id.inv = X.id := h.iso.inv_eq_of_right rfl (by simp)
-  simpa only [hi] using h.inv hc
-
 theorem Integral.reframe_src (h : c.Integral A B f) (hc : c.Law) (i : c.Isom A A' X.id) :
     c.Integral A' B f := by
-  simpa [h.on.src, i.src_eq] using h.comp hc (i.symm_id hc).toIntegral
+  simpa [h.on.src, i.src_eq] using h.comp hc (i.symm hc).toIntegral
 
 theorem Integral.reframe_tgt (h : c.Integral A B f) (hc : c.Law) (i : c.Isom B B' Y.id) :
     c.Integral A B' f := by
@@ -47,9 +43,5 @@ theorem Tight.reframe_tgt (h : c.Tight A B f) (hc : c.Law) (i : c.Isom B B' Y.id
   rw [← this, h.deg_ker_im]
 
 variable {ι : Type*} [Finite ι] {s : G.Stack ι} {a b : ι → S.F}
-
-theorem Stable.isom_id (h : c.Stable s a A) (hc : c.Law) (h' : c.Stable s a B) :
-    c.Isom A B s.total.id := by
-  simpa only [Stack.compare_self] using h.isom_compare hc h'
 
 end OAI.NumberTheory.BSD.RADCOM.Chart

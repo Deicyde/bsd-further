@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C15.Propagation.Mesh
 public import OAI.NumberTheory.BSD.RADCOM.C15.Propagation
@@ -155,7 +156,7 @@ lemma after {D} (h : m.block.Fits m.dst D) : m.block.Fits (m.src-D) m.diag := by
 
 lemma tails [M.Restores] : ∃ s, M.Reaches m.block m.mid m.dst s := by
   obtain ⟨_,d,u,z,h⟩ := m.cushion
-  exact M.reaches m.fit.sub m.okDst d u z h
+  exact Restores.reaches (M := M) m.fit.sub m.okDst d u z h
 
 /-! ### Reduction to relays -/
 
@@ -208,7 +209,7 @@ private lemma relay {s} (h : M.Reaches m.block m.mid m.dst s)
     exact (M.mult_on ..).comp (h.typed hf).front_eq
   integral := by
     rw [← m.obj_src, ← m.obj_dst]
-    exact (M.integral m.fit m.good).comp (h.integral hf)
+    exact (Action.integral (M := M) m.fit m.good).comp (h.integral hf)
   test {d u} hd hs adm := by
     have hm := m.mid_test hd
     have pass : f.front.map (M.mult m.block m.dst d u).im ≤
@@ -218,8 +219,8 @@ private lemma relay {s} (h : M.Reaches m.block m.mid m.dst s)
       exact h.map_ker hf hm hd adm
     rw [Arr.map_comp]
     refine (Arr.map_mono _ pass).trans ?_
-    rw [← Arr.im_comp, ← Arr.im_comp, ← M.mult_mul m.fit hm m.good.adm adm,
-      ← M.mult_mul hs (m.after hd) adm m.good.adm, add_comm, mul_comm]
+    rw [← Arr.im_comp, ← Arr.im_comp, ← Action.mult_mul (M := M) m.fit hm m.good.adm adm,
+      ← Action.mult_mul (M := M) hs (m.after hd) adm m.good.adm, add_comm, mul_comm]
 
 /-- Relay vanishing implies alignment via joint kernel. -/
 lemma stripe [M.Restores] {U V : W.G.Back.Cut}

@@ -131,13 +131,6 @@ end Diagonal
 
 variable [D.Laws]
 
-lemma unary {F : Pen T W.C} {i j} :
-    F.Based → F.supp = {i} → i ≠ j → color i = color j →
-    W.d ((F.prod (F.ren {j} (Equiv.swap i j))).obj (QMat.unitRow i + QMat.unitRow j).sq)
-      = 4 * W.d (F.obj (.diagId {i})) →
-    D.Diagonal F :=
-  Laws.unary
-
 lemma of_one {F : Pen T W.C} (h : F.IsOne) : D.Diagonal F :=
   Laws.of_one h
 

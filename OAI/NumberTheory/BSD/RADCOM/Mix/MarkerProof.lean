@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Mix.Marker
 public import OAI.NumberTheory.BSD.RADCOM.C04.Horizontal.HJetAPI
@@ -34,7 +35,8 @@ private lemma im_packet
   have hl : (s : ℝ) < Q.diagonal i := by
     have := hf.sub.pd.diagonal_pos hi
     simpa [QMat.sq_unitRow, HMat.diagonal_rat_smul, HMat.diagonal_diagId] using this
-  rw [wallMult, M.mult_marker hf he (adm_wall _ (hf.valid.row_unitRow hi).integral hP hs),
+  rw [wallMult,
+    Core.mult_marker (M := M) hf he (adm_wall _ (hf.valid.row_unitRow hi).integral hP hs),
     QMat.sq_unitRow]
   exact W.act_axis_im _ hd hi hc hP hs hl
 

@@ -122,9 +122,6 @@ theorem symm (h : F.IsoOn G a D) : G.IsoOn F (fun u => (a u).inv) D where
       comp_assoc, h.natural hu hv hs, ← comp_assoc, (h.isIso hv).inv_comp, id_comp]
   isIso hu := (h.isIso hu).inv
 
-theorem inv (h : F.IsoOn G a D) : G.IsoOn F (fun u => (a u).inv) D :=
-  h.symm
-
 theorem map_eq (h : F.IsoOn G a D) (hu : u ∈ D) (hv : v ∈ D) (hs : s ∈ T.H (v-u)) :
     G.map u v s = a v ⊚ F.map u v s ⊚ (a u).inv := by
   rw [← comp_assoc, ← h.natural hu hv hs, comp_assoc,

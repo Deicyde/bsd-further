@@ -43,12 +43,6 @@ class UpgradeService [EvalTheory] : Prop where
       {F : PhaseRF W S G} {R : Rotation (W.evalBase S) G}
       (h : F.Prefull R) : Law F
 
-theorem _root_.OAI.NumberTheory.BSD.RADCOM.PhaseRF.Prefull.st [EvalTheory] [UpgradeService]
-    {W : Coh} [W.Here] {S : GoodSet} {G : QGroup}
-    {F : PhaseRF W S G} {R : Rotation (W.evalBase S) G}
-    (h : F.Prefull R) : Law F :=
-  UpgradeService.law h
-
 class FinishService [EvalTheory] : Prop where
   haar {W : Coh} [W.Here] [W.TorComplete] {S : GoodSet} {G : QGroup}
       {F : PhaseRF W S G} {R : Rotation (W.evalBase S) G}

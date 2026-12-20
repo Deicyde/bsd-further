@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.Exact.UI.Kernel
@@ -37,7 +38,7 @@ theorem spec_K (hp : p ∈ P) {d : ℝ} (hd : 0 ≤ d)
       (fun i => (((W i).place p).redArr d ((X i).eval B w)).ker)
       ((V.place p).spec d (T.obj w) (K a B w)) := by
   have r := (h.bound_K a hp hw).1
-  have spec := (lines p).spec_reg hd (a.pt w) (h.cut_K a B w)
+  have spec := Ultra.PlaceLaws.spec_reg (lines p) hd (a.pt w) (h.cut_K a B w)
     ((h.reg_evalKer B w).mono fun _ b => b.dom _) r
   refine spec.of_ge ?_ ?_ ?_
   · filter_upwards [h.valid,h.bundle_T w,h.bundle_S B w] with i hi t s

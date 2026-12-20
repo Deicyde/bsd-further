@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C15.Propagation.Move
 public import OAI.NumberTheory.BSD.RADCOM.C04.Horizontal.Rectangle
@@ -33,15 +34,15 @@ variable [W.Here] [M.Action] {b c : Frame a} {A B D : HMat ℕ} {u : LitMult T.E
 private lemma mult_left_im (ha : b.Apart c) (hf : b.Fits A D) (hb : c.OK B) (hu : Adm D u) :
     (M.mult (b⊔c) (A+B) D u).im =
       (M.mult b A D u).im * (W.η.ob (M.obj c B)).full := by
-  have h := M.mult_tensor ha hf hb.fits_zero hu .one
-  rw [add_zero, mul_one, M.mult_one hb] at h
+  have h := Action.mult_tensor (M := M) ha hf hb.fits_zero hu .one
+  rw [add_zero, mul_one, Action.mult_one (M := M) hb] at h
   rw [h, im_mul, im_id]
 
 private lemma mult_right_im (ha : b.Apart c) (hb : b.OK A) (hf : c.Fits B D) (hu : Adm D u) :
     (M.mult (b⊔c) (A+B) D u).im =
       (W.η.ob (M.obj b A)).full * (M.mult c B D u).im := by
-  have h := M.mult_tensor ha hb.fits_zero hf .one hu
-  rw [zero_add, one_mul, M.mult_one hb] at h
+  have h := Action.mult_tensor (M := M) ha hb.fits_zero hf .one hu
+  rw [zero_add, one_mul, Action.mult_one (M := M) hb] at h
   rw [h, im_mul, im_id]
 
 end
@@ -59,7 +60,7 @@ private lemma match_grid {b : Frame a} {A : HMat ℕ} {v : QRow ℕ} {e : ℚ}
   have match_result := WallGeometry.imgLE_matched T.E Finset.Subset.rfl fit.valid.color_mark
     hv.integral hv.cols hv.ne .zero (fun _ _ => .zero) (T.E.matches_origin ..)
     he hd sum (mpd fit.ok) (mpd_sub fit) (mpd_sub hsum)
-  exact (M.im_le fit (hv.adm 0 he) (fun i => hf _ i.prop)
+  exact (Transfer.im_le (M := M) fit (hv.adm 0 he) (fun i => hf _ i.prop)
       (fun i => (fit.valid.row_unitRow i.prop).adm 0 (hd _ i.prop)) match_result).trans
     (Finset.sup_le fun i _ => hu _ i.prop)
 
@@ -154,7 +155,8 @@ public lemma Relay.rectangle {m : S.Move} {f} (hf : m.Relay f) {i j r s : ℚ}
   have ar := m.p.row.adm (0 : T.E.dyadic) hr
   have as' := m.q.row.adm (0 : T.E.dyadic) hs
   have test := hf.test fd (fr.add fs m.apart) (ar.mul as')
-  rw [M.mult_tensor m.apart fr' fs' ar as', M.mult_tensor m.apart fr fs ar as'] at test
+  rw [Action.mult_tensor (M := M) m.apart fr' fs' ar as',
+    Action.mult_tensor (M := M) m.apart fr fs ar as'] at test
   rw [← wm_im m.posW' hr rw', ← wm_im m.posZ' hs sz', ← im_mul]
   refine test.trans ?_
   let A := S.form m.p m.w - r • m.p.sq

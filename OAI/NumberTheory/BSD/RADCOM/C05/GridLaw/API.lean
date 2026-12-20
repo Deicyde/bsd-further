@@ -25,9 +25,6 @@ theorem mono (hg : C.Good g)
     (h : ∀ᶠ i in (l : Filter ℕ), ∀ a, |f i a| ≤ g i a) : C.Good f :=
   C.good_mono hg (h.mono fun _ h a ↦ (h a).trans (le_abs_self _))
 
-theorem add (hf : C.Good f) (hg : C.Good g) :
-    C.Good (fun i a ↦ f i a + g i a) := C.good_add hf hg
-
 protected theorem abs (hf : C.Good f) : C.Good (fun i a ↦ |f i a|) :=
   C.good_mono hf (Eventually.of_forall fun _ _ ↦ by simp)
 
@@ -38,7 +35,7 @@ theorem sum {ι : Type*} (s : Finset ι) {F : ι → View D}
   | empty => simpa only [Finset.sum_empty] using C.good_const 0
   | @insert j s hj ih =>
     simp only [Finset.sum_insert hj]
-    exact (h j (by simp)).add (ih (fun k hk ↦ h k (Finset.mem_insert_of_mem hk)))
+    exact C.good_add (h j (by simp)) (ih (fun k hk ↦ h k (Finset.mem_insert_of_mem hk)))
 
 theorem const_mul (hf : C.Good f) (c : ℝ) : C.Good (fun i a ↦ c * f i a) := by
   obtain ⟨n,hn⟩ := exists_nat_gt |c|
@@ -47,13 +44,9 @@ theorem const_mul (hf : C.Good f) (c : ℝ) : C.Good (fun i a ↦ c * f i a) := 
   rw [abs_mul, Finset.sum_const, Finset.card_range, nsmul_eq_mul]
   exact mul_le_mul_of_nonneg_right hn.le (abs_nonneg _)
 
-theorem tends (hf : C.Good f) (x) :
-    Tendsto (fun k ↦ f (C.index k) (C.draw k)) (C.u x) (𝓝 (C.lim f x)) :=
-  C.tends hf x
-
 theorem eq (hf : C.Good f) (x) {r : ℝ}
     (h : Tendsto (fun k ↦ f (C.index k) (C.draw k)) (C.u x) (𝓝 r)) :
-    C.lim f x = r := tendsto_nhds_unique (hf.tends x) h
+    C.lim f x = r := tendsto_nhds_unique (C.tends hf x) h
 
 theorem measurable (hf : C.Good f) : Measurable (C.lim f) := C.measurable hf
 
@@ -68,7 +61,7 @@ theorem transfer (hf : C.Good f) {F : C.Ω → ℝ}
     Measurable F ∧ Integrable F C.μ ∧
       Tendsto (fun i ↦ (D i).avg (f i)) l (𝓝 (avg C.μ F)) := by
   have : C.lim f = F := funext fun x ↦ hf.eq x (h x)
-  exact this ▸ And.intro hf.measurable ⟨hf.integrable, hf.tends_avg⟩
+  exact this ▸ And.intro (C.measurable hf) ⟨C.integrable hf, C.tends_avg hf⟩
 
 end Cloud.Good
 

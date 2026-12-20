@@ -40,8 +40,6 @@ lemma shift (h : Φ.Orbit A x) (z) : Φ.Orbit A (fun y => x (z * y)) :=
 
 lemma inf (h : Φ.Orbit A x) (h' : Φ.Orbit A y) :
     Φ.Orbit A (fun z => x z ⊓ y z) := Basic.inf h h'
-lemma sup (h : Φ.Orbit A x) (h' : Φ.Orbit A y) :
-    Φ.Orbit A (fun z => x z ⊔ y z) := Basic.sup h h'
 lemma mul (h : Φ.Orbit A x) (h' : Φ.Orbit B y) :
     Φ.Orbit (A * B) (fun z => x z * y z) := Basic.mul h h'
 
@@ -130,11 +128,11 @@ lemma tr_inf (h : Φ.Core A X) (h' : Φ.Core A Y) (z) :
   (h.orbit.inf h'.orbit).tr_eq (by simp [h.tr_one, h'.tr_one]) z
 
 lemma sup (h : Φ.Core A X) (h' : Φ.Core A Y) : Φ.Core A (X ⊔ Y) := by
-  simpa only [h.tr_one, h'.tr_one] using (h.orbit.sup h'.orbit).core 1
+  simpa only [h.tr_one, h'.tr_one] using (Basic.sup h.orbit h'.orbit).core 1
 
 lemma tr_sup (h : Φ.Core A X) (h' : Φ.Core A Y) (z) :
     Φ.tr A (X ⊔ Y) z = Φ.tr A X z ⊔ Φ.tr A Y z :=
-  (h.orbit.sup h'.orbit).tr_eq (by simp [h.tr_one, h'.tr_one]) z
+  (Basic.sup h.orbit h'.orbit).tr_eq (by simp [h.tr_one, h'.tr_one]) z
 
 lemma mul (h : Φ.Core A X) (h' : Φ.Core B Y) : Φ.Core (A * B) (X * Y) := by
   simpa only [h.tr_one, h'.tr_one] using (h.orbit.mul h'.orbit).core 1

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Analytic.Far
@@ -184,11 +185,11 @@ lemma spot_place (τ : ℍ) : XPlace (spot τ) where
 /-- A chosen place above each base point. -/
 def anchor : Option ℂ → AbsoluteValue X ℝ
   | none => far
-  | some c => spot (j_surj c).choose
+  | some c => spot (surj_j c).choose
 
 lemma anchor_pin : ∀ a, anchor a (pin a) < 1
   | none => far_pin
-  | some c => by simpa only [anchor, (j_surj c).choose_spec] using spot_pin (j_surj c).choose
+  | some c => by simpa only [anchor, (surj_j c).choose_spec] using spot_pin (surj_j c).choose
 
 lemma anchor_place : ∀ a, XPlace (anchor a)
   | none => far_place

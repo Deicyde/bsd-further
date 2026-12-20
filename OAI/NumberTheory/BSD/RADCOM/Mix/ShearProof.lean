@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Mix.Shear
 public import OAI.NumberTheory.BSD.RADCOM.LitMult.API
@@ -44,7 +45,7 @@ lemma ShearIso.map_wall (g : M.ShearIso b S f) (h : b.CanShear i v)
 
   rw [wallMult, wallMult, ← im_comp, g.action h hf hm,
     (W.η.iso_arrT (g.iso hf.sub)).epi.im_comp,
-    M.mult_congr (h.fits hf) (hm.pull h.integral)
+    Action.mult_congr (M := M) (h.fits hf) (hm.pull h.integral)
       (pull_wall T.E hw.integral hP hs h.integral), wall_pull]
   rw [(g.genTyped hf.sub).tgt, M.src_mult, HMat.sub_pull]
 

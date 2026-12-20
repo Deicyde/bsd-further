@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Mix.Frame
 public import OAI.NumberTheory.BSD.RADCOM.LitMult.Base
@@ -113,9 +114,6 @@ lemma ex {b} : Frame.Valid b → (M.pen b).Ex :=
 lemma bundle {b Q} : Frame.OK b Q → W.Bundle (M.obj b Q) :=
   Laws.bundle (M := M)
 
-lemma colors {b Q} : Frame.OK b Q → (M.obj b Q).Colors b.colors :=
-  Laws.colors (M := M)
-
 lemma unit : M.obj ⊥ 0 = 1 :=
   Laws.unit (M := M)
 
@@ -123,13 +121,6 @@ lemma obj_add {b c Q R} :
     Frame.Apart b c → b.OK Q → c.OK R →
     M.obj (b⊔c) (Q+R) = M.obj b Q * M.obj c R :=
   Laws.obj_add (M := M)
-
-lemma map_mul {b c Q Q' R R' s t} :
-    Frame.Apart b c → b.OK Q → b.OK Q' → c.OK R → c.OK R' →
-    s ∈ T.H (Q'-Q) → t ∈ T.H (R'-R) →
-    (M.pen (b⊔c)).map (Q+R) (Q'+R') (s*t) =
-      (M.pen b).map Q Q' s * (M.pen c).map R R' t :=
-  Laws.map_mul (M := M)
 
 variable {b c : Frame a} {Q R : HMat ℕ}
 
@@ -145,7 +136,7 @@ lemma all_bundle (hb : b.Valid) : (M.pen b).All W.Bundle :=
 
 lemma apart (hd : b.Apart c) (h : b.OK Q) (k : c.OK R) :
     (M.obj b Q).Apart (M.obj c R) :=
-  (M.colors h).apart (M.colors k) hd.colors
+  (Laws.colors (M := M) h).apart (Laws.colors (M := M) k) hd.colors
 
 /-- Required lane inputs for constructing a mixed system. -/
 structure Seed [W.C.Linear KB] (A : Lane a → Pen T W.C) : Prop where

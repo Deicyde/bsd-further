@@ -57,7 +57,7 @@ theorem objIsom (hi : P.Integral d.free W.familyBase) {ι : Type} [Fintype ι] [
       (W.columnShell.embed (W.colsCol ι)) (W.cols ι).id := by
   have hc := h.good.law
   exact (hi.obj hc h.good.full h.good.presentable (fun _ => rfl) he).change_tgt hc
-    ((h.rat.amp hc h.good.full (fun _ => rfl)).isom_id hc (h.colStable _))
+    ((h.rat.amp hc h.good.full (fun _ => rfl)).isom_total hc (h.colStable _))
 
 end EvalHyp
 

@@ -60,7 +60,7 @@ lemma sight : ∃ τ, Transcendental ℚ (j τ) ∧ ∃ ι : Xcyc →+* ℂ,
     by_contra! h
     have := Complex.ofReal_injective.uncountable
     exact Set.not_countable_univ ((Algebraic.countable ℚ ℂ).mono (fun a _ => not_not.mp (h a)))
-  obtain ⟨τ,rfl⟩ := j_surj a
+  obtain ⟨τ,rfl⟩ := surj_j a
   choose r hr using fun x => spot_residue (spot_cyc ha x)
   have hv := spot_place τ
   have un {x c} (h : spot τ ((x : Xcyc) - constX c) < 1) : r x = c :=
@@ -210,8 +210,5 @@ lemma generic_of_fleet : Generic where
       exact h.inject E b n
 
 end FieldChart
-
-theorem generic [OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Weighted] : Generic :=
-  FieldChart.generic_of_fleet
 
 end OAI.NumberTheory.RankCircuits.XL.Analytic

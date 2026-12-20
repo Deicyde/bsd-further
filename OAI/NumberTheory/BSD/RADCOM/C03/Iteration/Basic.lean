@@ -62,11 +62,6 @@ theorem arr_iff (h' : ν.Glue l' m' n')
     n.Arr n' d f ↔ m.Arr m' e f :=
   ν.glue_arr h h' hde
 
-theorem pass_iff {A : ∀ ω, (W ω).C.Ob} {B : ∀ i, (X i).C.Ob} {C}
-    (hab : ∀ᶠ i in U, (K i).Pass (fun j => A (z i j)) (l i) (B i)) :
-    M.Pass A n C ↔ L.Pass B m C :=
-  ν.glue_pass h hab
-
 end Glue
 
 section
@@ -127,7 +122,7 @@ theorem exists_bflat_given_of
     (hs : ∀ᶠ i in U, ∀ᶠ j in V i, A (z i j) = (a i).src j) :
     ∃ c, ν.BGlue a b c ∧ c.g = n ∧ c.src = A := by
   have hp : M.Pass A n b.tgt := by
-    refine (h.pass_iff ?_).mpr b.pass
+    refine (ν.glue_pass h ?_).mpr b.pass
     filter_upwards [hs,hm] with i hi him
     rw [← him]
     exact (a i).pass.congr (hi.mono fun _ e => e.symm)
@@ -170,7 +165,7 @@ theorem lines_iff_ae
       obtain ⟨j,hq,hr⟩ := (hi.weight.and hi').exists
       exact hq.symm.trans hr
     · intro t
-      refine (ν.glue_one.pass_iff ?_).mp (hp.pass t)
+      refine (ν.glue_pass ν.glue_one ?_).mp (hp.pass t)
       exact h.mono fun _ hi => hi.pass t
   · intro hq
     constructor
@@ -178,7 +173,7 @@ theorem lines_iff_ae
       filter_upwards [h,hq.weight] with i hi hi'
       exact hi.weight.mono fun _ hj => hj.trans hi'
     · intro t
-      refine (ν.glue_one.pass_iff ?_).mpr (hq.pass t)
+      refine (ν.glue_pass ν.glue_one ?_).mpr (hq.pass t)
       exact h.mono fun _ hi => hi.pass t
 
 include ν in

@@ -50,7 +50,7 @@ scoped instance : Classic.Reverie := Classic.reverie
 
 -- Geometry
 scoped instance : OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Weighted := Quasi.weighted
-scoped instance : Analytic.Generic := Analytic.generic
+scoped instance : Analytic.Generic := Analytic.FieldChart.generic_of_fleet
 scoped instance : Analytic.FiberAPI := Analytic.fiberAPI
 scoped instance : Analytic.Sparks := Analytic.sparks
 scoped instance : GK.Envelope := GK.envelope

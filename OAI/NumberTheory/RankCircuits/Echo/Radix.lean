@@ -39,13 +39,6 @@ theorem tailPass : z.Pass y x (z.shiftCode p w) :=
   ⟨r.tail,r.width,z.ok_powMat _ _,by unfold shiftCode; trop⟩
 
 
-omit r in
-theorem fullPow (z : Station) (p : HPrime) (e : ℤˢ) : z.Full (z.powMat p e) := by
-  apply z.full_scalar
-  standardize
-  exact zpow_ne_zero _ (Nat.cast_ne_zero.mpr p.prop.ne_zero)
-
-
 theorem copair : ((z.vx w x 1).copair (z.vx y x (z.shiftCode p w))).Bijective := by
   rw [shiftCode,z.powMat_ofNat]
   apply z.vx_radix r.head r.tail r.width _ (by trop)

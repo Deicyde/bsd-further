@@ -93,7 +93,7 @@ theorem natural (h' : g.Turn D F' H' G' a') (hg : g.Valid)
   have hul := h.fit.hom (S := F.supp) (S' := F'.supp) h'.fit (Eventually.of_forall hb')
   rw [Hom, ul_dom, ul_dom, Set.inter_self] at hul
   -- Conjugate by comparison.
-  apply ((h'.iso.toHomOn.comp hul).comp h.iso.inv.toHomOn).congr
+  apply ((h'.iso.toHomOn.comp hul).comp h.iso.symm.toHomOn).congr
   intro d hd
   have fb : UP.FitsArr u (fun n => b n d) := by
     apply UP.FitsArr.of_on (h.fit.obj hd) (h'.fit.obj hd)
