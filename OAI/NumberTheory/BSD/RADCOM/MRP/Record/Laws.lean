@@ -51,11 +51,6 @@ theorem atCut_grade (r F a) :
     (d.grade r F).atCut a = d.gradeCut r (F.atCut a) := by
   rw [← hd.get_project, hd.atCut_project]
 
-theorem sum_len_grade (F) :
-    ∑ r, len (d.grade r F) = t.Z.rk * len F := by
-  rw [← hd.project_grade.len_pushF, WProd.len_get]
-  simp only [one_mul, hd.get_project]
-
 theorem sum_dist_grade (F G) :
     ∑ r, dist (d.grade r F) (d.grade r G) ^ 2 ≤ t.Z.rk * dist F G ^ 2 := by
   convert hd.project_grade.toPush.dist_pushF_sq_le F G using 1
@@ -95,8 +90,6 @@ theorem laws : d.Laws where
   cap r _ _ _ h :=
     ⟨(hd.grade_anchor ..).symm.le.trans (hd.grade_mono r h.1),
       (hd.grade_mono r h.2).trans (hd.grade_anchor ..).le⟩
-  sum_len := hd.sum_len_grade
-  sum_dispSign_sq := hd.sum_dispSign_grade
   sum_dispersion τ F := by
     unfold PermObj.dispersion
     rw [← expect_sum_comm, mul_expect]

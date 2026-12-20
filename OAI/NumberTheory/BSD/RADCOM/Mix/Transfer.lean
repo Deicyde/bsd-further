@@ -80,10 +80,6 @@ class Transfer : Prop where
     W.part S ((W.place (some p)).red h (M.obj b Q))
       (M.redMult (W.place (some p)) h b Q d m).im ≤
       Finset.univ.sup fun i => (M.redMult (W.place (some p)) h b Q (e i) (t i)).im
-  wall_red_mono {p h} {b Q v r} (P : T.E.dyadic) :
-    T.E.Good p → 0 ≤ h →
-    Frame.Row b v → 0 ≤ r → b.Fits Q ((r : ℚ) • v.sq) →
-    (M.redMult (W.place (some p)) h b Q (r • v.sq) (wall T.E .E v P.val r)).Mono
 
 variable [M.Transfer]
 lemma im_le {ι : Type} [Fintype ι] {b Q d m} {e : ι → HMat ℕ} {t : ι → LitMult T.E} :
@@ -108,11 +104,5 @@ lemma im_le_at {p h} {S : Zone (some p)}
       (M.redMult (W.place (some p)) h b Q d m).im ≤
       Finset.univ.sup fun i => (M.redMult (W.place (some p)) h b Q (e i) (t i)).im :=
   Transfer.im_le_at (M := M)
-
-lemma wall_red_mono {p h} {b Q v r} (P : T.E.dyadic) :
-    T.E.Good p → 0 ≤ h →
-    Frame.Row b v → 0 ≤ r → b.Fits Q ((r : ℚ) • v.sq) →
-    (M.redMult (W.place (some p)) h b Q (r • v.sq) (wall T.E .E v P.val r)).Mono :=
-  Transfer.wall_red_mono (M := M) P
 
 end OAI.NumberTheory.BSD.RADCOM.Mix

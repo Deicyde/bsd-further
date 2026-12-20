@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C13.Calibration.Dawn.Defs
 
@@ -23,7 +24,6 @@ variable {b : Bank} (x : Target b)
 structure Form : Prop where
   fine : x.F.Fine
   supp : x.F.supp = x.axes
-  dom : x.F.dom = x.tail
   pixel : Pixel x.F x.X x.l x.r
   dp {a c : HMat ℕ} : a.DP b.y → c.DP x.z →
     x.X (a+c) = ((b.v.loom a c).net b.B b.w).event b.B x.p x.ev

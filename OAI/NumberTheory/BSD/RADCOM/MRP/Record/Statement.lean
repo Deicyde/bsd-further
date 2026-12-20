@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.MRP.Record.Test
 public import OAI.NumberTheory.BSD.RADCOM.MRP.Catalytic
@@ -83,9 +84,6 @@ structure Laws : Prop where
   atCut (r F a) : (d.grade r F).atCut a = d.gradeCut r (F.atCut a)
   simple (r) {F : X.total.Flag} : OAI.NumberTheory.ShaFiniteness.Simple F → OAI.NumberTheory.ShaFiniteness.Simple (d.grade r F)
   cap (r) {F : X.total.Flag} {a b} : InCap a b F → InCap a b (d.grade r F)
-  sum_len (F) : ∑ r, len (d.grade r F) = t.Z.rk * len F
-  sum_dispSign_sq (F u) :
-    ∑ r, ((d.Y r).dispSign (d.grade r F) u)^2 ≤ t.Z.rk * (X.dispSign F u)^2
 
   /-- In particular, dispersion contracts even for unstretched labels. -/
   sum_dispersion {I : Type} [Fintype I] [DecidableEq I] (τ : Λ → Equiv.Perm I) (F) :

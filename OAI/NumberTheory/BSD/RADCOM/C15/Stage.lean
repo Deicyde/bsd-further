@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C13.Translation
 public import OAI.NumberTheory.BSD.RADCOM.Mix.TransferAPI
@@ -14,7 +15,6 @@ structure Final (T : Tower) (W : Coh) [W.Here] (Ps : GoodSet) (a : ℕ) : Prop w
   book : W.Bookable
   scalars : Nonempty (W.Linear ℂ)
   good {p} : p ∈ Ps → T.E.Good p
-  good_aux {p} : p ∈ Ps → Curve.aux.Good p
 
 class Stage : Prop where
   points {T : Tower} [T.Laws] [T.Levels] [T.Bridge]

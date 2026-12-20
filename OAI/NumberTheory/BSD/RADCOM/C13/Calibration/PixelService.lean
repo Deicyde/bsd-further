@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C13.Calibration.Defs
 
@@ -24,7 +25,6 @@ structure Compare [C.Tensor] [C.Rectangle]
     (G : Pen T C) (X' l' r' : HMat ℕ → C.Cut) (c : HMat ℕ)
     (D : Set (HMat ℕ)) (e : HMat ℕ → C.Arr) : Prop where
   subset : F.supp ⊆ G.supp
-  shift : c.Width G.supp
   cofinal : Pen.Cofinal F.supp D
   mem {b} : b ∈ D → b ∈ F.dom ∧ b + c ∈ G.dom
   iso : (F.tensR S).IsoOn (G.slice F.supp c) e D

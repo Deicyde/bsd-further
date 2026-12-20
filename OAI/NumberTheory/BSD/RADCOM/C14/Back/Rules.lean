@@ -22,9 +22,6 @@ variable (W) in
 public theorem redRules : RedRules W where
   strict_bred v hh A := (v.tor_red hh A).strict_back
   bmass_bred v hh a := by rw [bred, bmass_full_back, v.d_red hh a]
-  shortExact_bredArr v {_} _ {_ _} p a _ _ := by
-    rw [bredArr, bredArr, shortExact_back]
-    exact v.shortExact_redArr _ ((shortExact_front ..).mpr p) (by simpa using a)
   bred_mul v _ A B := by rw [bred, bred, bred, ← Ob.back_mul, red_mul_red]
   apart_bred v _ ap := by
     rw [bred, bred, apart_back, Apart, ← redArr_swap, ap.swap, redArr_id, red_mul_red]
@@ -43,11 +40,6 @@ public theorem redRules : RedRules W where
 attribute [local instance] redRules
 
 /-! ### Bar -/
-
-lemma epi_barProj (v : W.Place) (hh : 0 ≤ h) (x : W.Regular A X) :
-    (v.bredArr h (W.bproj A X)).Epi :=
-  (v.shortExact_bredArr hh (W.shortExact_binc ..)
-    (by simpa using x.bpre) (by simpa using x.bundle) (by simpa using x.bpost)).epi
 
 namespace Extended
 variable {v : W.Place} {f : W.C.Back.Arr}
@@ -82,7 +74,6 @@ public theorem barRules : BarRules W where
     rwₒ [Charge.gap, gap, mul_sub, ← e.mass hh x, ← e.mass hh (A := A)]
     exact sub_le_sub_left z _
   map_bar_of_iso e hh x b hf i := e.bar_mono_arr hh x b hf i.1
-  epi_bredArr_bproj := epi_barProj
 
 attribute [local instance] barRules
 

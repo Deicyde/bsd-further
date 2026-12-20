@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C11.Score.ColumnShift
@@ -239,27 +240,14 @@ lemma flip : L.ColumnShift d c (fun x => -g x) where
     rw [integral_neg, k.eq ((k.iff U).mpr hu)]
     abel
 
-omit [Chart.FreeTheory] in
-lemma row_shift : L.Shifted c.row d.row g := by
-  have k := h.shifted X.oneCol
-  rw [column_oneCol] at k
-  exact k
-
 omit h
 
 public theorem proof : API where
   symm h := h.flip
-  row h := h.row_shift
   inter h := h.column_w
   reg_eq h := h.sameReg
-  free_ok h := h.sameOK
-  free_reg h := h.sameReg'
-  free_rat h := h.rational
-  free_pole h := h.pole
   free_int h := h.int_iff
   free_tight h := h.tight_iff
-  free_isom h :=
-    ⟨fun ⟨t, i⟩ => ⟨h.tight_iff.mp t, i⟩, fun ⟨t, i⟩ => ⟨h.tight_iff.mpr t, i⟩⟩
   embed _ := free_emb _
   free_integral h := h.integral'
   free_shifted h := h.shift

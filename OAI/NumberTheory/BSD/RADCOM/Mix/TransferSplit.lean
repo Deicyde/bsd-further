@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Mix.TransferAPI
 public import OAI.NumberTheory.BSD.RADCOM.Mix.Split
@@ -34,22 +35,17 @@ structure TransferAt [W.Zonal] (b : Frame a) (Q : HMat ℕ) : Prop where
     W.part S ((W.place (some p)).red h (M.obj b Q))
       (M.redMult (W.place (some p)) h b Q d m).im ≤
       Finset.univ.sup fun i => (M.redMult (W.place (some p)) h b Q (e i) (t i)).im
-  wall_red_mono {p h} {v r} (P : T.E.dyadic) :
-    T.E.Good p → 0 ≤ h →
-    Frame.Row b v → 0 ≤ r → b.Fits Q ((r : ℚ) • v.sq) →
-    (M.redMult (W.place (some p)) h b Q (r • v.sq) (wall T.E .E v P.val r)).Mono
 
 
 lemma transfer_iff [W.Zonal] : M.Transfer ↔ ∀ {b Q}, Frame.OK b Q → M.TransferAt b Q := by
   constructor
   · intro h b Q _
-    exact ⟨M.im_le, M.wall_mono, M.im_le_at, M.wall_red_mono⟩
+    exact ⟨M.im_le, M.wall_mono, M.im_le_at⟩
   · intro h
     exact {
       im_le hf := (h hf.ok).im_le hf
       im_le_at hp hh hf := (h hf.ok).im_le_at hp hh hf
       wall_mono P hv hr hf := (h hf.ok).wall_mono P hv hr hf
-      wall_red_mono P hp hh hv hr hf := (h hf.ok).wall_red_mono P hp hh hv hr hf
     }
 
 variable {b : Frame a} {Q d : HMat ℕ}
@@ -118,9 +114,5 @@ lemma transferAt_split [Arithmetic] [Coh.HorizontalAPI] [Coh.HWallsAPI] (hs : b.
     rw [Cut.finset_sup_mul]
     refine Finset.sup_mono_fun (fun i _ => ?_)
     rw [M.redMult_split p hh hs (he i) (ht i), Arr.im_mul]
-  wall_red_mono P hp hh hv hr hf := by
-    rw [M.redMult_split _ hh hs hf (hv.adm P hr)]
-    apply (M.bundle hf.ok.aux).flat.mono_mul_id
-    simpa using W.actAt_wall_mono T.E hp hh hf.sub_markPD hv.horizontalRay P.property hr
 
 end OAI.NumberTheory.BSD.RADCOM.Mix

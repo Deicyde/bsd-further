@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C12.Diag.Theory
 import OAI.NumberTheory.BSD.RADCOM.C12.Diag.PackProof.Base
@@ -147,21 +148,11 @@ private theorem price_project (hx : (P + Q).Price x s) :
     rw [e.1,e.2]
     exact ⟨cp,cq,r.map_fst,r.comap_inr,r.deg_le_inr_fst.trans_eq (add_comm _ _)⟩
 
-private theorem price_shift [Shifted L] (hx : P.Price x s) (u) :
-    (P.shift u).Price x (s + u * len x) := by
-  have h : (line F L u).Price 1 u := by
-    have hd : D.d (line F L u).tgt = u :=
-      ((D.place none).d_line u).trans (by simp)
-    simpa only [base_line, hd, Ob.full_one] using (line F L u).price_full
-  rw [add_comm]
-  simpa only [ProductLength.len_one, one_mul, shift] using price_mul h hx
-
 public theorem lawsPrice : Price.Laws F L where
   box := price_box
   mul := price_mul
   inf_sup := price_inf_sup
   project := price_project
-  shift := price_shift
 
 omit [Laws F L] [D.Here] in
 public theorem Price.wit_pair (hx : P.Price x s) (hy : Q.Price y t)
@@ -175,11 +166,6 @@ public theorem Price.wit_pair (hx : P.Price x s) (hy : Q.Price y t)
 variable [Price.Laws F L]
 
 omit [Laws F L] in
-private theorem wit_box (hx : P.Wit x) (hy : Q.Wit y) :
-    (P + Q).Wit (P.base.box Q.base x y) :=
-  (hx.price.box hy.price).wit (hx.reg.deg_box hy.reg).le
-
-omit [Laws F L] in
 private theorem wit_mul (hx : P.Wit x) (hy : Q.Wit y) :
     (P * Q).Wit (x * y) :=
   (hx.price.mul hy.price).wit ((hx.reg.deg_mul hy.reg).trans (add_comm _ _)).le
@@ -189,20 +175,7 @@ private theorem wit_shift [Shifted L] (hx : P.Wit x) (u) :
   simpa only [base_line, Ob.full_one, one_mul, shift] using wit_mul (line F L u).wit_full hx
 
 public theorem lawsWit : Wit.Laws F L where
-  box := wit_box
   mul := wit_mul
-  inf_sup hx hy le :=
-    let ⟨_,_,a,b,h⟩ := hx.price.inf_sup hy.price
-    a.wit_pair b (le.trans h)
-  project hx le :=
-    let ⟨_,_,a,b,h⟩ := hx.price.project
-    a.wit_pair b (le.trans h)
-  box_iff hx hy := by
-    refine ⟨fun h => ?_, fun ⟨a,b⟩ => wit_box a b⟩
-    obtain ⟨_,_,a,b,h'⟩ := h.price.project
-    rw [Ob.map_fst_box, inf_eq_left.mpr hx] at a
-    rw [Ob.comap_inr_box, inf_eq_left.mpr hy] at b
-    exact a.wit_pair b ((a.reg.deg_box b.reg).ge.trans h')
   shift := wit_shift
   shift_iff {inst P u x} := by
     refine ⟨fun h => ?_, fun h => wit_shift h u⟩

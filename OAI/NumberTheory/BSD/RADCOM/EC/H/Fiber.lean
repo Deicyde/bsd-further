@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.H.Contract
 public import OAI.NumberTheory.BSD.RADCOM.EC.H.Serre
@@ -181,11 +182,6 @@ lemma good_middle (n : ℕ) (g : (V.Hweb 0).Good)
       (s.webRow.good_q g (lo 0 (Nat.zero_lt_succ _)))
       (fun i h => (s.shift_zero_all i).mp (lo (i+1) (Nat.succ_lt_succ h)))
       ((s.shift_zero_all (n+1)).mp hi))
-
-lemma subsingleton_of_fields (n : ℕ)
-    (h : ∀ {F : Type} [Field F] (φ : A →+* F), Subsingleton ((V.base φ).H n)) :
-    Subsingleton (V.H n) :=
-  zeroAll_subsingleton (V.zeroAll_of_fields n h)
 
 lemma concentration_of_fields (n : ℕ)
     (h : ∀ {F : Type} [Field F] (φ : A →+* F), (V.base φ).Concentrated n) :

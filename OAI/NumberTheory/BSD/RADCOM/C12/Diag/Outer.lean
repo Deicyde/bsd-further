@@ -25,7 +25,6 @@ structure OuterData (F : W.Strong V) (L : Joint U V D) where
   tgt_link (P) : (link P).tgt = P.base
   src_link (P) (X : ι → W.N.Ob) :
     (P.n =ᶠ[U] fun i => (X i).widen) ↔ UP.Fits U X ∧ UP.ob U X = (link P).src
-  iso_link (P) : (link P).iso = P.g.iso
   cut_link (P : Pack F L) {X : ι → W.N.Ob} {x : ι → W.N.Cut} :
     (P.n =ᶠ[U] fun i => (X i).widen) → (∀ᶠ i in U, x i ≤ (X i).full) →
     P.g.Cut (fun i => F.g.cut (W.νη.cut (x i))) ((link P).cut (UP.cut U x))
@@ -45,8 +44,6 @@ structure OuterData (F : W.Strong V) (L : Joint U V D) where
 attribute [instance] OuterData.total OuterData.pp OuterData.sym OuterData.length OuterData.reflects
 
 structure Outer (F : W.Strong V) (L : Joint U V D) extends OuterData F L where
-  lift_price {P : Pack F L} {y t} : P.Price y t →
-    ∃ x, x ≤ (link P).src.full ∧ (link P).cut x = y
   lift_graph {P Q : Pack F L} {f} : P.Graph Q f →
     ∃ e, (e :ₒ (link P).src ⟶ (link Q).src) ∧ (link P).arr (link Q) e = f
   wit_iff {P : Pack F L} : P.NL → ∀ {y},
@@ -60,13 +57,6 @@ structure Outer (F : W.Strong V) (L : Joint U V D) extends OuterData F L where
   same {P Q : Pack F L} : P.NL → Q.NL → link P = link Q → P.Same Q
 
   obj : g.Link → D.C.Ob
-  neutral_obj (l) : D.Neutral (obj l)
-  eta_obj (l) : D.η.ob (obj l) = l.tgt
-  obj_link {P : Pack F L} : P.NL → obj (link P) = P.tgt
-  obj_zero : obj 0 = 0
-  obj_one : obj 1 = 1
-  obj_plus (l m) : obj (l ⊞ m) = obj l ⊞ obj m
-  obj_mul (l m) : obj (l * m) = obj l * obj m
 
 class OuterTheorem : Prop where
   exists_outer [UPTheory] {ι : Type*} [Small.{1} ι] {U : Ultrafilter ι} [FreeUl U]

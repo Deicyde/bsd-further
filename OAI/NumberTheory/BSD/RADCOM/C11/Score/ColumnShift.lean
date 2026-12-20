@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C11.Score.Defs
@@ -47,24 +48,14 @@ local macro "params " x:ident l:ident p:ident q:ident g:ident ", " t:term : term
 
 class API : Prop where
   symm : params X L c d g, L.ColumnShift d c (fun x => -g x)
-  row : params X L c d g, L.Shifted c.row d.row g
   inter : params X L c d g, ∀ {A B f},
     c.Rational A B f → (L.column A).Intertwines (L.column B) f
 
   reg_eq : params X L c d g, c.Reg = d.Reg
-  free_ok : params X L c d g,
-    (X.columnShell.free c.Reg).Ok = (X.columnShell.free d.Reg).Ok
-  free_reg : params X L c d g, c.free.Reg = d.free.Reg
-  free_rat : params X L c d g, ∀ {A B f},
-    c.free.Rational A B f ↔ d.free.Rational A B f
-  free_pole : params X L c d g, ∀ {A B f},
-    c.free.Rational A B f → c.free.pole A B f = d.free.pole A B f
   free_int : params X L c d g, ∀ {A B f},
     c.free.Integral A B f ↔ d.free.Integral A B f
   free_tight : params X L c d g, ∀ {A B f},
     c.free.Tight A B f ↔ d.free.Tight A B f
-  free_isom : params X L c d g, ∀ {A B f},
-    c.free.Isom A B f ↔ d.free.Isom A B f
 
   embed : params X L c d g, ∀ A,
     L.free (X.columnShell.embed A) = L.column A
@@ -78,8 +69,8 @@ class API : Prop where
     c.free.Rational (X.columnShell.embed B) A B.total.id →
     (L.column B).Shifted (c.free.D A) (d.free.D A) g
 
-export API (symm row inter reg_eq free_ok free_reg free_rat free_pole free_int
-  free_tight free_isom embed free_integral free_shifted free_inter shifted_of_rational)
+export API (symm inter reg_eq free_int
+  free_tight embed free_integral free_shifted free_inter shifted_of_rational)
 
 end ColumnShift
 end OAI.NumberTheory.BSD.RADCOM.Label

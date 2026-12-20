@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 import OAI.NumberTheory.BSD.RADCOM.Cat.Tensor.Reg
 import OAI.NumberTheory.BSD.RADCOM.HMat.Scale
@@ -83,12 +84,6 @@ lemma packet_tensor_left (hd : b.Apart c) (hq : b.OK Q) (hr : c.OK R)
       rw [M.wallMult_tensor P hd hr hv h.1 h.2.2, Arr.im_mul, Ob.im_id]
   · intro s
     simpa [wallMult] using (M.wallMult b Q v P s).im_le_full
-
-lemma packet_tensor_right (hd : b.Apart c) (hq : b.OK Q) (hr : c.OK R)
-    (hv : c.Row v) (r : ℝ) :
-    M.packet (b ⊔ c) (Q+R) v P r = (W.η.ob (M.obj b Q)).full * M.packet c R v P r := by
-  rw [sup_comm, add_comm, M.packet_tensor_left P hd.symm hr hq hv]
-  exact (M.apart_gen hd.symm hr hq).commute_cut (M.packet_le ..) le_rfl
 
 variable [BackAPI]
 

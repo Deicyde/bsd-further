@@ -58,8 +58,6 @@ structure Graded (s : Sample C β) : Prop where
   cen : s.plane.words.Grades s.fil s.shift s.cen.words
   link_unc (I : Type) [Fintype I] [DecidableEq I] [Nonempty I] :
     Chart.GradeLink (s.fil.power I) (s.plane.chart I) 0 (s.unc.chart I)
-  link_cen (I : Type) [Fintype I] [DecidableEq I] [Nonempty I] :
-    Chart.GradeLink (s.fil.power I) (s.plane.chart I) (fun x _ => -s.wordG x) (s.cen.chart I)
   letter_unc (p) : Chart.GradeLink s.fil (s.plane.words.letter p) 0 (s.unc.words.letter p)
   letter_cen (p) :
     Chart.GradeLink s.fil (s.plane.words.letter p) (s.shift p) (s.cen.words.letter p)

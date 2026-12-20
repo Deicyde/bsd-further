@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C14.Affordable
 public import OAI.NumberTheory.BSD.RADCOM.C14.Back.Generic
@@ -133,9 +134,7 @@ theorem affordable_mul [W.TensorCompat] (x : W.Affordable A t X) (y : W.Affordab
 theorem affordableAPI : Affordable.API where
   rules := {
     cost_bound := cost_bound
-    slope x := by rw [affordable_iff x, SLaw.upper_iff, x.bpre.slope_call]
     semi h := (affordable_full_iff h.bundle).mpr h.upper
-    free := affordable_free
     map := fun x b => affordable_map x b
     mul := affordable_mul
     sup := affordable_sup

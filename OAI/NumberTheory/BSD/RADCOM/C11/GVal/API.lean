@@ -97,9 +97,6 @@ class API : Prop where
 
   letter_integral : setup W S L β cen unc, ∀ p,
     L.Integral (cen.words.letter p) W.oneCol
-  letter_shifted : setup W S L β cen unc, ∀ p A,
-    (L.column A).Shifted ((cen.words.letter p).D A) ((unc.words.letter p).D A)
-      (fun y => quadM y.g p.x)
   letter_columnShift : setup W S L β cen unc,
     cen.words.Law → unc.words.Law → ∀ p,
     L.ColumnShift (cen.words.letter p) (unc.words.letter p) (fun y => quadM y.g p.x)
@@ -119,7 +116,7 @@ class API : Prop where
       (β : ℝ)⁻¹ * (∑ j, (w j : ℝ) * p.x j) ^ 2
 
 export API (sel_moment wordSel_moment sel_unary sel_rename sel_split
-  letter_integral letter_shifted letter_columnShift degree_shift letter_degree_shift)
+  letter_integral letter_columnShift degree_shift letter_degree_shift)
 
 end CoupledPlane
 end C11

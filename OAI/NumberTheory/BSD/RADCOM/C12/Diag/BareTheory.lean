@@ -81,22 +81,14 @@ namespace Bare
 class Closure : Prop where
   plus {P Q : Packs} {c B C} :
     Bare Φ c P B → Bare Φ c Q C → Bare Φ c (P+Q) (fun z => B z ⊞ C z)
-  same {P Q : Packs} {c B} :
-    Bare Φ c P B → Q.NL → P.Same Q → Bare Φ c Q B
   of_mono {P Q : Packs} {c B C f} :
     Bare Φ c P B → Q.NL → Q.Graph P f → f.Mono →
     (∀ z, D.chart.Tight (C z) (B z) f) → Bare Φ c Q C
   of_epi {P Q : Packs} {c B C f} :
     Bare Φ c P B → Q.NL → P.Graph Q f → f.Epi →
     (∀ z, D.chart.Tight (B z) (C z) f) → Bare Φ c Q C
-  pre {P : Packs} {c B x} :
-    Bare Φ c P B → P.Wit x → D.Reg (B 1) x →
-    Bare Φ c (P.pre x) (fun z => D.pre (B z) x)
-  post {P : Packs} {c B x} :
-    Bare Φ c P B → P.Wit x → D.Reg (B 1) x →
-    Bare Φ c (P.post x) (fun z => D.post (B z) x)
 
-export Closure (plus same of_mono of_epi pre post)
+export Closure (plus of_mono of_epi)
 
 end Bare
 
@@ -125,18 +117,9 @@ class Laws : Prop where
     M.Ready c P B → M.Ready c Q C → M.Ready c (P+Q) (fun z => B z ⊞ C z)
   same {P Q : Packs} {c B} :
     M.Ready c P B → Q.NL → P.Same Q → M.Ready c Q B
-  of_mono {P Q : Packs} {c B C f} :
-    M.Ready c P B → Q.NL → Q.Graph P f → f.Mono →
-    (∀ z, D.chart.Tight (C z) (B z) f) → M.Ready c Q C
-  of_epi {P Q : Packs} {c B C f} :
-    M.Ready c P B → Q.NL → P.Graph Q f → f.Epi →
-    (∀ z, D.chart.Tight (B z) (C z) f) → M.Ready c Q C
   of_isom {P Q : Packs} {c B C f} :
     M.Ready c P B → Q.NL → P.Isom Q f → (∀ z, D.chart.Isom (B z) (C z) f) →
     M.Ready c Q C
-  transport {P : Packs} {c B} {f : D.G.Arr} :
-    M.Ready c P B → f.src = P.base → f.Iso →
-    M.Ready c (P.transport f) (fun z => D.transport (B z) f)
   move {P : Packs} {c B d r} :
     M.Ready c P B → Tendsto (d-c) U (𝓝 r) →
     M.Ready d P (fun z => (D.place none).shift ((z.lim U).R * r) (B z))
@@ -167,7 +150,7 @@ class Laws : Prop where
     M.Ready c P B → ∀ p : X.Col, P.base = X →
     M.Ready c (P.amp p) (fun z => D.amp p (B z))
 
-export Laws (plus same of_mono of_epi of_isom transport move shift congr pre post
+export Laws (plus same of_isom move shift congr pre post
   sliced slice stable total amp)
 
 end Rig.Ready
@@ -177,12 +160,11 @@ variable (F L Φ)
 class BareFamily : Prop where
   witness : Slide.Shows.Laws F L Φ
   bare : Bare.Laws F L Φ
-  closure : Bare.Closure F L Φ
   rig : Rig.Laws F L Φ
   ready (M : Rig F L Φ) : Rig.Ready.Laws M
 
 attribute [instance]
-  BareFamily.witness BareFamily.bare BareFamily.closure BareFamily.rig BareFamily.ready
+  BareFamily.witness BareFamily.bare BareFamily.rig BareFamily.ready
 
 class BareTheory : Prop where
   pack : Pack.Theory.{u}

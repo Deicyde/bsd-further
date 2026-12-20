@@ -196,7 +196,6 @@ theorem group [C.ProductLength] (h : w.Valid β)
     change (w.toQuat.group J).words.ZeroTotal
     rw [Quat.group_words]
     exact Words.ZeroTotal.pull (Words.ZeroTotal.group J h.total) _
-  symmetric := h.symmetric.word
   ei I _ _ _ A :=
     Deg.eiGood_select_equiv ((w.chart (I × J)).lat (A.flatten (.refl _)))
       (h.ei _ _) (Equiv.prodAssoc _ _ _).symm

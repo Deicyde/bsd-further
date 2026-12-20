@@ -74,15 +74,7 @@ structure Eval (R : Ribbon C W.columnShell.Free) (r : Realization c B T)
   N_eq (j) : R.N j = W.columnShell.embed (W.colsCol (c.neg j).ambient)
   Y_eq : R.Y = P.obj (W.columnShell.freeShapes reg) W.familyBase
     (W.colsStack (middle B)) r.H (P.frame r.H)
-  S_obj (i) : (R.S i).obj = W.cols ((c.pos i).src T)
-  Q_obj (j) : (R.Q j).obj = W.cols ((c.neg j).target B (q j))
   exact (d : Chart W.columnShell ℝ) (hd : d.Reg = reg) (h : EvalHyp P d) : R.Exact d.free
-  comm (e : W.End) (hc : P.Comm e) :
-    let Y := (e.cols (middle B)).arr
-    (∀ i, let S := (e.cols ((c.pos i).src T)).arr
-          R.a i ⊚ S = (e.cols (c.pos i).ambient).arr ⊚ R.a i ∧ R.f i ⊚ S = Y ⊚ R.f i) ∧
-    (∀ j, let Q := (e.cols ((c.neg j).target B (q j))).arr
-          R.g j ⊚ Y = Q ⊚ R.g j ∧ R.b j ⊚ (e.cols (c.neg j).ambient).arr = Q ⊚ R.b j)
 
 end Ribbon
 

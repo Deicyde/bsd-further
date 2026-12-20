@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C11.GVal.API
@@ -161,7 +162,6 @@ public theorem api : API where
   sel_rename _ _ := Label.wordSel_wordRename_inv _ _
   sel_split _ _ := Label.wordSel_wordSplit_inv _ _
   letter_integral := integral_letter
-  letter_shifted := shifted_letter
   letter_columnShift h hc hu p :=
     ⟨hc.law_letter p, hu.law_letter p, hc.columns_letter p, hu.columns_letter p,
       integral_letter h p, shifted_letter h p⟩

@@ -102,7 +102,6 @@ at a common witnessed optimizer. -/
 structure PrefixAt {α : Type*} [Len α] [Preorder α] [Nonempty α]
     (d h v : Deg α ℝ) (out : α → Prop) (t : ℝ) : Prop where
   lhs : h.lo t = h.hi t
-  rhs : v.lo t = v.hi t
   call {x} : out x → h.Opt t x → v.Opt t x → h.H t = d.H t
 
 variable [UPTheory] [Small.{1} ι] {U : Ultrafilter ι} {W V : Coh} [W.Here] [V.Strict]

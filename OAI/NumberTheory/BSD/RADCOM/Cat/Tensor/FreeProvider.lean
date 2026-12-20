@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Tensor.FreeReplacement
 import OAI.NumberTheory.BSD.RADCOM.Cat.Tensor.ShapeRelabel
@@ -59,7 +60,6 @@ theorem isAliasing
     IsAliasing α where
   isIso := ai
   monoidal := am
-  realize s i := r s i
   lift := by
     intro E _ _ _ _ _ G _ _ _ _ H _ _ _ _ η i m
     -- Lift G with prescribed objects.

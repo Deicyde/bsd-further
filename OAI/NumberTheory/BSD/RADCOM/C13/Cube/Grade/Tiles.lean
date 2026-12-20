@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 import OAI.NumberTheory.BSD.RADCOM.Pencil.Diag.Basic
 public import OAI.NumberTheory.BSD.RADCOM.C13.Cube.Grade.Scene
@@ -66,13 +67,8 @@ public theorem tilingTheory [EvalTheory] [C08.PriceTheory] [C08.PhasePriceTheory
       f := f
       q := q
       test k := {
-        lsc := (ht k).lsc
         le := hb k
         old ha := (s.axis.before.ready ha).test_iff.mpr (ht k)
-        new ha := by
-          have hv := s.axis.before.ready ha
-          rw [s.axis.phase ha, (hv.pushLaw s.i).test]
-          exact hv.test_iff.mpr (ht k)
       }
       mono := hmono
       initial := h0

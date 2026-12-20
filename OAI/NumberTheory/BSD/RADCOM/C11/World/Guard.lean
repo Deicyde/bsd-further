@@ -66,8 +66,6 @@ structure HV.Valid {σ : Type} [Finite σ]
     (w.words.chart p).single.ChainReg c → (w.words.chart p).single.withinV c ≤ v.word p c
   word_zero {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] (c) :
     (w.words.chart (I := I) 0).single.ChainReg c → v.word (I := I) 0 c = 0
-  letter_zero (c) :
-    (w.words.letter 0).single.ChainReg c → v.letter 0 c = 0
   upper (x) (c) :
     (w.words.letter x).single.ChainReg c →
     (β.val : EReal) * v.letter x c ≤

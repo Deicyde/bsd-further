@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Score.Defs
 public import OAI.NumberTheory.BSD.RADCOM.C05.EI.Defs
@@ -30,9 +31,6 @@ structure CostCert (L : Label X.End α) (d : Deg C.Cut (Form v))
     (p q : Probe v) (l r b : α → ℝ) : Prop where
   base : (d.comap (Subtype.val : Set.Iic X.full → C.Cut)).EBase
   host {U} : d.Reg U → U ≤ X.full
-  ml : Measurable l
-  mr : Measurable r
-  mb : Measurable b
   sl : MemLp l 2 L.law
   sr : MemLp r 2 L.law
   sb : MemLp b 2 L.law

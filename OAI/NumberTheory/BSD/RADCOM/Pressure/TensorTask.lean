@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Slope.TiltDefs
 public import OAI.NumberTheory.BSD.RADCOM.Pressure.Defs
@@ -14,10 +15,6 @@ namespace Coh
 in product `B` with spectator `S`. -/
 structure PFormula (W : Coh) (S A B : W.C.Ob) (f : W.G.Cut → W.G.Cut)
     {ι : Type*} [Fintype ι] (p : Pens ι W.G.Cut) : Prop where
-  slope :
-    ((W.D B).penalize (p.map f)).slope = W.slope S * ((W.D A).penalize p).slope
-  whole (t : ℝ) :
-    (W.D B).P (p.map f) t = ∫ z, (W.D A).P p (t + z) ∂(W.slope S).μ
   neutral (h : W.Neutral S) (t : ℝ) :
     (W.D B).P (p.map f) t = W.r S * (W.D A).P p t
   le (t u : ℝ) :
@@ -65,9 +62,9 @@ variable {W : Coh} {S A B : W.C.Ob} {ι : Type*} [Fintype ι] {p : Pens ι W.G.C
 theorem PCylinder.formula {f} (c : W.PCylinder S A B f) (hp : p.Nonneg)
     (hle : ∀ i, p.tgt i ≤ (W.η.ob A).full) : W.PFormula S A B f p := by
   have := c.formula_fin (hp.reindex (Fintype.equivFin ι).symm) (fun _ => hle _)
-  rcases this with ⟨s, w, n, l, d, h, hn⟩
-  simp only [Pens.map_reindex, Deg.penalize_reindex_equiv, Deg.P_reindex_equiv] at s w n l d h hn
-  exact ⟨s, w, n, l, d, h, hn⟩
+  rcases this with ⟨n, l, d, h, hn⟩
+  simp only [Pens.map_reindex, Deg.penalize_reindex_equiv, Deg.P_reindex_equiv] at n l d h hn
+  exact ⟨n, l, d, h, hn⟩
 
 namespace Bundle
 variable [TensorPressureTheory] [W.Strict] [W.Metric] [W.TiltCompat] {X : W.G.Cut}

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C11.Score.Sandwich
@@ -98,7 +99,6 @@ private lemma tendsto_payoff {μ : Measure α} [IsFiniteMeasure μ] {g : ℕ →
 end
 
 public theorem sandwichService : API where
-  of_scored h := ⟨h.deg_full'.symm.le, fun he => (h.eq he).le, h.bound⟩
   of_tight := of_tight'
   scored_limit := by
     intro C _ _ _ X α _ _ L S c A s l _ D w lo hi hc k hs hs' hw hd hInt hLo hHi h

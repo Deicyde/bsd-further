@@ -29,7 +29,7 @@ theorem quat_law : L.quat.Law :=
 
 theorem finish (h : E.r.Ready M) (e) (s : L.display.Success L.β e) :
     (Raw.mk L.quat e).Valid L.β ∧ (M.worldGuard L.β).Holds (Raw.mk L.quat e) := by
-  refine ⟨⟨L.quat_law,L.h.rk,L.zero_total,s.symm,fun _ _ _ _ A => (s.cell A).ei⟩,
+  refine ⟨⟨L.quat_law,L.h.rk,L.zero_total,fun _ _ _ _ A => (s.cell A).ei⟩,
     L.realize,L.vis,?_,L.ready h⟩
   exact ⟨L.valid,L.vis_valid,L.agrees,L.prefixes,L.compared s⟩
 

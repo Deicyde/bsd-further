@@ -163,7 +163,6 @@ theorem taut_flatten_of_pass {A} (hp : L.Pass (fun i => (P i).tgt) m A) :
 public theorem intro_pf [D.Here]
     (fam : Limit.Flatten z (fun _ => V) K L N → Family F N) :
     Flat.Intro F K L N where
-  taut_flatten ν _ _ := taut_flatten_pf ν
   flat_flatten ν _ _ hm ha :=
     have := fam ν
     (taut_flatten_pf ν hm ha).flat_pf
@@ -254,12 +253,10 @@ public theorem laws_pf : Flat.Laws F ν where
   mul h := h.mul_pf
   unique h k := h.same_of k (.of_forall fun _ => Same.refl _)
   congr h := h.congr_pf
-  price_iff h := ⟨h.price_split, fun ⟨_,_,cut,ev,lim⟩ => h.price_pf cut ev lim⟩
   price h := h.price_pf
   wit h recov ev := ⟨h.price_pf recov.cut (ev.mono fun _ hi => hi.price) recov.lim⟩
   nl_wit_iff h := h.nl_wit_iff_pf
   graph h := h.graph_pf
-  arr h k a ev := ⟨a.on,h.graph_pf k a.eta (ev.mono fun _ hi => hi.graph)⟩
 
 end Flat
 

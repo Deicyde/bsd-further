@@ -30,9 +30,6 @@ class Arithmetic : Prop where
   good_bake {E : Curve} {A : HMat ℕ} {f : E.world.Fn} {c : ℝ} {r : ℚ} :
     A.Standard True color → (E.wLine A).Nice f c → 0 ≤ r →
     Good (r • A) (bake f r) (r*c)
-  exists_nice {E : Curve} {A : HMat ℕ} {f : E.world.Fn} :
-    A.Standard True color → f ∈ (E.wLine A).sects →
-    ∃ (n : ℕ), 0 < n ∧ ∃ c : ℝ, (E.wLine A).Nice ((n : KB) • f) c
 
   good_pull {E : Curve} {A} {m : LitMult E} {c} {P : QMat ℕ ℕ} :
     Good A m c → P.Integral True color color →
@@ -83,7 +80,7 @@ class Arithmetic : Prop where
       {p : Nat.Primes} (hp : E.Good p) (v : Abs (some p)) (x : E.world (LR.self KB)) :
     ∃ b, (E.wLine (d.baseWidth i)).size v (d.pencil E i b) x = 1
 
-export Arithmetic (good_bake exists_nice good_wall eventually_wall_small wall_associated
+export Arithmetic (good_bake good_wall eventually_wall_small wall_associated
   wall_zero wall_add pull_wall deck_wall nice_theta deck_baseMult)
 
 section

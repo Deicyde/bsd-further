@@ -152,9 +152,6 @@ theorem marks_valid {p : Fin d → Post a} (hp : Spread p) : (marks p).Valid whe
   yz := by
     rw [marks_Ys, marks_Zs]
     exact (Y_disjoint p).mono_right (frames p).mark_sub
-  mu := by
-    rintro ⟨i,r⟩ ⟨j,s⟩ e
-    exact Prod.ext (hp.lane_injective (μ_inj.mp e).1) (μ_inj.mp e).2
   notMem := by
     rw [marks_vl, marks_refs]
     exact fun h => va_notMem_frames p ((frames p).aux_sub h)

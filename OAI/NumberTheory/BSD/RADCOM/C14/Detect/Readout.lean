@@ -74,7 +74,6 @@ variable (L : Lens W G) (M : Motion W G)
 
 structure Lens.Good (ray : I → ℤ) (w : ℝ) : Prop where
   fst : W.Register L.V
-  patch (g) : L.patch g ≤ (W.H L.V).full
   snd : W.Register L.Y
   jet (g) : W.Regular L.Y (L.jet g)
   rank (g) : w * W.r L.Y ≤ len (L.jet g)

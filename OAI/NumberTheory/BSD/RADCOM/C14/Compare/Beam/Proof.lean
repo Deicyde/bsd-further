@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C14.Compare.BeamService
@@ -87,7 +88,6 @@ theorem link : Duo.Link (pk l Ps p q).vert (hz l j) l y (fun _ => j) where
   rf := rfl
   hz := rfl
   y_inj := y_injective
-  z_inj := fun _ _ _ => Subsingleton.elim ..
   horiz := ⟨fun _ => h.hle, fun _ _ => rfl⟩
   vert A w := ⟨fun i => h.vle i A w, fun _ _ => rfl⟩
 

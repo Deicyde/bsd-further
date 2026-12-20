@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C11.Moment.Assay
@@ -155,10 +156,6 @@ private lemma certificate {C : Sheet} [C.Length] [C.Complete]
     CostCert J D T.p T.q
       (fun x => T.p.sq.dot (T.s x)) (fun x => T.q.sq.dot (T.s x))
       (fun x => (T.p.xy T.q).dot (T.s x)) := by
-  have meas (Y : Form v) : Measurable (fun x => Y.dot (T.s x)) := by
-    obtain ⟨U,V,u,v,rfl⟩ := Y.exists_sub
-    simp only [map_sub, LinearMap.sub_apply]
-    exact (score _ u).measurable.sub (score _ v).measurable
   have lp (Y : Form v) : MemLp (fun x => Y.dot (T.s x)) 2 J.law :=
     l2.continuousLinearMap_comp Y.dot.toContinuousLinearMap
   have eqn (Y : Form v) {A} (hA : MeasurableSet A) :
@@ -168,7 +165,7 @@ private lemma certificate {C : Sheet} [C.Length] [C.Complete]
     rw [integral_sub (score _ u).integrable.restrict (score _ v).integrable.restrict,
       ← (score _ u).eq hA, ← (score _ v).eq hA]
     rfl
-  refine ⟨base, host _, meas _, meas _, meas _, lp _, lp _, lp _, eqn _, eqn _, eqn _, ?_⟩
+  refine ⟨base, host _, lp _, lp _, lp _, eqn _, eqn _, eqn _, ?_⟩
   have hs := score _ (add_nonneg T.p.sq_nonneg T.q.sq_nonneg)
   simp only [map_add, LinearMap.add_apply] at hs
   exact hs

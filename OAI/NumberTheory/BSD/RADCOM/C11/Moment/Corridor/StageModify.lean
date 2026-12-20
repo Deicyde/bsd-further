@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Moment.Corridor.Modify
 public import OAI.NumberTheory.BSD.RADCOM.C11.Moment.Corridor.Raw
@@ -28,9 +29,6 @@ include h
 theorem zero (X : Form v) (a : s.W.Col) : (s.raw.test X).d a = 0 := by
   change X.dot (s.raw.d a) = _
   rw [h.total, map_zero]
-
-theorem rk_ribbon (a : s.W.Col) : a.total.rk = Nat.card a.I := by
-  rw [a.rk_total, h.rank, mul_one]
 
 theorem rawFin (a : s.W.Col) {X} (hX : 0 ≤ X) :
     ((s.raw.lat a).test X).EFin :=

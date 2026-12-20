@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Flags.Sub
@@ -19,7 +20,6 @@ namespace OAI.NumberTheory.BSD.RADCOM
 structure RankDir {ι : Type*} [Preorder ι] (L : ι → Type*) [∀ i, RankLat (L i)] where
   up : ∀ i j, L i → L j
   embed {i j} : i ≤ j → Embed 1 (up i j)
-  self (i x) : up i i x = x
   trans {i j k} : i ≤ j → j ≤ k → ∀ x, up j k (up i j x) = up i k x
 
 namespace RankDir

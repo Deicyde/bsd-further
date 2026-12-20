@@ -76,8 +76,6 @@ private lemma hard {X} (hx : X ≤ (W.η.ob A).full) (t : ℝ) :
   exact (c.whole (hp.push hw X) (by rintro (i|i); exact hle i; exact hx) t).symm
 
 private lemma formula : W.PFormula S A B f p where
-  slope := c.slope hp hle
-  whole := c.whole hp hle
   neutral h t := by rw [c.whole hp hle, integralNeutral h, add_zero]
   le t u := by
     rw [c.whole hp hle, ← c.spectator.slope_mass, ← c.spectator.slope_call]

@@ -92,8 +92,6 @@ variable [GradedEI.{1}]
 
 theorem assay (A : ∀ i, ℕ → (r.s i).Frame) (ha : ∀ i k, z.Mod i k (A i k)) :
     T.Assay u (fun i k => (A i k).lat) (fun i => T.rank • (r.s i).e) (T.rank • r.e) z.raw where
-  raw_rank := z.raw_rk
-  raw_total := z.raw_total
   raw_fin := z.raw_fin
   raw_tight := z.tight.2
   stage i k := (ha i k).ei

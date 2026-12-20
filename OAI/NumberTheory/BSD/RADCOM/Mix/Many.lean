@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Mix.Width
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Tensor.Ten
@@ -66,10 +67,6 @@ variable {p}
 omit [Fintype ι] in
 lemma Spread.z_injective (h : Spread p) : Function.Injective (fun i => (p i).z) :=
   fun _ _ e => of_not_not fun hn => (h hn).z e
-
-omit [Fintype ι] in
-lemma Spread.lane_injective (h : Spread p) : Function.Injective (fun i => (p i).lane) :=
-  fun _ _ e => of_not_not fun hn => (h hn).lane e
 
 lemma Spread.ok (hp : Spread p) {w} (hw : 0 < w) :
     (frames p).OK (rays p c w) :=

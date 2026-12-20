@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.H.Defs
 public import OAI.NumberTheory.BSD.RADCOM.EC.H.Products
@@ -30,12 +31,6 @@ class Cohigher : Prop where
       (h : ∀ {F : Type} [Field F] [IsAlgClosed F] (φ : A →+* F),
         (V.base φ).Concentrated q) :
       V.Concentrated q ∧ V.GoodBaseChange
-  /-- Vanishing in one degree from fibers. -/
-  subsingleton_of_fibers {A : Type} [CommRing A] {X : Space A} [X.Projective]
-      {m : Type} [Fintype m] [DecidableEq m] (V : Bundle X m) (n : ℕ)
-      (h : ∀ {F : Type} [Field F] [IsAlgClosed F] (φ : A →+* F),
-        Subsingleton ((V.base φ).H n)) :
-      Subsingleton (V.H n)
   polarized_external {A : Type} [CommRing A] {X Y : Space A}
       {L : Line X} {M : Line Y} (h : L.Polar) (k : M.Polar) :
       (L.pull (fst X Y) + M.pull (snd X Y)).Polar
@@ -43,20 +38,11 @@ class Cohigher : Prop where
       {X : ι → Space A} (L : ∀ i, Line (X i))
       (h : ∀ i, (L i).Polar) :
       (∑ i, (L i).pull (proj X i)).Polar
-  /-- Künneth concentration over a field. -/
-  concentrated_external {F : Type} [Field F] {X Y : Space F}
-      [X.Projective] [Y.Projective] {L : Line X} {M : Line Y}
-      {i j : ℕ} (h : L.Concentrated i) (k : M.Concentrated j) :
-      (L.pull (fst X Y) + M.pull (snd X Y)).Concentrated (i+j)
   concentrated_pi {F : Type} [Field F] {ι : Type} [Fintype ι]
       {X : ι → Space F} [∀ i, (X i).Projective]
       (L : ∀ i, Line (X i)) (q : ι → ℕ)
       (h : ∀ i, (L i).Concentrated (q i)) :
       (∑ i, (L i).pull (proj X i)).Concentrated (∑ i, q i)
-  vanishes_external {F : Type} [Field F] {X Y : Space F}
-      [X.Projective] [Y.Projective] (L : Line X) (M : Line Y)
-      (h : L.Vanishes ∨ M.Vanishes) :
-      (L.pull (fst X Y) + M.pull (snd X Y)).Vanishes
   vanishes_pi {F : Type} [Field F] {ι : Type} [Fintype ι]
       {X : ι → Space F} [∀ i, (X i).Projective]
       (L : ∀ i, Line (X i)) (j : ι)

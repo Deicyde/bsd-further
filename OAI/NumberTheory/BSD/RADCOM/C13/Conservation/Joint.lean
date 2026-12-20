@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C13.Conservation.JointService
 public import OAI.NumberTheory.BSD.RADCOM.C13.Conservation.TensorDefs
@@ -91,7 +92,7 @@ theorem Base.ready [EnergyService] [ExpansionService] [RuleService] [TensorServi
   have s : RawSeq M B ta tw Q ν P :=
     ⟨h.toAmbient,h.entry,fun n => (TensorService.tensor h).raw (hp n)⟩
   have t := TensorService.spectator h.toAmbient
-  exact ⟨s.strong,fun hx => (t.seq s hx).elim (fun _ hy => hy.strong), t.primary⟩
+  exact ⟨fun hx => (t.seq s hx).elim (fun _ hy => hy.strong), t.primary⟩
 
 public theorem jointService [EnergyService] [ExpansionService]
     [RuleService] [TensorService] : JointService where

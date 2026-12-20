@@ -55,7 +55,6 @@ theorem off_mem (hw : 0 < w) (t : Fin d → ℚ) :
 
 theorem frame (hd : 0 < d) (hw : 0 < w) (t : Fin d → ℚ) :
     Match.Frame (Y d) {va} (off w t - anchor d w) where
-  disjoint := disj
   color := by
     simp only [Y,Finset.mem_union,Finset.mem_image,Finset.mem_singleton]
     rintro _ (⟨_,_,rfl⟩|rfl) <;> simp

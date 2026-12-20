@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C13.Conservation.Defs
 
@@ -45,7 +46,7 @@ theorem Strong.background [W.Linear KB] {M : Marks d} {B : Pen T W.C} {ta tw ν 
   energy := h.energy
 
 structure JointReady [W.Linear KB] (M : Marks d) (B : Pen T W.C)
-    (ta tw : ℚ) (ν : ℝ) : Prop extends Strong M B ta tw ν where
+    (ta tw : ℚ) (ν : ℝ) : Prop where
   spectator {S} : W.Neutral S → Strong M (B.tensR S) ta tw ν
   primary {S K X} : W.Neutral S → W.Reg S K → Amp.Primary M B ta tw X →
     Amp.Primary M (B.tensR S) ta tw

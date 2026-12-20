@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C14.Drum.Optic
 import OAI.NumberTheory.BSD.RADCOM.C14.Drum.Mesh
@@ -226,10 +227,6 @@ theorem wave_props : D.WaveProps d where
   mean f := f.mean_wave h hd
   flood f := f.flood h hd
   nn f := by rw [f.wave_cut h hd, f.ray_floor h hd f.nn]
-  mono f g l := by
-    rw [NFlag.le_iff_cut ((f.wave_test h hd).host.trans (g.wave_test h hd).host.symm),
-      f.wave_cut h hd, g.wave_cut h hd]
-    exact fun _ => f.ray_mono h hd g l le_rfl
   shift f c := by
     refine NFlag.ext rfl fun t => ?_
     rw [NFlag.cut_shift, (f.bumped _).wave_cut h hd, f.wave_cut h hd,

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.AG.Bundle
 public import OAI.NumberTheory.BSD.RADCOM.EC.H.Families
@@ -27,7 +28,6 @@ def cf (V : Bundle X m) (T : ι → X.Sub) : Coeff A ι where
   val w := (V.pull (meet T w).ι).sects
   res {_ _ v w} h :=
     (V.pull (meet T v).ι).Γpull ((meet T w).incl (meet T v) (meet_anti T h))
-  res_self _ := rfl
   res_res _ _ _ := rfl
 
 /-- The Čech complex. -/

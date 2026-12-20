@@ -113,7 +113,7 @@ lemma run {i : Fin a} (hk : PostsOK k i) (noon : Noon T.E p L)
     exact Shale.cliff _ (PacketAPI.good hb.toVertical hw mem mem' ne.symm)
   have link : Duo.Link (b.packets Ps pr q p.d).vert (actual M p k t)
       (b.loom M k t p.A0) y (spike k) :=
-    ⟨rfl, rfl, y_injective, spike_inj hk.spread, represents_backdrop .., hb.represents pr q⟩
+    ⟨rfl, rfl, y_injective, represents_backdrop .., hb.represents pr q⟩
   exact ⟨_, cliff, fun _ _ wide => summit cliff.toGood hk.spread h link
     (hb.joint hk (Nat.cast_pos.mpr p.A0_pos)) wide hc⟩
 

@@ -102,9 +102,6 @@ structure JointGood : Prop where
   energy_left {c} : (w.joint β g A).ChainReg c → ∀ X, 0 ≤ X →
     (((w.joint β g A).grade c).test (Two.inl I X)).energy =
       (((w.primary β).grade c).test X).energy
-  energy_right {c} : (w.joint β g A).ChainReg c → ∀ Y, 0 ≤ Y →
-    (((w.joint β g A).grade c).test (Two.inr β _ Y)).energy =
-      (((g.centered A).grade c).test Y).energy
   energy_right_zero {c} : (w.joint β g A).ChainReg c →
     ∀ Y : (1 : Beta).Form I, 0 ≤ Y → Y.dot ((g.dLat A).deg ⊤) = 0 →
     (((w.joint β g A).grade c).test (Two.inr β _ Y)).energy =

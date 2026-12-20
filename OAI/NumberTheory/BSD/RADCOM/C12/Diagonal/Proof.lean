@@ -23,7 +23,6 @@ lemma result {T : Tower} {W : Coh} [T.Laws]
     off := r.off
     degree_unit := r.unit
     degree_sum := r.pair_sum
-    semi := Diagonal.semi
     semi_E := Diagonal.semi_E
     unary := y.unary
     of_one := y.diagonal_one

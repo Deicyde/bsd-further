@@ -58,7 +58,6 @@ variable [Fintype σ] [DecidableEq σ]
 structure Valid (w : Raw W σ) (β : Beta) : Prop extends w.toQuat.Law where
   rk : W.rk = 1
   total : w.words.ZeroTotal
-  symmetric : w.e.IsSymm
   ei (I : Type) [Fintype I] [DecidableEq I] [Nonempty I]
     (A : (W.word I).Col) :
     ((w.real β I).lat A).EIGood (β.qe (w.e.amp I A))

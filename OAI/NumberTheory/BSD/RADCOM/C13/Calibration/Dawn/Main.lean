@@ -186,7 +186,6 @@ end Spot
 
 lemma law [ComparisonTheory] : x.Law where
   fine := (FormTheory.form x).fine
-  supp := (FormTheory.form x).supp
   dom := x.dom
   pixel := (FormTheory.form x).pixel
   homogeneous p ha := by rw [ha.left p, ha.right p]; exact ha.moments p

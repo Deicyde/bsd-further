@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C12.Diag.Outer
 public import OAI.NumberTheory.BSD.RADCOM.C12.Diag.Theory
@@ -89,12 +90,8 @@ private theorem exists_outer : Nonempty (Outer F L) := by
     obtain ⟨P,h,hp,-⟩ := o.surj l hX e
     exact ⟨_,hp,h⟩
   choose R hR h using ex
-  have unique {P : Pack F L} (p : P.NL) {l} (e : o.link P = l) :
-      (R l).tgt = P.tgt :=
-    (o.same (hR l) p ((h l).trans e.symm)).eq
   exact ⟨{
     toOuterData := o
-    lift_price := o.lift_price
     lift_graph := o.lift_graph
     wit_iff := o.wit_iff
     graph_iff := o.graph_iff
@@ -102,16 +99,7 @@ private theorem exists_outer : Nonempty (Outer F L) := by
     nl_realize := hR
     link_realize := h
     same := o.same
-    obj := fun l => (R l).tgt
-    neutral_obj l := (hR l).neutral
-    eta_obj l := by
-      change (R l).base = _
-      rw [← o.tgt_link, h]
-    obj_link p := unique p rfl
-    obj_zero := unique Pack.NL.zero o.link_zero
-    obj_one := unique Pack.NL.one o.link_one
-    obj_plus l m := unique ((hR l).plus (hR m)) (by rw [o.link_plus, h, h])
-    obj_mul l m := unique ((hR l).mul (hR m)) (by rw [o.link_mul, h, h]) }⟩
+    obj := fun l => (R l).tgt }⟩
 
 end OuterData
 end OAI.NumberTheory.BSD.RADCOM.Diag

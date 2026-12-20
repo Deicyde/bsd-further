@@ -99,8 +99,6 @@ variable {M : ℕ → Type 1} [∀ i, RankLat (M i)]
 /-- The comparison system: a tight raw family (at `a`), modifications with
 tail control there and common Euler, comparison data for limits. -/
 structure Assay (raw : ∀ i, Deg (M i) ℝ) : Prop where
-  raw_rank (i) : total (M i) = T.rank
-  raw_total (i) : (raw i).deg ⊤ = 0
   raw_fin (i) : (raw i).EFin
   raw_tight : Deg.ETight u raw
   stage (i k) : (d i k).EI (e i)

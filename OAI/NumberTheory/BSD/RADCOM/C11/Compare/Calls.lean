@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C11.Compare.CallsSig
@@ -89,13 +90,8 @@ public theorem provideCompareCalls : CompareCalls.{u} where
         exact (ca ((hd.finReg_clampFlag ha hb).dil n)).ge
     have sc {x} (hx : d.Reg x) (t) : d.score t x = k.score t x := by
       rw [← H_restrict_singleton hx, ← H_restrict_singleton (bt x hx).1, abs hx hx le_rfl]
-    refine ⟨fun hx => (bt _ hx).1.1, ?_, ?_, abs⟩
+    refine ⟨fun hx => (bt _ hx).1.1, ?_, abs⟩
     · intro x hx
       exact sub_left_inj.mp (sc hx 0)
-    · intro a b ha hb hab
-      change _ = (k.interval a b).H
-      funext t
-      rw [hd.feasible.H_interval_score ha hab, fk.H_interval_score (bt a ha).1 hab,
-        abs ha hb hab, sc ha]
 
 end OAI.NumberTheory.BSD.RADCOM.Deg

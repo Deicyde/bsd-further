@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Fam.WordOps
 public import OAI.NumberTheory.BSD.RADCOM.C11.Fam.WordEnd
@@ -142,24 +143,6 @@ theorem turn {X Y : C.Ob} {f a b : C.Arr} (hf : f :ₒ X ⟶ Y) (hi : f.Iso)
     f.inv ⊚ b = a ⊚ f.inv :=
   (Arr.Conj.of_eq eq (ha.tgt.trans hf.src.symm) (hf.tgt.trans hb.src.symm) hi hi).symm.eq
 
-def reindex (e : I ≃ J) (m : r.Map s e (renameAlg KB e)) :
-    r.point.Reindex s.point (Word.renameCoord e _) (W.wordRename e).inv where
-  toMap := m.map
-  on := by have h := W.wordRename_on e; wt
-  iso := (W.wordRename_iso e).inv
-  natural a :=
-    turn (W.wordRename_on e) (W.wordRename_iso e)
-      (s.act (m.φ a)).on (r.act a).on
-      ((renameAlg_iff KB e).mp (m.act a))
-  base t := by
-    rw [m.base]
-    exact (e.prod_comp (fun j => s.entry j (t ∘ Prod.mk j))).symm
-  gauge t := by
-    apply turn (W.wordRename_on e) (W.wordRename_iso e)
-      (s.arrow_on _) (r.arrow_on _)
-    rw [s.arrow, r.arrow]
-    exact rename_diag e _
-
 variable [C.Compatible KB]
 
 def product (v : RowActor P K) (e : I ⊕ J ≃ K)
@@ -220,7 +203,6 @@ variable (r : WordActor P)
 
 def ops : WordOps W where
   point I := (r.rows I).point
-  reindex e := (r.rows _).reindex _ e (r.rename e)
   product e := (r.rows _).product _ _ e (r.left e) (r.right e)
 
 theorem extends_ops : r.ops.Extends P := by

@@ -44,8 +44,6 @@ def Vis.lat {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] (v : Vis W)
 structure Vis.Valid (v : Vis W) (w : Words W U) : Prop where
   reg {I : Type} [Fintype I] [DecidableEq I] [Nonempty I]
     {p : I → U} {A : (W.word I).Col} {x} : (w.chart p).Reg A x → v.mem A x
-  le {I : Type} [Fintype I] [DecidableEq I] [Nonempty I]
-    {A : (W.word I).Col} {x} : v.mem A x → x ≤ A.total.full
   inf {I : Type} [Fintype I] [DecidableEq I] [Nonempty I]
     {A : (W.word I).Col} {x y} : v.mem A x → v.mem A y → v.mem A (x ⊓ y)
   sup {I : Type} [Fintype I] [DecidableEq I] [Nonempty I]

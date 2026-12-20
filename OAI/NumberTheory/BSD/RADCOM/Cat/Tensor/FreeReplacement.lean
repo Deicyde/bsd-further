@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.TensorComp
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Tensor.Shape
@@ -32,10 +33,6 @@ variable {F' : A.Map D} [F'.Sym]
 structure IsAliasing (α : (F.comp P).Trans F') : Prop where
   isIso : α.IsIso
   monoidal : α.Monoidal
-  /-- Every F-link occurs. -/
-  realize {X : C.Ob} {Y : D.Ob} {h : D.Arr} :
-    (h :ₒ F.ob X ⟶ Y) → h.Iso →
-    ∃ Z, P.ob Z = X ∧ F'.ob Z = Y ∧ α.app Z = h
 
   /-- Lift a comparison square from a free sheet. -/
   lift {E : Sheet} [E.Ab] [E.Tensor] [E.Tag] [E.StrictZero] [E.FreeShape]

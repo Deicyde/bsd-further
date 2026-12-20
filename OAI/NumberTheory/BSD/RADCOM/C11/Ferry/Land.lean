@@ -104,7 +104,7 @@ theorem prefix_proof [Pack.Same.Laws F L] : (cal p k).Prefix (packs p k).P.Wit :
   apply Dense.mono _ (h.palette.dense_prefix ((h.chest.one 0).ev_ok (k.unaryLine x)))
   intro t ht
   apply h.painted.prefixAt .blank Setting.dial rfl
-  exact ⟨ht.lhs, ht.rhs, fun hx => ht.call ((h.blank_same _).symm.wit hx)⟩
+  exact ⟨ht.lhs, fun hx => ht.call ((h.blank_same _).symm.wit hx)⟩
 
 theorem packs_valid [Pack.Same.Laws F L] [Pack.Graph.Laws F L]
     [Pack.Isom.Laws F L] [Rig.Ready.Laws M] :

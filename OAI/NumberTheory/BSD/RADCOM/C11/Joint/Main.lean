@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C11.Joint.Service
@@ -71,8 +72,7 @@ theorem Raw.Valid.joint (hw : w.Valid β) (hg : ∀ x, g.Integral (w.words.lette
   have hd := hw.ei_letter_single
   have hc := g.centered_good A hw.rk
   have h : Two.Forward (w.primary β) (g.centered A) _ := hw.forward A hg
-  refine ⟨h.ei hd hc, fun hk _ => h.energy_left hd hc hk,
-    fun hk _ => h.energy_right hd hc hk, ?_⟩
+  refine ⟨h.ei hd hc, fun hk _ => h.energy_left hd hc hk, ?_⟩
   intro c hk Y hy h0
   refine (h.energy_right hd hc hk hy).trans ?_
   have e : (g.centered A).test Y = (g.dLat A).test Y := by

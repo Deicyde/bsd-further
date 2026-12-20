@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C13.Match.Plan
 import OAI.NumberTheory.BSD.RADCOM.Pencil.Cut.Place
@@ -203,11 +204,6 @@ private theorem result : Matches m u D v p F M where
     have hr := (hf j).mixed hra
     exact hm.square hq hr
       (P.square_shift (hf i).gen.toMixedEx (hf j).gen.toMixedEx hq hr h)
-  shift_red i j k _ _ _ _ hh hqa hra h := by
-    have hq := (hf i).mixed hqa
-    have hr := (hf j).mixed hra
-    exact hm.red hf hq hr hh
-      (P.square_shift ((hf i).red _ hh).toMixedEx ((hf j).red _ hh).toMixedEx hq hr h)
   map i _ _ Q hq sub hx hp hp' := by
     obtain ⟨len,map⟩ := P.cuts (hf i).gen hq sub hx
     have hd := P.shift hq

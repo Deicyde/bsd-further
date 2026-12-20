@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C12.Diagonal.QSpace
@@ -55,7 +56,6 @@ class Laws : Prop where
   degree_sum {F i j} : D.Diagonal F → i ∈ F.supp → j ∈ F.supp → color i = color j →
     W.d (F.obj (QMat.unitRow i + QMat.unitRow j).sq) = ‖D.vec F i + D.vec F j‖ ^ 2
 
-  semi {F u} : D.Diagonal F → u ∈ F.dom → W.Semi (F.obj u) (W.d (F.obj u))
   semi_E {F u} : D.Diagonal F → (∀ i ∈ F.supp, color i = .E) → u ∈ F.dom →
     W.Semi (F.obj u) ⟪u, F.gram Y.c W.d 0⟫
 
@@ -116,7 +116,7 @@ class Laws : Prop where
 namespace Diagonal
 
 export Laws (
-  based H off degree_unit degree_sum semi semi_E
+  based H off degree_unit degree_sum semi_E
   iso vec_iso prod vec_prod_left vec_prod_right
   slice vec_slice ren vec_ren pull vec_pull changeCurve
 )

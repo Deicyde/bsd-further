@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.E.Ready
 public import OAI.NumberTheory.BSD.RADCOM.ST.SepTheory
@@ -28,7 +29,6 @@ structure Law {W : Coh} {S : GoodSet} {G : QGroup} (F : PhaseRF W S G) : Prop wh
   layerable : Profile.Layerable F.Test
   dense : Dense {P | F.Test P}
   visible (w P) : W.Visible (F.fam.T w) (F.ker w P)
-  visible_slotKer (B w P) : W.Visible (F.fam.S B w) (F.slotKer B w P)
   low (w : ℝ) (P : Profile G) :
     W.Cheap (F.fam.T w) atTop (fun n => F.ker w (P.rt (Z.tau (-n))))
   focus {w : ℝ} (hw : 0 < w) (z : Z G) {ε : ℝ} (hε : 0 < ε) :

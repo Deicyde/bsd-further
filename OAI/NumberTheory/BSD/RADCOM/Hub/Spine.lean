@@ -167,6 +167,6 @@ public theorem lowerShort
     ⟨primes .E _, primes .M _, hG, haar', trc', sat⟩
   obtain ⟨mix, _, _, _, _⟩ :=
     C13.Stage.exists_mix i.toStrong Y' R' K S setup primed' calib aligned
-  exact C15.Stage.points P mix ⟨ha, sat, book'', scalars N good.free, setup.good, setup.aux⟩
+  exact C15.Stage.points P mix ⟨ha, sat, book'', scalars N good.free, setup.good⟩
 
 end OAI.NumberTheory.BSD.RADCOM.Spine

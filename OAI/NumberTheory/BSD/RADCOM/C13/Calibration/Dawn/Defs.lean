@@ -93,7 +93,6 @@ structure Spot (a : HMat ℕ) : Prop where
 
 structure Law : Prop where
   fine : x.F.Fine
-  supp : x.F.supp = x.axes
   dom : x.F.dom = x.tail
   pixel : Pixel x.F x.X x.l x.r
   homogeneous {a i j} : x.Pair i j → x.Spot a →
