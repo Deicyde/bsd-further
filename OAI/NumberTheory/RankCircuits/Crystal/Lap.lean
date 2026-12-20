@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Crystal.Shelter
@@ -54,7 +55,7 @@ lemma unary_song (hX : z.Exposed l X) {a} (hs : z.StageRow (duetRow a 0) c X)
   have neck := neck_rate z.E (duetRow a 0) hot hi.sized
   obtain ⟨hg,price⟩ := hs.verse hi
   rw [← lag_rate lag] at hg price
-  exact (Exploit.riff ⟨hX,hs.railed,hs.recital.gentle,hub,hub,neck,hg,hg,
+  exact (Exploit.riff ⟨hX,hs.recital.gentle,hub,hub,neck,hg,hg,
     z.chase_breezy l a (vec i)⟩).raise (by trop only [price])
 
 variable (z) [z.Printer] [z.Weld] [z.Airtime]

@@ -28,13 +28,6 @@ theorem spin {π : I ⟶ᵢ I} (bij : Function.Bijective π) (f g : I → G.R)
     ravg (fun i => f i + g (π i)) = ravg (fun i => f i + g i) := by
   rw [ravg_add a (by legal), ravg_reindex π (by legal) bij b, ravg_add a b]
 
-theorem flap_vol (A : Swatch I X) {p : X.End} (hp : p.Projector)
-    {π : I ⟶ᵢ I} (bij : Function.Bijective π) :
-    (A.flap p π).vol = A.vol := by
-  simp only [vol,flap_val,hp.gate_dim]
-  rw [spin bij (fun i => (p.image (A.val i)).dim) (fun i => (p.dusk (A.val i)).dim)]
-  simp only [Hom.save_dim]
-
 omit [HFinite I] [Nonempty I] [Testable I] in
 private theorem mirror {p : X.End} {f g : X ⟶ₕ Y} (e : g.comp p = f.comp p)
     {U : X.Sub} (h : ∀ {x : X.El ⊤}, x ∈ₕ U → p x = x) :

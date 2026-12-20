@@ -28,7 +28,6 @@ theorem Span.le (h : t.Span A x) (k : t.Span B y) (e : A ≤ B) : x ≤ y :=
 theorem fix0 (t : Tune G L) : t.Fix 0 0 := by unfold Fix; rtrop [t.le]
 theorem fix1 (t : Tune G L) : t.Fix 1 1 := by unfold Fix; rtrop [t.le]
 theorem fix2 (t : Tune G L) : t.Fix 2 2 := by unfold Fix; rtrop [t.le]
-theorem fix3 (t : Tune G L) : t.Fix 3 3 := by unfold Fix; rtrop [t.le]
 
 theorem Fix.add (h : t.Fix A x) (k : t.Fix B y) :
     t.Fix (A+B) (x+y) := by

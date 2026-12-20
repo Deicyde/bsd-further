@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Bisq.Fife.Air
 
@@ -51,9 +52,6 @@ def lick (s : SongChip z.E) : Spot z := ⟨fun i => n.dot (s i), by legal⟩
 def chip (s) := (n.lick s).play
 
 @[legal] theorem legal_chip : Legal n.chip := by unfold chip; legal
-
-theorem box_chip (s) : (n.chip s).box cueBox :=
-  (n.lick s).pile.plant_box _ (by decide) fun _ => n.box_dot _
 
 theorem hit_chip (k) (soft : Soft (select k)) : n.chip (hit k) = n.air (select k) := by
   unfold chip air

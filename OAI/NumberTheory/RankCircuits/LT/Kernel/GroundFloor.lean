@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.LT.Base.Signal
@@ -108,7 +109,6 @@ variable (K)
 Use e.g. `(floorAt K hs).siegel` when `hs : 0 < s`. -/
 structure FloorAt (s : ℝ) : Prop extends RoomSpec s (room K s) where
   discrete {C : Set G} (hC : IsCompact C) : (wall K s ⁻¹' C).Finite
-  injective : Function.Injective (wall K s)
   siegel : ∃ C : Set G, IsCompact C ∧ ∀ x : G,
     ∃ γ, ∃ n : ℕ, ∃ c ∈ C, x = wall K s γ * diagA (Ade.dial K s ^ n) * c
   depart {C : Set (Ade K)} (hC : IsCompact C) :

@@ -45,7 +45,6 @@ class Rolls {G : Scale} {kx : Sig G} (C : HX G kx) where
   dim_pull {A} (t) (U V : C.Zone A) :
     (pull U t V).dim = U.dim - (push U t).leak V
 
-  legal_run (s) (t) : Legal (fun A (x : C.Pin s A) => run x t)
   legal_push : Legal (@push)
   legal_pull : Legal (@pull)
 
@@ -55,9 +54,6 @@ variable {A B : kx.Wire} {X Y : C.Obj} {t u : G.R}
 namespace Pin
 
 def roll (x : C.Pin s A) (t : G.R) : C.Pin s A := Rolls.run x t
-
-@[legal] theorem legal_roll (t : G.R) :
-    Legal (fun A (x : C.Pin s A) => x.roll t) := Rolls.legal_run s t
 
 variable (x y : C.Pin s A)
 
@@ -128,12 +124,6 @@ def roll (x : X.El s) (t : G.R) : X.El s :=
 @[simp] theorem view_roll (p : C.Pin s X.wire) (hp : p ∈ₕ X.num) (t : G.R) :
     (X.view p hp).roll t = X.view (p.roll t) (X.num.roll_mem t hp) := rfl
 
-
-@[legal] theorem legal_roll (t : G.R) :
-    Legal (fun (X : C.Obj) (x : X.El s) => x.roll t) := by
-  legal_intro I X hX x hx
-  obtain ⟨p,hp,k,rfl⟩ := plot_el hx
-  simp only [view_roll]; legal
 
 variable (x y : X.El s)
 

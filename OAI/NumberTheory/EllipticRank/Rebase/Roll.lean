@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Rebase.Datum
 public import OAI.NumberTheory.EllipticRank.Rebase.Glass
@@ -24,7 +25,6 @@ def roll : Rolling z where
   pages b := show Pages b.paper from ⟨⟩
   total := Span.total
   grid := Span.grid
-  strut _ _ _ := rfl
 
 /-- Finer cuts and prices. -/
 theorem roll_sound : (roll z).Sound where

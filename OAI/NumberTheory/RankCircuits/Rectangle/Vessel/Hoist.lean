@@ -80,38 +80,5 @@ lemma stirs (ha : z.Light a) : z.Hoist s p q a := by
   · rw [winch_bowtop]
     exact z.stroke_le hp hs h (by trop) (by norm_num)
 
-lemma drag_rewind (ha : z.Valid a) :
-    z.drag s p (z.rewind p q a) =ₐ[z.G.v]
-      (z.wharf s p a - (if p = z.q then z.G.res (z.fare z.q q * s.nu) else 0)).val := by
-  rw [rewind]; split
-  · subst p
-    rw [← z.wharf_twist hp hs ha hq]
-    exact z.wharf_follows hp hs (ha.twist hq)
-  · rw [sub_zero]; exact z.wharf_follows hp hs ha
-
-lemma hoist_size (ha : z.Valid a) :
-    z.vol (z.baseboard s) (z.winch (p := p) q ◃ z.bowtop s a) =ₐ[z.G.v]
-      (3*z.B/2*z.G.res s.mu + z.wharf s p a -
-        (if p = z.q then z.G.res (z.fare z.q q * s.nu) else 0)).val := by
-  let d := z.rewind p q a
-  have h := z.stirs hp hs hq (show z.Light a by trop)
-  rw [← z.debt_eq h.base,z.winch_bowtop,bowtop,baseboard,plain,
-    ← z.debt_add (z.link_gust ..) ((z.link_room s d).trans (z.link_gust ..).symm),
-    ← z.debt_add (z.link_room s d) (z.link_gust ..).symm,
-    ← z.debt_neg (_ ◃ z.berth s d),z.debt_eq (z.gust_le ..),z.debt_eq (z.gust_le ..),
-    ← plain,← drag]
-
-  have full := z.vol_gust hp hs (by trop) (z.beats_full p) Mode.canon
-  have mid := z.vol_gust hp hs (by trop) (z.beats_film p) d
-  rw [mul_assoc] at full
-  rw [div_mul_eq_mul_div] at mid
-  rw [div_mul_eq_mul_div,mul_assoc,z.payload (by trop)]
-  rw [← sub_eq_add_neg]
-  have drag := z.drag_rewind hp hs hq ha
-  rw [add_sub_assoc (3 * _ / 2)]
-  unfold d at *
-  rw [plain]
-  rtrop
-
 end Boat
 end OAI.NumberTheory.RankCircuits.Square

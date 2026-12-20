@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Buckle
 public import OAI.NumberTheory.EllipticRank.Oscillator.Dice
@@ -46,8 +47,6 @@ def fixup (A : Row) : Row := A.map ⟨fun x => (r.xorLane x).hom,by legal⟩
 @[simp] theorem fixup_loss (A B : Row) : (r.fixup A).loss (r.fixup B) = A.loss B := by
   simp [loss]
 
-@[simp] theorem fixup_vol (A : Row) : (r.fixup A).vol = A.vol := by simp [vol]
-
 @[simp] theorem xor_blank : r.xorLane blank = 1 := by
   have e := (r.xor_mul blank blank).symm
   rw [turn_self] at e
@@ -76,11 +75,6 @@ private theorem telescope {f : ℕˢ → G.R} (g : G.Mod n) (l : Legal f)
   le_antisymm (l.descend g (fun i h => (e i h).le)) (l.ascend g (fun i h => (e i h).ge))
 
 variable [Testable (Dice n)]
-
-theorem Walks.volume (h : r.Walks a) : (a n).vol = (a 0).vol := by
-  have j : Legal a := h.nice
-  exact telescope (f:=fun i => (a i).vol) r.short (by legal)
-    fun i l => by rw [h.step i l,flap_vol _ (r.proj _) (turn_inv _).bijective]
 
 theorem Walks.shaded (h : r.Walks a) (s : r.Shaded (a 0)) {k} (hk : k ≤ n) :
     r.Shaded (a k) := by

@@ -33,18 +33,6 @@ lemma acts_iff (x : D.Play u c) (f : E.Ω → c.Ω) :
     Acts u c x f ↔ ∀ i, u.play.alphabet (c.slot i) ∘ (c.sym i ∘ f) = x.sig i :=
   ⟨fun h i => h ▸ x.sym_read (u.play.ctx c) i,x.read_eq (u.play.ctx c) f⟩
 
-private lemma mask_typed (s : P.C.tokens.Slot) (f : E.Ω → P.C.tokens.Sym s)
-    (x : D.Tag (u.play.slot s)) (h : typed x) (e : u.play.alphabet s ∘ f = x.sig) :
-    D.type s f := by
-  cases s with
-  | aux _ => trivial
-  | key t => change f = x.sig at e; rw [e]; exact h
-
-lemma Acts.typed {x : D.Play u c} {f} (h : Acts u c x f) {S : D.Stage}
-    (g : S.Safe) (a : x.box ⊆ S.box) (i) :
-    D.type _ (c.sym i ∘ f) :=
-  mask_typed _ _ (x.atSlot i) (g.typed _ (a (x.mem i))) ((acts_iff _ _).mp h i)
-
 lemma mask_same (u : P.Mask) {Q : Flow.Ports} {Ω : Type} (s : P.C.tokens.Slot)
     (f : Ω → P.C.tokens.Sym s) (d : ℝ) :
     Test.exact (P := Q) d (u.play.alphabet s ∘ f) = Test.exact d f := by
@@ -58,25 +46,6 @@ lemma Acts.film {x : D.Play u c} {f} (h : Acts u c x f)
   unfold Acts at h
   change ((u.play.ctx c).reveals s + t).pull (x.read (u.play.ctx c)) = _
   rw [h,e]
-
-lemma Acts.prod {d : Ctx P.C.tokens.Sym} {x : D.Play u c} {y : D.Play u d} {f j}
-    (h : Acts u c x f) (k : Acts u d y j) (dc : Disjoint x.box y.box) :
-    ∃ z : D.Play u (c.prod d), z.box = x.box ∪ y.box ∧
-      Acts u (c.prod d) z (fun w => (f w,j w)) := by
-  let z : D.Play u (c.prod d) :=
-    ⟨Sum.rec x.atSlot y.atSlot, by
-      intro i j h
-      rcases i with i | i <;> rcases j with j | j
-      · exact congrArg Sum.inl (x.inj h)
-      · exact (((Draw.dis_iff x y).mp dc) i j h).elim
-      · exact (((Draw.dis_iff x y).mp dc) j i h.symm).elim
-      · exact congrArg Sum.inr (y.inj h)⟩
-  refine ⟨z,?_,(acts_iff _ _).mpr ?_⟩
-  · ext; rw [Draw.mem_iff,Finset.mem_union,Draw.mem_iff,Draw.mem_iff]; exact Sum.exists
-
-  · rintro (i|i)
-    · exact (acts_iff _ _).mp h i
-    · exact (acts_iff _ _).mp k i
 
 private lemma mask_import (u : P.Mask) (s : P.C.Slot) (z : E.Seat (D.raw s)) :
     (⟨u.play.alphabet (P.C.offer.slot s) ∘ (P.C.offer.alphabet s ∘ D.issue s z),z.root,0⟩ :

@@ -41,8 +41,6 @@ structure Stage (K : Type) [Field K] where
   slices x : Tot (fun i => slice i x) x
   slice_tot {f x} : Tot f x → ∀ j, Tot (fun i => slice j (f i)) (slice j x)
   slice_comm i F U : IsCell U → Function.Commute (slice i) (p.e F U)
-
-  slice_id i x : slice i (slice i x) = slice i x
   decides i (c : ℝ) (hc : c ≠ 0) :
     (∀ x, Below (hdir S) p c (slice i x)) ∨
     (∀ x, Below (-hdir S) p (-c) (slice i x))

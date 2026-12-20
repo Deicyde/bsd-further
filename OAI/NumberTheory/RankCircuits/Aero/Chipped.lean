@@ -32,10 +32,6 @@ def engine (hd : d.Nominal) (R : Type) : Engine S R d.σ where
   free _ _ _ _ _ h := d.fare_eq r (.of_forall fun _ i => by rw [board,map_add (d.raw i),raw_record,(d.raw_hand i h).eq,board])
   convex ha _ _ _ hb _ _ _ _ hu h h' _ _ := d.fare_convex r hu ha hb h h'
   move _ _ _ _ _ h _ f := d.fare_raw_pay r _ ((r.good.step h).mul_const _) (fun i => d.raw_move i _ f _ _)
-  copy _ _ F _ _ hs hr _ _ h := d.fare_raw_pay r _
-    (((d.limit_width r F.apt (hs.mono hr)).sub (d.limit_width r F.apt hs)).mul_const _)
-    (fun i => d.raw_copy i F.site hs hr h)
-  mask_zero _ _ b := d.fare_mask_zero r _ b
   bit _ _ z := d.fare_bit r _ z
   sensor _ _ _ hm _ hr := d.fare_sensor r _ hm hr
   free_sensor _ _ _ hm _ h := d.fare_eq r (h.mono fun n hn i => by rw [d.board_free_sensor i n _ hm hn.1 hn.2])

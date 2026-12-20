@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.W.Tint
@@ -109,14 +110,6 @@ variable [Finite α]
 
 
 variable {w : World S p α}
-
-lemma quiet_pi (hw : w.Forward) {I : Type} {σ : I → Type} (f : α → ∀ i, σ i)
-    (h : ∀ i, w.Quiet (fun a => f a i)) : w.Quiet f := by
-  classical
-  apply World.quiet_of_separation hw
-  intro a b hne
-  obtain ⟨i,e⟩ := Function.ne_iff.mp hne
-  exact ⟨_,h i (fun x => if x = f a i then 1 else 0) 1,by simp [Ne.symm e]⟩
 
 namespace Uniform
 
@@ -256,8 +249,6 @@ open Sharp.Encoder
     exact h.strict n _
   saturated := h.saturated
   silence := h.silence hw
-  quiet_const _ _ := World.quiet_of_separation hw _ (by simp)
-  quiet_pi := quiet_pi hw
 
   decode k f := by simpa [two] using h.decode hw k f
   pad f bit hf binary v b hb := h.pad hw f bit (by simpa [two]) binary v b (by simpa [two] using hb.le)

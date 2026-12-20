@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Dither.Fix
 
@@ -28,7 +29,6 @@ structure Codec (t : Tilt G) [HFinite Ω] [Nonempty Ω]
       (h : ∀ i, g (x i) = y i) : push (fun o => X (g o)) x = push X y
   n : G.R
   many : t.M ≤ n
-  few : n ≤ 2*t.M
   size :
     |out.obj.dim - n * ravg (fun o => (S o).obj.dim)| ≤ δ
   upper {X Y} (lX : Legal X) (lY : Legal Y) :
@@ -98,7 +98,7 @@ theorem encode (lS : Legal S) (A : t.Mat) (many : t.M ≤ copies y)
   have ll : Legal (lo S) := by legal
   have lh : Legal (hi S) := by legal
   refine ⟨⟨s, fun X x => send f s (joinDeal y X (lo P) x), by legal, ?_, ?_,
-    copies y, many, copies_bound y, ?_, ?_, ?_⟩⟩
+    copies y, many, ?_, ?_, ?_⟩⟩
   · intro X Y lX lY g x; exact send_mono _ _ (join_mono lP y lY g x)
   · intro X g x z e; simp [joinDeal,e]
   · apply le_trans _ h

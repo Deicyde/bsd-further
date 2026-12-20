@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: station trial signatures. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Mode
@@ -67,8 +68,6 @@ structure Printing (z : Sheets plain) where
 
   /- All operations legal on unrestricted arguments -/
   legal_vx : Legal vx
-  legal_vy : Legal vy
-  legal_vy₂ : Legal vy₂
   legal_ev : Legal ev
   legal_br : Legal br
   legal_res : Legal res
@@ -95,8 +94,6 @@ structure Printing (z : Sheets plain) where
 
 attribute [legal]
   Printing.legal_vx
-  Printing.legal_vy
-  Printing.legal_vy₂
   Printing.legal_ev
   Printing.legal_br
   Printing.legal_res
@@ -242,8 +239,6 @@ abbrev cut := z.printing.cut
 abbrev arc := z.printing.arc
 
 @[legal] theorem legal_vx : Legal z.vx := z.printing.legal_vx
-@[legal] theorem legal_vy : Legal z.vy := z.printing.legal_vy
-@[legal] theorem legal_vy₂ : Legal z.vy₂ := z.printing.legal_vy₂
 @[legal] theorem legal_ev : Legal z.ev := z.printing.legal_ev
 @[legal] theorem legal_br : Legal z.br := z.printing.legal_br
 @[legal] theorem legal_res : Legal z.res := z.printing.legal_res

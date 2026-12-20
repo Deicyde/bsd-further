@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Bisq.Reed.Film
 public import OAI.NumberTheory.EllipticRank.Oscillator.Cube.Flow
@@ -88,7 +89,6 @@ def horn : Horn z.E z.Z where
   click := n.click
   chip := n.chip
   legal_chip := by legal
-  box_chip := n.box_chip
   hit_chip := n.hit_chip
   blank_chip := n.blank_chip
   act_chip := n.act_chip

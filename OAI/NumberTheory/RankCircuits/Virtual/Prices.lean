@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Virtual.Pool
@@ -105,20 +106,6 @@ lemma move {x y : S.Site} {d} (h : Scene.Step x y d) {B : Type} {f : α → B}
     P.price (c + Config.record y f) ts ≤ P.price (c + Config.record x f) ts + d * Config.rangeLog f := by
   obtain ⟨t,j⟩ := implement v ts
   exact P.le_tape hy hx j j (fun E => E.move (Config.good_add.mp hx.config.good).1 h f)
-
-lemma copy (hc : Valid c ts) (F : Frame S) {s r : Finset F.M} (hs : s.Nonempty) (hr : s ⊆ r)
-    {B : Type} {f : α → B} (h : ∀ x ∈ s, c.Holds (F.site x) f) :
-    P.price (c + ∑ x ∈ r, Config.record (F.site x) f) ts ≤
-      P.price c ts + (gwidth r - gwidth s) * Config.rangeLog f := by
-  obtain ⟨t,j⟩ := implement v ts
-  exact P.le_tape (valid_add hc (by simp)) hc j j
-    (fun E => E.copy hc.config.good F hs hr h)
-
-lemma mask_zero (hc : Valid c ts) (b f x) :
-    P.price (c + Config.mask b f x 0) ts = P.price (c + Config.record (S.core x) f) ts := by
-  obtain ⟨t,j⟩ := implement v ts
-  exact P.eq_tape (valid_add hc (by simp)) (valid_add hc Config.good_record) j j
-    (fun E => E.mask_zero hc.config.good b f x)
 
 end Pool
 end OAI.NumberTheory.RankCircuits.Virtual

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Cross.Dual
@@ -108,12 +109,6 @@ theorem divisible_new (d : Diagnostic p t) (r : Fork p q U V) (m : ℕ)
 theorem cofree_laws (d : Diagnostic p t) : CofreeLaws p t where
   divisible hu m _ := C.divisible hu m
   reynolds hu hv le norm _ _ _ r := C.reynolds hu hv le norm r
-  trace_pair ne _ hu u m _ _ hx hy ex ey := by
-    obtain ⟨z,hz,e⟩ := C.pair_onto m d (fork_at_top ne hu u)
-      (mem_layer.mpr ⟨hx,ex⟩) (mem_layer.mpr ⟨hy,ey⟩)
-    rw [mem_layer] at hz
-    rw [both_apply, Prod.mk.injEq] at e
-    exact ⟨z,hz.1,hz.2,e⟩
   divisible_new ne _ hv v m _ hx n := C.divisible_new d (fork_at_bottom ne hv v) m hx n
   trace_new ne _ _ hu hv le _ u v _ _ _ r m _ hx n ex := by
     obtain ⟨y,hy,ny,e⟩ := C.lift_new d ne hu hv le u v r.ig_map m (mem_layer.mpr ⟨hx,ex⟩) n

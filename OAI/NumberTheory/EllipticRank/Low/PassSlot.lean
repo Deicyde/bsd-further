@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Low.Preflight
 
@@ -47,10 +48,6 @@ theorem getTrayPage : TrayPage o.out where
   tray_unwind := by
     intro s p q h1 h2 h3
     ferry F.tune using @TrayPage.tray_unwind false z _ s p q h1 h2 h3
-  tray_dim_mass := by
-    intro s p q m h1 h2 h3 h4
-    ferry F.tune using @TrayPage.tray_dim_mass false z _ s p q m h1 h2 h3 h4
-    all_goals trop [ρ.bigger,z.log_mod _ z.q_mem]
   pour_sub := by
     intro s p q m n h1 h2 h3 h4 h5 h6
     ferry F.tune using @TrayPage.pour_sub false z _ s p q m n h1 h2 h3 h4 h5 (F.flies.mpr h6)
@@ -72,11 +69,6 @@ theorem getTrayPage : TrayPage o.out where
   pour_more := by
     intro s p q q' m h1 h2 h3 h4 h5 h6
     ferry F.tune using @TrayPage.pour_more false z _ s p q q' m h1 h2 h3 h4 h5 h6
-
-theorem getEdgePage : EdgePage o.out where
-  fly_edge_cleared := by
-    intro s t p m n A h1 h2 h3 h4 h5 h6 h7
-    ferry F.tune using @EdgePage.fly_edge_cleared false z _ s t p m n A h1 h2 h3 h4 h5 (F.flies.mpr h6) (F.flies.mpr h7)
 
 theorem getMaskPage : MaskPage o.out where
   emit_MM := by

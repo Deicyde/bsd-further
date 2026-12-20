@@ -15,8 +15,7 @@ set_option synthInstance.maxSize 4096
 variable {g : Scale} {A B : Arena g} {V : A.Obj} {W : B.Obj}
 
 /-- Loss transport with arbitrary ticket pricing. -/
-structure Stows (t : Tube V W) (L : Loss V) (M : Loss W) : Prop
-    extends t.Carries L M where
+structure Stows (t : Tube V W) (L : Loss V) (M : Loss W) : Prop where
   inflate (a) (p : 0 < a) : (t.inflate a p).Carries L M
 
 theorem inflate_couples (t : Tube V W) {i j} (h : t.Couples i j) {a} (p : 0 < a) :
@@ -30,17 +29,17 @@ theorem inflate_couples (t : Tube V W) {i j} (h : t.Couples i j) {a} (p : 0 < a)
 
 theorem stows_owe (t : Tube V W) {i j} (h : t.Couples i j) (b) :
     t.Stows (Loss.owe i b) (Loss.owe j b) :=
-  ⟨t.carries_owe h b,fun _ p => carries_owe _ (t.inflate_couples h p) b⟩
+  ⟨fun _ p => carries_owe _ (t.inflate_couples h p) b⟩
 
 namespace Stows
 variable {t : Tube V W} {L : Loss V} {M : Loss W} (h : t.Stows L M)
 include h
 
 theorem symm : t.symm.Stows M L :=
-  ⟨h.toCarries.symm,fun a p => (h.inflate a p).symm⟩
+  ⟨fun a p => (h.inflate a p).symm⟩
 
 theorem smul (b : g.R) : t.Stows (b • L) (b • M) :=
-  ⟨h.toCarries.smul b,fun a p => (h.inflate a p).smul b⟩
+  ⟨fun a p => (h.inflate a p).smul b⟩
 
 /-- Lower bounds shuttle exactly despite nonzero ticket prices.
 Try the competitor at each smaller price. -/

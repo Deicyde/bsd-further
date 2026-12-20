@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Echo.Luminescence
@@ -21,7 +22,6 @@ open Prism Eng Filter
 /-- A coherent center Y, given by slots. No legality needed. -/
 structure Backdrop (k : Setup z) (m : Scale) (Y : k.space.Flag)
     (y : ∀ s, (z.X s).Flag) : Prop where
-  box : Y.box m.v
   boxes (s) : (y s).box m.v
   portrait {s} : s.Good k.f → k.Portrait s Y (y s)
   restriction {s u} : s.Good k.f → u.Good k.f → u ≤ s → z.arcFlags s u (y s) = y u

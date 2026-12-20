@@ -41,9 +41,8 @@ structure Gourd (E : EC.Env) (V : A.Obj) where
   red : Gridlines E ⟶ᵢ SongChip E
   blue : Gridlines E ⟶ᵢ SongChip E
   legal_front : Legal front
-  legal_rear : Legal rear
 
-attribute [legal] Gourd.legal_front Gourd.legal_rear
+attribute [legal] Gourd.legal_front
 
 namespace Gourd
 variable (g : Gourd E V) {B : Obj.{0}}
@@ -80,7 +79,6 @@ structure Wick {I B C : Obj.{0}}
   key : Broad B
   x : WideArrow X
   y : WideArrow Y
-  ind : hIndep X Y
   pair {a b : Vec I} (ha : InBox a) (hb : InBox b) :
     (run a).pair (run b) = topS.res (W * hsum fun i => a i * b i * hH (coord X i))
   tail {a b : Vec I} (ha : InBox a) (hb : InBox b) (z) :
@@ -101,8 +99,6 @@ structure Golden (h : Horn E V) (g : Gourd E V) : Prop where
     h.chip (g.emit X) = g.pos X
   smoke {B : Obj.{0}} {X : Source E ⟶ᵢ B} (x : WideArrow X) (s : info (Source E) - hH X ≤ Q 971) :
     h.chip (g.absorb X) = g.neg X
-  blank :
-    g.emit (nilRead (Source E)) = opack (fun _ => Ramp.blank E)
   transport {B : Obj.{0}} {X : Source E ⟶ᵢ B} (p : HPerm (Source E))
     (x : WideArrow X) (b : Broad p) :
     h.act p (g.pos (opack fun i => X (p i))) = g.pos X ∧

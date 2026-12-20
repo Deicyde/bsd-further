@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: install on a fair Boat. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Install.Digits
@@ -27,7 +28,6 @@ theorem fitted : Pages z.press where
   toFlightPage := z.flights
   toHotPage := z.heat
   toTrayPage := z.trays
-  toEdgePage := z.edges
   toMaskPage := z.masks
   toDigitPage := z.digits
   toLensPage := z.lenses

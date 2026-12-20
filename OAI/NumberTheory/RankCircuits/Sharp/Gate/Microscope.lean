@@ -204,7 +204,6 @@ def Stable (V : AddSubgroup A) :=
 structure Piece where
   l : A →ₗ[K] A
   comm F U : IsCell U → Function.Commute l (p.e F U)
-  idem x : l (l x) = l x
   mem V (h : Stable p V) : ∀ x ∈ V, l x ∈ V
 
 variable {p}
@@ -217,10 +216,6 @@ def Piece.cut (s : Piece p) {n : Normal S} (hn : n.Horizontal)
     {c : ℝ} (hc : c ≠ 0) : Piece p where
   l := (n.cut p c).comp s.l
   comm F U hu := (hn.comm hu hc).comp_left (s.comm F U hu)
-  idem x := by
-    simp only [LinearMap.comp_apply]
-    rw [s.commCut n hc _, s.idem]
-    exact (n.below p hc _).eq
   mem V h x hx := h _ _ (isCell_half _ hc) _ (s.mem V h x hx)
 
 def Piece.Decides (s : Piece p) (c : ℝ) :=
@@ -253,7 +248,7 @@ lemma parts (t) : Nonempty (Partition p t) := by
   induction t using Finset.induction with
   | empty =>
     let s : Piece p :=
-      ⟨LinearMap.id, fun _ _ _ _ => rfl, fun _ => rfl, fun _ _ _ => id⟩
+      ⟨LinearMap.id, fun _ _ _ _ => rfl, fun _ _ _ => id⟩
     exact ⟨⟨Unit, fun _ => s, by simp, by simp [s]⟩⟩
   | @insert c t _ ih =>
     let z := ih.some
@@ -337,10 +332,6 @@ def lens : Stage K where
       byRow (fun _ => ((row p _).total _).symm)⟩
   slice_tot h j := total_map h _
   slice_comm j F U hu := commute (fun i => ((row p i).piece (j i)).comm F U hu)
-  slice_id j x := by
-    induction x using ind
-    simp only [apply]
-    exact byRow (fun i => ((row p i).piece (j i)).idem _)
   decides j _ hc := split_decides p j hc
 
   high l t := lift (angular p T l t)

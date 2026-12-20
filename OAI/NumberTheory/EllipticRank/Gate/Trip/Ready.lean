@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Gate.Trip.Cash
 public import OAI.NumberTheory.EllipticRank.Gate.Trip.Steady
@@ -25,7 +26,6 @@ variable {t : Script} {r : Shard} (q : Play t r)
 
 /-- Kit for IPC. -/
 theorem ready [WAPI] [PrismAPI] (h : t.toTheater.House) (m) : (q.trip m).Ready where
-  weights _ := rfl
   works := t.works r
   forward := t.forward r
   active := t.active r (h.atSpace r)

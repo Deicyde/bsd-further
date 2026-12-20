@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Engine.Motion
 public import OAI.NumberTheory.RankCircuits.HX.Roll
@@ -55,7 +56,6 @@ instance rolls (H : Motor b K) : H.model.Rolls where
   mem_pull _ _ _ _ := Tick.mem_pull ..
   dim_pull _ _ _ := Tick.dim_pull ..
 
-  legal_run _ _ := by legal
   legal_push := by
     legal_intro I A hA U hU t ht
     obtain ⟨d,_,e⟩ := clock_lift ht.asLegal

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Payload.Parameters
@@ -19,12 +20,6 @@ variable [NumberField K] (s : Stage K)
 def wpre (k : ℕ) := k * log 2 + 10 * s.P
 def z (k : ℕ) := k * log 2 + 20 * s.P
 def v (k : ℕ) := s.L * (k * log 2) + s.W
-
-lemma z_nonneg (k) : 0 ≤ s.z k := by
-  unfold z
-  have : 0 ≤ log (2:ℝ) := by linarith [ln2_dn]
-  have := s.P0
-  positivity
 
 lemma v_exp (k) : exp (s.v k) = (2:ℝ)^(k*s.L) * exp s.W := by
   rw [v, exp_add, ← exp_bits, Nat.cast_mul]

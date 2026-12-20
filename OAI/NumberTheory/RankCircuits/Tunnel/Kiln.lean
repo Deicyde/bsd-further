@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank changes: sparse contracts.
 public import OAI.NumberTheory.RankCircuits.Flags.Loss
@@ -18,8 +19,6 @@ structure Kiln (p : V.Pt → Prop) : Prop where
   const (t) : p (V.const t)
   add {x y} : p x → p y → p (x+y)
   smul {x} : p x → ∀ t : g.R, p (t • x)
-  clip {x} : p x → ∀ t, p (x.clip t)
-  closed (x) : (∀ ε, 0 < ε → ∃ y, p y ∧ x.d y ≤ ε) → p x
   stack {I : NSA.Obj.{0}} [Testable I] (x : I → V.Pt) (r : I → ℕˢ) (a : I → Prop) :
     Legal x → Legal r → Legal a →
     (∀ i, a i → g.Mod (r i)) →
@@ -30,14 +29,11 @@ structure Kiln (p : V.Pt → Prop) : Prop where
 /-- A legal convex function with the listed closure properties has a kiln of zeros. -/
 theorem Kiln.of_convex {L : V.Pt → g.R}
     (legal_L : Legal L) (convex_L : Convex L) (nonneg : ∀ x, 0 ≤ L x)
-    (zero_const : ∀ t, L (V.const t) = 0) (le_clip : ∀ x t, L (x.clip t) ≤ L x)
-    (s : ∀ x, L x = 0 → ∀ t : g.R, L (t • x) = 0)
-    (h : ∀ x : V.Pt, (∀ ε, 0 < ε → ∃ y, L y = 0 ∧ x.d y ≤ ε) → L x = 0) :
+    (zero_const : ∀ t, L (V.const t) = 0)
+    (s : ∀ x, L x = 0 → ∀ t : g.R, L (t • x) = 0) :
     Kiln fun x => L x = 0 where
   const := zero_const
   smul := s _
-  closed := h
-  clip e _ := le_antisymm ((le_clip ..).trans e.le) (nonneg _)
   add {x y} hx hy := by
     rw [show x+y = (2:g.R) • x.seg y (1/2) by flat x y; cash]
     have bound := convex_L x y (t := 1/2) (by cash) (by cash)
@@ -57,10 +53,9 @@ theorem Kiln.of_convex {L : V.Pt → g.R}
     exact ⟨l,al,lower l al v,by cash [convex_L (x k) (x l) p q]⟩
 
 theorem Loss.kiln (L : Loss V)
-    (s : ∀ x, L x = 0 → ∀ t : g.R, L (t • x) = 0)
-    (h : ∀ x : V.Pt, (∀ ε, 0 < ε → ∃ y, L y = 0 ∧ x.d y ≤ ε) → L x = 0) :
+    (s : ∀ x, L x = 0 → ∀ t : g.R, L (t • x) = 0) :
     Kiln fun x => L x = 0 :=
-  Kiln.of_convex L.legal_to L.convex L.nonneg L.const L.clip s h
+  Kiln.of_convex L.legal_to L.convex L.nonneg L.const s
 
 end Arena
 end OAI.NumberTheory.RankCircuits

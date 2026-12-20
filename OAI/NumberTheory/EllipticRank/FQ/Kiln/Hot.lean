@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.FQ.Kiln.FastPi
 
@@ -47,15 +48,3 @@ abbrev hotCompiler (z : Input) : Low.Hot (H z) where
     Lab.window _ hg ha s k
   supply := Flash.supply
   reset h := h
-  roll g _ _ _ hg ha ht := by
-    obtain ⟨d,hd,e⟩ := Motor.clock_lift ht
-    have l : IsInternal (fun i => (d (g i)).val) :=
-      (Legal.internal (f := fun p => (d p).val) (by legal)).comp hg
-    rintro ⟨_,s,k⟩ ⟨_,u,v⟩
-    have a := (local_frame ha).pull hg
-    refine ⟨⟨_,Wide.run a s l, fun i => ?_⟩,
-      ⟨_,Wide.pre a s u l, fun i => ?_⟩⟩
-    · rw [Lab.zone_run,k,Motor.roll_eq_push]
-      exact Tick.push_congr _ _ _ (e _).symm
-    · rw [Lab.zone_pre,k,v,Motor.pre_eq_pull]
-      exact Tick.pull_congr _ _ _ _ (e _).symm

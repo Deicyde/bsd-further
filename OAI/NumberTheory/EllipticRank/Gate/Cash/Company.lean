@@ -54,8 +54,6 @@ lemma mask_cost (u) : (q.m.set u).x.ht ≤ (t.item u).h + (t.N:ℝ)⁻¹ :=
   sub_le_iff_le_add'.mp ((q.m.set u).pays.2.2.1.trans (q.mask_loss C u))
 
 lemma quality : q.cast.Quality where
-  tone k := (q.supplier k).tone
-  side _ := rfl
   fresh_rate := q.m.rate
   fresh_cost := q.m.cost
   gate_rate _ := t.twin_e r
@@ -83,7 +81,6 @@ lemma supply_cost : ∀ k, (q.supplier k).ht ≤ (t.I.M:ℝ)^4
   | .nil _ => (Pile.nil_ht ..).le.trans (by positivity)
 
 lemma meets : q.cast.Meets where
-  rate_nn s := div_nonneg (q.cast.packet s).desk.2.e_nonneg (t.E_pos r).le
   cost_nn s := div_nonneg (q.cast.packet s).desk.2.ht_nonneg (t.Z_pos r).le
   rate_le
     | .key k => q.supply_rate C k

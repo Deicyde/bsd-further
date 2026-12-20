@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Rebase.Invoice
 
@@ -90,23 +91,6 @@ theorem cost_zero : b.paper.cost s p .canon = 0 := by
   have i := b.loose_dim hs hp b.paper.zero_seat
   rw [z.unwind_seat_zero] at i
   rw [b.ledger hs hp,i,sub_self]
-
-open Classical in
-theorem basin_dim {m} (hm : b.paper.Valid m) :
-    (b.paper.tray s p q m).dim =
-      (show b.paper.G.R from (3 * z.B / 2 * (b.amount * z.G.res s.mu) : z.G.R)) + b.paper.cost s p m -
-        (if p = z.q then (show b.paper.G.R from b.amount * z.G.res (z.fare z.q q * s.nu)) else 0) := by
-  have d := b.tray_diff hs hp hq
-    (show b.paper.Valid (z.unwind p q .canon) from b.paper.safe_unwind p hq) hm
-  rw [b.loose_dim hs hp hq,Params.unwind] at d
-  by_cases e : p = z.q
-  · subst p
-    rw [ite_eq_left rfl,b.negative hs hp b.paper.valid_canon hq,b.cost_zero hs hp] at d
-    rw [ite_eq_left rfl]
-    linarith only [d]
-  · rw [ite_eq_right e,b.cost_zero hs hp] at d
-    rw [ite_eq_right e]
-    linarith only [d]
 
 end Span
 

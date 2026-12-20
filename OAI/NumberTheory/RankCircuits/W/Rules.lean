@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.W.Carry
@@ -20,7 +21,6 @@ theorem worldRules (S : Scene) (p : Nat.Primes) : Rules S p where
   carries_closed := carries_closure
   digit := digit_readout
   quiet_hit _ _ := QuietThrough.hit
-  quiet_residue := quiet_residue_tuple
   quiet_mod := quiet_residue_Cp
 
 end World

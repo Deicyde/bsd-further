@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Harp.Metronome
 -- OAI.NumberTheory.EllipticRank changes: Ukulele; sparse.
@@ -44,7 +45,6 @@ variable {z}
 theorem Recital.inTune [z.PitchEngine] (a : z.Recital gS r t X) :
     z.harp.InTune r t X where
   trace := a.trace
-  mod hx := (a.costs_ax hx).mod
   scale hx hc := a.ax_scale hx hc
   para hx hy := a.ax_para hx hy
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Gunwale
 public import OAI.NumberTheory.EllipticRank.Oscillator.Unblemished
@@ -43,7 +44,6 @@ theorem avenue_OK [z.Ukulele] (s : z.HasStrings) {c} (r : z.CutRecord c) : z.Pav
     rwa [r.book.zero,HX.Obj.Flag.cut_zero,ite_eq_right (by trop)] at a
   pave_const x h := z.canal_flat z.scope x (tight_iff.mpr (h.pinned (Classical.arbitrary _)))
 
-  pave_dim u h := z.canal_dim z.scope (z.avenueFerry u h)
   pave_leak u v h g := z.canal_leak z.scope (z.avenueFerry u h) (z.avenueFerry v g)
   perm {u v h g} f e := z.canal_perm (z.avenueFerry u h) (z.avenueFerry v g) f e
   drive {u h} _ t e _ a b := z.canal_drive s (z.avenueFerry u h) t e a b

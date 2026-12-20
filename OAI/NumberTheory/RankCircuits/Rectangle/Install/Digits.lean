@@ -27,14 +27,11 @@ lemma digits : DigitPage z.press where
   arc_shift {p x a} _ _ _ := z.lunar_shift p x a
   arc_free_mass p x := z.lunar_free p x.strip
   cut_arc {_ _ _ a} p x y l _ := z.snip_lunar p x.strip y.strip (z.mild l) a
-  arc_vy {_ _ _ a} p g _ := z.lunar_iy p g a
   arc_shift_vy {_ _ _ _ a} p x y g _ := z.lunar_shift_iy p x y (z.mildEq g) a
   cut_shift_zero p x y g b l := z.snip_shift_zero p x y (z.mild g) b (z.mild l)
   ey_arc_surj s p x l := z.launch_arc p s x (.of_le l.le)
   ey_prefix_eq s p x b _ g h l :=
     z.level_eq s x.strip ⟨p,b.strip,z.mildEq g.symm⟩ h (z.mild l)
-  prefix_le_ey s p x b _ h l :=
-    z.level_slot s x.strip p b.strip h (z.mild l)
 
 end Boat
 end OAI.NumberTheory.RankCircuits.Square

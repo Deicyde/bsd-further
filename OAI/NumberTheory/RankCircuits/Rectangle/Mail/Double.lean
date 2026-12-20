@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: replaced old Twin bridge with double-hull analog of Vessel.Carry -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Mail.Prepaid
@@ -61,13 +62,6 @@ lemma carry₂_mul (h : z.Visa s .canon .canon A) (k : z.Visa s .canon .canon B)
     z.carry₂ s p (A*B) = (z.carry₂ s p A).comp (z.carry₂ s p B) :=
   (z.twin_visa hp hs (h.mul k) ((z.note_poem s A).mul (z.note_poem s B))).eq
     ((z.twin_poem hp hs h).comp (z.twin_poem hp hs k)) rfl
-
-lemma clipHull_carry₂ (l : t ≤ s) (h : z.Visa s .canon .canon A) :
-    (z.clipHull₂ s t p).comp (z.carry₂ s p A) =
-      (z.carry₂ t p A).comp (z.clipHull₂ s t p) :=
-  ((z.plot_clipHull₂ hp hs l).comp (z.twin_poem hp hs h)).eq
-    ((z.twin_visa hp (hs.mono l) (h.mono l) ((z.note_poem s A).mono l)).comp
-      (z.plot_clipHull₂ hp hs l)) (by simp)
 
 lemma carry₂_mask (U) (f : IPred (z.k.fin p)) :
     (z.carry₂ s p (z.mask f)).image U ≤ U := by

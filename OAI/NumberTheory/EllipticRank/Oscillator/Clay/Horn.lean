@@ -41,8 +41,6 @@ variable {A : Arena topS} (E : EC.Env) (V : A.Obj)
 @[internal] def touched {I : Obj.{0}} (p : HPerm I) : ℝˢ :=
   ★(Nat.card {x // p x ≠ x} / (Nat.card I : ℝ))
 
-@[trop_unfold] def cueBox : topS.R := topS.res (Q 980)
-
 /-- Lower seam for the Ramp construction.
 
 Signed Gaussian field (`air`) with enough relabelings (`action`).
@@ -72,7 +70,6 @@ structure Horn where
 
   chip : SongChip E → V.Pt
   legal_chip : Legal chip
-  box_chip (s) : (chip s).box cueBox
   hit_chip (k) (soft : Soft (select k)) :
     chip (hit k) = air (select k)
   blank_chip : chip (opack fun _ => blank E) = 0

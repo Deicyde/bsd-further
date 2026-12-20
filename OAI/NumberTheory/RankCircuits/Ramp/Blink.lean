@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Ramp.Thermal
@@ -121,13 +122,5 @@ theorem blink {g : Move} {a : Shape}
   have n := (block_near near).mul (HardNear.refl (frame b)) (frame_mild b) mild
   rw [bent,inv_mul_cancel_right] at n
   exact fun _ m => mass_hard n shape m
-
-theorem beacon_turn {a : Shape} (h : Turn a) (F : Shape) (s : ℝˢ) :
-    beacon E (a * F) s = beacon E F s := by
-  have : markCost E (a*F) s = markCost E F s := by
-    funext x z
-    rw [markCost,markCost,massQuad,massQuad,hm_mul,hmvec_mul,h.hvnorm]
-  unfold beacon intent
-  rw [this]
 
 end OAI.NumberTheory.RankCircuits.Ramp

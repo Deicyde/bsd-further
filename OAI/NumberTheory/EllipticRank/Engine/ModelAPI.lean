@@ -60,17 +60,6 @@ theorem rep_pin (p : H.model.Pin o A) :
     ∃ x, H.Live o x ∧ H.pin o x = p :=
   Point.rep p
 
-theorem present_pin {I : NSA.Obj} [Testable I] {W : I → K.Wire}
-    {p : ∀ i, H.model.Pin o (W i)} (h : Legal p) :
-    ∃ x : ∀ i, H.Signal (W i), Legal x ∧ (∀ i, H.Live o (x i)) ∧
-      p = fun i => H.pin o (x i) :=
-  rep_point h
-
-theorem legal_pin {I : NSA.Obj} {W : I → K.Wire} {x : ∀ i, H.Signal (W i)}
-    (h : ∀ i, H.Live o (x i)) (l : Legal x := by legal) :
-    Legal (fun i => H.pin o (x i)) :=
-  legal_snap h l
-
 /-- Membership via socket solution. -/
 theorem mem_zone {E : H.Ticket A} {p : H.model.Pin o A} :
     p ∈ₕ H.zone E ↔ ∃ i, H.Ready o i ∧ H.Silent o (plug i ▷ E.g) ∧

@@ -145,7 +145,6 @@ def mill : Mill S.D.book S.V where
   pair i k := R.charge (z i - z k)
   edge i s := S.label (0 - u.δ (core I) i s)
   turn := P.turn
-  legal_label := by legal
   legal_f := by legal
   legal_g := by legal
   legal_A := by legal

@@ -42,8 +42,6 @@ def etch_vy (p x y A) :=
         (b.syncL.vy hp (z.hatch_pass hj))
         (b.syncU.vy hp (z.hatch_pass hj)))
 
-@[legal] theorem legal_etch_vy : Legal b.etch_vy := by unfold etch_vy; legal
-
 def etch_vy₂ (p x y A) :=
   etch (b.rf₂ x p) (b.rf₂ y p) (z.vy₂ p x y A)
     (z.Has p ∧ z.Hatch x y A) (by
@@ -52,8 +50,6 @@ def etch_vy₂ (p x y A) :=
         (b.ff₂ hj.1 hp) (b.ff₂ hj.2.1 hp)
         (b.syncL.vy₂ hp (z.hatch_pass hj))
         (b.syncU.vy₂ hp (z.hatch_pass hj)))
-
-@[legal] theorem legal_etch_vy₂ : Legal b.etch_vy₂ := by unfold etch_vy₂; legal
 
 def etch_ev (s x) :=
   etch (b.rx x) (b.rx s.mu) (z.ev s x)

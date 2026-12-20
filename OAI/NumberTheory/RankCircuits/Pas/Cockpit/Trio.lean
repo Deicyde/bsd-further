@@ -22,7 +22,6 @@ variable (b : Board S X) (g m y : Dial S X)
 structure Trio : Prop where
   gun : b.Tuned g
   mast : b.Tuned m
-  yaw : b.Tuned y
   gun_mast : g.Amity m
   mast_yaw : m.Amity y
   gun_eq {k} : LoadsRaw k → g k = y k * m k
@@ -98,9 +97,6 @@ lemma Rigged.trio {b : Board z.Spect X} {f} (h : Rigged b f)
   mast := ⟨h.fuel,
     fun k l hk hl => by rw [hm,hm]; exact h.commute (hk.safe_flag T) (hl.safe_flag T),
     fun hp hk hl r => by rw [hm,hm]; exact h.fits hp (hk.safe_flag T) (hl.safe_flag T) (r.harmonic_flag T)⟩
-  yaw := ⟨h.fuel,
-    fun k l _ _ => by rw [hy,hy]; exact h.commute (T.pivot_safe _) (T.pivot_safe _),
-    fun hp _ _ r => by rw [hy,hy]; exact h.fits hp (T.pivot_safe _) (T.pivot_safe _) (r.harmonic_pivot T)⟩
   gun_mast _ _ hk hl := by rw [hg,hm]; exact h.commute (hk.safe_rock T) (hl.safe_flag T)
   mast_yaw _ _ hk _ := by rw [hm,hy]; exact h.commute (hk.safe_flag T) (T.pivot_safe _)
   gun_eq hk := by rw [hg,hy,hm]; exact h.mul (T.pivot_safe _) (hk.safe_flag T) (hk.safe_rock T)

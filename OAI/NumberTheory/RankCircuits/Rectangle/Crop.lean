@@ -39,8 +39,6 @@ abbrev onCrop (f : X ⟶ₕ Y) := f.subMap _ _ (f.carries_rollIm a)
 def crop (f : X ⟶ₕ Y) : X.crop a b ⟶ₕ Y.crop a b :=
   (f.onCrop a).quoMap _ _ ((f.onCrop a).carries_rollIm b)
 
-@[legal] theorem legal_crop : Legal (@crop G kx C _) := by unfold crop onCrop; legal
-
 theorem crop_proj {s} (f : X ⟶ₕ Y) (x : (X.rollIm a).obj.El s) :
     f.crop a b (X.cropProj a b x) = Y.cropProj a b (f.onCrop a x) := by
   exact quoMap_proj ..

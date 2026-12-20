@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -24,7 +25,6 @@ variable {R} {z w : Ink}
 @[internal] def stamp (C : Cabinet) (z : Ink) : Tariff C.k := arch (tint C.E z / 2)
 def label (S : Stage C.z) (z : Ink) := S.label (stamp C z)
 
-@[legal] theorem legal_label : Legal (label S) := by unfold label; legal
 @[simp] theorem stamp_zero : stamp C 0 = 0 := by simp [stamp]
 @[simp] theorem label_zero : label S 0 = baseLabel S := by simp [label]
 

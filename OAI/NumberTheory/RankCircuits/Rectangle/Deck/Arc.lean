@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: fair boat, sparse, mass scaling -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Film
@@ -112,19 +113,6 @@ lemma snip_lunar (hp : z.Has p) (hx : z.Strip x) (hy : z.Strip y) (l : x ≤ₐ[
   have i := (z.step_digits hp hx).min k l
   exact ((z.sign_lunar i a b).bow_comm (z.sign_lunar k a b) (z.sign_snip hy i)
     (z.model_stageY i).fits (Rod.sends_one.mpr (z.rim_anti (min_le_right ..)))).symm
-
-lemma nib_wall {A} (h : z.OK A) (j r) : (z.nib (p := p) A).Sends (z.wall j r) (z.wall j r) := by
-  refine Rod.Sends.sup ?_ ?_
-  · exact ((Wind.sends ..).mpr (z.nib_earth h)).to le_sup_left
-  · exact ((Wind.sends ..).mpr (z.nib_earth h)).to le_sup_right
-
-lemma lunar_iy (hp : z.Has p) {A} (h : z.Pass x x A) (a b) :
-    (z.lunar p x a b).comp (z.vy p x x A) = (z.vy p x x A).comp (z.lunar p x a b) := by
-  have i := z.step_digits hp h.left.strip
-  have m := z.sign_lunar i a b
-  have e := m.bow_comm m ((z.sign_iy hp h).mono (z.tailstock_rim _)) (z.model_stageY i).fits
-    (z.raise_send (z.nib_sea h.ok) (z.nib_wall h.ok _ _))
-  exact e
 
 lemma shift_wall (j e r : ℕˢ) : z.ballast e ◃ z.wall j r ≤ z.wall (p := p) (e+j) r := by
   rw [wall,Wind.sup,← Wind.mul, ← ballast_add,

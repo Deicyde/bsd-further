@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Bisq.Digest.Cast
 public import OAI.NumberTheory.EllipticRank.Bisq.Digest.Form
@@ -76,7 +77,7 @@ theorem turn {g : Move} {F : Shape} {d : HMatrix Marker Bit ℝ}
   rw [played_d]
   suffices (z.seed.d ((z.motionPlay g)⁻¹ z.seed)).val ^ 2 =ₐ[gS.v] 0 by trop
   exact plays_seed.majority_d (plays_backmove g) r.near (by trop) (by trop)
-    (fun c n => by rtrop only [s.glossy.chimes.turn r t n])
+    (fun c n => by rtrop only)
 
 theorem ui_played (g : Move) {P} (m : MostTiles P)
     (h : ∀ b, P b → (s.pot.seed b).UI (s.pot.shifted g b)) :

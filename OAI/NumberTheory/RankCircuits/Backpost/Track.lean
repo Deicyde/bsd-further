@@ -126,20 +126,6 @@ theorem add : t.Link (x + x') (y + y') := by
 theorem seg (a : g.R) : t.Link (x.seg x' a) (y.seg y' a) := by
   unfold Pt.seg; exact (h.smul _).add (k.smul _)
 
-private theorem lattice :
-    t.Link (x ⊓ x') (y ⊓ y') ∧ t.Link (x ⊔ x') (y ⊔ y') := by
-  obtain ⟨b,e,l,r,m⟩ := t.sort h k
-  have : b = 0 ∧ e = 0 := by constructor <;> cash [l.nonneg,r.nonneg]
-  rcases this with ⟨rfl,rfl⟩
-  exact ⟨l,r⟩
-
-theorem inf : t.Link (x ⊓ x') (y ⊓ y') := (lattice h k).1
-theorem sup : t.Link (x ⊔ x') (y ⊔ y') := (lattice h k).2
-
-omit k in
-theorem clip (a) : t.Link (x.clip a) (y.clip a) :=
-  (h.sup (t.const _)).inf (t.const _)
-
 end Link
 end Track
 end OAI.NumberTheory.RankCircuits.Arena

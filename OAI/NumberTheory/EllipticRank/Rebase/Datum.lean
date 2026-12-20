@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Rebase.FullRead
 
@@ -39,9 +40,6 @@ instance digit : DigitPage b.paper where
   cut_arc hp hx hy xy ha d := ((b.sends_cut hp hy hx xy).comp (b.sends_arc hp hy ha d)).eq
     ((b.sends_arc hp hx ha d).comp (b.sends_cut hp hy hx xy))
     (z.cut_arc hp (b.width hx) (b.width hy) (b.near_le xy) ha d)
-  arc_vy hp j ha d := ((b.sends_arc hp j.right ha d).comp (b.sends_vy hp j)).eq
-    ((b.sends_vy hp j).comp (b.sends_arc hp j.left ha d))
-    (z.arc_vy hp (b.pass j) ha d)
   arc_shift_vy {p _ _ e _} hp hx hy w ha d := by
     have t := b.sends_vy hp (b.paper.pass_power (p := p) (e := e) hx hy (by trop))
     exact ((b.sends_arc hp hy ha d).comp t).eq (t.comp (b.sends_arc hp hx ha d))
@@ -52,7 +50,6 @@ instance digit : DigitPage b.paper where
   ey_arc_surj {s _ _} hs hp hx w := ((b.sends_ey hs hp hx).comp (b.sends_arc hp hx s.a_pos _)).surj
     (b.ff (b.slim hx) hp) (b.fy hs hp _) (by rw [Hom.image_comp,b.syncU.ey_arc hs hp w])
   ey_prefix_eq hs hp hx ha g e h := b.full_read hp hx ha g hs h e
-  prefix_le_ey hs hp hx ha g h := b.suffix_rolls hp hx ha g hs h
 
 end Span
 

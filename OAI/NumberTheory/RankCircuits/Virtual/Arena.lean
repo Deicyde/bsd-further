@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Virtual.Prices
@@ -83,8 +84,6 @@ def arena : Arena C v where
   free := P.free
   convex := P.convex
   move := P.move
-  copy := P.copy
-  mask_zero := P.mask_zero
   model _ _ _ _ _ := ((worst_theory v _ _).model _).map _
   extend := by
     intro α β _ _ _ _ c ts _ m f _ x w _ d us _

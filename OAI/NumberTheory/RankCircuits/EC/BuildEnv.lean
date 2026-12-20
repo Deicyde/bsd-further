@@ -39,15 +39,6 @@ variable {r : ℕ}
 namespace Geo
 variable {E : Geo} {S : Shoots r} {ell : Nat.Primes}
 
-lemma tors_sep (E : Geo) (p : Nat.Primes) (e : ℂ ≃+* Cp p) (P)
-    (ne : P ≠ 0) (ht : IsOfFinAddOrder P) {C : ℕ}
-    (hc : E.Cgeo ≤ C) (hp : p.val ≤ C) :
-    1 / (C : ℝ) ≤ E.delta (.fin e) P := by
-  have large := p.prop.two_le
-  rcases (E.rho_le_one (.fin e) P).eq_or_lt with eq|lt
-  · mist only [E.slack_max (.fin e),eq,large,hc,hp]
-  · mist only [E.rho_tors e ne ht,E.delta_small _ lt,large,hp]
-
 lemma build_env (hr : 0 < r)
     (hell : E.cutoff ≤ ell.val)
     (h : E.Primed S (through ell.val)) :
@@ -97,9 +88,7 @@ lemma build_env (hr : 0 < r)
       intro t
       obtain ⟨x,hx⟩ := hd t
       have le : d ≤ C := Nat.le_add_left ..
-      exact ⟨_,⟨x,rfl⟩,(hx.trans dD.le).trans (by exact_mod_cast le)⟩
-    sep := fun p hp e P ne ht =>
-      E.tors_sep p e P ne ht (by dsimp [C]; omega) (bound p hp) }
+      exact ⟨_,⟨x,rfl⟩,(hx.trans dD.le).trans (by exact_mod_cast le)⟩ }
   let T : B.Tune (Fin r ⊕ Bool) :=
     ⟨S.gen,S.generates,h.bar_ok,h.all_fixed⟩
   exact T.exists_env

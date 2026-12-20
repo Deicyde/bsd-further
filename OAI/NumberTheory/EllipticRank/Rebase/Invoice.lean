@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Rebase.Print
 public import OAI.NumberTheory.EllipticRank.Rebase.ThroughImage
@@ -136,18 +137,6 @@ theorem change_range (j : z.Sub s p m n) :
     (z.free_Y_mass hs hp (b.valid hm)) (z.free_Y_mass hs hp (b.valid hn))
     (b.syncU.free_knot hs hp _) (b.syncU.free_knot hs hp _)
     (half_lt_self z.B_pos) (z.change_half hs hp (b.valid hm) (b.valid hn) j) (h.high r v)
-
-include hq
-
-theorem tray_diff :
-    (b.paper.tray s p q n).dim - (b.paper.tray s p q m).dim =
-      b.paper.cost s p n - b.paper.cost s p m := by
-  have e {a d} (ha : b.paper.Valid a) (hd : b.paper.Valid d) (j : z.Sub s p a d) :
-      (b.paper.tray s p q d).dim - (b.paper.tray s p q a).dim =
-        b.paper.cost s p d - b.paper.cost s p a :=
-    (b.fee hs hp hq ha hd j).symm.trans (b.invoice hs hp ha hd j)
-  have hr := hm.twist (b.paper.mod_gapBill hs hp hm hn)
-  linarith [e hr hn (z.sub_gapBill ..), e hr hm (z.sub_twist ..)]
 
 end Span
 

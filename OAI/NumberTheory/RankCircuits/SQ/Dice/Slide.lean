@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse). -/
 module
 
@@ -68,7 +69,6 @@ structure Speeds (a : Game k I) where
   κ : z.G.R
   pos : 0 < κ
   small : k.f.Mod κ
-  live : k.f.Mod κ.val⁻¹
   α : I → z.G.R
   move (i : I) : 0 ≤ α i ∧ k.f.Mod (α i)
 

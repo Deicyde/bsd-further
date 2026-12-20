@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Geo.Aperture
@@ -87,7 +88,6 @@ def rig : SAM.Rig (Axes p) (Tests p) (meter p G) (a.X f).obj (a.Z f).obj where
   u := a.subBeat (mouth f) (by standardize; exact f.rotates_input)
   v := a.subBeat (endZ f) (by standardize; exact f.rotates_output)
   stable_x l := a.subBeat_stable _ _ l
-  stable_z r := a.subBeat_stable _ _ r
   shift _ := a.shift f
   legal_shift := by unfold shift; legal
   lock _ s u n := by

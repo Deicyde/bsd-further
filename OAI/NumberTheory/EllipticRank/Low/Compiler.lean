@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.Roll
 public import OAI.NumberTheory.EllipticRank.Oracle.Defs
@@ -103,11 +104,6 @@ structure Hot (H : HX G K) [H.Rolls] extends Compiler H where
     Legal a → Legal Z → Fast (fun _ => 0) Z
   reset {I : Obj.{3}} {d} {a : I → K.Wire} {Z : ∀ i, H.Zone (a i)} :
     Fast d Z → Fast (fun _ => 0) Z
-  roll {I : Obj.{3}} {P : Probe} {a : P → K.Wire} (g : I → P) (t : P → G.R)
-      {U V : ∀ i, H.Zone (a (g i))} :
-    IsInternal g → Legal a → Legal t → Fast (fun _ => 0) U → Fast (fun _ => 0) V →
-    Fast (fun _ => 0) (fun i => (U i).roll (t (g i))) ∧
-    Fast (fun _ => 0) (fun i => (U i).rollPre (t (g i)) (V i))
 
 /-- Compiler for FQ at one fixed rebate depth. -/
 structure Pairing (C H : HX G K) [H.Rolls] {L : Obj.{0}}

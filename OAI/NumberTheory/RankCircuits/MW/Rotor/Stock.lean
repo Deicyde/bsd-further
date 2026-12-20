@@ -108,7 +108,6 @@ theorem good : (kite R z w).Good R.B where
   r i := (h.marks _).le
   t i j := ((h.marks _).sub (h.marks _)).le
   comm i j := (R.charge_neg).symm.trans (by simp [neg_sub,kite])
-  self i := by simp [kite]
   unit := by rw [bid_eq]; exact h.paid.2
   center i := by
     rw [Kite.mix,mass_eq,bid_eq]

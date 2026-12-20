@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Payload.Radio
@@ -154,7 +155,6 @@ lemma valid : d.layout.Valid s.ϖ s.soft s.m s.a d.b s.g s.A s.B s.C d.responses
       exact dvd_mul_right _ _
     · exact Or.inr ((d.radio j).signal_even m)
   lift := d.lift
-  nonneg := s.z_nonneg d.k
   size j m := s.parcel_size (Msg.parcel m j)
   pre j := by
     refine ⟨Sum.inl j, s.central.supplies d.fit 1 ?_, fun _ => rfl, ?_⟩

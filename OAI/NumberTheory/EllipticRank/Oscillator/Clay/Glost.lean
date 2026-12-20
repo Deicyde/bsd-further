@@ -108,10 +108,6 @@ structure Sings : Prop where
 
 /-- Single-tile movement. -/
 structure Chimes : Prop where
-  turn {g : Move} {F : Shape} {d : HMatrix Marker Bit ℝ}
-    (r : Realizes g (blockGL F d 1)) (t : Turn F)
-    {b : Tile} (near : HardNear gS (physical g b) (blockGL F d 1)) :
-    (p.seed b).Near gS (p.shifted g b)
   resonates :
     ∃ f : Profile, ∀ {x : MVec} {g : Move} {d} {b : Tile},
       (∀ j, |x j| ≤ U) →

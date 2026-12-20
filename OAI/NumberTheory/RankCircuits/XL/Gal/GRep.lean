@@ -111,7 +111,6 @@ theorem Adequate.irred {r : GRes p} (h : r.Adequate) : r.Irred := by
 abbrev Ur (q : Nat.Primes) : Prop := (r.here q).Ur
 abbrev Tame (q : Nat.Primes) : Prop := (r.here q).Tame
 abbrev ScalarI (q : Nat.Primes) : Prop := (r.here q).ScalarI
-abbrev ScalarW (q : Nat.Primes) : Prop := (r.here q).ScalarW
 def Mild : Prop := ∀ q ≠ p, (r.here q).Mild
 
 end GRes

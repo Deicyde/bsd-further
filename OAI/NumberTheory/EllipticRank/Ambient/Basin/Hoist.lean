@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Rebase.Raw
@@ -23,8 +24,6 @@ abbrev stitch : Printing z.toSheets :=
     res := z.res
     rad := z.rad
     legal_vx := z.legal_vx
-    legal_vy := z.legal_vy
-    legal_vy₂ := z.legal_vy₂
     legal_ev := z.legal_ev
     legal_br := z.legal_br
     legal_res := z.legal_res

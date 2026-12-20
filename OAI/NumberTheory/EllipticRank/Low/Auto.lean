@@ -15,7 +15,7 @@ set_option synthInstance.maxSize 4096
 open OAI.NumberTheory.RankCircuits.Square
 
 namespace Tune
-attribute [relay] fix0 fix1 fix2 fix3 Fix.add Fix.sub Fix.mul Fix.max Fix.min
+attribute [relay] fix0 fix1 fix2 Fix.add Fix.sub Fix.mul Fix.max Fix.min
     Fix.half fix_res Fix.times Span.add Span.sub zero
 end Tune
 namespace Portal

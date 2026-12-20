@@ -18,8 +18,6 @@ def extra (m : x.Meets) : (x.palette m).Extra :=
 /-- Cast requirements, including sector typing, mask tags, rates and
 costs. -/
 structure Quality : Prop where
-  tone (k : t.Key) : t.Tone r _ (x.packet (.key k))
-  side (a) : x.packet (.aux a) = (t.side r).packet a
   fresh_rate : x.rate (.key (.mark (.mask none))) = (t.Pair r).vol
   fresh_cost : x.cost (.key (.mark (.mask none))) = 0
   gate_rate (a) : x.rate (.key (.mark (.gate a))) = (t.S r).vol

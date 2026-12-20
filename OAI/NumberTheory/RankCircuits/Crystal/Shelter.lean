@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank. -/
 module
 public import OAI.NumberTheory.RankCircuits.VF.Ratio
@@ -45,7 +46,6 @@ end
 structure Shelter (g : Scale) (X : z.Z.Pt) (m : Rod z.E) (q : ℝˢ) : Prop where
   zone : Harp.Zone g
   gentle : z.Gentle X
-  box : X.box rail
   fits : X.Fits g
   guarded : z.Guarded X m q
   price : g.Mod (z.toot X m q)
@@ -60,7 +60,7 @@ theorem StageRow.shelter [z.RichHarp] {a t} (h : z.StageRow a t X) (zone : Harp.
   have recit := h.plays zone
   rw [← register_rod (t:=t)]
   simp only [profile_entry] at m
-  exact ⟨zone, recit.gentle, h.railed, recit.fits,
+  exact ⟨zone, recit.gentle, recit.fits,
     h.bassRow.guarded bass f (fun b i => by trop [m b i]),
     (recit.toResonates.costs_toot v (by trop) m).mod⟩
 

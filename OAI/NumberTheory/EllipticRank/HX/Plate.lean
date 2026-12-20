@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.HX.Little
 
@@ -32,7 +33,6 @@ structure Plate (h : D ≤ G) (X : C.Obj) where
     Tight ((onPi h X W hw).hom.preimage (.pi U))
 
   legal_length : Legal (fun A U (_ : Tight U) => @length A U)
-  length_bot (A) : @length A ⊥ = 0
   length_mono {A} {U V : (on h X A).Sub} :
     Tight U → Tight V → U ≤ V → length U ≤ length V
   length_modular {A} {U V : (on h X A).Sub} :

@@ -103,9 +103,6 @@ structure Hot (c : Cold o swing ξ ε m) (r : Grove) where
   bar_res {n s t h} (hs : r.Tag ε n s) (ht : r.Tag ε n t) (H : Size h ε) :
     t ≤ s →
     (bar hs H).Passes (bar ht H) ((z.main.resY s t r.p .canon).bar (z.main.G.res h))
-  bar_cut {n s h h'} (hs : r.Tag ε n s) (H : Size h ε) (H' : Size h' ε)
-      (le : z.main.G.res h' ≤ z.main.G.res h) :
-    (bar hs H).Passes (bar hs H') ((z.main.Y s r.p .canon).barCut le)
 
   lens {i j s t} (hs : r.Tag ε i s) (ht : r.Tag ε j t) (ij : i < j) :
     Car (z.main.Lens s t r.p)

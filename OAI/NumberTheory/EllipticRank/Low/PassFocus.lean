@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Low.Preflight
 
@@ -92,9 +93,6 @@ theorem getDigitPage : DigitPage o.out where
   cut_arc := by
     intro p x y a h1 h2 h3 h4 h5 b
     ferry F.tune using @DigitPage.cut_arc false z _ p x y a h1 h2 h3 h4 h5 b
-  arc_vy := by
-    intro p x A a h1 h2 h3 b
-    ferry F.tune using @DigitPage.arc_vy false z _ p x A a h1 (F.pass h2) h3 b
   arc_shift_vy := by
     intro p x y e a h1 h2 h3 h4 h5 b
     ferry F.tune using @DigitPage.arc_shift_vy false z _ p x y e a h1 h2 h3 h4 h5 b
@@ -107,8 +105,4 @@ theorem getDigitPage : DigitPage o.out where
   ey_prefix_eq := by
     intro s p x b e h h1 h2 h3 h4 h5 h6 h7 h8
     ferry F.tune using @DigitPage.ey_prefix_eq false z _ s p x b e h h1 h2 h3 h4 h5 h6 (F.mod h7) h8
-    all_goals assumption
-  prefix_le_ey := by
-    intro s p x b h h1 h2 h3 h4 h5 h6 h7
-    ferry F.tune using @DigitPage.prefix_le_ey false z _ s p x b h h1 h2 h3 h4 h5 (F.mod h6) h7
     all_goals assumption

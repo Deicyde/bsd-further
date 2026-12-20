@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Marina
 public import OAI.NumberTheory.EllipticRank.Oscillator.Pocket
@@ -61,10 +62,6 @@ theorem canal_flat (x : p.tape.Sub) (t : p.Tight x) :
     z.canal p (Inkpot.flat _ x t) = x := by
   have e : z.armada p (Inkpot.flat _ x t) = x := z.marina.pave_flat (z.loom p) x t
   rw [canal,e]; exact t.tint_fix _ (fun _ => rfl)
-
-theorem canal_dim (F : z.Ferry p) : (z.canal p F).dim = F.val.vol := by
-  rw [canal,HX.Obj.Iso.dim_image,armada,Pier.pave_dim]
-  exact z.mouth_avg (f:=fun x => (F.val.val x).dim) (by legal)
 
 theorem canal_leak (F H : z.Ferry p) : (z.canal p F).leak (z.canal p H) = F.val.loss H.val := by
   rw [canal,canal,HX.Obj.Iso.leak_image,armada,armada,Pier.pave_leak]

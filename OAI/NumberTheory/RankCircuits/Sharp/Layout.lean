@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Encoder
@@ -102,7 +103,6 @@ structure Valid (l : Layout L d) (ϖ : 𝓞 K) (soft : Bool) (m : ℕ)
   divisible i : i ∈ d.pad → ∀ s, (ϖ ∣ d.center i s ∨ (2 : 𝓞 K) ∣ d.center i s)
 
   lift j s s' : (2:𝓞 K)^l.k ∣ l.p j s - l.p j s' → l.p j s = l.p j s'
-  nonneg : 0 ≤ l.z
   size j s (σ : Arch K) : ‖σ (l.p j s)‖ ≤ exp l.z
   pre j : ∃ i : d.I,
     Supplies soft a g b 1 (d.band i) ∧

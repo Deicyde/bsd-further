@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Gate.Theater
 public import OAI.NumberTheory.EllipticRank.ANG.SKU
@@ -22,7 +23,6 @@ def base := (t.n : ℝ) * Nat.card t.D / t.ratio
 structure Item where
   sku : SKU t.K (t.D ⊕ t.D)
   width (a) : sku.width a ≤ t.n * (t.width - (t.N : ℝ)⁻¹^100)
-  band (c) (hc : c ∈ sku.stripes) : c.band.b ≤ 2 * c.band.a
   h : ℝ
   e : ℝ
   supply : sku.Supply t.P (h * (base t * t.n)) (e * base t)
