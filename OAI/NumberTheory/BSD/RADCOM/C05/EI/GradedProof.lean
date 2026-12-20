@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.EI.Persistence
@@ -47,30 +48,6 @@ theorem adjust_wprod (a b z : Side v J) (k : ℝ) :
     Finset.mul_sum, mul_left_comm k]
 
 end
-
-variable (w) {e : ι → Euler v}
-
-theorem ineq_wprod (h : ∀ i, (d i).EBase) (hi : ∀ i, (d i).Ineq (e i)) :
-    (wprod w d).Ineq (∑ i, (w i).1 • e i) := by
-  intro J _ f hf a b z k hc
-  let g i j := get (f j) i
-  have base {x : Side v J} (hx : 0 ≤ x) i := (h i).side (g i) hx
-  rw [adjust_wprod e h hf, ereal_coe_sum,
-    wprod_side, wprod_side, energy_wprod w (base hc.left),
-    energy_wprod w (base (add_nonneg hc.left hc.right)),
-    ← Finset.sum_add_distrib]
-  refine Finset.sum_le_sum fun i _ => ?_
-  have hg (j : J) : (d i).FinReg (g i j) :=
-    (finReg_wprod _ _ _).mp (hf j) i
-  have hw : 0 ≤ ((w i).1 : EReal) := EReal.coe_nonneg.mpr (w i).2.le
-  rw [EReal.coe_mul, ← EReal.left_distrib_of_nonneg_of_ne_top hw (by simp)]
-  exact mul_le_mul_of_nonneg_left (hi i hg hc) hw
-
-theorem ei_wprod (h : ∀ i, (d i).EI (e i)) :
-    (wprod w d).EI (∑ i, (w i).1 • e i) where
-  toEGrowth := eGrowth_wprod w (fun i => (h i).toEGrowth)
-  symm := .sum fun i _ => .smul _ (h i).symm
-  ineq := ineq_wprod w (fun i => (h i).toEBase) (fun i => (h i).ineq)
 
 end WProd
 
@@ -410,7 +387,6 @@ universe u
 
 theorem gradedEI : GradedEI.{u} where
   grade hd hi hc := Deg.ineq_grade hd hc hi
-  wprod w _ _ h := Deg.ei_wprod w h
   shift := Deg.ei_wprod_shift
   bonus := Deg.hasBonus_wprod
 

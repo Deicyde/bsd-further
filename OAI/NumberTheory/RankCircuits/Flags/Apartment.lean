@@ -174,8 +174,6 @@ def frame : V.Frame where
   high := high X Y
   legal_pre := by legal
   legal_post := by legal
-  legal_low := by legal
-  legal_high := by legal
   join := step X Y
   meet _ := meet hx hy
   telescope h l := telescope hx hy h l

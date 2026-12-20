@@ -26,7 +26,6 @@ variable {I J K : Type} [Fintype I] [Fintype J] [Fintype K]
 variable [Nonempty I] [Nonempty J] [Nonempty K]
 variable [DecidableEq I] [DecidableEq J] [DecidableEq K]
 
-variable [Transfer.IntervalTheorems]
 variable (e : J ⊕ K ≃ I) (A : (L.W J).Col) (B : (L.W K).Col)
 
 private theorem horizontal_freeze {n : Type} [Fintype n] {p : Pens n E.D.G.Cut}

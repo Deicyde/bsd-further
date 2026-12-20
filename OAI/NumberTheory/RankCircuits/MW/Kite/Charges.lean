@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.MW.Kite.Basic
@@ -48,7 +49,6 @@ structure Good : Prop where
   r (i) : 0 ≤ k.r i ∧ k.r i ≼ₐ[b] 1
   t (i j) : 0 ≤ k.t i j ∧ k.t i j ≼ₐ[b] 1
   comm (i j) : k.t i j = k.t j i
-  self (i) : k.t i i = 0
   unit : 1 ≼ₐ[b] k.bid
   center (i) : Scale.sum (fun j => k.w j * k.t i j) =ₐ[b] k.mix i
 

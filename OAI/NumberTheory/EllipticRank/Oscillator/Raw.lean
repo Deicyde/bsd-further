@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Desk.Concert
 public import OAI.NumberTheory.RankCircuits.Flags.Flash
@@ -66,8 +67,6 @@ class PaverOK [z.Ukulele] : Prop where
   pure_top : z.PureCut ⊤
   pure_bot : z.PureCut ⊥
   pave_const (x) (h) : z.pave (fun _ => x) h = x
-  pave_dim (u hu) :
-    (z.pave u hu).dim = ravg fun i => (u i).dim
   pave_leak (u v hu hv) :
     (z.pave u hu).leak (z.pave v hv) = ravg fun i => (u i).leak (v i)
   perm {u v hu hv} (p : HPerm (Actor z.E))

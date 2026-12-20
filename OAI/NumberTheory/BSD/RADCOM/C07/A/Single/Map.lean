@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.A.Single.Basic
 import OAI.NumberTheory.BSD.RADCOM.Rank.On.Window
@@ -188,8 +189,6 @@ theorem direct (h : F.Direct B r m a c) : G.Direct B r' (k*m) a c := by
 theorem law (h : F.Law B r m a c) : G.Law B r' (k*m) a c where
   direct := t.direct h.direct
   rank _ hD P hp := by rw [t.amount hD (t.cone hD), h.rank hD hp, mul_assoc]
-  generation _ hA _ hp _ hu := by
-    rw [← (t.span hA).eq, ← (t.cone hA).eq, h.generation hA hp hu]
   tangent _ hD _ hp _ g _ hd hs := by
     obtain ⟨tr,le,disc⟩ := h.tangent hD hp g hd hs
     exact ⟨t.touchRank hD tr, (t.cell hD (t.strip hD)).le (t.touch hD) le, t.discount hD disc⟩

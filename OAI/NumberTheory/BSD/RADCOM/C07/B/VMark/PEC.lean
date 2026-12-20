@@ -62,10 +62,6 @@ structure EventCuts (m : Pairing (h.curve T.E).dyadic) : Prop where
     e.Valid B m.s → A ≤ B → e.Valid A m.s → D.PD (y ∪ z) → ∀ w,
     (v.gres z B A w D).comap (v.eventKer z A w m e D) =
       v.eventKer z B w m (.inf e (Event.box A)) D
-  map_dp {A B : Box} {e : Event} {D : HMat ℕ} :
-    e.Valid B m.s → A ≤ B → e.Valid A m.s → D.DP (y ∪ z) → ∀ w,
-    (v.gres z B A w D).map (v.eventKer z B w m e D) =
-      v.eventKer z A w m e D
 
 structure PECLaw : Prop where
   rf_dp {A C : HMat ℕ} : A.DP y → C.DP z →

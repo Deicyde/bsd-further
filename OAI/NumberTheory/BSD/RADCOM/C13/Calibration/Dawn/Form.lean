@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C13.Calibration.Dawn.Theory
 public import OAI.NumberTheory.BSD.RADCOM.C07.B.VMark.PEC
@@ -28,6 +29,6 @@ public theorem formTheory [PhaseV.ProfileTheory] [VMark.JointTheory]
       right_meet := by rw [inf_comm]; exact (x.event b.le_top).flat_inf
       le ha := b.profile.anti x.room b.B b.w b.le b.le_top (h.subset ha)
     }
-    exact ⟨h.fine, slot.supp, x.dom, pixel, fun ha hc => law.dp x.ev_valid ha hc b.w⟩
+    exact ⟨h.fine, slot.supp, pixel, fun ha hc => law.dp x.ev_valid ha hc b.w⟩
 
 end OAI.NumberTheory.BSD.RADCOM.C13.Calibration.Dawn

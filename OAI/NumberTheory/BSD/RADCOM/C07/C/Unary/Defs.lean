@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.Euler.Defs
 public import OAI.NumberTheory.BSD.RADCOM.Selector.SheetDefs
@@ -89,7 +90,6 @@ def spect [G.Rectangle] (c : Coupon T G) (U : G.Ob) : Coupon T G :=
 /-- Valid coupon for voter. -/
 structure Valid [G.Linear KB] (c : Coupon T G) (v : Voter T N r) : Prop where
   fine : c.Z.Fine
-  card : c.Z.supp.card ≤ 1
   axes {z} : z ∈ c.Z.supp → color z = .E ∧ z ≠ r.x ∧ z ≠ r.a ∧ z ≠ r.b
   grid : Pen.Grid (c.Z.supp ∪ v.pen.supp) c.D
   nonempty : c.D.Nonempty

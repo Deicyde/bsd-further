@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Sys.Bell
@@ -19,7 +20,6 @@ structure Plays (V : GRep p) (x : QL p →ₗ[ℤ_[p]] Symb (Divs p)) : Prop whe
   odd : 2 < p.val
   irred : V.Irred
   centered (b) : Centered (x b)
-  level : ∃ L : Level, L.Good ∧ ∀ b, Fixed L (x b)
   nonzero : x ≠ 0
   hecke : ∀ᶠ q in cofinite, ∀ b, Hec q (x b) = V.trFr q • x b
 

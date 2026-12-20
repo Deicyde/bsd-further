@@ -198,7 +198,6 @@ structure Floor (t : Roof G) (V : C.Obj) (ε : ℝˢ) : Prop where
   inv : t.h.Mod ε⁻¹
   large : QS 400000 < G
   dim_pos : 0 < V.dim
-  dim : V.dim ≼ₐ[G.res t.h.v] 1
   inv_dim : 1 ≼ₐ[G.res t.h.v] V.dim
 
 /-- SK abstract implication. Constants uniform in slots, designs, tangent

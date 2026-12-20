@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C10.Site.Geometry
@@ -31,7 +32,6 @@ open MeasureTheory Filter Topology
 public structure Noise extends Air where
   ξ : Ω → ℝ
   ξ₂ : Ω → ℝ
-  measurable : Measurable ξ
   square : MemLp ξ 2 Ω.μ
   integrable : Integrable ξ₂ Ω.μ
   shift : toAir.Shift (fun _ => 1) ξ
@@ -241,7 +241,6 @@ def noise : Noise where
   toAir := air r
   ξ x := q r x
   ξ₂ x := v r x
-  measurable := (q_meas r).comp measurable_subtype_coe
   square := by
     refine (memLp_two_iff_integrable_sq
       (((q_meas r).comp measurable_subtype_coe).aestronglyMeasurable)).mpr ?_

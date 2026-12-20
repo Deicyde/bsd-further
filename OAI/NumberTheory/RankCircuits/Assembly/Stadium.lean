@@ -44,7 +44,7 @@ lemma dance_packs (F : Cab z) (p : Pace ε) :
 
 lemma dance_floor (z : Archive) (p : Pace ε) :
     Ballet.Floor z.torque.roof (z.main.X (q.slot ε)) ε := by
-  refine ⟨p.1,by trop only [p],by trop only [p],by trop only,?_,?_,?_⟩ <;>
+  refine ⟨p.1,by trop only [p],by trop only [p],by trop only,?_,?_⟩ <;>
     rw [z.main.dim_X (by trop only [p.site q])] <;> rtrop only [p.site q]
 
 theorem Lit.stadium [Passage] [PassagePlus] (b : Ballet.Theorem)

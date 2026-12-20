@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Low.Cast
 
@@ -55,24 +56,6 @@ theorem good (i) (h : GoodCut z a.grid (a.menu i)) :
     (fun A => e.carries (a.engine.track A) e (h.track A))
     (fun M => e.carries (a.lineup.strut M) e (h.strut M))
 
-def roof := a.b.s.spool.roof a.b.t a.tinwire
-
-theorem bounded_low : Bounded a.kit.out a.lineup a.W a.roof := by
-  have k := a.contained a.den_le le_rfl
-  have h : a.b.pale.Hit a.top a.roof := by
-    refine ⟨k,?_⟩
-    have e : a.b.pale.echo (a := a.tinwire) a.top = ⊤ :=
-      Film.byFrame fun _ => (a.b.frame_white k _).trans a.n_eq.symm
-    rw [e]
-    exact Spool.roof_screens
-  refine ⟨fun _ => Spool.roof_all _, a.b.beat_zero ⟨k,a.funds.top⟩ h a.bounded.zero,
-    fun A => a.hit_den.carries (a.engine.track A) a.hit_den (a.bounded.den_track A),
-    fun _ => Spool.roof_all _,fun _ => Spool.roof_all _,?_⟩
-  have span := h.span
-  rw [show (a.b.pale.room a.tinwire).d = z.den from a.d_eq] at span
-  rw [show a.kit.out.den = ⊥ from rfl,Zone.dim_bot,sub_zero]
-  exact span.eq (a.performance.unit_mul (a.performance.tune.fix_res a.mod)) a.bounded.dimension
-
 abbrev win : Outcome a where
   b := a.kit
   pages := a.pass_pages
@@ -83,11 +66,7 @@ abbrev win : Outcome a where
   legal_menu := a.legal_card
   menu_matches := a.observe
   good := a.good
-  top := a.roof
-  top_all := Spool.roof_all
-  bounded := a.bounded_low
   total := a.performance.total a.total
-  strut := a.maps_strut
   ht_MM := a.ht_MM
 
 end Ask

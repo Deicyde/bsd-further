@@ -271,7 +271,6 @@ lemma deck : Deck M B V p F where
       rw [← (marks_valid h.spread).tail_same, Marks.tail, ← Marks.center_zero,
         (h.numbers bal (fun _ => hq) (fun _ => hq) 0).1]
       simp [card h.spread, pow_add, mul_assoc]⟩
-  linear := h.right.linear
   product := h.snd
   rank ha hw t := (h.numbers bal ha hw t).1
 

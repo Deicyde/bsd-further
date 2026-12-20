@@ -52,7 +52,6 @@ theorem response (pd : u.Paid) (sel : u.Select d) :
   portraitH := u.portrait pd high (d high)
   portraitL i := u.portrait pd (low i) (d (low i))
   grid := q.public_on u.grid u.box
-  gridH := q.public_on (u.answer_grid _ _) (u.answer_box _ _)
   gridL _ := q.public_on (u.answer_grid _ _) (u.answer_box _ _)
   clean := by
     refine ⟨u.fits, fun t => ?_⟩

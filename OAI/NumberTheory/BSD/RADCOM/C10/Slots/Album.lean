@@ -61,7 +61,7 @@ theorem live [s.RankLaw] [s.AtomLaw] [s.PPRank]
     lens.unary (d i).toDesk (wd i).pos ((d i).incl.anc t.v) ((d i).incl.anc t.h)
   refine ⟨⟨q,d,e,f,r⟩, ⟨?_, wd, hs⟩, hq⟩
   refine ⟨?_, fun i c => lens.form (hs i c), fun i c => lens.neutral (hs i c),
-    hb, hH, hV, ?_⟩
+    hb, hH, ?_⟩
   · intro i
     change (e i).src.rk * g.Cf.rk = _
     rw [← (lens.table (hs i 0)).len_core, len_d, div_mul_cancel₀ _ g.pos.ne']

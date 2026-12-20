@@ -250,7 +250,6 @@ end Data
 
 theorem tensor_theory [Builder.Whiskering.Available] :
     TensorTheory where
-  free := free
   tensor M _ valid zero unit co grid := by
     obtain ⟨C,_,_,c,h⟩ := raw valid zero
     obtain ⟨b,d⟩ := h.data co unit grid

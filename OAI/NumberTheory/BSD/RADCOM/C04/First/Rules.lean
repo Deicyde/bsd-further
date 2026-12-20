@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.First.Digits
 
@@ -24,20 +25,12 @@ class Act : Prop where
       (w u) :
     T.mat A w u = T.mat B w u
   map_drop_same {d w} (x : T.L d w) : (T.drop d w w).map x = x
-  map_drop_same_loc {d w} (v t x) : ((T.drop d w w).loc v t).map x = x
   map_zero_mat {d : Dim T.M} (e : Dim T.M) {w} (u) (x : T.L d w) :
     (T.mat (0 : IMat d e) w u).map x = ⊥
-  map_zero_mat_loc {d : Dim T.M} (e : Dim T.M) {w} (u v t x) :
-    ((T.mat (0 : IMat d e) w u).loc v t).map x = ⊥
   map_add_mat {d e : Dim T.M} {A B : IMat d e}
       (hA : A.Integral T.K) (hB : B.Integral T.K)
       {w} (u) (x : T.L d w) :
     (T.mat (A+B) w u).map x ≤ (T.mat A w u).map x ⊔ (T.mat B w u).map x
-  map_add_mat_loc {d e : Dim T.M} {A B : IMat d e}
-      (hA : A.Integral T.K) (hB : B.Integral T.K)
-      {w} (u v t x) :
-    ((T.mat (A+B) w u).loc v t).map x ≤
-      ((T.mat A w u).loc v t).map x ⊔ ((T.mat B w u).loc v t).map x
   mat_neg {d e : Dim T.M} {A : IMat d e} (hA : A.Integral T.K) (w u) :
     T.mat (-A) w u = T.mat A w u
   mat_comp {d e f : Dim T.M} {A : IMat d e} {B : IMat e f}
@@ -177,11 +170,6 @@ class BetaData : Prop where
       ((T.mat A w u).loc v t).map (T.beta d w B g v t)
 
 class Local : Prop extends BetaData T where
-  /-- The local packet deficit is uniformly bounded in fixed components. -/
-  beta_deficit (d : Dim T.M)
-      {w} {B : Box} (hw : B.mass ≤ w) (g) :
-    ∃ C : ℝ, ∀ (v : T.Place), Unram T.K v.1 → ∀ t,
-      t * (d.ratio * B.mass) - len (T.beta d w B g v t) ≤ C
   beta_joint_deficit (d : Dim T.M)
       {w} {B : Box} (hw : B.mass ≤ w) :
     ∃ C : ℝ, ∀ (v : T.Place), Unram T.K v.1 → ∀ t,
@@ -225,16 +213,15 @@ class Radices : Prop extends RadixLaws T where
 
 class Valid : Prop extends Act T, Slots T, Canvas T, Local T, Radices T
 
-export Act (total_L mat_congr map_drop_same map_drop_same_loc map_zero_mat map_zero_mat_loc
-  map_add_mat map_add_mat_loc mat_neg mat_comp mat_comp_loc)
+export Act (total_L mat_congr map_drop_same map_zero_mat
+  map_add_mat mat_neg mat_comp mat_comp_loc)
 export Slots (slot_mono len_slot len_slots slot_subdivide)
 export Drawing (epi_mat map_slot cyl_top paint_const len_paint paint_mono paint_sup paint_inf
   paint_restrict paint_subdivide map_paint)
 export Canvas (complemented_paint)
 export BetaData (beta_le red_slot beta_period map_beta_drop beta_cross red_slot_kill radial_congr
   radial_one radial_zero radial_mul radial_add radial_beta radial_beta_deep radial_mat)
-export Local (beta_deficit
-  beta_joint_deficit)
+export Local (beta_joint_deficit)
 export RadixLaws (disjoint_pcut dcut_kernel dcut_top dcut_sup map_dcut)
 export Radices (cut_digit len_cut_digit
   complemented_cut_digit height_digit digit_witness)

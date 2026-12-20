@@ -47,7 +47,6 @@ structure Step (S T : Stage ν) where
 /-- Tail flips over a recoding. -/
 structure Flips (r : Recode F G) where
   gate (n : ℕ) (A : F) : r A ⟶ᵍ r A
-  sq (n A) : gate n A ≫ᵍ gate n A = G.id (r A)
   natural (n : ℕ) {A B : F} (g : A ⟶ᵍ B) :
     r.map g ≫ᵍ gate n B = gate n A ≫ᵍ r.map g
   zip (n A B) : gate n A ⊠ᵍ gate n B ≫ᵍ r.zip A B =

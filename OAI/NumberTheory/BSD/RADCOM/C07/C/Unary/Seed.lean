@@ -167,7 +167,7 @@ theorem exists_turn :
     · simp [b,X,hm,hd]
   have hi : J.IsoOn G b J.dom := isoOn_relabelTo _
     (fun d hd => (hb d hd).1) (fun d hd => (hb d hd).2)
-  have hj' : G.IsoOn J (fun d => (b d).inv) G.dom := hi.inv
+  have hj' : G.IsoOn J (fun d => (b d).inv) G.dom := hi.symm
   refine ⟨G, ⟨hj'.ex_congr hj.ex rfl rfl, hj'.linear hj.linear (fun _ => id), hj.nonempty⟩,
     rfl, rfl, ?_, a, h.swing, h.joint.vary_over h.subset, ha, h.fit hu, ?_⟩
   · intro he d

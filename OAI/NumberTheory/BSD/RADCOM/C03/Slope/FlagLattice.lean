@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Loc.Defs
 public import OAI.NumberTheory.BSD.RADCOM.C05.Geom.TransportFlag
@@ -36,8 +37,6 @@ structure FlagLatticeAPI (W : Coh) [W.Metric] [W.Strict] : Prop where
   bound {X : W.G.Ob} {A} {x : X.Flag} (h : W.RFlag A x) (v : W.Place)
     {l u : ℝ} (le : l ≤ u) (lo : anchor l ≤ x) (hi : x ≤ anchor u) :
     v.Bound l u A (v.flagMod A x)
-  lattice {X : W.G.Ob} {A} {x : X.Flag} (h : W.RFlag A x) (v : W.Place) :
-    v.Lat A (v.flagMod A x)
   d {X : W.G.Ob} {A} {x : X.Flag} (h : W.RFlag A x) (v : W.Place) :
     W.d (v.flagMod A x) = W.d A + v.weight * len x
   integral {X Y : W.G.Ob} {A B} {x : X.Flag} {y : Y.Flag}

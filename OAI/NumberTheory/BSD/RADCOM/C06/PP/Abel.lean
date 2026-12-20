@@ -114,7 +114,6 @@ lemma factor [E.Length] (g : Generated c) (F : D.Map E) [F.Total] [F.PP]
 lemma free [R.Length] [j.StrictAdd] {e : Rep Q R} (h : Raw e c)
     (inj : Function.Injective j.ob) : Free e (c.map j) where
   valid := h.valid.map _
-  cost t := (h.valid.pres_cost _ t).trans (h.cost t)
   spans S := by
     obtain ⟨A,_,P,i,p,t⟩ := j.presents S
     obtain ⟨X,rfl⟩ := h.bij.2 A
@@ -173,11 +172,5 @@ lemma Raw.result [Monoid Q.Lane] {M : Braid Q}
     c.map j, h.free j i, s.map j⟩
 
 end
-
-lemma free [R.Ranked] (h : e.Valid) (z : ∃ x, (e.ob x).rk = 0) :
-    ∃ (B : Sheet) (_ : B.Ab) (_ : B.Length) (_ : B.Ranked) (b : Rep Q B), Free e b := by
-  obtain ⟨C,_,_,c,k⟩ := raw h z
-  obtain ⟨B,ab,l,r,j,_,_,_,t⟩ := k.abel
-  exact ⟨B,ab,l,r,c.map j,t⟩
 
 end OAI.NumberTheory.BSD.RADCOM.C06.PP

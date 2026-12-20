@@ -165,10 +165,6 @@ theorem good [Coh.ChartTheory] (o : J) (r : Setting Z → J) (s : Z → ℍ)
     change p.R.Commutes (p.Y.tensorRight p.B)
     rw [← Label.fst_tensor p.Y p.Y]
     exact h.comm.symm.map_right Prod.fst
-  comm_2 := by
-    change p.R.Commutes (p.Y.tensorLeft p.B)
-    rw [← Label.snd_tensor p.Y p.Y]
-    exact h.comm.symm.map_right Prod.snd
   Y_compat_1 ρ τ E := h.Y_compat_1 (r ρ) (r τ) E
   Y_compat_2 ρ τ E := h.Y_compat_2 (r ρ) (r τ) E
   Y_acts ρ E := by
@@ -216,7 +212,6 @@ theorem prefixAt [One Z] (o : J) (r : Setting Z → J)
       ((p.cal o r).D .lhs x) ((p.cal o r).D .rhs x) out t) :
     (p.cal o r).PrefixAt out x t where
   lhs := pre.lhs
-  rhs := pre.rhs
   opt _ hx l k := h.opt _ e x t (pre.call hx l k)
 
 end Valid

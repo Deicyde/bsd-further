@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C09.Chart.Shapes
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Slice.TensorDefs
@@ -65,7 +66,7 @@ def freeShapes [G.Ab] : (S.free reg).Shapes where
   move := Free.move
 
 lemma freeStrict [G.Ab] : (S.freeShapes reg).Strict :=
-  ⟨fun _ _ => rfl, fun _ _ => rfl, fun _ _ => rfl⟩
+  ⟨fun _ _ => rfl, fun _ _ => rfl⟩
 
 @[simp] lemma free_eta (A : S.Free) : (S.free reg).η A = A.obj := rfl
 

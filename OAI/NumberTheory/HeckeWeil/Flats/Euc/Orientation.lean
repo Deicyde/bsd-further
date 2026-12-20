@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Euc.Beacon
 public import OAI.NumberTheory.HeckeWeil.Flats.Euc.Cycle
@@ -53,7 +54,6 @@ instance [Laws] : FrameAPI where
       L
       h
       m
-      M_pos
       L_pos := lp
       h_pos := by exact_mod_cast hp
       m_pos := mp

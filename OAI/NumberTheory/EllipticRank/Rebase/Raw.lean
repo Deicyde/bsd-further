@@ -78,10 +78,6 @@ structure AirPage {z : Plates true} (a : Air z) : Prop where
     z.Flies s p .canon .canon A → z.Flies s p .canon .canon B →
     a.fly₂ s p (A*B) = (a.fly₂ s p A).comp (a.fly₂ s p B)
 
-  fly₂_res {s t p A} :
-    z.Live s → z.Has p → t ≤ s → z.Flies s p .canon .canon A →
-    (z.res₂ s t p).comp (a.fly₂ s p A) = (a.fly₂ t p A).comp (z.res₂ s t p)
-
   fly₂_mask {s p} :
     z.Live s → z.Has p → ∀ U f, (a.fly₂ s p (z.mask f)).image U ≤ U
 

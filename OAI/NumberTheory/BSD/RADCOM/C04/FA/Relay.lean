@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.FA.Bay
@@ -94,7 +95,6 @@ structure Relay (U : Ultrafilter ι) (B : ι → Bay) (V : Coh) [V.Zonal] where
   base {X} : X.Ok U → Cut X X.base (V.η.ob (obj X)).full
   exists_cut {X} (ok : X.Ok U) {x} (over : ∀ᶠ i in U, (X i).Over (x i))
     (bounded : ∃ M, ∀ᶠ i in U, X.bill x i ≤ M) : ∃ a, Cut X x a
-  cut_ok {X x a} : Cut X x a → X.Ok U
   reg {X x a} : Cut X x a → V.Reg (obj X) a
   length {X x a} : Cut X x a →
     Tendsto (X.length x) U (𝓝 ((V.η.ob (obj X)).codim a))

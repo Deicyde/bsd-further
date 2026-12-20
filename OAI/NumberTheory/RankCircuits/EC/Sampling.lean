@@ -151,17 +151,16 @@ end
 
 structure Flat (d : ℤ) (z : Z) (f : Z → ℂ) : Prop where
   sec : E.T.Sec d z f
-  bound : ∀ x, w.v (f x) / E.weight w d z x ≤ 1
 
 def Fills {ι : Type*} (X : ι → Z) (d : ℤ) (z : Z) : Prop :=
-  ∃ f, E.Flat w d z f ∧ ∀ i, w.v (f (X i)) / E.weight w d z (X i) = 1
+  ∃ f, E.Flat d z f ∧ ∀ i, w.v (f (X i)) / E.weight w d z (X i) = 1
 
 lemma fills_add {ι : Type*} (X : ι → Z) {d' z'}
     (h : E.Fills w X d z) (h' : E.Fills w X d' z') : E.Fills w X (d+d') (z+z') := by
   obtain ⟨f,h,a⟩ := h
   obtain ⟨g,k,b⟩ := h'
 
-  exact ⟨_,⟨h.sec.mul k.sec,fun x ↦ by mist only [h.bound x,k.bound x,E.weight_add w d d' z z' x]⟩,
+  exact ⟨_,⟨h.sec.mul k.sec⟩,
     fun i ↦ by mist only [a i,b i,E.weight_add w d d' z z' (X i)]⟩
 
 lemma fills [Mist.Ultra w.v] (good : E.slack w = 1)
@@ -169,8 +168,7 @@ lemma fills [Mist.Ultra w.v] (good : E.slack w = 1)
   have single (a) (s : E.delta w (pr a) = 1)
       (t : ∀ i, E.delta w (pr (X i) + pr a) = 1) : E.Fills w X 1 a := by
     have na : pr a ≠ 0 := by mist only [s,E.delta_eq_zero w (pr a)]
-    exact ⟨_,⟨(E.T.sec_psi a).div_const (E.T.sigma a),
-      fun x ↦ by rw [E.cost_psi_ratio w na]; mist only [good,s]⟩,
+    exact ⟨_,⟨(E.T.sec_psi a).div_const (E.T.sigma a)⟩,
       fun i ↦ by rw [E.cost_psi_ratio w na, t i,s,div_one]⟩
   induction d,hd using Int.leInduction generalizing z with
   | base =>

@@ -36,8 +36,6 @@ lemma debt_eq (h : K ≤ L) : z.debt K L = z.vol K L := by rw [debt,z.vol_zero h
 
 lemma debt_nonneg (h : K ≤ L) : 0 ≤ z.debt K L := by rw [z.debt_eq h]; exact z.vol_nonneg ..
 
-lemma debt_neg (K L : z.soil p) : -z.debt K L = z.debt L K := neg_sub ..
-
 lemma debt_self (K : z.soil p) : z.debt K K = 0 := sub_self _
 
 lemma delta_eq (h : K ≤ L) (c) : z.delta K L c = z.density K L c := by

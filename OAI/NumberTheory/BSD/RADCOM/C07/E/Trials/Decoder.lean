@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C07.E.Trials.Recovery
@@ -110,10 +111,6 @@ lemma finite_law : IsFiniteMeasure c.law := by
   have := h.finite
   unfold law
   infer_instance
-
-lemma bounded : ∃ K : Set Sample, IsCompact K ∧ ∀ᵐ s ∂c.law, s ∈ K :=
-  let ⟨_,k,r⟩ := h.rv_label.compact
-  ⟨_,k,(ae_map_iff h.rv_label.meas.aemeasurable k.measurableSet).mpr (.of_forall r)⟩
 
 omit h in
 @[local fun_prop] private lemma base_cont : Continuous base := by unfold base; fun_prop
@@ -342,11 +339,7 @@ public theorem provideDecoder : Decoder where
     proj_univ := h.proj_univ
     proj_compl := h.proj_compl
     proj_inter := h.proj_inter
-    map_kern := fun m e => by
-      rw [← h.cut_event e]
-      exact h.map_cut m (Cell.access_event ..)
     finite := h.finite_law
-    bounded := h.bounded
     base_law := h.base_law
     len_proj := h.len_proj
     mass_clock := h.mass_clock

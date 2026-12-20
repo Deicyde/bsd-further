@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.AR.Tiles
@@ -215,15 +216,6 @@ lemma ae_cadd (hx : x ∈ supported D) (hy : y ∈ supported D) :
   filter_upwards [(integral_eq_zero_iff_of_nonneg_ae
     (.of_forall fun _ => sq_nonneg _) pf.integrable_sq).mp nz] with ω hw
   exact sub_eq_zero.mp (sq_eq_zero_iff.mp hw)
-
-open scoped unitInterval
-
-lemma ae_chord (hx : x ∈ supported D) (hy : y ∈ supported D) (s : I) :
-    ∀ᵐ ω ∂μ, ω (chord x y s) = (1 - (s : ℝ)) * ω x + s * ω y := by
-  rw [chord_eq_cadd]
-  filter_upwards [h.ae_cadd (h.dil_supported hx (1 - s)) (h.dil_supported hy s),
-    h.ae_dil hx (sub_nonneg.mpr s.2.2), h.ae_dil hy s.2.1] with ω a b c
-  rw [a, b, c]
 
 end Tiles
 

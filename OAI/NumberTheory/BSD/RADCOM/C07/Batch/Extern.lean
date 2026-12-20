@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.Batch.Kit
 public import OAI.NumberTheory.BSD.RADCOM.C04.Horizontal.Core
@@ -172,8 +173,6 @@ theorem ext_pos (h : Compatible D) : 0 < W.r (k.ext D) := by
 
 theorem extern [T.CoreBridge] : k.engine.Extern where
   empty := k.ext_empty
-  apart h hd := Tint.apart (k.ext_tint .singleton) (k.ext_tint h)
-    (separate_singleton.mpr hd)
   insert h hd := by
     rw [← Finset.singleton_union]
     exact k.ext_union .singleton h (separate_singleton.mpr hd)

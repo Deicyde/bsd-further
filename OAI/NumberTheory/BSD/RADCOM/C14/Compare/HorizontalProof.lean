@@ -29,7 +29,7 @@ private lemma column_dies (hn : 0 < n) (x : Post a) (g : T.E.dyadic)
   have h := Post.OK.room d he (by linarith : 3 * _ < n)
   have ok := x.ok_ray c hn
   refine s.dies_bar (ok.allows_ell he h _) ?_
-  refine le_trans (M.dualPacket_mono _ _ _ _ ?_) (M.bpacket_le_test ok he h)
+  refine le_trans (M.dualPacket_mono _ _ _ _ ?_) (Alignment.bpacket_le_test (M := M) ok he h)
   push_cast
   exact mul_le_mul_of_nonneg_right ht (by positivity)
 

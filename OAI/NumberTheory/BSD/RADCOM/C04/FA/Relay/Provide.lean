@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.FA.Stitch
 public import OAI.NumberTheory.BSD.RADCOM.C04.Lift.Outer
@@ -90,7 +91,6 @@ def relay [FreeUl U] [T.Dense] [T.Trimmed] [F.Trim] [L.Here] [L.Parts] [F.Zonal]
       (((ok.eventually_ok.and over).and hb).mono fun i p =>
         ((C i).cost p.1.1 p.1.2).trans p.2)
     exact ⟨t,ok,over,h⟩
-  cut_ok hx := hx.ok
   reg hx := by rw [obj_eq a hx.ok]; exact hx.cut.reg
   length hx := by
     rw [obj_eq a hx.ok]

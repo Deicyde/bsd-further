@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C10.Slots.Prog
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Stack.Tensors
@@ -106,8 +107,6 @@ structure Natural : Prop where
     A.Built j (D.c j) (D.f j)
   weighs {C : Type} [Fintype C] [Nonempty C] (j : C → ι) :
     (D.c j).Weighs (A.cov j)
-  table {C : Type} [Fintype C] [Nonempty C] (j : C → ι) :
-    (D.c j).toDesk.Table s (A.obj j) (D.f j)
   eval_bot (C : Type) [Fintype C] [Nonempty C] (Y) : D.eval (⊥ : g.Tpl C Y) = ⊥
   eval_top (C : Type) [Fintype C] [Nonempty C] (Y) :
     D.eval (⊤ : g.Tpl C Y) = (A.M.letter C Y).full

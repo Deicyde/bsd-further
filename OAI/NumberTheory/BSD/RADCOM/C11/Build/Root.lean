@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Build.Split
 import OAI.NumberTheory.BSD.RADCOM.C11.World.Neutral
@@ -40,7 +41,7 @@ public theorem bToC
   have h1 := SealTask.finish (M := M) hu hE.unc hv hvv hva
   have h2 := SealTask.finish (M := M) hu hE.cen hw hwv hwa
   exact ⟨⟨l, v, w, E⟩,
-    ⟨hE, h1, valid h2 (hfinal trivial).1.nonpos, hv.cx, hw.cx, hv.toLink, hw.toLink⟩,
+    ⟨hE, h1, valid h2 (hfinal trivial).1.nonpos, hw.cx, hv.toLink, hw.toLink⟩,
     r, hfinal trivial⟩
 
 end OAI.NumberTheory.BSD.RADCOM.C11.Build

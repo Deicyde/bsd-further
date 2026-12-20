@@ -110,7 +110,6 @@ variable [C.Length] [C.Linear KB]
 
 /-- Conditions on trailing grids needed for conditioning padded systems. -/
 structure Trailing [C.Tensor] (k : Kinds) (p : Finset ℕ) : Prop extends W.Tail k false p where
-  kind : k.Mono false p
 
 variable [C.Tensor]
 variable (p : Finset ℕ) (Y : PadGrid T C) (L : Slot k)

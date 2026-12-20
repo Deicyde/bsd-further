@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Low.Steady
 public import OAI.NumberTheory.EllipticRank.Low.Admit
@@ -132,6 +133,5 @@ instance : (q.fire t).Rolls where
     rw [eq_sub_iff_add_eq,add_comm,← eq_sub_iff_add_eq]
     apply ((turns e (t.climb_fix x)).leak k).eq (e.leak (returns k (t.climb_fix x)))
     rw [Film.montage_roll,Film.montage_back,Sub.leak_roll]
-  legal_run o x := show Legal (fun a (p : (h.box a).El (t.zoom o)) => p.roll (t.climb x)) by legal
   legal_push := legal_turn
   legal_pull := by legal

@@ -109,7 +109,6 @@ lemma compares {a} (ha : x.Spot a)
   refine ⟨b.O c, c, D, e, w, ?_, ⟨hw.dp, le_rfl⟩, rfl, hw⟩
   exact {
     subset := by rw [fx.supp, fu.supp, ← p.split_axes]; exact Finset.subset_union_left
-    shift := by rw [fx.supp, ← p.split_axes]; exact hc.width.mono Finset.subset_union_right
     cofinal := by
       rw [fu.supp]
       intro r hr

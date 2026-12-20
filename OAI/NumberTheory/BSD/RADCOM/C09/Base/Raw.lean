@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C09.Cloth.Clear
@@ -150,23 +151,6 @@ private lemma raw_atOne (h : L.Normal R) (hE : E.Lsc) (i : ι) (w) (s : ℝ) :
     raw L E (w + atOne i s) =
       W.cap (leaves L i (verase w i)).obj (opp L E i (verase w i) 1) (w i + s) := by
   rw [integrate_one h hE i, verase_add, verase_atOne, add_zero, Pi.add_apply, atOne_self]
-
-lemma raw_convex (h : L.Normal R) (hE : E.Lsc) (w) (i : ι) :
-    ConvexOn ℝ Set.univ (fun s => raw L E (w + atOne i s)) := by
-  simp_rw [raw_atOne h hE]
-  have hc := (leaves L i (verase w i)).bundle.convexOn_cap (opp L E i (verase w i) 1)
-  refine ⟨convex_univ, fun {x} _ {y} _ {a b} ha hb hab => ?_⟩
-  have he : w i + (a • x + b • y) = a • (w i + x) + b • (w i + y) := by
-    rw [smul_add, smul_add, add_add_add_comm (a • (w i)), ← add_smul, hab, one_smul]
-  dsimp only
-  rw [he]
-  exact hc.2 (Set.mem_univ _) (Set.mem_univ _) ha hb hab
-
-lemma vol_convex (h : L.Normal R) (hE : E.Lsc) (k) (i : ι) :
-    ConvexOn ℝ Set.univ (fun s => vol L E (k + atOne i s)) := by
-  unfold vol
-  simp_rw [add_right_comm k (atOne i _) E.cost]
-  exact raw_convex h hE _ i
 
 /-- Secants bounded by opposite rank. -/
 lemma raw_secant (h : L.Normal R) (hE : E.Lsc) (w) (i : ι) {s : ℝ} (hs : 0 ≤ s) :

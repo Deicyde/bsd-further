@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.FQ.Kiln.Wide
 
@@ -37,17 +38,6 @@ theorem move (h : Wide E) {d : I → ℝˢ} (hd : IsInternal d) (m : ∀ i, z.G.
   constructor <;> dsimp only [Card.move]
   · is_internal
   · unfold Boxed; is_internal
-
-theorem run (h : Wide E) {d : I → Tick z.G} (hd : IsInternal (fun i => (d i).val)) :
-    Wide (fun i => (E i).run (d i)) :=
-  move ha h hd _
-
-theorem pre (h : Wide E) (k : Wide F)
-    {d : I → Tick z.G} (hd : IsInternal (fun i => (d i).val)) :
-    Wide (fun i => (E i).pre (d i) (F i)) :=
-  let l : IsInternal (fun i => -(d i).val) := IsInternal.comp (f := fun x => -x) (by is_internal) hd
-  let s := move ha k l (fun i => (d i).neg_mod)
-  both ha h (either ha s (lost ha (either ha h s) l))
 
 theorem meters (τ : Method z) (h : Wide E) :
     IsInternal (fun i => τ.lengthRead (E i)) := by

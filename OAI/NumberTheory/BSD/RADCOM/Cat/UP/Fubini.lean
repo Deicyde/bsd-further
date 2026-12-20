@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.UP.DescPP
 public import OAI.NumberTheory.BSD.RADCOM.Cat.UP.FitsCut
@@ -134,21 +135,6 @@ theorem fubini_cut (ha : FitsCut W A) :
       fubini_arr hx.incl, ← cut_im hx.incl.outer]
     exact cut_congr ((hx.inner.and (fubiniOn.eventually.mp h)).mono fun _ t =>
       im_arr_incl t.1 t.2)
-
-instance : (fubini U V z C).StrictAdd where
-  zero := by rw [← ob_zero W C, fubini_ob fits_zero]; simp
-  fst x y _ _ := by
-    obtain ⟨X,hx,rfl⟩ := ob_lift x
-    obtain ⟨Y,hy,rfl⟩ := ob_lift y
-    rw [← arr_fst hx hy, fubini_arr (hx.fst hy), fubini_ob hx, fubini_ob hy,
-      ← arr_fst hx.outer hy.outer]
-    exact arr_congr ((hx.inner.and hy.inner).mono fun _ h => arr_fst h.1 h.2)
-  snd x y _ _ := by
-    obtain ⟨X,hx,rfl⟩ := ob_lift x
-    obtain ⟨Y,hy,rfl⟩ := ob_lift y
-    rw [← arr_snd hx hy, fubini_arr (hx.snd hy), fubini_ob hx, fubini_ob hy,
-      ← arr_snd hx.outer hy.outer]
-    exact arr_congr ((hx.inner.and hy.inner).mono fun _ h => arr_snd h.1 h.2)
 
 theorem injective_fubini_ob : Function.Injective (fubini U V z C).ob := by
   intro x y e

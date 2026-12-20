@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Mix.TransferSplit
 public import OAI.NumberTheory.BSD.RADCOM.C13.MatchDefs
@@ -43,10 +44,6 @@ lemma TransferAt.transport [M.Action] [Arithmetic] (a : M.TransferAt b Q)
       (fun i => c.fits.mpr (he i)) ht (c.eqm ▸ le))).trans ?_
     rw [Arr.map_finset_sup]
     exact Finset.sup_mono_fun fun i _ => (c.redConj p hh (some i) (he i) (ht i)).im.le
-  wall_red_mono {p h v r} P hp hh hv hr hf := by
-    obtain ⟨c⟩ := hc (fun _ : Unit => wall T.E .E v P.val r)
-    exact (c.redConj p hh () hf (hv.adm P hr)).mono_iff.mp
-      (a.wall_red_mono P hp hh hv hr (c.fits.mpr hf))
 
 end
 

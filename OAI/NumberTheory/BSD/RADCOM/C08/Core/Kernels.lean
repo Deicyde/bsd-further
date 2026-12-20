@@ -231,6 +231,6 @@ lemma agree (h : T.Input R) {F P D Q : Profile G}
 
 public theorem provide : C08.CoreTasks.Kernels := by
   intro W _ G R _ _ _ _ _ _
-  exact ⟨amplify, amplifyRight, map, tag, core, tr, collapse, fun h => agree h⟩
+  exact ⟨amplify, map, tag, core, tr, collapse, fun h => agree h⟩
 
 end OAI.NumberTheory.BSD.RADCOM.Rotor.KernelProof

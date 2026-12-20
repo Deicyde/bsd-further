@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: station trial signatures. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.HotPage
@@ -47,10 +48,6 @@ class DigitPage (z : Plates plain) : Prop where
     z.Has p → z.Width x → z.Width y → (x ≤ₐ[z.sharp.v] y) → 0 < a → ∀ b,
     (z.cut p y x).comp (z.arc p y a b) = (z.arc p x a b).comp (z.cut p y x)
 
-  arc_vy {p x A a} :
-    z.Has p → z.Pass x x A → 0 < a → ∀ b,
-    (z.arc p x a b).comp (z.vy p x x A) = (z.vy p x x A).comp (z.arc p x a b)
-
   arc_shift_vy {p x y e a} :
     z.Has p → z.Width x → z.Width y → (x + z.fare p (e : ℕˢ) =ₐ[z.sharp.v] y) →
     0 < a → ∀ b,
@@ -75,17 +72,9 @@ class DigitPage (z : Plates plain) : Prop where
       ((z.arc p b s.a s.b).comp (z.cut p x b)).preimage
         ((z.Vy b p).rollIm (z.G.res h))
 
-  prefix_le_ey {s p x b h} :
-    z.Live s → z.Has p → z.Width x →
-    z.Width b → (b ≤ₐ[z.sharp.v] x) →
-    z.G.Mod h → (s.t * p.log + h * s.b ≤ₐ[z.sharp.v] b) →
-    ((z.arc p b s.a s.b).comp (z.cut p x b)).preimage
-      ((z.Vy b p).rollIm (z.G.res h)) ≤
-      (z.ey s p x).preimage ((z.Y s p .canon).rollIm (z.G.res h))
-
 namespace Plates
-export DigitPage (cut_vy cut_comp arc_on arc_step arc_shift arc_free_mass cut_arc arc_vy
-  arc_shift_vy cut_shift_zero ey_arc_surj ey_prefix_eq prefix_le_ey)
+export DigitPage (cut_vy cut_comp arc_on arc_step arc_shift arc_free_mass cut_arc
+  arc_shift_vy cut_shift_zero ey_arc_surj ey_prefix_eq)
 end Plates
 
 end OAI.NumberTheory.RankCircuits.Square

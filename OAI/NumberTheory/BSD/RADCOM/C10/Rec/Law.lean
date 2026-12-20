@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C10.Rec.Run
@@ -55,7 +56,6 @@ structure Law (R : Reading D L) (host : L) : Prop extends r.Base R host where
 structure Recovery (R : Reading D L) (host : L) : Prop extends R.Law host where
   ok (i t) : R.OK (r.eval i t)
   deg (i t x) : (R.h x).deg (r.eval i t) = (r.stage i).h 0 x t
-  of_axes {A} : R.Visible A → (∀ d, (R.h (QMat.unitCol d)).Reg A) → R.OK A
   recover {A} : R.OK A →
     ∃ (i : ℕ → r.Idx) (t : ∀ n, (r.stage (i n)).Tpl) (Q : ℕ → HMat D),
       (∀ n, (r.stage (i n)).Strong 0 (t n) (Q n)) ∧

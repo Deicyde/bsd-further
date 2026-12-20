@@ -16,13 +16,9 @@ variable {I J K : Type} {X Y : Space KB} {R : LR KB}
 
 class CodeFacts : Prop where
   evalT_injective (L : Line M) : Function.Injective (evalTLin L)
-  evalTs_injective {I : Type} (L : Line (mp I)) : Function.Injective (evalTsLin L)
   code_detect {L : Line M} {d} (h : IsTwist L d)
       {u} (hu : u ∈ code L)
       {S : Finset Γ} (hS : d < S.card) (hz : ∀ x ∈ S, u x = 0) : u = 0
-  code_surj {L : Line M} {d} (h : IsTwist L d)
-      {S : Finset Γ} (hS : (S.card : ℤ) < d) (v : S → KB) :
-      ∃ u ∈ code L, ∀ x : S, u x = v x
   code_finite {L : Line M} {d} (h : IsTwist L d) :
       Module.Finite KB (code L)
   code_finrank {L : Line M} {d} (h : IsTwist L d) (hd : 0 < d) :
@@ -35,8 +31,6 @@ class CodeFacts : Prop where
   boost {L : Line M} {d} (h : IsTwist L d) (hd : 2 ≤ d) (S : Finset Γ) :
       ∃ D : Finset Γ, (D.card : ℤ) = d ∧ Disjoint D S ∧
         ∃ s ∈ L.sects, ∀ x, evalT s x = 0 ↔ x ∈ D
-  codeP_finite {I : Type} [Fintype I] {L : Line (mp I)} {T} (h : IsMat L T) :
-      Module.Finite KB (codeP L)
   surf_finrank {L : Line surf} {B} (h : IsMat L B) (hp : BinPos B) :
       Module.finrank KB (codeP L) = B.det.toNat
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.First.Period
 public import OAI.NumberTheory.BSD.RADCOM.C04.First.Seed
@@ -176,11 +177,7 @@ private lemma deficit (x : T.L d w)
 
 lemma local_of_seed [T.Slots] : T.Local := by
   obtain ⟨C, -, hc⟩ := Seed.charged (T := T)
-  refine ⟨?_, ?_⟩
-  · intro d w B hw g
-    rw [← T.len_slot d hw g]
-    exact deficit T d _ _ _ fun s hs t ht => T.charged_charge d hc
-      (B.mass_nonneg.trans hw) _ _ (T.len_slot d hw g) hs ht
+  refine ⟨?_⟩
   · intro d w B hw
     rw [← T.len_iSup_slot d hw]
     exact deficit T d _ _ _ fun s hs t ht => Charge.iSup ht fun g =>

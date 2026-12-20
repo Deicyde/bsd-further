@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.World.GuardService
 public import OAI.NumberTheory.BSD.RADCOM.C11.Compare.GradeSig
@@ -119,20 +120,14 @@ lemma hv : ∃ V : HV X σ, V.Valid w β := by
     letter := fun x => (latD (r.obj (.H x)) _).withinV
   }
   refine ⟨d, {
-    word_nonneg := fun p _ => (cmpWord hw h p).nonneg
-    letter_nonneg := fun x _ => (cmpLetter hw h x).nonneg
     word_le := fun p _ => (cmpWord hw h p).withinV_le
     word_zero := ?_
-    letter_zero := ?_
     upper := fun x _ => (cmpLetter hw h x).upper
     append := ?_
   }⟩
   · intro I _ _ _ c hc
     exact (cmpWord hw h 0).vanish hc (fun _ hx => hw.spectator.zero hx)
       (by simp [QEuler.correction_val])
-  · intro c hc
-    exact (cmpLetter hw h 0).vanish hc (fun _ hx => hw.spectator.zero_letter hx)
-      (by simp)
   · intro I _ _ _ J _ _ _ p x e a b ha hb
     let ma : J → WaveMode G ι (QCol σ) := fun j => .H (p j)
     let m : I → WaveMode G ι (QCol σ) := fun i => .H (appendFn p x e i)

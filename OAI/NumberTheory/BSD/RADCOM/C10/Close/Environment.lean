@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C10.Slots.Wire
 public import OAI.NumberTheory.BSD.RADCOM.C10.Slots.ExtLaw
@@ -105,8 +106,6 @@ theorem exists_wired (he : ExtLaw ext) : ∃ ext', Wired ext ext' t ν := by
       graph := fun y z => graph (hw y) (hw z) (hfit y) (hfit z)
       zero := sameOp t.zero he.zero Pack.Flat.zero
       one := sameOp t.one he.one Pack.Flat.one
-      plus := fun y z => sameOp (t.plus (hw y) (hw z)) (he.plus (w y).row (w z).row)
-        (Pack.Flat.plus (hfit y) (hfit z))
       mul := fun y z => sameOp (t.mul (hw y) (hw z)) (he.mul (w y).row (w z).row)
         (Pack.Flat.mul (hfit y) (hfit z))
     }

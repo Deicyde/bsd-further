@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C08.Extension.Lift
 import OAI.NumberTheory.BSD.RADCOM.C03.Limit.Relax
@@ -38,7 +39,6 @@ abbrev shifted (z : ZSeq G ι) (i : ι) : W.C.Ob :=
   (W.place none).shift ((z i).R * c i) (a.s z i).obj
 
 structure Valid (a : Arena L G) (p : Spool L.toUltra) (c : ι → ℝ) : Prop where
-  neutral : ∀ᶠ i in U, W.Neutral (a.white i)
   eta : ∀ᶠ i in U, W.η.ob (a.host i) = W.η.ob (a.white i)
   host (z) : ∀ᶠ i in U, (a.s z i).host = a.host i
   site : ∀ᶠ i in U, (a.t i).host = p.src i * a.host i
@@ -96,7 +96,6 @@ variable {s : Slide (Strong.id W) L G} {t : ι → W.C.Slice} {j : L.BLink}
 
 theorem hot [Φ.Basic] (hr : p.Runs s Φ c A B t j X) :
     (baseArena s t j B X).Hot p Φ c where
-  neutral := (hr.lo.code 1).mono fun _ h => h.neutral
   eta := .of_forall fun _ => rfl
   host := hr.host
   site := by

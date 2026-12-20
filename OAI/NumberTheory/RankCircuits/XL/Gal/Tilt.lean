@@ -97,14 +97,8 @@ namespace LRes
 
 variable (r : LRes p q) (u : (Mat (ZMod p))ˣ)
 
-lemma tilt_ur : Ur (r.tilt u) ↔ r.Ur := by
-  simp only [Ur, Resid.tilt_rho, turn_eq_one]
-
 lemma tilt_tame : Tame (r.tilt u) ↔ r.Tame := by
   simp only [Tame, Resid.tilt_rho, turn_eq_one]
-
-lemma tilt_scalarI : ScalarI (r.tilt u) ↔ r.ScalarI := by
-  simp only [ScalarI, Resid.tilt_rho, turn_eq_scalar]
 
 lemma tilt_scalarW : ScalarW (r.tilt u) ↔ r.ScalarW := by
   simp only [ScalarW, Resid.tilt_rho, turn_eq_scalar]

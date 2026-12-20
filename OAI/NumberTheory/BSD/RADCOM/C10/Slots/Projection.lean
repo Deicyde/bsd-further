@@ -179,7 +179,7 @@ theorem Camera.batch (cam : Camera lens g) : Nonempty (Batch ext N g) := by
   refine ⟨⟨cam.row, cam.mesh, ?_, ?_⟩⟩
   · intro k
     have l := cam.law k
-    refine ⟨l.valid,l.rk,l.H_zero,l.V_zero,l.ready,l.neutral,l.natural,?_,?_,?_⟩
+    refine ⟨l.valid,l.rk,l.H_zero,l.ready,l.neutral,l.natural,?_,?_,?_⟩
     · intro C _ _ y
       obtain ⟨z,hz⟩ := cam.panel C y
       obtain ⟨pnl⟩ := hz k

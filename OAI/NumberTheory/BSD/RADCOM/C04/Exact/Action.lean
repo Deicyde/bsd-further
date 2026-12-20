@@ -76,7 +76,6 @@ def ract : (W.R P).Action N₀ where
   reflects := W.reflects_neutralV P zero_lt_one
   add := inferInstance
   sub := inferInstance
-  quot := inferInstance
   ob := ob W P
   arr := arr W P
   src' _ _ := (W.rack P).src_liftArr ..

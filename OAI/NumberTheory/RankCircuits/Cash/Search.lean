@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public meta import OAI.NumberTheory.RankCircuits.Cash.LP
@@ -375,9 +376,6 @@ end Index
 structure Params where
   /-- Last tier to attempt (0–3). -/
   tier : Nat := 3
-  probe : Bool := true
-  signSplits : Bool := true
-  splits : Nat := 24
   /-- Cap search effort (work units, not heartbeats). -/
   effort : Nat := 300000
 
@@ -413,8 +411,8 @@ def run (w : Problem) (cfg : Params := {}) :
         query := w.clauses.flatMap fun c => #[c.a.p.monic.1, c.b.p.monic.1]
     let final := i == last
     let plan := { clauses := w.clauses, pairs := idx.pairs, query,
-                  fullProbe := cfg.probe && (i > 0 || final) }
-    match ← attempt i s plan (final && cfg.signSplits) (if final then cfg.splits else min cfg.splits 5) with
+                  fullProbe := i > 0 || final }
+    match ← attempt i s plan final (if final then 24 else 5) with
     | .error f => return .ok f
     | .ok (s', e) =>
       if final then return .error e

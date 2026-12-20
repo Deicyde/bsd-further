@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Ambient.Gallery.TicketHall
@@ -48,7 +49,6 @@ lemma fair [z.Starry] (g : Provisions z.p)
   hotPair_le := z.raft₂_le
   dim_hot := z.raft_dim g
   dim_hotPair := z.raft₂_dim g
-  hot_sea := z.raft_sea
   hot_earth := z.raft_earth g
   color_iff hp _ low m := z.deep_raft g hp m low
   pair_color_iff hp _ low m n := z.deep_raft₂ g hp m n low

@@ -61,11 +61,6 @@ class TrayPage (z : Plates plain) : Prop where
     z.Live s → z.Has p → z.Seat q →
     z.tray s p q (z.unwind p q .canon) = (z.Y₂ s p).rollIm (z.B/2)
 
-  tray_dim_mass {s p q m} :
-    z.Live s → z.Has p → z.Seat q → z.Valid m →
-    (z.tray s p q m).dim = (3*z.B/2) * (z.unit * z.G.res s.mu) +
-      z.cost s p m - (if p = z.q then (z.unit * z.G.res (z.fare z.q q * s.nu)) else 0)
-
   pour_sub {s p q m n} :
     z.Live s → z.Has p → z.Seat q → z.Valid m → z.Valid n → z.Sub s p m n →
     Mounts (Hom.id _) (z.changeY s p m n) (z.pour s p q m) (z.pour s p q n)
@@ -98,31 +93,8 @@ class TrayPage (z : Plates plain) : Prop where
       (z.pour s p q m) (z.pour s p q' m)
 
 namespace Plates
-export TrayPage (free_Y₂_mass ey₂_wide roll_le_tray pour_surj pour_ker tray_unwind tray_dim_mass
+export TrayPage (free_Y₂_mass ey₂_wide roll_le_tray pour_surj pour_ker tray_unwind
   pour_sub ey₂_vy₂ res₂_ey₂ pour_res pour_ver pour_ey pour_more)
-end Plates
-
-namespace Plates
-variable (z : Plates plain)
-
-/-- Intrinsic tail over a restriction, via mounting (in a general mode the
-kernel of hot restriction is not presumed to be the tail). -/
-def edge (s t : Slot) (p : HPrime) (m : Mode) : (z.Y s p m).Sub :=
-  (z.pour s p 0 m).image ((z.tray s p 0 m).inc.preimage (z.res₂ s t p).ker)
-
-@[legal] theorem legal_edge : Legal z.edge := by unfold edge; legal
-
-end Plates
-
-/-- Cleared flights preserve intrinsic tails. -/
-class EdgePage (z : Plates plain) : Prop where
-  fly_edge_cleared {s t p m n A} :
-    z.Live s → t ≤ s → z.Has p → z.Valid m → z.Valid n →
-    z.Flies s p m n A → z.Flies s p .canon .canon A →
-    (z.fly s p m n A).image (z.edge s t p m) ≤ z.edge s t p n
-
-namespace Plates
-export EdgePage (fly_edge_cleared)
 end Plates
 
 end OAI.NumberTheory.RankCircuits.Square

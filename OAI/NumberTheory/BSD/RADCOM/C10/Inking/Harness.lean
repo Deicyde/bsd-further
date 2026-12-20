@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C10.Slots.Inking
 import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.LinkComp
@@ -43,11 +44,6 @@ theorem prolong_zero : prolong U (0 : Φ.Link) = 0 := by
 theorem prolong_one : prolong U (1 : Φ.Link) = 1 := by
   rw [prolong, tgt_one, link_one, comp_one]
 
-theorem prolong_plus (l m : Φ.Link) :
-    prolong U (l ⊞ m) = prolong U l ⊞ prolong U m := by
-  unfold prolong
-  rwₒ [tgt_plus, link_plus, comp_plus]
-
 theorem prolong_mul (l m : Φ.Link) :
     prolong U (l * m) = prolong U l * prolong U m := by
   unfold prolong
@@ -84,9 +80,6 @@ def harness : Harness Φ F (F.comp ((Δ).comp Φ)) where
   one := by
     rw [CoeffWire.one, CoeffWire.row_mk', CoeffWire.col_mk', prolong_one, UPLink.toLink_one]
     exact Seq.one
-  plus hw hv := by
-    rw [CoeffWire.plus, CoeffWire.row_mk', CoeffWire.col_mk', prolong_plus, UPLink.toLink_plus]
-    exact hw.plus hv
   mul hw hv := by
     rw [CoeffWire.mul, CoeffWire.row_mk', CoeffWire.col_mk', prolong_mul, UPLink.toLink_mul]
     exact hw.mul hv

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Mist.Lift
 public meta import OAI.NumberTheory.RankCircuits.Mist.Lower
@@ -15,13 +16,9 @@ namespace OAI.NumberTheory.RankCircuits.Mist.Parser
 open Lean Meta
 open OAI.NumberTheory.RankCircuits.Tropic
 
-structure Config extends Lower.Config where
+structure Config where
   zeta : Bool := true
-  canon : Bool := true
   canonProp : Bool := false
-  depth : Nat := 4
-  rounds : Nat := 16
-  discrete : Bool := true
 
 structure Ctx where
   cfg : Config
@@ -44,8 +41,8 @@ private def putLower {α : Type} (p : Lower.M α) : M α :=
 
 private def canon (e : Expr) (prop := false) : M Expr := do
   let c := (← read).cfg
-  if if prop then !c.canonProp else !c.canon then return e
-  liftM <| Canon.canon c.zeta prop c.depth e
+  if prop && !c.canonProp then return e
+  liftM <| Canon.canon c.zeta prop 4 e
 
 private def atom (e : Expr) : M Var := do
   let k ← canon e
@@ -174,9 +171,8 @@ private def discreteCmp (p x y : Expr) (nat : Bool) (op : Kind) : M Lit := do
 
 private def cmp (p type x y : Expr) (op : Kind) : M Lit := do
   if ← defeq type real then return ← realCmp p x y op
-  if (← read).cfg.discrete then
-    if ← defeq type (mkConst ``Nat) then return ← discreteCmp p x y true op
-    if ← defeq type (mkConst ``Int) then return ← discreteCmp p x y false op
+  if ← defeq type (mkConst ``Nat) then return ← discreteCmp p x y true op
+  if ← defeq type (mkConst ``Int) then return ← discreteCmp p x y false op
   opaqueProp p
 
 private inductive Bin where | and | or | imp | iff
@@ -247,7 +243,7 @@ private def fact (p h : Expr) : M Unit := do
   putLower (Lower.unit (← proposition p) h)
 
 private def triggers : M Unit := do
-  for _ in [:(← read).cfg.rounds] do
+  for _ in [:16] do
     let todo ← modifyGet fun s => (s.queue,{s with queue := #[]})
     if todo.isEmpty then break
     for x in todo do
@@ -274,7 +270,7 @@ private def process (goal neg : Expr) (facts : Array (Expr × Expr)) (hints : Ar
 def run (ctx : Ctx) (goal neg : Expr) (facts : Array (Expr × Expr)) (hints : Array Expr) :
     MetaM Lower.State :=
   let f : FieldCtx := ⟨.zero,real,mkConst ``kit⟩
-  let s : State := {data := Lower.init ctx.cfg.toConfig f}
+  let s : State := {data := Lower.init f}
   ((process goal neg facts hints ctx).run' s).run' {}
 
 end OAI.NumberTheory.RankCircuits.Mist.Parser

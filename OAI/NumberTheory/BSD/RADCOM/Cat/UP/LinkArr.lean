@@ -305,30 +305,25 @@ theorem arr_id_cmp : l.arr m (fun i => (l.src i).id) = l.cmp m := by
   rw [arr_def, UP.arr_id l.fits]
   exact Link.arr_id_cmp _ _ rfl
 
-include e
-theorem Arr.id_cmp : l.Arr m (fun i => (l.src i).id) (l.cmp m) where
-  host := e.mono fun _ hi => ⟨rfl, hi⟩
-  eq := l.arr_id_cmp m
-
 end
 
 theorem Arr.cmp_left (h : l.Arr m f a) (e : ∀ᶠ i in (U : Filter ι), n.src i = l.src i) :
     n.Arr m f (a ⊚ n.cmp l) :=
-  (h.comp (.id_cmp n l e)).congr (by
+  (h.comp (arr_cmp e)).congr (by
     filter_upwards [e, h.host] with i ei hi
     rw [ei, ← hi.src]
     simp)
 
 theorem Arr.cmp_right (h : l.Arr m f a) (e : ∀ᶠ i in (U : Filter ι), m.src i = n.src i) :
     l.Arr n f (m.cmp n ⊚ a) :=
-  ((Arr.id_cmp m n e).comp h).congr (by
+  ((arr_cmp e).comp h).congr (by
     filter_upwards [h.host] with i hi
     rw [← hi.tgt]
     simp)
 
 theorem Cut.map_cmp [F.PP] (h : l.Cut A u) (e : ∀ᶠ i in (U : Filter ι), l.src i = m.src i) :
     m.Cut A ((l.cmp m).map u) :=
-  ((Arr.id_cmp l m e).map h).congr
+  ((arr_cmp e).map h).congr
     (h.host.mono fun _ hi => by rw [Ob.map_id, inf_eq_left.mpr hi])
 
 /-- Equivalence up to AE equality. -/
@@ -432,7 +427,7 @@ def post : F.UPLink :=
   exact l.isIso.epi.cancel (by wt) (by wt) this
 
 theorem arr_post : l.Arr (l.post h j) (fun i => (l.src i).id) a := by
-  have t := Arr.id_cmp l (l.post h j) (.of_forall fun _ => rfl)
+  have t := arr_cmp (l := l) (m := l.post h j) (.of_forall fun _ => rfl)
   rwa [l.cmp_post] at t
 
 end

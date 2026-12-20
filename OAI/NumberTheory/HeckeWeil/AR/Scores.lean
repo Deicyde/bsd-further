@@ -58,15 +58,6 @@ lemma measurableSet_seen (U : Obj X) : MeasurableSet (seen U) :=
   (show Measurable (fun ω : X → ℝ => ω (ind U)) by fun_prop)
     (measurableSet_singleton (1 : ℝ))
 
-/-- Coordinates readable with complements within this flat. -/
-def opposables (S : Set X) : Set X := {x ∈ S | ∃ y ∈ S, cadd x y = 0}
-
-/-- Sigma algebra of observations of coordinates having opposites in the flat.
-The `ScoreLaw.boolean` property says all these events can be represented, up to
-null sets, by `seen` of objects in the patch. -/
-abbrev booleanEvents (S : Set X) : MeasurableSpace (X → ℝ) :=
-  MeasurableSpace.comap (fun ω (x : opposables S) => ω x) inferInstance
-
 /-- Joint scores at scale c (length units by default, c=1). -/
 structure ScoreLaw (S : Set X) (μ : Measure (X → ℝ)) (c : ℝ := 1) : Prop where
   finite : IsFiniteMeasure μ
@@ -86,8 +77,6 @@ structure ScoreLaw (S : Set X) (μ : Measure (X → ℝ)) (c : ℝ := 1) : Prop 
   ae_shift {x} : x ∈ S → ∀ t, ∀ᵐ ω ∂μ, ω (shift x t) = ω x + t
   ae_dil {x} : x ∈ S → ∀ {t : ℝ}, 0 ≤ t → ∀ᵐ ω ∂μ, ω (dil t x) = t * ω x
   ae_cadd {x y} : x ∈ S → y ∈ S → ∀ᵐ ω ∂μ, ω (cadd x y) = ω x + ω y
-  ae_chord {x y} : x ∈ S → y ∈ S → ∀ t : I,
-    ∀ᵐ ω ∂μ, ω (chord x y t) = (1 - (t : ℝ)) * ω x + t * ω y
   ae_ind {U} : ind U ∈ S → ∀ᵐ ω ∂μ, ω (ind U) = 0 ∨ ω (ind U) = 1
   /- Events -/
   measure_seen {U} : ind U ∈ S → μ.real (seen U) = c * len U
@@ -96,7 +85,6 @@ structure ScoreLaw (S : Set X) (μ : Measure (X → ℝ)) (c : ℝ := 1) : Prop 
   seen_top : seen (⊤ : Obj X) =ᵐ[μ] univ
   seen_inf {U V} : ind U ∈ S → ind V ∈ S → seen (U ⊓ V) =ᵐ[μ] (seen U ∩ seen V : Set _)
   seen_sup {U V} : ind U ∈ S → ind V ∈ S → seen (U ⊔ V) =ᵐ[μ] (seen U ∪ seen V : Set _)
-  boolean {A} : MeasurableSet[booleanEvents S] A → ∃ U, ind U ∈ S ∧ seen U =ᵐ[μ] A
 
 /-- Layer integrand for evaluating a function of an object. -/
 def layer {X : Type*} [Flags X] (g : Obj X → ℝ) (x : X) (t : ℝ) : ℝ :=

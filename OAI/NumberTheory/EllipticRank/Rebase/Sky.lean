@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Rebase.Approx
 public import OAI.NumberTheory.RankCircuits.Rectangle.Fly
@@ -44,12 +45,6 @@ theorem sky_pow (e : ℕˢ) : z.Sky s p (z.vertical p (z.powMat p e)) :=
   ⟨z.flies_pow .., fun u => by
     rw [z.air_power hs hp]
     exact u.ver₂ hs hp (z.ok_powMat ..)⟩
-
-theorem sky_res {a} (h : z.Sky s p a) {t} (ht : t ≤ s) : z.Sky t p a := by
-  refine ⟨z.flies_res hs ht h.flies, fun u => ?_⟩
-  rw [← u.res₂ hs hp ht,← Hom.image_comp,
-    ← z.breeze.fly₂_res hs hp ht h.flies,Hom.image_comp]
-  exact Hom.image_mono _ (h.keeps u)
 
 theorem climb {m n a} (h : z.Flies s p m n a) :
     let e := z.liftBill s p m n; z.Sky s p (z.vertical p (z.powMat p e) * a) := by

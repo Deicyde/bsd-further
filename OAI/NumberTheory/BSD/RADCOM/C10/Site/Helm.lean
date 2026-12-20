@@ -69,12 +69,6 @@ theorem cap (hle : K ≤ T) (x) {r error : ℝ} (hr : 0 ≤ r)
   unfold Stage.mass
   linarith only [hh,hv]
 
-theorem M_bound (hle : K ≤ T) : M ≤ (S.mass K T Z * (s.a : ℝ)) • 1 := by
-  rw [HMat.le_iff]
-  intro x
-  rw [HMat.smul_quad, HMat.one_quad, mul_assoc, ← add_zero (_ * (_ * _))]
-  exact e.cap hZ hle x (by positivity) (fun _ ht => sub_nonpos.mpr (e.sat x ht ht))
-
 end EndAt
 
 namespace Isle

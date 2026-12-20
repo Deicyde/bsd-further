@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.QGram.Rows
 
@@ -38,15 +39,6 @@ class GramTheory : Prop where
     ∀ {x y : QRow ℕ} {c}, x.RealRay c s → y.RealRay c s →
       (bra x y • P ∅) W = -2 * ((gram s P W).rowPair x y).re
 
-  /-- Two-edge path. -/
-  gram_pair {J s P} : Tensorial J s P → Test J →
-    ∀ {W : HMat ℕ}, W.On s →
-    ∀ {e f : Edge}, Disjoint s e.supp → Disjoint s f.supp → Disjoint e.supp f.supp →
-    color e.b = color f.a →
-    ∀ {x y : QRow ℕ}, x.RealRay (color e.a) s → y.RealRay (color f.b) s →
-      ((bra x (unitRow e.a) * br e.b f.a * bra y (unitRow f.b)) • P {e,f}) W =
-        -2 * (f.q * e.q * (gram s P W).rowPair x y).re
-
   /-- Positivity. -/
   gram_nonneg {J s P} : Tensorial J s P → Test J →
     ∀ {W : HMat ℕ}, PositiveAt s P W → 0 ≤ gram s P W
@@ -63,7 +55,7 @@ class GramTheory : Prop where
         (gram s P W).push (e.matrix s x)
 
 namespace Tensorial
-export GramTheory (casimir gram_single gram_bra gram_pair gram_nonneg gram_link)
+export GramTheory (casimir gram_single gram_bra gram_nonneg gram_link)
 end Tensorial
 
 end OAI.NumberTheory.BSD.RADCOM.Eul

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Mix.ShearIso
 public import OAI.NumberTheory.BSD.RADCOM.LitMult.API
@@ -15,15 +16,16 @@ variable {T : Tower} {W : Coh} {a : ℕ}
 /-- A core system was already interpolated. -/
 lemma interpolated : M.Interpolated := by
   have := M.preliminary
-  refine ⟨?_, M.integral⟩
+  refine ⟨?_, Action.integral (M := M)⟩
   intro b d m hm
-  refine ⟨fun _ => M.mult_on .., fun hq hr => M.mult_natural hq hr hm, ?_⟩
+  refine ⟨fun _ => M.mult_on .., fun hq hr => Action.mult_natural (M := M) hq hr hm, ?_⟩
   intro A B h
   have hv := h.valid
   have hf : b.front.Fits A d :=
     ⟨hv.ok_front.mpr h.tgt, hv.ok_front.mpr h.src, h.width.on⟩
-  have ht := M.mult_tensor hv.apart hf h.rear.fits_zero hm .one
-  rw [b.front_rear, add_zero, mul_one, M.mult_marker hf rfl hm, M.mult_one h.rear] at ht
+  have ht := Action.mult_tensor (M := M) hv.apart hf h.rear.fits_zero hm .one
+  rw [b.front_rear, add_zero, mul_one, Core.mult_marker (M := M) hf rfl hm,
+    Action.mult_one (M := M) h.rear] at ht
   exact ht
 
 namespace ShearIso

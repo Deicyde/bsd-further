@@ -1,8 +1,8 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Mix.Shear
 public import OAI.NumberTheory.BSD.RADCOM.Mix.GenericMap
 public import OAI.NumberTheory.BSD.RADCOM.C04.Horizontal.MarkerAPI
-import OAI.NumberTheory.BSD.RADCOM.C04.Horizontal.Ren
 
 /-!
 # Shearing the mixed pencil
@@ -52,8 +52,14 @@ lemma hpull_comp (h : b.CanShear i v) (hA : A.PD b.mark) :
     W.hpull E (A.pull S) (b.shear i (-v)) ⊚ W.hpull E A S = (W.horiz E A).id := by
   have d : Coh.CanPull A (.diagId b.axes) :=
     ⟨.diagId _, _, b.mark, hA, by rw [(hA.on.mono b.mark_sub).pull_diagId]; exact hA, rfl⟩
+  have c : Coh.CanPull A (.diagId b.mark) :=
+    ⟨.diagId _, _, b.mark, hA, by rw [hA.on.pull_diagId]; exact hA, rfl⟩
+  have cut : W.hpull E A (QMat.diagId b.mark * QMat.diagId b.axes) =
+      W.hpull E A (.diagId b.axes) := by
+    rw [← W.hpull_comp E c (by rw [hA.on.pull_diagId]; exact d),
+      W.hpull_diagId E hA, hA.on.pull_diagId, Arr.comp_id (W.hpull_on ..).src]
   rw [W.hpull_comp E (h.canPull hA) (h.neg.canPull (h.pd_mark hA)), h.mul_eq,
-    ← W.hpull_cut E hA d, ((QMat.cols_diagId _).mono b.mark_sub).mul_diagId, W.hpull_diagId E hA]
+    ← cut, ((QMat.cols_diagId _).mono b.mark_sub).mul_diagId, W.hpull_diagId E hA]
 
 lemma iso_hpull (h : b.CanShear i v) (hA : A.PD b.mark) : (W.hpull E A S).Iso := by
   have k := h.neg.hpull_comp W E (h.pd_mark hA)

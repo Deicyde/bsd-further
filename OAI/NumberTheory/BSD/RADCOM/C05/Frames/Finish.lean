@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Frames.Covariance
@@ -126,13 +127,6 @@ theorem check_lower (i z t) :
   unfold G
   linarith only [hb, mul_nonneg (k_pos (A := A) i).le (sq_nonneg ‖(p.g i).associated z t‖)]
 
-theorem dist_pc_le (i z) :
-    dist (p.G i z) (p.pc z) ^ 2 ≤ p.off i z ^ 2 + p.H i i z z := by
-  have h := p.dot_pc i z z
-  rw [real_inner_self_eq_norm_sq] at h
-  rw [sqdist, p.norm_pc, off, off_sq, p.proj_G, H_self]
-  linarith only [h]
-
 end Plan
 end
 
@@ -227,13 +221,6 @@ theorem residual (i s) :
   simp only [Plan.dist_center]
   exact h.off i s
 
-theorem comparison (i s) (hs : J s s = 0) :
-    u.g (fun n => dist ((p n).center i (eval (w n) s)) ((p n).pc (eval (w n) s))) ≺ 1 := by
-  apply u.small (fun _ => dist_nonneg)
-  refine (AlmostLE.of_le (u.le fun n => dist_triangle_left _ _ ((p n).G i (eval (w n) s)))).trans ?_
-  gtrop u [h.residual i s, h.off i s, h.cov i i s s, fun n => (p n).dist_pc_le i (eval (w n) s)]
-    with [targetCov, hs]
-
 end Pass
 
 abbrev Plans.init (A : ℕ → Arena κ) (g : ∀ n, (A n).Grade) : Plans A (fun n => (A n).r) :=
@@ -252,6 +239,5 @@ theorem Pass.output [∀ n, (A n).Valid] {g : ∀ n, (A n).Grade}
   err i j s t := u.much_iff.mp (h.err i j s t)
   covariance i j s t := u.limit_iff.mp (h.cov i j s t)
   residual i s := u.much_iff.mp (h.residual i s)
-  comparison i s hs := u.much_iff.mp (h.comparison i s hs)
 
 end OAI.NumberTheory.BSD.RADCOM.Frames

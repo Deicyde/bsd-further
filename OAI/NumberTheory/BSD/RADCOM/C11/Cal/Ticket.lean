@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C11.Cal.Dummy
@@ -35,8 +36,6 @@ structure Desk (C : Sheet) [C.Tensor] [C.Linear KB] where
   [finiteI : Fintype I]
   [decI : DecidableEq I]
   [finiteΛ : Fintype Λ]
-  [decΛ : DecidableEq Λ]
-  [finiteJ : Fintype J]
   [decJ : DecidableEq J]
   r : Raw W σ
   grid : WordGrid W J Λ
@@ -46,7 +45,7 @@ structure Desk (C : Sheet) [C.Tensor] [C.Linear KB] where
 variable {C : Sheet} [C.Tensor] [C.Linear KB]
 
 namespace Desk
-attribute [instance] finiteσ decσ finiteI decI finiteΛ decΛ finiteJ decJ
+attribute [instance] finiteσ decσ finiteI decI finiteΛ decJ
 
 variable (D : Desk C)
 

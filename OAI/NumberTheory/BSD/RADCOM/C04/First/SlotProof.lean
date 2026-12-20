@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.First.Stages
 public import OAI.NumberTheory.BSD.RADCOM.C04.First.EngineThm
@@ -186,7 +187,6 @@ lemma pays (hw : 0 < w) (B : ι → Box) (b : ι → T.Color) :
     (by rw [add_comm _ K, add_sub_assoc]; exact add_le_add le_rfl hn)
 
 lemma paid (hw : 0 < w) : C04.Engine.Paid T.enginePlaces d.ratio w len (T.slot d w) where
-  rho_nonneg := d.ratio_nonneg
   width_pos := hw
   bot := len_bot
   mono := len_mono

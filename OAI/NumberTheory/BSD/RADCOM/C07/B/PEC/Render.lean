@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.B.PEC.Ground
 public import OAI.NumberTheory.BSD.RADCOM.C07.B.PEC.Horizontal
@@ -248,7 +249,6 @@ public theorem plot (w) :
   pd B := gen_pd (h₀.pd B w)
   loc _ := fun _ _ => trivial
   hom _ := h₀.γ_hom ..
-  epi := h₀.γ_epi
   comp := h₀.γ_comp
   law := h₀.grid_law
   lo _ _ := rfl
@@ -265,7 +265,6 @@ public theorem loc_plot (hs : v.Spec y) (hp : p ∈ P) (hd : 0 ≤ d) (w) :
   pd B := red_pd (h₀.pd B w) (v.slot_bun z B w) ..
   loc _ := red_isLocal _ _ hd
   hom _ := h₀.ρ_hom ..
-  epi := h₀.ρ_epi
   comp := h₀.ρ_comp
   law := h₀.area_law hp hd
   lo _ _ := rfl

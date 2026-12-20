@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.G.Scene
 public import OAI.NumberTheory.HeckeWeil.G.GaussLaw
@@ -21,9 +22,6 @@ variable (U : Ultrafilter ι) (T : ι → Scene ν F)
 
 def flips : Flips (into U (fun i => (T i).r)) where
   gate n A := total U fun i => (T i).f.gate n A
-  sq n A := by
-    rw [seq_total, id_total]
-    exact total_eq.mpr (.of_forall fun i => (T i).f.sq n A)
   natural n _ _ g := by
     simp only [into, seq_total]
     exact total_eq.mpr (.of_forall fun i => (T i).f.natural n g)

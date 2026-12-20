@@ -46,7 +46,6 @@ def TraceTune (Y : V.Pt) : Prop :=
 /-- Through gS the physical-direction pitch is a quadratic form. -/
 structure InTune (Y : V.Pt) : Prop where
   trace : D.TraceTune r t Y
-  mod {x} : gS.Mod (hvnorm x) → gS.Mod (D.pitchAt r t x Y)
   scale {x : Vec} {a : ℝˢ} : gS.Mod (hvnorm x) → gS.Mod a →
     D.pitchAt r t (a • x) Y =ₐ[gS.v] a ^ 2 * D.pitchAt r t x Y
   para {x y} : gS.Mod (hvnorm x) → gS.Mod (hvnorm y) →

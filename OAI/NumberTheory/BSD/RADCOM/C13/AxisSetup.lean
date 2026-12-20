@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C13.Stock
 public import OAI.NumberTheory.BSD.RADCOM.C13.Translate
@@ -33,7 +34,6 @@ public theorem translate [AxisFinish] [EvalTheory] [Vertical.Service] [PhaseRF.P
     exact {
       toSetup := setup
       pos := hd
-      goodQ := h.good
       goodQ' := h.good.pushT i.n
       before := hv
       finalStage := {

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Horizontal.Walls
 public import OAI.NumberTheory.BSD.RADCOM.C04.Wall.Det
@@ -64,7 +65,6 @@ lemma horizontal_closed (a : Color) (s : Finset ℕ) : (horizontal a s).Closed w
 
 lemma horizontal_on (a : Color) (s : Finset ℕ) : (horizontal a s).On s where
   toClosed := horizontal_closed a s
-  valid h := HMat.Width.on h
   cols h := QMat.HorizontalRay.cols h
   ne h := QMat.HorizontalRay.ne h
 

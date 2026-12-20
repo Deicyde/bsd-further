@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Jet.Slot
 public import OAI.NumberTheory.BSD.RADCOM.C02.Tape.Base
@@ -18,7 +19,6 @@ variable {ι : Type} (s : Shape ι)
 /-- Valid jet coordinates at internal scale `n`. -/
 structure Valid : Prop where
   pos (i) : 0 < s.span i
-  dvd (i) : ∀ᶠ k in limFilter, 8 ∣ s.deg k i
   tendsto (i) : Tendsto (fun k => (s.deg k i : ℝ) / n k) limFilter (𝓝 (s.span i))
 
 variable {s}

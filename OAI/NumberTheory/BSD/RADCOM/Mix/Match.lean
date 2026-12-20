@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Mix.Transfer
 public import OAI.NumberTheory.BSD.RADCOM.Mix.Width
@@ -17,7 +18,6 @@ lemma Frame.OK.matchFrame (hq : b.OK Q) (hr : b.OK R)
     (he : Q.onSet b.mark = R.onSet b.mark)
     (hem : b.mark = ∅ → Q = R) :
     Match.Frame b.mark b.aux (R-Q) where
-  disjoint := hq.valid.disj
   color := hq.valid.color_axes
   width := hr.width.sub hq.width
   marker := by rw [HMat.onSet_sub, he, sub_self]

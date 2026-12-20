@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.Batch.Draw
 public import OAI.NumberTheory.BSD.RADCOM.C07.B.VMark.Defs
@@ -97,8 +98,6 @@ def wins (L : Arena T W P) (D : Finset Draw) (t : Draw) (e l : ℝ)
 /-- Extern laws. -/
 structure Extern : Prop where
   empty : o.ext ∅ = 1
-  apart {D} {t : Draw} (hc : Compatible D) (hd : ∀ u ∈ D, Disjoint t.supp u.supp) :
-    (o.x t).Apart (o.ext D)
   insert {D} {t : Draw} (hc : Compatible D) (hd : ∀ u ∈ D, Disjoint t.supp u.supp) :
     o.ext (insert t D) = o.x t * o.ext D
   neutral {D} (hc : Compatible D) : W.Neutral (o.ext D)

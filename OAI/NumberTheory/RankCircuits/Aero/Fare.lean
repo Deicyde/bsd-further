@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Aero.Spin
@@ -98,21 +99,3 @@ lemma fare_bit (f : α → Bool) (b : Band) (x s : ℝ) (hs : 0 < s) :
   refine d.fare_raw_pay r t (d.leakage_tendsto (z:=m) hs.le zero_le_two le_rfl r) (fun i => ?_)
   rw [map_add,map_add,raw_record,raw_sensor,add_assoc]
   exact add_le_add le_rfl (d.decode_bit i (z:=m) hs.le f rfl)
-
-lemma fare_mask_zero (b f x) :
-    d.fare r (c + Config.mask b f x 0) t = d.fare r (c + record (S.core x) f) t := by
-  let m : Sensor K α := ⟨b,f,x,0⟩
-  have hm : 0 ≤ m.size := le_rfl
-  have e : m.plus = x := add_zero _
-  change d.fare r (c + sensor m) t = _
-  rw [← e]
-  apply le_antisymm
-  · apply d.fare_raw_le r
-    intro i
-    rw [map_add,map_add,raw_sensor,raw_record]
-    exact add_le_add le_rfl (d.lens_le i hm)
-  · suffices d.fare r (c + record (S.core m.plus) f) t ≤ d.fare r (c + sensor m) t + d.tollLoss m by
-      simpa [show d.tollLoss m = 0 from loss_zero _]
-    refine d.fare_raw_pay r t (d.spill_tendsto hm r) (fun i => ?_)
-    rw [map_add,map_add,raw_record,raw_sensor,add_assoc]
-    exact add_le_add le_rfl (d.decode_lens i hm)

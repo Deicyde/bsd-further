@@ -54,7 +54,6 @@ theorem map_map (g : M → N) :
 @[simp] theorem map_id : p.map (fun x ↦ x) = p := rfl
 
 @[simp] theorem scale_empty : scale (L := L) empty c = empty := eq_empty _
-@[simp] theorem scale_single : (single w x).scale c = single (c * w) x := rfl
 @[simp] theorem scale_append :
     (p.append q).scale c = (p.scale c).append (q.scale c) := by
   ext i <;> cases i <;> rfl

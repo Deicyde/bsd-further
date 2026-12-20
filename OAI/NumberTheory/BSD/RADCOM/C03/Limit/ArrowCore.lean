@@ -20,13 +20,13 @@ theorem cfst (h : x.Cut F G) (y : L.TLink) :
     (x.plus y).Cut (fun i => ((x.src i).fst (y.src i)).comap (F i))
       ((x.tgt.fst y.tgt).comap G) := by
   simp_rw [← Ob.box_full_right]
-  exact h.box (TLink.Cut.full y)
+  exact CutLaws.box h (TLink.Cut.full y)
 
 theorem csnd (h : y.Cut F G) (x : L.TLink) :
     (x.plus y).Cut (fun i => ((x.src i).snd (y.src i)).comap (F i))
       ((x.tgt.snd y.tgt).comap G) := by
   simp_rw [← Ob.box_full_left]
-  exact (TLink.Cut.full x).box h
+  exact CutLaws.box (TLink.Cut.full x) h
 
 theorem mfst (h : (x.plus y).Cut F G) :
     x.Cut (fun i => ((x.src i).fst (y.src i)).map (F i))
@@ -66,7 +66,7 @@ theorem cinr (h : (x.plus y).Cut F G) :
     rw [← Ob.im_inr, ← Arr.map_comap, ← Arr.map_comp, Ob.snd_inr, Ob.map_id,
       inf_eq_left.mpr (by wt)]
   simp_rw [aux]
-  exact msnd (((TLink.Cut.bot x).box (TLink.Cut.full y)).inf h)
+  exact msnd ((CutLaws.box (TLink.Cut.bot x) (TLink.Cut.full y)).inf h)
 
 public theorem total (x y : L.TLink) (h : ∀ᶠ i in U, f i :ₒ x.src i ⟶ y.src i) :
     ∃ f', x.Arr y f f' := by
@@ -164,7 +164,7 @@ public theorem plus (u : x.Arr y f f') (v : x'.Arr y' g g') :
   on := u.on.plus v.on
   graph := by
     rw [sh_graph u.on v.on]
-    exact (map (arrSh x y x' y') (u.graph.box v.graph)).congr
+    exact (map (arrSh x y x' y') (CutLaws.box u.graph v.graph)).congr
       ((u.host.and v.host).mono fun _ p => (sh_graph p.1 p.2).symm)
 
 public theorem comp (v : y.Arr z g g') (u : x.Arr y f f') :

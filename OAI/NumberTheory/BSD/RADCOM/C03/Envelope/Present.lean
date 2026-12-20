@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Envelope.Pretopology
 import OAI.NumberTheory.BSD.RADCOM.Cat.Cancel
@@ -125,8 +126,6 @@ theorem of_simulation : Nonempty S.Reg ∧ Nonempty (T.Rep S) := by
       arr_comp := F.arr_comp
       arr_add := F.arr_add
       obj_plus := hF.obj_plus
-      arr_inl := hF.arr_inl
-      arr_inr := hF.arr_inr
       arr_fst := hF.arr_fst
       arr_snd := hF.arr_snd
       epi := send_cover T F

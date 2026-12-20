@@ -110,14 +110,6 @@ private theorem pull (hd : D.DP (y ∪ z)) (he : e.Valid B m.s)
     rw [Arr.map_le_iff_le_comap le, p.comap_rect hd hab (p.rectangle hr.1)]
     exact p.contains hd h ⟨{ hr.1 with sub := hr.1.sub.trans hab }, hr.2, hr.1.sub⟩
 
-private theorem push (hd : D.DP (y ∪ z)) (he : e.Valid B m.s)
-    (hab : A ≤ B) (he' : e.Valid A m.s) :
-    (ρ B A D).map ((n B D).event B m e) = (n A D).event A m e := by
-  have on := p.on_res hab hd
-  have le := on.tgt.symm ▸ p.inside hd he'
-  rw [← (p.epi hab D).map_comap le, p.pull hd he hab he',
-    Net.event_inf, Net.event_box, p.box hd hab, Arr.map_sup, Arr.map_ker, sup_bot_eq]
-
 omit p in
 abbrev kernel (y z : Finset ℕ) (F : Box → Pen T C)
     (n : Box → HMat ℕ → Net Λ C.Cut) (m : Pairing Λ) (B : Box) (e : Event) :=
@@ -126,12 +118,6 @@ abbrev kernel (y z : Finset ℕ) (F : Box → Pen T C)
 local notation "K" => kernel y z F n m
 
 variable [T.Laws]
-
-theorem map (hd : D.DP (y ∪ z)) (he : e.Valid B m.s)
-    (hab : A ≤ B) (he' : e.Valid A m.s) :
-    (ρ B A D).map (K B e D) = K A e D := by
-  unfold kernel
-  rw [(p.event he).dp hd, (p.event he').dp hd, p.push hd he hab he']
 
 variable [Laws] [C.Reg]
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.Lift.Receiver
@@ -44,8 +45,6 @@ structure Good (r : ℝ) (h : L → ℝ≥0∞) : Prop where
   len_cut {x} : h x ≠ ⊤ → len (R.cut x) = r * (total L - len x)
   cut_sup {x y} : h x ≠ ⊤ → h y ≠ ⊤ → R.cut (x ⊔ y) = R.cut x ⊓ R.cut y
   cut_inf {x y} : h x ≠ ⊤ → h y ≠ ⊤ → R.cut (x ⊓ y) = R.cut x ⊔ R.cut y
-  cut_bot : R.cut ⊥ = (W.η.ob R.obj).full
-  cut_top : R.cut ⊤ = ⊥
 
 def Matches (r : ℝ) (h : L → ℝ≥0∞) (v : W.Place) (δ : ℝ → L → L → ℝ) : Prop :=
   ∀ ⦃t : ℝ⦄ ⦃x y⦄, 0 < t → h x ≠ ⊤ → h y ≠ ⊤ →
@@ -100,10 +99,6 @@ lemma good_restrict :
     exact R.restr_le hc hy
   · intro x y hx hy
     rw [Set.Iic.coe_inf, R.cut_inf hx hy, Arr.map_sup]
-  · rw [Set.Iic.coe_bot, R.cut_bot, map_full (Ob.src_proj ..), (Ob.epi_proj ..).im,
-        Ob.tgt_proj, a.eta_post]
-  · rw [Set.Iic.coe_top, Arr.map_eq_bot_iff, ker_proj a.le]
-    simpa using a.le
 
 lemma spec_restrict {t : ℝ} (ht : 0 ≤ t)
     {x : Set.Iic c} (hx : h x ≠ ⊤) :
@@ -185,8 +180,6 @@ lemma Good.scale : (R.scale B).Good r k := by
     rw [g.cut_sup hx hy, mul_inf_mul_cut (g.reg hx).le (g.reg hy).le le_rfl le_rfl, inf_idem]
   · intro x y hx hy
     rw [g.cut_inf (finite hr hk hx) (finite hr hk hy), sup_mul_cut]
-  · rw [g.cut_bot, W.η.ob_mulT, full_mul]
-  · simp [g.cut_top]
 
 lemma Good.matches_scale (m : R.Matches 1 h v δ) : (R.scale B).Matches r k v δ := by
   intro t x y ht hx hy
@@ -227,7 +220,6 @@ public structure Series (c : RankCone U L M r)
   surj : Function.Surjective c.lim
   good : ∀ᶠ i in U, (R i).Good (r i) (h i)
   submod : ∀ᶠ i in U, ∀ x y, h i (x ⊓ y) + h i (x ⊔ y) ≤ h i x + h i y
-  bot : ∀ᶠ i in U, h i ⊥ ≠ ⊤
   top : Tendsto (fun i => h i ⊤) U (𝓝 0)
 
 namespace Series
@@ -366,7 +358,7 @@ lemma receiver_aux :
       ((s.good.and hx).mono fun _ ⟨g,h⟩ => g.reg h) t.neg
       ((s.good.and hx).mono fun _ ⟨g,h⟩ => neg_le.mpr (g.cost h))
   refine ⟨⟨a.tgt, s.neutral D, tendsto_nhds_unique a.r s.rank, f,
-    (fun hx => (reg hx).1), (fun hx => (reg hx).2), ?_, ?_, ?_, ?_, ?_⟩, rfl, hf⟩
+    (fun hx => (reg hx).1), (fun hx => (reg hx).2), ?_, ?_, ?_⟩, rfl, hf⟩
   · intro x hx
     obtain ⟨x,rfl,hx,_⟩ := s.recover hx
     exact s.length hx (hf x hx)
@@ -380,16 +372,6 @@ lemma receiver_aux :
     obtain ⟨y,rfl,hy,_⟩ := s.recover hy
     rw [← c.lim_inf]
     exact (hf _ (s.closed hx hy).1).unique (s.inf hx hy (hf x hx) (hf y hy))
-  · rw [← c.lim_bot, a.eta_tgt]
-    apply Sheet.Map.UPLink.Cut.unique _ (.full a.g)
-    refine (hf (fun _ => ⊥) s.bot).congr ?_
-    filter_upwards [s.good,a.eta_src] with i g e
-    rw [g.cut_bot, ← e]
-    rfl
-  · rw [← c.lim_top]
-    apply Sheet.Map.UPLink.Cut.unique _ (.bot a.g)
-    exact (hf _ (s.top.eventually (eventually_ne_nhds (by simp)))).congr
-      (s.good.mono fun _ g => g.cut_top)
 
 /-- A receiver in the unrestricted limit, matching whenever local numerical
 data are given by limits (simultaneously for all such places). -/

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C10.Slots.Platen
 import OAI.NumberTheory.BSD.RADCOM.C10.Letter.Arrow
@@ -61,13 +62,6 @@ public theorem vis_host (C : Type) [Fintype C] [Nonempty C] (y) :
     S.Vis C y (S.host C y).full := by
   obtain ⟨i⟩ : Nonempty I := inferInstance
   rw [Slots.host, ← (h.natural i).top C y]
-  exact h.vis_eval i y _
-
-public theorem vis_coeff (C : Type) [Fintype C] [Nonempty C] (y : Φ.Link) {W : s.N.Cut}
-    (hW : W ≤ y.src.full) :
-    S.Vis C y ((Finset.univ.ten fun _ : C => S.M).full * y.cut W) := by
-  obtain ⟨i⟩ : Nonempty I := inferInstance
-  rw [← (h.natural i).exterior _ y hW]
   exact h.vis_eval i y _
 
 theorem unary {f : G.Cut → G.Cut} (cf : Continuous f) (hU : S.Vis C y U)

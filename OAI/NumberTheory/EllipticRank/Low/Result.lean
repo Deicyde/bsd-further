@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Low.Render
 public import OAI.NumberTheory.EllipticRank.Low.Compiler
@@ -49,14 +50,7 @@ structure Outcome (a : Ask z r) where
     (z.restrict (a.menu i) x) (b.out.restrict (menu i) x)
   good (i) : GoodCut z a.grid (a.menu i) → GoodCut b.out grid (menu i)
 
-  top : b.out.C.Zone b.out.w
-  top_all (u) : u ≤ top
-  bounded : Bounded b.out grid a.W top
   total : Total b.out
-
-  strut (x y M) (h : Descends (z.V x) (z.V y) (a.grid.strut M)) :
-    ∃ h' : Descends (b.out.V x) (b.out.V y) (grid.strut M),
-      (render.V x).Maps (render.V y) h.hom h'.hom
 
   ht_MM (s x y A) :
     (b.out.height (b.out.MM s x y A)).val ≤ₐ[r.L.v] (z.height (z.MM s x y A) / z.unit).val

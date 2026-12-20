@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Fam.Gauge
 public import OAI.NumberTheory.BSD.RADCOM.C11.Fam.Robust
@@ -39,11 +40,6 @@ variable [C.Tensor]
 structure WordOps (W : C.Ob) where
   point (I : Type) [Fintype I] [DecidableEq I] [Nonempty I] :
     GaugeOp (W.word I) (I × Fin 2)
-  reindex {I J : Type}
-    [Fintype I] [DecidableEq I] [Nonempty I]
-    [Fintype J] [DecidableEq J] [Nonempty J]
-    (e : I ≃ J) :
-    (point I).Reindex (point J) (Word.renameCoord e _) (W.wordRename e).inv
   product {I J K : Type}
     [Fintype I] [DecidableEq I] [Nonempty I]
     [Fintype J] [DecidableEq J] [Nonempty J]

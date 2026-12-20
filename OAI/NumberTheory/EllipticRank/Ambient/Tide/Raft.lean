@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Ambient.Tide.Anchor
@@ -53,9 +54,6 @@ lemma raft_le (X : z.cfg.soil p) : z.raft X ≤ z.fleet p :=
 
 lemma raft₂_le (X : z.cfg.ground p) : z.raft₂ X ≤ (z.fleet p).prod (z.fleet p) :=
   (Zone.image_mono _ (z.lock_le z.together ..)).trans (z.anchors p).onto.le
-
-lemma raft_sea (hp : z.cfg.Has p) : z.raft (p := p) z.cfg.sea = ⊥ := by
-  rw [raft,z.lock_sea z.laden hp,Zone.image_bot]
 
 variable [Spectrum.WAPI] (g : Provisions z.p)
 include g

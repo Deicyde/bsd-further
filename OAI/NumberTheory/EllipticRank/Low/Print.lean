@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Low.Cabinet
 
@@ -54,8 +55,6 @@ abbrev ink : Printing a.sheets where
   legal_br := by legal
   legal_res := by legal
   legal_rad := by legal
-  legal_vy := by legal
-  legal_vy₂ := by legal
   legal_ey := by legal
   legal_resY := by legal
   legal_radY := by legal

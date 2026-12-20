@@ -71,9 +71,6 @@ variable (F K L N)
 local notation "Certificate" => Limit.Flatten z (fun _ => V) K L N
 
 class Intro : Prop where
-  taut_flatten (ν : Certificate) {P : Packs} {m : L.g.UPLink} :
-    (∀ᶠ i in U, (P i).base = m.src i) → Adm U X (fun i => (P i).tgt) →
-    Taut ν P m (flatten ν P m)
   flat_flatten (ν : Certificate) {P : Packs} {m : L.g.UPLink} :
     (∀ᶠ i in U, (P i).base = m.src i) → Adm U X (fun i => (P i).tgt) →
     Flat ν P m (flatten ν P m)
@@ -84,7 +81,7 @@ class Intro : Prop where
     (∀ᶠ i in U, (P i).NL) → (∀ᶠ i in U, (P i).base = m.src i) →
     Flat ν P m (flatten ν P m) ∧ (flatten ν P m).NL
 
-export Intro (taut_flatten flat_flatten flatten_pass flatten_nl)
+export Intro (flat_flatten flatten_pass flatten_nl)
 
 variable {K L N}
 
@@ -94,8 +91,6 @@ class Laws : Prop where
 
   zero : Flat ν (0 : Packs) 0 0
   one : Flat ν (1 : Packs) 1 1
-  plus {P P' : Packs} {m m' Q Q'} :
-    Flat ν P m Q → Flat ν P' m' Q' → Flat ν (P+P') (m.plus m') (Q+Q')
   mul {P P' : Packs} {m m' Q Q'} :
     Flat ν P m Q → Flat ν P' m' Q' → Flat ν (P*P') (m*m') (Q*Q')
 
@@ -103,10 +98,6 @@ class Laws : Prop where
   congr {P P' : Packs} {m Q Q'} :
     Flat ν P m Q → (∀ᶠ i in U, (P i).Same (P' i)) → Q.Same Q' → Flat ν P' m Q'
 
-  price_iff {P : Packs} {m Q x r} :
-    Flat ν P m Q →
-      (Q.Price x r ↔ ∃ y c, m.Cut y x ∧ (∀ᶠ i in U, (P i).Price (y i) (c i)) ∧
-        Tendsto c U (𝓝 r))
   price {P : Packs} {m Q y x c r} :
     Flat ν P m Q → m.Cut y x → (∀ᶠ i in U, (P i).Price (y i) (c i)) →
     Tendsto c U (𝓝 r) → Q.Price x r
@@ -118,10 +109,8 @@ class Laws : Prop where
   graph {P P' : Packs} {m m' Q Q' f g} :
     Flat ν P m Q → Flat ν P' m' Q' → m.Arr m' f g →
     (∀ᶠ i in U, (P i).Graph (P' i) (f i)) → Q.Graph Q' g
-  arr {P P' : Packs} {m m' Q Q' f g} (h : Flat ν P m Q) (h' : Flat ν P' m' Q') :
-    h.link.Arr h'.link f g → (∀ᶠ i in U, (P i).Arr (P' i) (f i)) → Q.Arr Q' g
 
-export Laws (zero one plus mul unique congr price_iff price wit nl_wit_iff graph arr)
+export Laws (zero one mul unique congr price wit nl_wit_iff graph)
 
 end Flat
 
@@ -129,7 +118,7 @@ namespace Taut
 export Flat.Laws (flat nl)
 end Taut
 
-export Flat (taut_flatten flat_flatten flatten_pass flatten_nl)
+export Flat (flat_flatten flatten_pass flatten_nl)
 
 end Pack
 

@@ -113,10 +113,7 @@ lemma of_epi (a : Bare Φ c P B) (q : Q.NL) (g : P.Graph Q f)
 
 public theorem closure : Bare.Closure F L Φ where
   plus := plus
-  same a q e := a.of_isom q e.isom (reflexive a)
   of_mono := of_mono
   of_epi := of_epi
-  pre a hx rx := (sat a hx rx).1
-  post a hx rx := (sat a hx rx).2
 
 end OAI.NumberTheory.BSD.RADCOM.Diag.BareProof

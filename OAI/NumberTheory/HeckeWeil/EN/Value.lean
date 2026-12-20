@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.EN.Registers
 
@@ -99,9 +100,5 @@ The tiny reconstruction error may depend on the preimage. -/
 structure MonoMap (f : Value A B) : Prop where
   quasi : Quasi f
   decoder_exists : ∃ g : Value B A, Tiny (g ∘ₑ f - Value.id _)
-
-/-- Flat fibers. -/
-def Balanced (f : Value A B) : Prop :=
-  ∀ i, ∀ b : B i, Nat.card {a // f i a = b} * Nat.card (B i) = Nat.card (A i)
 
 end OAI.NumberTheory.HeckeWeil.Ent

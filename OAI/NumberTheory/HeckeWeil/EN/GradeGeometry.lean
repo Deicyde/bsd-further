@@ -19,14 +19,6 @@ lemma grade_tensor (x : G A) (y : G B) : grade (x ⊗ₑ y) = (x, y) := by
   filter_upwards [eventually_ge_atTop 0] with t ht
   simp [gradeApprox, heat_tensor _ _ ht, shift_shift]
 
-lemma grade_pair (g : Gate A B) (h : Gate C D) (x : G (A ×ₑ C)) :
-    grade ((g.prod h).act x) = (g.act (grade x).1, h.act (grade x).2) := by
-  apply tendsto_nhds_unique_of_eventuallyEq (tendsto_grade _)
-    (((g.continuous_act.tendsto _).comp (tendsto_grade x).fst_nhds).prodMk_nhds
-      ((h.continuous_act.tendsto _).comp (tendsto_grade x).snd_nhds))
-  filter_upwards with u
-  simp [gradeApprox, heat_act_prod, split_act_prod, Gate.act_shift]
-
 section
 variable (x y : G (A ×ₑ B))
 
@@ -78,11 +70,6 @@ lemma tendsto_entropy (x : G (A ×ₑ B)) :
 
 @[simp] lemma entropy_zero : entropy (0 : G (A ×ₑ B)) = 0 := by
   rw [entropy_eq, rayPair_origin, neg_zero]
-
-lemma entropy_abs (x y : G (A ×ₑ B)) :
-    |entropy x - entropy y| ≤ Real.sqrt A.rate * dist x y := by
-  rw [entropy_eq, entropy_eq, neg_sub_neg, abs_sub_comm]
-  simpa only [read_size] using abs_rayPair_sub (readDir G A B) x y
 
 lemma heat_inequality (x y : G (A ×ₑ B)) {t : ℝ} (ht : 0 ≤ t) :
     dist (heat x t) y ^ 2 ≤

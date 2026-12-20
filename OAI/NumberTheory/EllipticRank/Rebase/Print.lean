@@ -32,9 +32,7 @@ variable {z : Plates true} [Rooted z] (b : Span z)
   vx := b.etch_vx
   legal_vx := b.legal_etch_vx
   vy := b.etch_vy
-  legal_vy := b.legal_etch_vy
   vy₂ := b.etch_vy₂
-  legal_vy₂ := b.legal_etch_vy₂
   ev := b.etch_ev
   legal_ev := b.legal_etch_ev
   br := b.etch_br

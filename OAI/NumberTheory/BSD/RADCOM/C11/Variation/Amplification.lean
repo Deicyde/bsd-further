@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Variation.Pipeline
 import OAI.NumberTheory.BSD.RADCOM.C11.Variation.Motion
@@ -288,7 +289,7 @@ public theorem amplification (variation : Variational.{1}) : Amplification := by
     obtain ⟨f, hf, hs, hd⟩ := raw U
     have hv := variation (base.base U) (fit.fit U) (hs.smul _) hd
     exact ⟨f, hf, hv.strong (base.base U) (fit.fit U) (hs.smul _), hd⟩
-  refine ⟨symm, ?_⟩
+  refine ⟨?_⟩
   intro I _ _ _ U
   exact variation (base.base U) (fit.fit U) (symm.word.smul _) (Broadcast.dual h U)
 

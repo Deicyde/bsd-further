@@ -48,7 +48,7 @@ private lemma ready_iff (hx : p.Live E x) :
   rw [Triple.A, HMat.sub_select, eq_sub_iff_add_eq, HMat.smul_select, diagId_fin, WI.wt_eq,
     HMat.sum_select]
   simp_rw [HMat.smul_select, sq_fin]
-  exact ⟨fun h => ⟨h.toValid, h.balance⟩, fun h => ⟨h.1, p.gpos, p.Rpos, hx.index.wi, h.2⟩⟩
+  exact ⟨fun h => ⟨h.toValid, h.balance⟩, fun h => ⟨h.1, p.Rpos, hx.index.wi, h.2⟩⟩
 
 private lemma density_eq (hx : p.Live E x) (hr : Ready p.R x.1 r) :
     density p r = p.ρ x := by

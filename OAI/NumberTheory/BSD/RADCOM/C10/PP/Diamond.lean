@@ -1,7 +1,7 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
-public import OAI.NumberTheory.BSD.RADCOM.C10.PP.Theory
-import OAI.NumberTheory.BSD.RADCOM.C10.PP.Covariance
+public import OAI.NumberTheory.BSD.RADCOM.C10.PP.Observable
 import OAI.NumberTheory.BSD.RADCOM.C10.PP.Nested
 import OAI.NumberTheory.BSD.RADCOM.C10.PP.Padding
 import OAI.NumberTheory.BSD.RADCOM.HMat.Tactic
@@ -218,14 +218,10 @@ theorem unique {F : Ctx (Pins.empty I) → ℝ} (hi : Invariant F) (hc : Control
 
 end Diamond
 
-theorem geometry : Geometry where
+public theorem geometry : Geometry where
   nested := nested
   unique := by
     intro I _ F hi hc X _ c d w v
     exact Diamond.unique hi hc w v
-
-/-- PP transport and rank laws. -/
-public theorem theory : PPTheory :=
-  theory_of_geometry geometry
 
 end OAI.NumberTheory.BSD.RADCOM.C10.PP

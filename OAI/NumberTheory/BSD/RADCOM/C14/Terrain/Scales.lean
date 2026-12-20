@@ -40,7 +40,6 @@ variable (p : Param)
 structure Wide (w c H : ℝ) : Prop where
   pos : 0 < w
   weight : 0 < c
-  budget : 0 < H
   width : 1e8 * (p.d : ℝ)^2 * A p * c ≤ w
   ok : 20 * loss p w c ≤ c / (height p w + H)
 
@@ -81,7 +80,7 @@ lemma wide {c H : ℝ} (hc : 0 < c) (hH : 0 < H) :
   filter_upwards [eventually_gt_atTop 0,
     eventually_ge_atTop (1e8 * (p.d : ℝ)^2 * A p * c),
     eventually_ge_atTop (100 * p.d * A p * H)] with w hw width bound
-  exact ⟨hw, hc, hH, width, by money⟩
+  exact ⟨hw, hc, width, by money⟩
 
 variable {p} {w c H e : ℝ} {n m : ℕ}
 

@@ -157,15 +157,10 @@ lemma act [CutAPI.{1}] : E.T.Act where
   total_L d w := (total_ar S K d _).trans (congrArg _ (ws w))
   mat_congr h _ _ := arr_congr S (op_congr h) _ _
   map_drop_same x := by rw [E.drop, arr_id]
-  map_drop_same_loc v t x := by rw [E.drop, arr_id_loc]
   map_zero_mat _ _ x _ := by rw [E.mat, op_zero, arr_zero]
-  map_zero_mat_loc _ _ _ _ _ _ := by rw [E.mat, op_zero, arr_zero_loc]
   map_add_mat h k _ _ _ := by
     rw [E.mat, arr_congr S (op_add h k)]
     exact arr_add ..
-  map_add_mat_loc h k _ _ _ _ _ := by
-    rw [E.mat, arr_congr S (op_add h k)]
-    exact arr_add_loc ..
   mat_neg h _ _ := by rw [E.mat, arr_congr S (op_neg h), arr_neg, E.mat]
   mat_comp h k hr x := by
     rw [E.mat, E.mat, E.mat, arr_congr S (op_mul h k.toIntegral)]

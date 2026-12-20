@@ -123,8 +123,6 @@ lemma eis_zero (p : ℕ) (c : ℤ) : eis p c 0 = 1 := by
   simp [eisCoeff]
 
 lemma inQ_E2 : InQ E2 eq2 := inQ_ofHasSum sum_E2
-lemma tendsto_E2 : Tendsto E2 atImInfty (𝓝 1) := by
-  simpa only [eq2, eis_zero] using inQ_E2.tendsto
 
 lemma inQ_E4 : InQ E₄ eq4 := inQ_ofHasSum sum_E4
 lemma tendsto_E4 : Tendsto E₄ atImInfty (𝓝 1) := by
@@ -175,7 +173,7 @@ private lemma low_serre {k : ℤ} (hk : k + 2 < 12)
   refine low hk g hg (serreDerivative_mdifferentiable _ hd)
     (fun γ => serreDerivative_slash_invariant hd (modular_slash f γ)) ?_ z
   rw [serreDerivative_eq]
-  simpa using hf'.sub ((tendsto_E2.const_mul ((k : ℂ) * 12⁻¹)).mul hf)
+  simpa using hf'.sub ((tendsto_E2_atImInfty.const_mul ((k : ℂ) * 12⁻¹)).mul hf)
 
 theorem diff_E4 (z : ℍ) : D E₄ z = (E2 z * E₄ z - E₆ z) / 3 := by
   have h := low_serre (k := 4) (by decide) E₄ tendsto_E4 inQ_E4.tendsto_diff E₆ tendsto_E6 z
@@ -235,7 +233,8 @@ theorem diff_E2 (z : ℍ) : D E2 z = (E2 z ^ 2 - E₄ z) / 12 := by
     rw [show (2 + 2 : ℤ) = 4 by decide]
     linear_combination h
   have ht : Tendsto f atImInfty (𝓝 (-(12 : ℂ)⁻¹)) := by
-    simpa using! inQ_E2.tendsto_diff.sub ((tendsto_E2.mul tendsto_E2).const_mul (12 : ℂ)⁻¹)
+    simpa using! inQ_E2.tendsto_diff.sub
+      ((tendsto_E2_atImInfty.mul tendsto_E2_atImInfty).const_mul (12 : ℂ)⁻¹)
   have h := low (by decide) E₄ tendsto_E4 hfd hs ht z
   change D E2 z - 12⁻¹ * (E2 z * E2 z) = _ at h
   linear_combination h

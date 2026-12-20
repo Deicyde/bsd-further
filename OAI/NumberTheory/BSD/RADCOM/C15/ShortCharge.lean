@@ -92,7 +92,7 @@ lemma charge_short {b : Frame a} {P d : HMat ℕ} {X : W.G.Back.Cut}
     simpa [dis] using t
   let D := (W.place none).shift (-C) B
   have hf : W.Integral D A (M.mult b P d m) := by
-    simpa using ((M.integral fits good).shift (W.place none) (-C))
+    simpa using ((Action.integral (M := M) fits good).shift (W.place none) (-C))
   let g := (W.lift D A (M.mult b P d m)).back
   have hg : g :ₒ A.back ⟶ D.back := (W.lift_on ..).back
   have gen : W.Harr g = M.short b P d m := by

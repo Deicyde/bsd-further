@@ -37,12 +37,6 @@ lemma ten_congr' (h : ∀ i ∈ s, f i = g i) :
 @[simp] lemma ten_singleton (i : ι) (f : ι → A) :
     ({i} : Finset ι).ten f = f i := by simp [ten]
 
-lemma ten_const (s : Finset ι) (a : A) : s.ten (fun _ => a) = a ^ s.card := by
-  simp [ten, List.map_const']
-
-@[simp] lemma ten_one (s : Finset ι) : s.ten (fun _ => (1 : A)) = 1 := by
-  rw [ten_const, one_pow]
-
 
 /-- Induct on `s.toList` using nodup and membership.
 

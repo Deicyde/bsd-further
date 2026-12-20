@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C13.Cube.Panel
 public import OAI.NumberTheory.BSD.RADCOM.C13.Axis
@@ -34,7 +35,6 @@ abbrev restricted (p : Fin d → Post n) (ta tw : ℚ) (F : Pen T D.C) :=
 structure Deck [D.Coords] (M : Mix T D n) (B : Box) (V : Pen T D.C)
     (p : Fin d → Post n) (F : Pen T D.C) : Prop where
   input : Match.Input (marks p).markers (marks p).free F
-  linear : F.Linear
   product : F.Product V (M.pen (frames p))
   rank {a w : Fin d → ℚ} : (∀ i, 0 < a i) → (∀ i, 0 < w i) → ∀ t,
     D.r (F.obj ((marks p).center a w t)) =

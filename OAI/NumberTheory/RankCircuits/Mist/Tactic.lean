@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public meta import OAI.NumberTheory.RankCircuits.Mist.Parser
 public meta import OAI.NumberTheory.RankCircuits.Mist.Search
@@ -17,10 +18,7 @@ syntax (name := mistTac) &"mist" Lean.Parser.Tactic.optConfig
 
 meta section
 
-private structure Config extends parse : Parser.Config where
-  check : Bool := false
-
-private declare_config_elab evalConfig Config
+private declare_config_elab evalConfig Parser.Config
 
 private def doneExpr (x : Expr) : MetaM Expr := do
   let x ← instantiateMVars x
@@ -61,11 +59,10 @@ def evalMist : Tactic := fun stx => withMainContext do
   let g ← getMainGoal
   g.checkNotAssigned `mist
   let p ← doneExpr (← g.getType)
-  let h ← withNewMCtxDepth (proveCore ⟨c.parse, unfolds⟩ tok.isNone xs p)
+  let h ← withNewMCtxDepth (proveCore ⟨c, unfolds⟩ tok.isNone xs p)
   let m ← getMCtx
   if (h.findLevelMVar? fun u => (m.findLevelDecl? u).isNone).isSome then
     throwError "mist: unresolved level metavariables"
-  if c.check then Meta.check h
   g.assign h
   replaceMainGoal []
 

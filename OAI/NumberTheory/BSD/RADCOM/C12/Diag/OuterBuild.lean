@@ -204,7 +204,6 @@ public theorem exists_data (F : W.Strong V) (L : Joint U V D) :
   link := link
   tgt_link P := ((seq P).tgt).trans P.b.eta_tgt.symm
   src_link P X := by rw [src_link]; exact spec P
-  iso_link := iso_link
   cut_link := cut_link
   arr_link := arr_link
   link_inj := inj _ _

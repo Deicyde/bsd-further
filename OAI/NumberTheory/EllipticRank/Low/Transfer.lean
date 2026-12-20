@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Rebase.Result
 public import OAI.NumberTheory.EllipticRank.Low.PassTravel
@@ -26,7 +27,6 @@ theorem pages [Pages z] (crew : Crew o.out) : Pages o.out where
   toFlightPage := F.getFlightPage
   toHotPage := F.getHotPage crew
   toTrayPage := F.getTrayPage
-  toEdgePage := F.getEdgePage
   toMaskPage := F.getMaskPage
   toDigitPage := F.getDigitPage
   toLensPage := F.getLensPage

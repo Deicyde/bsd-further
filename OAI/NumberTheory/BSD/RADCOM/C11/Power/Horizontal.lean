@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Power.Step
 public import OAI.NumberTheory.BSD.RADCOM.C03.Stack.Echelon
@@ -145,7 +146,6 @@ lemma Vis.Valid.grade {v : Vis f.base} (h : v.Valid w) (hg : w.Grades f σ w') :
   reg {I} _ _ _ p B x hx :=
     have hr := ((hg.toCol_same p B).iff x).mp hx
     ⟨hr.1, fun i => h.reg (hr.2 i)⟩
-  le hx := hx.1.le_full
   inf {I} _ _ _ B x y hx hy := by
     refine ⟨hx.1.inf hy.1, fun i => ?_⟩
     rw [(hg.toCol_filters 0 B).valid.pull_inf i hx.1 hy.1]

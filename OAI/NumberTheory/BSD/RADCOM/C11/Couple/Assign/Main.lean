@@ -222,7 +222,6 @@ private theorem valid [CoupledPlane.API] : a.Valid S s w L where
     symm := wordBin_symm hp.symm
     moment := hl.coupled.wordSel_moment
   }
-  keeps := ha.keeps hl
   unique := ha.unique
   product := ha.product
   actual I _ _ _ ι _ U _ := (ha.word I).graded ι U

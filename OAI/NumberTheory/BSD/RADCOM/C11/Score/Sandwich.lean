@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C11.Score.Defs
@@ -24,7 +25,6 @@ local macro "params " c:ident x:ident a:ident l:ident ", " p:term : term =>
       {$l : Label (Sheet.Ob.End $x) $a}, $p)
 
 class API : Prop where
-  of_scored : params C X α L, ∀ {D s}, L.Scored D s → L.Sandwich D s s
   of_tight : params C X α L,
     ∀ {S : Shell C} {c : Chart S ℝ} {A B B' : S.F} {Y Y' : C.Ob}
       {M : Label Y.End α} {M' : Label Y'.End α} {lo hi f g},
@@ -45,7 +45,7 @@ class API : Prop where
       (∀ᶠ n in l, L.Sandwich (D n) (lo n) (hi n)) →
       L.Scored (c.D A) s
 
-export API (of_scored of_tight scored_limit)
+export API (of_tight scored_limit)
 
 end Sandwich
 end OAI.NumberTheory.BSD.RADCOM.Label

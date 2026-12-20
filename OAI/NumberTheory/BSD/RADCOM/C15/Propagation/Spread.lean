@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C15.Propagation.Reduction
 public import OAI.NumberTheory.BSD.RADCOM.C15.AlignAPI
@@ -98,7 +99,7 @@ private lemma guard :
   by_contra! bad
   have h := le_inf (bad none) (bad (some 0))
   have l := S.tick_pos
-  rw [M.test_inf_ker (S.ok S.r S.b_pos) (by positivity) (by positivity)
+  rw [Alignment.test_inf_ker (M := M) (S.ok S.r S.b_pos) (by positivity) (by positivity)
     (by norm_num; linarith [S.tick_lt]) (by simp)] at h
   exact S.launch (bot_unique h)
 
@@ -128,7 +129,7 @@ private lemma slow (tw : p.Twin S.r) {x}
         (x := x) (by positivity) ok eq
       change M.Stripe S.c p S.r w S.b _ _ S.tick at al
       apply guard
-      exact Align.force al ne inf_le_right (S.ok p (hr.trans_lt lt)) (S.ok S.r S.b_pos)
+      exact Alignment.align_force al ne inf_le_right (S.ok p (hr.trans_lt lt)) (S.ok S.r S.b_pos)
         S.tick_pos (by positivity) (by norm_num; linarith [S.tick_lt]) S.tick_lt
     have k := ih less _ survives
     rw [Rat.cast_sub] at k

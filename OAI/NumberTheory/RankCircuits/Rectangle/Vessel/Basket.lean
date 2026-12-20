@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: fair boat, sparse, mass scaling -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Vessel.Hoist
@@ -66,14 +67,6 @@ lemma marks_basket (ha : z.Valid a) :
     Marks (z.hull₂ s p) (z.basket s p q a) (z.winch (p := p) q ◃ z.bowtop s a) := by
   have := z.marks_basket_aux hp hs (z.stirs hp hs hq (z.light_stow a)).base
   rwa [z.stow_valid ha] at this
-
-open Classical in
-lemma basket_dim (ha : z.Valid a) :
-    (z.basket s p q a).dim / z.unit = 3*z.B/2*z.G.res s.mu + z.wharf s p a -
-      (if p = z.q then z.G.res (z.fare z.q q * s.nu) else 0) := by
-  have := (z.model_basket_any hp hs hq a).size
-  rw [z.stow_valid ha] at this
-  exact Scale.R.eq_iff.mpr (this.trans (z.hoist_size hp hs hq ha))
 
 lemma basket_unwind :
     z.basket s p q (z.unwind p q .canon) = (z.hull₂ s p).obj.rollIm (z.B/2) := by

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.Classic.Echo
 
@@ -58,10 +59,6 @@ theorem live_hec (hf : Cusp f) (q : Primes) (a : QL p) :
 
 theorem live_center (hf : Cusp f) (h : Centered f) (a : QL p) : Centered (live p f a) :=
   (hf.smul _).echo_center _ (h.smul _)
-
-theorem live_fixed (hf : Cusp f) {L : Level} (h : Fixed L f) (a : QL p) :
-    Fixed L (live p f a) :=
-  (hf.smul _).echo_fixed _ (h.smul _)
 
 theorem live_new (hf : Cusp f) {n : ℕ} (h : New q n f) (a : QL p) : New q n (live p f a) :=
   (hf.smul _).echo_new _ (h.smul _)

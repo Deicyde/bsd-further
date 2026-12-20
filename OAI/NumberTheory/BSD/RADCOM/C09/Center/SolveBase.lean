@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C09.Center.BaseLaw
@@ -249,23 +250,12 @@ lemma sec_case [Finite ι] (B : Edges ι Packet)
   · exact ge_of_tendsto' ht fun n => (hv n).1
   · exact le_of_tendsto_of_tendsto' ht ht' fun n => (hv n).2
 
-lemma cv_case [Finite ι] (B : Edges ι Packet) (D : HMat ι) (i : ι) :
-    ConvexOn ℝ Set.univ (fun s => S.center B (D + wdiag a (atOne i s))) := by
-  obtain ⟨_,A,h⟩ := S.recoverD D
-  have ht s := S.isC B _ (h.shift_const (atOne i s))
-  refine ⟨convex_univ, fun x hx y hy s t hs ht' hst => ?_⟩
-  exact le_of_tendsto_of_tendsto' (ht _) (((ht x).const_smul s).add ((ht y).const_smul t))
-    fun n => (S.v_convex _ _ i).2 hx hy hs ht' hst
-
 public theorem base : S.BaseLaw where
   isCenter := S.isC
   continuous_center := S.cont
   center_nonneg B D := by
     obtain ⟨_,_,h⟩ := S.recoverD D
     exact ge_of_tendsto' (S.isC B _ h) fun _ => S.v_nonneg ..
-  center_bound B D := by
-    obtain ⟨_,_,h⟩ := S.recoverD D
-    exact le_of_tendsto' (S.isC B _ h) fun _ => S.v_bound ..
   center_le_budget B D := by
     obtain ⟨_,_,h⟩ := S.recoverD D
     exact le_of_tendsto' (S.isC B _ h) fun _ => S.v_budget ..
@@ -286,7 +276,6 @@ public theorem base : S.BaseLaw where
     dsimp only
     rw [← Edges.block_add, add_zero, S.v_block]
   center_secant := S.sec_case
-  center_convex := S.cv_case
   center_scale := S.scale_case
 
 end OAI.NumberTheory.BSD.RADCOM.C09.Sky

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -49,7 +50,6 @@ def summer (t : Take F ξ ε) (S : Stage F ξ ε r) : Hot t.winter r where
   bar_law := t.flute_law S
   specialize := t.relabel S
   bar_res p q H l := (S.bar_res p q l H).passes
-  bar_cut p H K l := (S.bar_cut p H K l).passes
 
   lens p q l := (S.lens p q l).car (Stage.Concert.lens (t.concert S) p q l)
   lens_law p q l := ((S.lens p q l).law_eq _).symm.trans

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank changes: Ukulele; sparse.
 
@@ -25,12 +26,7 @@ theorem kiln_clearHarp : Kiln z.ClearHarp := by
   rw [show z.ClearHarp = fun x => z.house x = 0 from
     funext fun _ => propext clearHarp_house]
   apply z.house.kiln
-  · exact fun _ h t => ((clearHarp_house.mpr h).smul t).house
-  intro x h
-  rw [← Loss.envelope_zero]
-  refine le_antisymm (le_by_small 1 (fun t p q => ?_)) (Loss.nonneg ..)
-  obtain ⟨y,a,b⟩ := h t p
-  cash only [p,q,a,b,x.d_nonneg y,z.house.envelope_le x y,x.d_comm y]
+  exact fun _ h t => ((clearHarp_house.mpr h).smul t).house
 
 end Archive
 end OAI.NumberTheory.RankCircuits

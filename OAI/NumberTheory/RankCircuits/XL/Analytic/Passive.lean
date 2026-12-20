@@ -145,18 +145,15 @@ def closedUnit (L : Subfield X) (v : AbsoluteValue X ℝ) : Set X :=
 target, not declared here as an instance. -/
 class Passive : Prop where
   based_fg (f : X) : ∃ s : Set ℂ, s.Finite ∧ f ∈ based (Subfield.closure s)
-  jX_mem (K : Subfield ℂ) : jX ∈ fiber 1 K
 
   residue {w} (hw : XPlace w) {f} (hf : w f ≤ 1) :
     ∃ c, w (f - constX c) < 1
-  nontriv_full {w} (hw : XPlace w) (N : ℕ) : ∃ f ∈ full N, 1 < w f
   uniformizer {w} (hw : XPlace w) {N} (hN : 3 ≤ N) {K} (hK : HasRoots K N)
       (h : ∃ f ∈ fiber N K, 1 < w f) :
     ∃ t ∈ fiber N K, t ≠ 0 ∧ w t < 1 ∧
       ∀ f ∈ full N, f ≠ 0 → ∃ i : ℤ, w f = w t ^ i
   finite_support {f : X} (hf : f ≠ 0) {N} (hN : 0 < N) :
     (closedUnit (full N) '' {w | XPlace w ∧ w f ≠ 1}).Finite
-  constant {f : X} (h : ∀ w, XPlace w → w f ≤ 1) : ∃ c, f = constX c
 
   gauss_nonarch {v : AbsoluteValue ℂ ℝ} (hv : IsNonarchimedean v) : IsNonarchimedean (gaussV v)
   gauss_const {v : AbsoluteValue ℂ ℝ} (hv : IsNonarchimedean v) (c : ℂ) : gaussV v (constX c) = v c

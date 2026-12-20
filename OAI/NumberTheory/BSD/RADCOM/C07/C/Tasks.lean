@@ -23,7 +23,6 @@ structure CalibrationInput {T : Tower} {W : Coh} [W.Coords]
     (P : GoodSet) (Y : Tests T W.N) (K : ℝ) : Prop where
   primes : ∀ h : Color, ∀ p ∈ P, (h.curve T.E).Good p
   good : Y.Good
-  nonneg : 0 ≤ K
 
 class CrossingTheory [EvalTheory] : Prop where
   rotation {T : Tower} [T.Laws] [T.Levels] [T.Bridge]

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public meta import OAI.NumberTheory.RankCircuits.XTrop.Grid
@@ -192,7 +193,7 @@ private def stepGap (f : FieldCtx) (x : Var) (pr : Expr)
 private def sheet (s : Dag.State) (extra : Std.HashMap Nat Dag.Recipe) : Sheet :=
   ⟨s.p, extra.fold (fun rs k v => rs.insert k v) s.recipes⟩
 
-private def emit (s : Sheet) (setup : Setup) (d : Data) (all : Bool)
+private def emit (s : Sheet) (setup : Setup) (d : Data)
     (preview : Cdcl.State) : Dag.M Unit := do
   let f := s.p.f
   let d := finishOps d s
@@ -214,17 +215,17 @@ private def emit (s : Sheet) (setup : Setup) (d : Data) (all : Bool)
       return mkApp3 (lattice.fn none ``G.gap) x.e a.proof rflFalse
     if let some pr := pr then
       stepGap f x pr lower
-        ((n.pos || all) && !preview.holds x.np)
-        ((n.neg || all) && !preview.holds x.nn)
+        (n.pos && !preview.holds x.np)
+        (n.neg && !preview.holds x.nn)
 
 /-- Prepare final sheet. -/
-def finish (s : Dag.State) (setup : Setup) (d : Data) (all : Bool)
+def finish (s : Dag.State) (setup : Setup) (d : Data)
     (extra : Std.HashMap Nat Dag.Recipe) : CoreM Sheet := do
   let sh := sheet s extra
   if d.seeds.isEmpty && !d.need.any (fun _ n => n.proof.isSome) then return sh
   let (done,preview) ← (Input.finalize s.p).sat.saturate
   if done.isSome then return sh
-  let (_,s) := (emit sh setup d all preview).run s
+  let (_,s) := (emit sh setup d preview).run s
   return sheet s extra
 
 end OAI.NumberTheory.RankCircuits.Tropic.X.Label

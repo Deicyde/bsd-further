@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.EI.Switch
@@ -352,7 +353,5 @@ universe u
 
 theorem advancedEI : AdvancedEI.{u} where
   threshold h he ht := Deg.StrictBench.eiGood (ht.strictBench h) h he
-  indicator h he hi := { toEI := hi.ei h.toEGrowth he, closed := h.closed }
-  integral h he hi ht := { toEI := ht.ei h.toEGrowth he hi, closed := h.closed }
 
 end OAI.NumberTheory.BSD.RADCOM.Energy

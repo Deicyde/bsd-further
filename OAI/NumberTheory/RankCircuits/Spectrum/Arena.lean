@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Spectrum.Test
@@ -62,15 +63,6 @@ structure Arena (C : Config.Costs S K) (v : FinEmb K p) where
     {x y : S.Site} {d} (h : Scene.Step x y d) {B : Type} {f : α → B}
     (hx : Valid (c + Config.record x f) ts) (hy : Valid (c + Config.record y f) ts) :
     cost (c + Config.record y f) ts ≤ cost (c + Config.record x f) ts + d * Config.rangeLog f
-  copy {α : Type} [Finite α] [Nonempty α]
-    {c : Config S K α} {ts} (hc : Valid c ts)
-    (F : Frame S) {s r : Finset F.M} (hs : s.Nonempty) (hr : s ⊆ r)
-    {B : Type} {f : α → B} (h : ∀ x ∈ s, c.Holds (F.site x) f) :
-    cost (c + ∑ x ∈ r, Config.record (F.site x) f) ts ≤
-      cost c ts + (gwidth r - gwidth s) * Config.rangeLog f
-  mask_zero {α : Type} [Finite α] [Nonempty α]
-    {c : Config S K α} {ts} (hc : Valid c ts) (b f x) :
-    cost (c + Config.mask b f x 0) ts = cost (c + Config.record (S.core x) f) ts
 
   model {α : Type} [Finite α] [Nonempty α]
     {c : Config S K α} {ts} (hc : Valid c ts)

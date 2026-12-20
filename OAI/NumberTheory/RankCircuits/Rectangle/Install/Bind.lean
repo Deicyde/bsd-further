@@ -25,7 +25,6 @@ theorem fitted : Pages z.press where
   toFlightPage := z.flights
   toHotPage := z.heat
   toTrayPage := z.trays
-  toEdgePage := z.edges
   toMaskPage := z.masks
   toDigitPage := z.digits
   toLensPage := z.lenses

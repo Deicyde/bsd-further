@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C07.E.Tape
@@ -209,25 +210,6 @@ private theorem h_sup (w P Q) : F.h w (P ⊔ Q) ≤ F.h w P + F.h w Q := by
   rw [h.ker_sup]
   exact le_trans (le_add_of_nonneg_right (h.tape_nonneg ..)) (h.submod ..)
 
-theorem span (hi : F.Interpolates) (hh : F.Haar) (hq : Q ≤ B.profile)
-    (hd : P ⊓ Q = 0) (hw : P.mass + Q.mass ≤ w) :
-    F.slotKer B w Q ⊔ (W.η.arr (F.fam.eval B w)).map (F.ker w P) =
-      (W.η.ob (F.fam.S B w)).full := by
-  have m := P.mass_sup_add_mass_inf Q
-  rw [hd, Profile.mass_zero, add_zero] at m
-  rw [sup_comm]
-  refine eq_of_len_eq (by wt) (sub_left_inj (a := len (F.slotKer B w Q)) |>.mp ?_)
-  rwₒ [← gap_eq_sup, gap_map, gap_eq, ← h.ker_of_le hq, ← h.ker_sup,
-    interp hi (m.le.trans hw), interp hi ((le_add_of_nonneg_right Q.mass_nonneg).trans hw),
-    len_full, h.rk_slot, h.len_slotKer, inf_eq_left.mpr hq, hh, Intensity.m_haar, m]
-  ring
-
-private theorem h_sup_le_charge (hi : F.Interpolates) (hh : F.Haar)
-    (hq : Q ≤ B.profile) (hd : P ⊓ Q = 0) (hw : P.mass + Q.mass ≤ w) :
-    F.h w (P ⊔ Q) ≤ F.h w P + F.charge B w Q := by
-  have := h.eval_submod P hq w
-  rwa [h.span hi hh hq hd hw, cost_full (by wt), add_zero] at this
-
 theorem map_eval (hp : P ≤ B.profile) (hw : B.mass ≤ w) :
     (W.η.arr (F.fam.eval B w)).map (F.ker w P) = F.slotKer B w P := by
   rwₒ [h.ker_of_le hp, (h.eval_epi hw).map_comap]
@@ -257,7 +239,6 @@ theorem costLaw : F.CostLaw where
   h_sup := h.h_sup
   h_le_charge hp := h.h_le_charge hp
   charge_le hp := h.charge_le hp
-  h_sup_le_charge hi hh _ _ _ hq hd := h.h_sup_le_charge hi hh hq hd
   cutCost_lsc := h.cutCost_lsc
 
 end Basis

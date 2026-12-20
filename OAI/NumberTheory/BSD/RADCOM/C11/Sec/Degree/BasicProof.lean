@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C11.Sec.Service.Basic
@@ -141,8 +142,6 @@ private lemma basic : g.DFacts A where
       (fun i ↦ len (g.lane.cut {i}) • A.cost i))
     simpa using (lanes g A s.toFinset).2
   deg_singleton i := by simpa using (lanes g A {i}).2
-  projector := projector g A
-  le_lane := le_lane g A
   bound {Y} hy {X} hX {r} hr := by
     simpa [fun i ↦ max_eq_right (sub_nonpos.mpr (hr i))] using bound g A hX r hy
   bound' {Y} hy {X} hX {r} hr := by
@@ -152,9 +151,6 @@ private lemma basic : g.DFacts A where
     rw [← Finset.sum_mul, Selector.sum_len_cut] at h
     simp only [(full g A).2, map_sum, map_smul, smul_eq_mul]
     linarith
-  invariant hc hp _ hy := cert g A fun x ↦ by
-    rw [g.dot A hy]
-    exact g.delta_invariant A x hc hp (hy x)
   shift B {Y} hy {s} hs hz hL F hF := by
     rcases s.eq_empty_or_nonempty with rfl|⟨i,hi⟩
     · rw [show Y = ⊥ by simpa using hs, (law g A).deg_bot, Cut.len_bot, zero_smul, add_zero]

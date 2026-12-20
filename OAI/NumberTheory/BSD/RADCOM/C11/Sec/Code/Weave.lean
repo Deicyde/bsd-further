@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Sec.Code.Basic
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Projector
@@ -42,18 +43,6 @@ theorem map_through (Y : C.Cut) :
   rw [← Arr.map_comp, h.ev, Arr.map_comp]
   exact p.arr.map_mono (s.map_through _ t)
 
-
-theorem comap_through (Y : C.Cut) :
-    f.arr.comap (z.through Y) = s.through (p.arr.comap Y) := by
-  refine le_antisymm ((s.le_through_iff _).mpr ⟨?_, fun t ↦ ?_⟩) ?_
-  · simpa using f.arr.comap_le_full (z.through Y)
-  · apply Arr.map_le_iff.mpr
-    intro x hx
-    refine Arr.mem_comap.mpr ⟨by simpa using (s.ev t).apply_mem x, ?_⟩
-    rw [← h.ev_apply]
-    exact z.ev_mem_through _ t (Arr.mem_comap.mp hx).2
-  · rw [← Arr.map_le_iff_le_comap (by rw [src_arr]; exact s.through_le_full _)]
-    exact (h.map_through _).trans (z.through_mono (by rw [Arr.map_comap]; exact inf_le_right))
 
 end Intertwines
 

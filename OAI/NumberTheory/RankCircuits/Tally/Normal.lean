@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Tally.Core
@@ -219,7 +220,7 @@ partial def product (x y : Expr) : M Rewrite :=
       return s.distribute e false sub a b x (← product x a) (← product x b)
     | _,_ =>
       -- Both monomials. Merge.
-      let cmp ← if (← cfg).sort then order (fy.first y) (fx.first x) else pure .eq
+      let cmp ← order (fy.first y) (fx.first x)
       if cmp == .lt then
         if let .product a b := fy then
           return (Scale.left a).step s e false b x (← product x b)

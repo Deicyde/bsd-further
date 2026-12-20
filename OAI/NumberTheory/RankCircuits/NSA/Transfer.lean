@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: bounded-history NSA model. -/
 module
 public import OAI.NumberTheory.RankCircuits.NSA.Shadow
@@ -19,7 +20,7 @@ def telescope (cs : Array Var) (term : Expr) : Expr :=
   cs.foldr (init := term) fun v b =>
     mkForall v.name v.bi v.shTy.term (b.abstract #[v.s])
 
-def runStandardize (g : MVarId) (hyps : Array FVarId) (keep : Bool) : MetaM MVarId :=
+def runStandardize (g : MVarId) (hyps : Array FVarId) : MetaM MVarId :=
   g.withContext do
   g.checkNotAssigned `standardize
   let goal ← instantiateMVars (← g.getType)
@@ -38,12 +39,11 @@ def runStandardize (g : MVarId) (hyps : Array FVarId) (keep : Bool) : MetaM MVar
   validate pf
   g.assign pf
   let mut g := subgoal.mvarId!
-  unless keep do
-    let clear := (cs.map Var.x).filter Expr.isFVar
-    unless clear.isEmpty do
-      let clear ← collectForwardDeps clear false
-      let preserve := (← getLCtx).getFVarIds.filter fun id => !clear.contains (.fvar id)
-      g ← g.cleanup preserve false
+  let clear := (cs.map Var.x).filter Expr.isFVar
+  unless clear.isEmpty do
+    let clear ← collectForwardDeps clear false
+    let preserve := (← getLCtx).getFVarIds.filter fun id => !clear.contains (.fvar id)
+    g ← g.cleanup preserve false
   let (ids,g') ← g.introNP cs.size
   for id in ids, v in cs do
     if let .fvar baseId := v.x then
@@ -55,9 +55,8 @@ end TransferMeta
 
 /-- Prove an internal goal by transfer; optional `with` lists proof hypotheses
 to also transfer. Hyper variables are shadowed by standard variables of the
-same names. By default try to clear old variables and hypotheses depending on
-them; `standardize +keep ...` inhibits this. -/
-scoped syntax (name := standardize) &"standardize" (" +" noWs &"keep")?
+same names. Clears old variables and hypotheses depending on them. -/
+scoped syntax (name := standardize) &"standardize"
     (" with" (ppSpace colGt ident)+)? : tactic
 
 namespace TransferMeta
@@ -65,9 +64,9 @@ open Elab Tactic
 
 @[tactic standardize] def evalStandardize : Tactic := fun stx =>
   withMainContext do
-    let hyps ← if stx[2].getNumArgs == 0 then pure #[] else
-      stx[2][1].getArgs.mapM getFVarId
-    liftMetaTactic fun g => return [← runStandardize g hyps (stx[1].getNumArgs != 0)]
+    let hyps ← if stx[1].getNumArgs == 0 then pure #[] else
+      stx[1][1].getArgs.mapM getFVarId
+    liftMetaTactic fun g => return [← runStandardize g hyps]
 
 
 /-! ### Quotation compiler -/
@@ -301,39 +300,6 @@ open Elab
     let `(starSlot| $n:ident := $e) := s | throwUnsupportedSyntax
     return {name := n.getId, expr := ← elabFull e none : Alias}
   elabStar explicit body (← expected.mapM instantiateMVars)
-
-end TransferMeta
-end OAI.NumberTheory.RankCircuits.NSA
-
-
-namespace OAI.NumberTheory.RankCircuits.NSA
-
--- Abbreviated display only. Captures followed by a function on the
--- dependent pack, nested on the left (initial ()). Omits type parameters;
--- use pp.notation false for the actual term.
-scoped syntax:max "★⟦" term,* "; " term "⟧" : term
-
-namespace TransferMeta
-open Lean PrettyPrinter.Delaborator SubExpr
-open Transfer.Prog
-
-private partial def delabPack : DelabM (Array Term) := withIncRecDepth do
-  let e ← getExpr
-  if e.isConstOf ``Transfer.Prog.empty then return #[]
-  guard <| e.isAppOfArity ``push 5 || e.isAppOfArity ``assumeProof 5
-  let xs ← withNaryArg 3 delabPack
-  return xs.push (← withNaryArg 4 delab)
-
-def delabRead (arity pos : Nat) : Delab :=
-  whenPPOption (fun o => getPPNotation o && !getPPExplicit o) do
-    guard <| (← getExpr).getAppNumArgs == arity
-    let xs ← withNaryArg (pos + 1) delabPack
-    let f ← withNaryArg pos delab
-    `(★⟦$xs,*; $f⟧)
-
-@[app_delab Transfer.Prog.read] def delabReadData := delabRead 6 2
-@[app_delab readType] def delabReadType := delabRead 3 1
-@[app_delab readProp] def delabReadProp := delabRead 3 1
 
 end TransferMeta
 end OAI.NumberTheory.RankCircuits.NSA

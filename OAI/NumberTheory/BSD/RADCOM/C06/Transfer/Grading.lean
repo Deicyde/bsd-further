@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Packet.Full
 public import OAI.NumberTheory.BSD.RADCOM.Cat.ProjectorDefs
@@ -57,7 +58,6 @@ variable [W.Zonal] [W.RRegular P] (q : PacketRF W P E)
 
 /-- Minimal conditions to grade onto outer pieces. -/
 structure Rough : Prop where
-  nonneg : 0 ≤ c
   wall : q.toWallRep.Typed (.rat s)
   typed : π.Typed q s
   rk {A} : (WallDom.rat s).Valid A → (q.X A).rk = c * (A.restr s).detP

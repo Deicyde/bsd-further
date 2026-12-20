@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C11.GVal.Step
@@ -113,7 +114,6 @@ theorem gradeStep [FreeUl u] [Nonempty S] : GradeStep S s w L where
     { grade := h.grade
       integral := h.integral
       shifted := h.shifted }
-  unary_euler := h.unary_euler
   euler := h.euler
   internal := h.internal
   sel := h.sel

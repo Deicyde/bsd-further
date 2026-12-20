@@ -24,7 +24,7 @@ theorem fixedTurn (i) (h : k.Fixed U) :
   have a : (z.ver k.B (u.turn i)).image U ⊆ₐ[k.J] U :=
     h _ (show k.J.Mod (z.price (u.turn i)) by trop only [u.price i])
   have inj := (z.ver_full k.live_B (show z.Cheap (u.turn i) by trop only [u.price i])
-    (Station.Radix.fullPow ..)).1
+    (Station.full_turn ..)).1
   have b := a.eq_of_approx_dim (by rw [inj.dim_image]; trop)
   have c := b.pre (z.ver k.B (u.turn i))
   rw [inj.preimage_image] at c

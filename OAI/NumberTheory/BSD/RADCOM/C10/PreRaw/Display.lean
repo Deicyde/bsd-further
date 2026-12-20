@@ -117,7 +117,6 @@ theorem agrees : L.realize.Agrees L.quat.words Quat.translate where
 
 theorem vis_valid : L.vis.Valid L.quat.words where
   reg h := Regular.vis h
-  le {I} _ _ _ {A} _ h := by rw [← (L.frame A).on.obj]; exact h.1
   inf {I} _ _ _ {A} _ _ := (L.frame A).live.vis_inf
   sup {I} _ _ _ {A} _ _ := (L.frame A).live.vis_sup
 

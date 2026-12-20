@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.Transfer.Origin
 public import OAI.NumberTheory.BSD.RADCOM.C06.Transfer.MoviePlay
@@ -52,7 +53,6 @@ theorem projections_hom {f} (on : f :ₒ S ⟶ T) (s) :
 
 theorem rough [C.Length] (ranks : d.Ranks) (S s) :
     Rough (x.window S s) (x.projections S s) s S.rk where
-  nonneg := S.rk_nonneg
   wall := (x.typed _ _).wall
   typed := ⟨fun hA hv B w g b => (x.projections_nat hA hv B w g b).on S,
     fun _ _ _ _ _ _ => rfl⟩

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.G.Gaussian
 public import OAI.NumberTheory.HeckeWeil.G.Latitude
@@ -161,7 +162,6 @@ end Arrow
   r := Recode.refl _
   f := {
     gate := fun _ _ => s.F.id _
-    sq := fun _ _ => by simp
     natural := fun _ _ => by simp
     zip := fun _ _ _ => by simp
   }

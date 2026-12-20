@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C14.Atlas.Directed
@@ -79,8 +80,6 @@ theorem push_up (h : s ⊆ t) :
 def dir : RankDir R.Cell where
   up := R.up
   embed h := (R.push_up h).embed
-  self s x := NC.ext (by rw [R.val_up (by rfl), Finset.sdiff_self, R.empty, W.H_one,
-    Ob.full_one, mul_one])
   trans h k x := NC.ext (by rw [R.val_up k, R.val_up h, mul_assoc, ← Ob.full_mul, ← W.H_mul,
     R.extend_trans h k, R.val_up (h.trans k)])
 

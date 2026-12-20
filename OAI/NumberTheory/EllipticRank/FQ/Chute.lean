@@ -95,8 +95,6 @@ structure Chute {z : Input} (r : Zoom z) (m : Mill z) (m' : Mill r.high) where
     ∃ U : ∀ i, m'.C.Zone (r.up (a i)), Legal U ∧ ∀ i, drop (U i) = V i
   drop_image {a b} (U : m'.C.Zone (r.up a)) (f : z.Map a b) :
     drop (U.image (r.upMap f)) = (drop U).image f
-  drop_ker {a b} (U : m'.C.Zone (r.up a)) (f : z.Map a b) :
-    drop (U.ker (r.upMap f)) = (drop U).ker f
   drop_prod {a b} (U : m'.C.Zone (r.up a)) (V : m'.C.Zone (r.up b)) :
     @drop (z.pair a b) (U.prod V) = (drop U).prod (drop V)
   drop_ingot {a} {x : z.Ore a} (hx : z.Fine x) :

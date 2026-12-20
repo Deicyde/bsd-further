@@ -88,10 +88,6 @@ def Grid [R.Length] [B.Length] (e : Rep Q R) (b : Rep Q B) : Prop :=
 end Braid
 
 class TensorTheory : Prop where
-  free {Q : Shape} {R : Sheet} [R.Ab] [R.Length] [R.Ranked] {e : Rep Q R}
-      (valid : e.Valid) (zero : ∃ x, (e.ob x).rk = 0) :
-    ∃ (B : Sheet) (_ : B.Ab) (_ : B.Length) (_ : B.Ranked) (b : Rep Q B),
-      Free e b
   tensor {Q : Shape} [Monoid Q.Lane] {R : Sheet} [R.Ab] [R.Length] [R.Ranked]
       (M : Braid Q) {e : Rep Q R}
       (valid : e.Valid) (zero : ∃ x, (e.ob x).rk = 0)

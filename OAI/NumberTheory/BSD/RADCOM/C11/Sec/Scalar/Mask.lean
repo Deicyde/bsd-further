@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C11.Sec.Scalar.Deck
@@ -260,30 +261,6 @@ lemma delta_shift (hy : (g.delta A x).Reg Y) (hs : Y ≤ g.lane.cut s)
     intro j hj
     rw [← neg_sub, h j hj, neg_sub]
   linarith [(g.lower_shift B A x hs hz i h' (deg_lower hr)).le]
-
-lemma rate_invariant {p : V.End} (hc : g.Commutes p) (hp : IsUnit p)
-    (hy : Y ≤ V.full) (H : Twist) :
-    g.rate A x H (p.arr.map Y) = g.rate A x H Y := by
-  have hm := ((isUnit_iff_iso p).mp hp).mono
-  have hs := g.sec_model A x H
-  obtain ⟨f,hf⟩ := hs.exists_intertwines hc.B (fun _ ↦ hc.σ _)
-  have hz : (S H).through ⊥ = ⊥ := hs.detects.via_bot
-  have hi : f.arr.Iso := by
-    refine Arr.Mono.iso_of_le ?_ (by simp)
-    have h := hf.comap_through ⊥
-    rw [hz, Arr.comap_bot, Arr.comap_bot, hm, hz] at h
-    exact h
-  rw [rate_def, rate_def, ← hi.epi.map_comap (U := (S H).through _) (by wt),
-    hi.mono.len_map (by wt), hf.comap_through, hm.comap_map (by wt), hm.len_map (by wt)]
-
-lemma delta_invariant {p : V.End} (hc : g.Commutes p) (hp : IsUnit p)
-    (hy : (g.delta A x).Reg Y) :
-    (g.delta A x).Reg (p.arr.map Y) ∧ (g.delta A x).deg (p.arr.map Y) = (g.delta A x).deg Y := by
-  have eq c : g.Lower A x (p.arr.map Y) c ↔ g.Lower A x Y c := by
-    simp only [lower_iff_rate, g.rate_invariant A x hc hp hy.1]
-  have lb := (eq _).mpr (deg_lower hy)
-  have hr := lb.reg (by wt)
-  exact ⟨hr, le_antisymm ((eq _).mp (deg_lower hr)).le lb.le⟩
 
 /-! At zero probe, or with zero line and shift-stability, the degree vanishes.
 Use constant sections in the untwisted code and boost. -/

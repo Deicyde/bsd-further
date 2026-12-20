@@ -54,7 +54,6 @@ theorem off_mem (hw : 0 < w) (t : Fin d → ℚ) :
 
 theorem frame (hd : 0 < d) (hw : 0 < w) (t : Fin d → ℚ) :
     Match.Frame (Y d) {va} (off w t - anchor d w) where
-  disjoint := disj
   color := by
     simp only [Y,Finset.mem_union,Finset.mem_image,Finset.mem_singleton]
     rintro _ (⟨_,_,rfl⟩|rfl) <;> simp
@@ -136,7 +135,7 @@ private theorem degree [SlotAffine] (ha : ∀ i, 0 < a i) (B r) (c : ℚ) :
     simp [QMat.sq_unitRow,HMat.diagonal_rat_smul,HMat.diagonal_diagId]
   have f := baseRF h (ancDP one_pos)
   have m : (Vertical.base v o (anchor d 1)).ρ = 1 := by rw [anchorρ h one_pos]; simp
-  have slope := f.degree_slope B r (r+c)
+  have slope := SlotAffine.slope f.toSharpRF B r (r+c)
   rw [m,one_mul,add_sub_cancel_left] at slope
   rw [h.vertical.grid B r p tw, e, ← slope, add_sub_cancel, mul_comm]
   have sd := Coh.RRegular.sd (renewed h p tw) f (.slot B (r+c))

@@ -183,12 +183,6 @@ lemma eventually_scale (E : Curve)
 
 end
 
-lemma exists_nice' {A : HMat ℕ} {f : E.world.Fn} (hf : f ∈ (E.wLine A).sects) :
-    ∃ n : ℕ, 0 < n ∧ ∃ c, (E.wLine A).Nice ((n : KB) • f) c := by
-  have hl := E.width_canonical kbI color A
-  obtain ⟨n, hn, h⟩ := hl.bound hf
-  exact ⟨n, hn, nice_of_clears hl hf hn (fun _ v => h v)⟩
-
 variable (E)
 
 lemma exists_bad_product :
@@ -423,7 +417,6 @@ end
 
 public theorem arithmetic [CubeLaw] [Curve.WidthRank] : Arithmetic where
   good_bake := bake_ok
-  exists_nice _ := exists_nice'
   good_pull := pull_ok
   good_deck := deck_ok
   deck_baseMult T := fun ha hs ht => deck_stationary T ha hs ht

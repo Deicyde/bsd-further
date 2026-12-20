@@ -52,11 +52,6 @@ lemma trays : TrayPage z.press where
   pour_surj s p q := z.drain_surj p s q
   pour_ker s p q := z.drain_ker p s q
   tray_unwind s p q := z.basket_unwind p s q
-  tray_dim_mass {i v k m} s p q a := by
-    apply ((div_eq_iff z.unit_pos.ne').mp (z.basket_dim p s q a)).trans
-    change _ = 3*z.B/2*(z.unit*z.G.res i.mu) + z.unit*z.wharf i v m -
-      if v = z.q then z.unit*z.G.res (z.fare z.q k * i.nu) else 0
-    split <;> ring
   pour_sub s p q a b h := z.drain_change p s q a b (flies_iff.mp h)
   ey₂_vy₂ s p := z.launch_iy₂ p s
   res₂_ey₂ s l p x := z.clip_launch₂ p s x.strip l

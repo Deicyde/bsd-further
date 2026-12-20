@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C09.Center.CenterLaw
@@ -16,7 +17,6 @@ variable (S : Sky G a)
 
 public theorem solveLoss [S.MiddleLaw] : S.LossLaw where
   tendsto_center_add B _ _ _ _ _ _ h hf := by simpa using S.iterCenter B h hf
-  loss_nonneg B D x := S.loss_nonneg' B D x
   loss_mono_width B D x _ _ _ h := S.loss_monotone B D x h
   rate_nonneg B D x :=
     (S.loss_nonneg' B D x le_rfl).trans (S.loss_le' B D x le_rfl)

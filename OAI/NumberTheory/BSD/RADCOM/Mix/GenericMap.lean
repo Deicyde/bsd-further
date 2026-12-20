@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Mix.Interpolate
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.TotalTensor
@@ -31,7 +32,7 @@ lemma gm_add_mul {x y} (hd : b.Apart c)
     (hx : x ∈ T.H (Q'-Q)) (hy : y ∈ T.H (R'-R)) :
     M.gm (b ⊔ c) (Q+R) (Q'+R') (x*y) = M.gm b Q Q' x * M.gm c R R' y := by
   unfold gm
-  rwₒ [M.map_mul hd hq hq' hr hr' hx hy, W.η.arr_mul]
+  rwₒ [Laws.map_mul (M := M) hd hq hq' hr hr' hx hy, W.η.arr_mul]
 
 lemma go_apart (hd : b.Apart c) (hq : b.OK Q) (hr : c.OK R) :
     (M.go b Q).Apart (M.go c R) :=

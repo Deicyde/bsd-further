@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Cube
 
@@ -16,7 +17,6 @@ steps A b: want excess tail at b tiny through A.
 structure Located (D L T : Scale) (steps : Scale → ℝˢ → Prop)
     (W : C.Obj) (menu : Menu U) (X : HFinset U → Tape U R → W.Flag) :
     Prop where
-  mass : D.Mod W.dim.val
   large : ¬ D.Tiny W.dim.val
   legal_X : Legal X
   reads (S) (x y) (h : ∀ r i, i ∈ S → x r i = y r i) : X S x = X S y

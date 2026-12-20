@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -31,7 +32,6 @@ lemma Floor.pair (h : Floor t V ε) : Floor t (V ×ₕ V) ε :=
    inv := h.inv
    large := h.large
    dim_pos := by rw [Obj.dim_prod]; trop [h.dim_pos]
-   dim := by rw [Obj.dim_prod]; trop [h.dim]
    inv_dim := by rw [Obj.dim_prod]; trop [h.inv_dim] }
 
 lemma Wide.vol (h : Wide V) : V.volumeUnit = V.dim := V.volumeUnit_eq h

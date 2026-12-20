@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Horizontal.HJetAPI
 public import OAI.NumberTheory.BSD.RADCOM.C04.Horizontal.MarkerAPI
@@ -173,20 +174,14 @@ public theorem hJetAPI [Arithmetic] [WallGeometry] [OAI.NumberTheory.BSD.RADCOM.
   hjet_axis W _ E := fun _ _ => HJetProof.hjet_axis W E _ _ _
   hjet_add_left W _ E := fun ha hb d hi _ => HJetProof.hjet_add_left W E _ ha hb d hi
   hjet_add_right W _ E := fun ha hb d hi _ => HJetProof.hjet_add_right W E _ ha hb d hi
-  fam_hjet W _ E := fun ha ht _ => HJetProof.fam_hjet W E _ ha ht
   fam_hdy W _ E := fun ha ht _ => HJetProof.fam_hdy W E _ ha ht
   fam_hdyAt W _ E := fun gp hh ha ht _ => HJetProof.fam_hdyAt W E _ gp hh ha ht
-  spec_hjet_rect W _ E := fun gp hh ha ht _ => HJetProof.spec_hjet_rect W E _ gp hh ha ht
   cut_hjet := fun F => fun E => fun ha hi _ => HJetProof.cut_hjet E _ F ha hi
   act_axis_im W _ E := fun ha hi => axisImage W E ha hi
   actAt_axis_im W _ E := fun gp hh ha hi => axisImageAt W E gp hh ha hi
   act_wall_matched W _ E := fun ha hb => matched W E ha hb
   actAt_wall_matched W _ E := fun gp hh ha hb => matchedAt W E gp hh ha hb
   act_hjet W _ E := fun ha hb le hi hc hm => HJetProof.act_hjet W E ha hb le hi hc hm
-  actAt_hjet W _ E := fun p => fun hh ha hb le hi hc hm hp b =>
-    (W.spec_act p hh ha.toPD hb.toPD hm).map_spec (W.extended _)
-      (HJetProof.hjet_le W E _ ha hi ..) (HJetProof.hjet_le W E _ hb hi ..)
-      (HJetProof.act_hjet W E ha hb le hi hc hm hp b)
   mark_hjet W _ T := fun ha hb hi hc hx => HJetProof.mark_hjet W T ha hb hi hc hx
   deck_hjet W _ E := fun ha hi hc ht hp he => HJetProof.deck_hjet W E ha hi hc ht hp he
 

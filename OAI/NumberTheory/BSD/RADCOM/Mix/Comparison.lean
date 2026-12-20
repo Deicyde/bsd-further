@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Mix.Match
 public import OAI.NumberTheory.BSD.RADCOM.Mix.Action
@@ -42,7 +43,7 @@ lemma mult_hom (hb : b.Valid) (hd : d.On b.mark) {m} (hm : Adm d m) :
     have k : b.Fits (v+d) d :=
       ⟨(M.mem_dom hb).mp hv.2.2, by simpa using (M.mem_dom hb).mp hv.1, hd⟩
     simpa only [add_sub_cancel_right] using!
-      M.mult_natural h k hm (s := s) (by simpa)
+      Action.mult_natural (M := M) h k hm (s := s) (by simpa)
 
 theorem exists_comparison [M.Energy] [T.Laws] [Match.Service]
     (sat : W.IsoSat W.place) (hq : b.OK Q) (hr : b.OK R)

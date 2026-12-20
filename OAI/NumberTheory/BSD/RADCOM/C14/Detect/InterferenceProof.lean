@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C14.Detect.Optics
 public import OAI.NumberTheory.BSD.RADCOM.C14.Detect.Literal
@@ -114,7 +115,7 @@ theorem ready : o.Ready M where
   patch_eq := ok.patch_agree M
   cost _ := pureFrame.cost M y_color ok.b_pos _ _
   good site := by
-    refine ⟨ok.V_register M, fun _ => M.dualPacket_le ..,
+    refine ⟨ok.V_register M,
       ok.Y_register M, fun _ => ok.reg_jet M _,
       fun _ => (ok.rank_jet M _).le, fun _ => M.dualPacket_le .., ?_⟩
     intro u t

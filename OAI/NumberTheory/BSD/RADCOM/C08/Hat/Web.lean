@@ -41,7 +41,7 @@ local notation "K" => endpoint F B P
 variable {L M : Profile G}
 
 theorem track_valid : (T).Valid where
-  layer := h.st.layerable
+  layer := (ST.UpgradeService.law h.toPrefull).layerable
   pos := h.ρ_pos
   zero := ⟨h.k.test_zero, bot_le⟩
   top := ⟨m.toTest, le_rfl⟩

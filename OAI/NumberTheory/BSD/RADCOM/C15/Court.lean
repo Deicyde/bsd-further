@@ -250,7 +250,7 @@ lemma Session.twins (s : Session M) (h : p.OK P w) (d : Coord)
     (he : 0 ≤ e) (hw : 6*e < w) :
     s.Twins (p.court P) (fun b => d.ellKey T.E p.z (basic b) e) :=
   ⟨fun _ => h.allows_ell he (Post.OK.room d he (by linarith)) _,
-    M.redTest_inf_ker s.good s.pos.le h he he
+    Alignment.redTest_inf_ker (M := M) s.good s.pos.le h he he
       (Post.OK.room d (by positivity) (by linarith))⟩
 
 end Brackets

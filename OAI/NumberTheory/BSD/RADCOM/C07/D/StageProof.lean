@@ -95,7 +95,7 @@ public theorem stage
     [PhaseRF.PushThm] [RFTransport] [OperationTheory] :
     Stage where
   build {T} _ _ _ {W} _ _ _ _ _ _ {P} _ {Y K} h := by
-    have h₀ : CalibrationInput P Y K := ⟨h.primes, h.good, h.nonneg⟩
+    have h₀ : CalibrationInput P Y K := ⟨h.primes, h.good⟩
     have prep {y} (hy : Axes y) : ∃ v : PhaseV T W P ⊤, v.Prepared y K Y := by
       obtain ⟨v, hv⟩ := RawThm.raw h hy
       exact ⟨v, hv.toPrepared⟩

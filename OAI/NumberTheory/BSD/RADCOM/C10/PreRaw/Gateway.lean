@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C10.Assembly.Grown
 public import OAI.NumberTheory.BSD.RADCOM.C11.Variation.Display
@@ -59,7 +60,6 @@ variable [G.Rectangle] [N.Tensor] [Φ.Sym] [G.Complete] [G.Linear KB]
 structure Pass (β : Beta) (gd : Guard G) [Fintype D] [DecidableEq D]
     (a : D ↪ C) (y : Φ.Link) (s : G.Slice) (g : HMat D)
     {W : G.Ob} {w : Quat W D} (d : w.Display) : Prop where
-  law : w.Law
   base : d.Base
   fit : d.Fit β
   finish (e) : d.Success β e →

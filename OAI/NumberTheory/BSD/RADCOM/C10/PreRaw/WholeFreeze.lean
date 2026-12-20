@@ -167,14 +167,10 @@ theorem wholeFreeze (y z : E.Φ.Link) {Y : HMat (J × L.σ)} (hY : 0 ≤ Y) :
   peel := ⟨E.S.M.src_peel (L.split e) _ _, E.S.M.tgt_peel (L.split e) _ _⟩
   iso := (L.ob_peel e y z 0).iso
   left := L.wt_weak y hY
-  left_top := (L.reading_law y).ok_host
   left_le := (L.reading_law y).ok_le
-  right_bot := (L.reading_law z).ok_bot
   right_top := (L.reading_law z).ok_host
   right_le := (L.reading_law z).ok_le
   joint := L.wt_weak _ (HMat.pull_nonneg hY _)
-  joint_top := (L.reading_law _).ok_host
-  joint_le := (L.reading_law _).ok_le
   rect ha hb := by
     have k := L.strips e le_rfl le_rfl ha ha hb hb Y
     rw [strip,sup_idem,sub_self,mul_zero,add_zero] at k

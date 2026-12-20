@@ -177,9 +177,6 @@ theorem uniq_right (p' : l.Seq m' n) : m = m' := by
   exact i.epi.cancel (by rw [Map.tgt_arr, tgt_iso, p.mid, src_iso])
     (by rw [Map.tgt_arr, tgt_iso, p'.mid, src_iso]) (p.iso.symm.trans p'.iso)
 
-theorem plus (p' : l'.Seq m' n') : (l ⊞ l').Seq (m ⊞ m') (n ⊞ n') := by
-  refine ⟨by rw [tgt_plus, src_plus, p.mid, p'.mid], ?_⟩
-  rw [comp_plus p.mid p'.mid, p.comp, p'.comp]
 
 variable [C.Tensor] [D.Tensor] [E.Tensor]
 

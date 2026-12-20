@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.WTag
@@ -42,10 +43,6 @@ structure Layers (ϖ : 𝓞 K) (r : ℕ) (w : World S two α) where
       (binary : ∀ a, bit a = 0 ∨ bit a = 1)
       (v : FinEmb K two) (b : Band) (hb : 2*b.a < b.b) :
     (∀ (F : Frame S), w.Tag F (F.slab b) v 1 (f+bit)) → w.Quiet bit
-
-  quiet_const (σ : Type) (x : σ) : w.Quiet (fun _ ↦ x)
-  quiet_pi {I : Type} {σ : I → Type} (f : α → ∀ i, σ i) :
-    (∀ i, w.Quiet (fun a ↦ f a i)) → w.Quiet f
 
 /-- Target local supply. -/
 def Local : Prop :=

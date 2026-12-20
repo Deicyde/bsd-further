@@ -283,9 +283,6 @@ public theorem markerAPI
   hpull_diagId := by
     intro W _ E s A
     exact hpull_diagId W E
-  hpull_tensor := by
-    intro W _ E s t s' t' A B P
-    exact hpull_tensor W E
   hpull_act := by
     intro W _ E s t A B P m
     exact hpull_act W E
@@ -298,21 +295,9 @@ public theorem markerAPI
   deck_iso := by
     intro W _ E s A t
     exact deck_iso W E
-  deck_hpull := by
-    intro W _ E A P t
-    exact deck_hpull W E
-  deck_tensor := by
-    intro W _ E s u A B t
-    exact deck_tensor W E
   deck_act := by
     intro W _ E s A B m t
     exact deck_act W E
-  arr_hpull := by
-    intro W V _ _ F _ E A P
-    exact arr_hpull E F
-  arr_deck := by
-    intro W V _ _ F _ E s A t
-    exact fun h => arr_deck E F h
   toHorizontalAPI := inferInstance
 
 end OAI.NumberTheory.BSD.RADCOM.HFrame.MarkerProof

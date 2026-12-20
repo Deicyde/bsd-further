@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Chip.Syntax
@@ -105,16 +106,6 @@ structure Engine (S : Scene) (R : Type) (v : K →+* L) where
     {c : Config S K α} (hc : c.Good) {t}
     {x y : S.Site} {d} (h : Scene.Step x y d) {B : Type} (f : α → B) :
     cost (c + Config.record y f) t ≤ cost (c + Config.record x f) t + ↑(d * Config.rangeLog f)
-  copy {α : Type} [Finite α] [Nonempty α]
-    {c : Config S K α} (hc : c.Good) {t}
-    (F : Frame S) {s r : Finset F.M} (hs : s.Nonempty) (hr : s ⊆ r)
-    {B : Type} {f : α → B} (h : ∀ x ∈ s, c.Holds (F.site x) f) :
-    cost (c + ∑ x ∈ r, Config.record (F.site x) f) t ≤
-      cost c t + ↑((gwidth r - gwidth s) * Config.rangeLog f)
-  mask_zero {α : Type} [Finite α] [Nonempty α]
-    {c : Config S K α} (hc : c.Good) {t}
-    (b f x) :
-    cost (c + Config.mask b f x 0) t = cost (c + Config.record (S.core x) f) t
   bit {α : Type} [Finite α] [Nonempty α]
     {c : Config S K α} (hc : c.Good) {t}
     (z : α → Bool) (b : Band) (x d : ℝ) (hd : 0 < d) :

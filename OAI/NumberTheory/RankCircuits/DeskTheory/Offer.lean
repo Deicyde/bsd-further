@@ -50,20 +50,19 @@ variable {b : Band} {σ : Gal(K/ℚ)} {B r d g g' h h' : ℝ}
 and entropy loss ≤h. -/
 structure Move (x y : Desk P α) (d g h : ℝ) : Prop where
   carry : x.Carries id y id
-  nonneg : y.e ≤ x.e
   loss : x.e - y.e ≤ h
   ht : y.ht - x.ht + d * (x.e - y.e) ≤ g
 
 lemma Move.refl (x : Desk P α) (d : ℝ) : Move x x d 0 0 :=
-  ⟨.refl _ _, le_rfl, by simp,by simp⟩
+  ⟨.refl _ _, by simp,by simp⟩
 
 lemma Move.mono (m : Move x y d g h) (gg : g ≤ g') (hh : h ≤ h') :
     Move x y d g' h' :=
-  ⟨m.carry,m.nonneg,m.loss.trans hh,m.ht.trans gg⟩
+  ⟨m.carry,m.loss.trans hh,m.ht.trans gg⟩
 
 lemma Move.trans (m : Move x y d g h) (n : Move y z d g' h') :
     Move x z d (g+g') (h+h') :=
-  ⟨m.carry.trans n.carry, n.nonneg.trans m.nonneg,
+  ⟨m.carry.trans n.carry,
     by linarith [m.loss,n.loss], by linarith [m.ht,n.ht]⟩
 
 variable [IsGalois ℚ K] [WAPI]
@@ -90,7 +89,7 @@ lemma Offer.move (q : Offer P e b σ r) {f : α → 𝓞 K} (tag : ∀ i, x.Tagg
   obtain ⟨s,m,hm,le⟩ := q x f tag
   obtain ⟨y,step⟩ := Sensors.sensor x b (hue σ ∘ f)
   have nn : y.e ≤ x.e := step.dom.le_ent
-  refine ⟨y,step.tag,step.carry,nn,step.loss,?_⟩
+  refine ⟨y,step.tag,step.carry,step.loss,?_⟩
   have diff := step.ht B w hB (width_hue hw σ) wg s m hm
   rw [← le_sub_iff_add_le]
   refine diff.trans ?_

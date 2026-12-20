@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.Split.Sight
 import OAI.NumberTheory.BSD.RADCOM.C06.Split.SightAPI
@@ -156,7 +157,6 @@ lemma grid (v : L.Window P x x') (m : (L.retain R p).Keep Q y) (k : (L.retain R 
 lemma good : (L.retain R p).Good where
   anchor := h.left.anchor
   slope := h.left.slope
-  bundle := by rintro _ _ ⟨_, a⟩; exact h.left.bundle a.left
   reg := by rintro _ _ ⟨_, a⟩; exact h.left.reg a.left
   old hx := ⟨_, h.old hx⟩
   inf := by rintro _ _ _ ⟨_, a⟩ ⟨_, b⟩; exact ⟨_, h.inf a b⟩

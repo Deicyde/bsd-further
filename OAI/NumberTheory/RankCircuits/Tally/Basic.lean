@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.Algebra.Field.Basic
@@ -74,11 +75,6 @@ theorem mass_one : Sums S (fun _ => 1) (mass S) := by simpa using constant S 1
 theorem probability (x : K) (h : mass S = 1) : Sums S (fun _ => x) x := by
   simpa [h] using constant S x
 
-theorem normalized (x : K) (h : mass S ≠ 0) : Sums S (fun _ => x / mass S) x := by
-  have c := constant S (x / mass S)
-  rw [mul_comm, div_mul_cancel₀ _ h] at c
-  exact c
-
 theorem mul_left (c : K) {f x} (hf : Sums S f x) :
     Sums S (fun i => c * f i) (c * x) :=
   ⟨valid_mul c hf.valid, by rw [Summator.map_mul c hf.valid, hf.eq]⟩
@@ -143,10 +139,6 @@ theorem one : Sums S (fun _ => 1) m := by
 
 theorem probability (x : K) (hm : m = 1) : Sums S (fun _ => x) x :=
   Sums.probability S x (h.eq_mass.symm.trans hm)
-
-theorem normalized (x : K) (hm : m ≠ 0) : Sums S (fun _ => x / m) x := by
-  rw [h.eq_mass] at hm ⊢
-  exact Sums.normalized S x hm
 
 end Display
 

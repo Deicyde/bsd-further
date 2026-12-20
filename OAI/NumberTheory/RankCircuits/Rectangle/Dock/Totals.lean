@@ -32,11 +32,6 @@ lemma link_room (s a) : z.Link (z.plain (p := p) s) (z.berth s a) := by
 lemma link_berth (s a b) : z.Link (z.berth (p := p) s a) (z.berth s b) :=
   (z.link_room s a).symm.trans (z.link_room s b)
 
-lemma link_gust (s a) (d : z.Pulse p) :
-    z.Link (z.gust d ◃ z.berth s a) (z.berth s a) := by
-  astd; intro c; simp only [lane_reduce]
-  exact (((c.room s).fee_U.of_link ((c.room s).link a)).pow _).1.lanes _
-
 lemma delta_gust (s a) (d : z.Pulse p) (c) :
     z.delta (z.gust d ◃ z.berth s a) (z.berth s a) c =
       c.height (d c) * z.runs (c.panes s) := by

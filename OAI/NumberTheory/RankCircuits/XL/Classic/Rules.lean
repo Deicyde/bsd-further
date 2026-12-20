@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.Classic.Debut
 public import OAI.NumberTheory.RankCircuits.XL.Classic.Match
@@ -25,7 +26,6 @@ private theorem clause [Euler] (hf : Lead A N f) (ne : f ≠ 0) (hA : A.Pervasiv
   obtain ⟨p,hq,o,V,irr,e⟩ := hA q
   refine ⟨p,V,e q hq.symm, Euler.clause ?_ q hq.symm⟩
   refine ⟨o, irr, hf.cusp.live_center (Flagged.center hf.level),
-    ⟨_, Level.good_gamma0 N, hf.cusp.live_fixed hf.level⟩,
     fun h => ne (hf.cusp.live_detect p h), ?_⟩
   filter_upwards [hf.riff,e.traces] with l t a b
   rw [← hf.cusp.live_hec, t, live_int, a, Int.cast_smul_eq_zsmul]

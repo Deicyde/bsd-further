@@ -185,7 +185,6 @@ private theorem total_spec [Finite I] (s : D.G.Stack I) (he : ∀ i, (P i).base 
 
 public theorem lawsTotal : Total.Laws F L where
   stable_total t _ h := (total_spec t h).1
-  tgt_total t _ h := tgt_eq (total_spec t h).1
   nl_total t _ h := (total_spec t h).2
   stable_amp P _ p h := (total_spec (P := fun _ => P) p.stack fun i => h.trans (p.part i).symm).1
   tgt_amp P _ p h := tgt_eq (total_spec (P := fun _ => P) p.stack fun i => h.trans (p.part i).symm).1

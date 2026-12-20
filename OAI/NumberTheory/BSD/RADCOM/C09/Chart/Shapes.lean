@@ -61,7 +61,6 @@ variable [G.Ab] (q : S.Shapes)
 /-- Carrier equalities hold even off-domain. -/
 structure Strict : Prop where
   sub (A X) : S.η (q.sub A X) = (S.η A).sub X
-  quot (A X) : S.η (q.quot A X) = (S.η A).quot X
   move (A f) : S.η (q.move A f) = f.tgt
 
 def domain (A : S.F) (f : G.Arr) : S.F :=

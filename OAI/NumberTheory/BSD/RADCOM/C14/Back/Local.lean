@@ -16,10 +16,6 @@ class RedRules (W : Coh) : Prop where
     W.bmass.Strict (v.bred h A).full
   bmass_bred {h : ℝ} {A : W.C.Ob} (v : W.Place) (hh : 0 ≤ h) (a : W.Bundle A) :
     W.bmass (v.bred h A).full = v.weight * h * W.r A
-  shortExact_bredArr (v : W.Place) {h} (hh : 0 ≤ h) {f g : W.C.Back.Arr}
-      (p : ShortExact f g) (a : W.Bundle f.src.front)
-      (b : W.Bundle f.tgt.front) (d : W.Bundle g.tgt.front) :
-    ShortExact (v.bredArr h f) (v.bredArr h g)
   bred_mul {h : ℝ} (v : W.Place) (hh : 0 ≤ h) (A : W.C.Ob) (B : W.C.Ob) :
     v.bred h (A * B) = v.bred h A * v.bred h B
   apart_bred {h : ℝ} {A B : W.C.Ob} (v : W.Place) (hh : 0 ≤ h) (ap : A.Apart B) :
@@ -53,9 +49,6 @@ class BarRules (W : Coh) : Prop where
       (e : v.Extended) (hh : 0 ≤ h) (x : W.BHost A X) (b : W.Bundle B) (hf : f :ₒ A.back ⟶ B.back)
       (i : f.Iso) :
     (v.bredArr h f).map (v.bar h A X) = v.bar h B ((W.Harr f).map X)
-  epi_bredArr_bproj {h : ℝ} {A : W.C.Ob} {X : W.G.Back.Cut} (v : W.Place) (hh : 0 ≤ h)
-      (rx : W.Regular A X) :
-    (v.bredArr h (W.bproj A X)).Epi
 
 class NormalRules (W : Coh) : Prop where
   bmass_bred {v : W.Place} {h : ℝ} {A : W.C.Ob} (n : v.Normal) (hh : 0 ≤ h) (a : W.Bundle A) :
@@ -247,7 +240,7 @@ class TowardRules (W : Coh) : Prop where
       ∃ f', (f' :ₒ (v.toward h A U).back ⟶ (v.toward h B V).back) ∧ W.Harr f' = W.Harr f
 
 attribute [wt]
-  RedRules.strict_bred RedRules.bred_mul RedRules.apart_bred BarRules.epi_bredArr_bproj
+  RedRules.strict_bred RedRules.bred_mul RedRules.apart_bred
       SliceRules.src_paste SliceRules.tgt_paste SliceRules.src_tail SliceRules.tgt_tail
       SliceRules.mono_paste SliceRules.epi_tail PartRules.frontPart_le PartRules.tailPart_le
       PartRules.tailPre_le TowardRules.bundle_toward TowardRules.H_toward
@@ -257,10 +250,8 @@ open BackLocalData
 
 namespace Place
 export RedRules (
-  strict_bred bmass_bred shortExact_bredArr bred_mul apart_bred bredArr_mul bredArr_local
+  strict_bred bmass_bred bred_mul apart_bred bredArr_mul bredArr_local
       rmul_full_bred full_bred_rmul)
-export BarRules (
-  epi_bredArr_bproj)
 export SliceRules (
   src_paste tgt_paste src_tail tgt_tail shortExact_paste mono_paste epi_tail paste_nat
       tail_nat paste_mul_right paste_mul_left paste_comp)

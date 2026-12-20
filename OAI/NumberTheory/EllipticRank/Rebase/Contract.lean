@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Rebase.Result
 
@@ -116,7 +117,6 @@ structure Rolling (z : Plates true) [Rooted z] where
   total (b : Span z) : Total ⟨b.sheets, printing b⟩
   grid (b : Span z) (g : GridAction z.toSheets) :
     b.Grid g → GridAction b.sheets
-  strut (b g h) : (grid b g h).strut = g.strut
 
 namespace Rolling
 variable {z : Plates true} [Rooted z] (r : Rolling z)

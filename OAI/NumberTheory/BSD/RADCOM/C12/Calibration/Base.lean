@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C12.FrameSet
@@ -78,7 +79,6 @@ structure Good (s : Z → ℍ) : Prop where
   product (ρ τ) : (c.G ρ τ).Product c.left c.right (c.F ρ) (c.F τ) (c.γ ρ τ)
   cocycle : c.R.IsCocycle
   comm_1 : c.R.Commutes (c.Y.tensorRight c.B)
-  comm_2 : c.R.Commutes (c.Y.tensorLeft c.B)
   Y_acts (ρ H) : (c.F ρ).Acts (c.Y.proj H)
   Y_compat_1 (ρ τ H) : (c.G ρ τ).Compat (c.γ ρ τ) ((c.Y.tensorRight c.B).proj H)
   Y_compat_2 (ρ τ H) : (c.G ρ τ).Compat (c.γ ρ τ) ((c.Y.tensorLeft c.B).proj H)
@@ -108,7 +108,6 @@ variable [One Z]
 
 structure PrefixAt (Out : J.G.Cut → Prop) (x : I → ℤ) (t : ℝ) : Prop where
   lhs : (c.D .lhs x).lo t = (c.D .lhs x).hi t
-  rhs : (c.D .rhs x).lo t = (c.D .rhs x).hi t
   opt (U) : Out U → (c.D .lhs x).Opt t U → (c.D .rhs x).Opt t U →
     (c.D .lhs x).Opt t (c.Y.cut (c.high x t))
 

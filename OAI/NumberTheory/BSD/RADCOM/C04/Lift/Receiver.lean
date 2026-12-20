@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C03.Loc.Defs
@@ -23,8 +24,6 @@ structure Receiver (W : Coh) (h : L → ℝ≥0∞) where
   len_cut {x} : h x ≠ ⊤ → len (cut x) = total L - len x
   cut_sup {x y} : h x ≠ ⊤ → h y ≠ ⊤ → cut (x ⊔ y) = cut x ⊓ cut y
   cut_inf {x y} : h x ≠ ⊤ → h y ≠ ⊤ → cut (x ⊓ y) = cut x ⊔ cut y
-  cut_bot : cut ⊥ = (W.η.ob obj).full
-  cut_top : cut ⊤ = ⊥
 
 variable {W : Coh} {h : L → ℝ≥0∞}
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Moment.Corridor.Free
 
@@ -62,12 +63,6 @@ theorem colN (i j) : ((z.N j).A i).col = (z.p.stage i).N j := (z.hp.stageN i j).
 theorem strict (i) : Ribbon.Strict (r.s i) (z.p.stage i) := z.hp.stage i
 
 abbrev raw (i) := ((r.s i).raw.lat (z.p.stage i).Y).test T.a
-
-theorem raw_rk (i) : (z.p.stage i).Y.total.rk = T.rank :=
-  ((z.w.h.stage i).rk_ribbon _).trans (z.hp.count i)
-
-theorem raw_total (i) : (z.raw i).deg ⊤ = 0 :=
-  (z.w.h.stage i).zero _ _
 
 theorem raw_fin (i) : (z.raw i).EFin :=
   (z.w.h.stage i).rawFin _ z.ht.pd.nonneg

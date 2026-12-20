@@ -45,7 +45,6 @@ lemma part_ten (f : Flips r) {A B : F} (n : ℕ) {W : Web G}
 /-- Restrict flip system along a further recoding. -/
 abbrev flipOf (j : Recode J F) (f : Flips r) : Flips (j.trans r) where
   gate n A := f.gate n (j A)
-  sq n A := f.sq n (j A)
   natural n _ _ g := f.natural n (j.map g)
   zip n A B := by
     rw [Recode.trans_zip, ← Frame.seq_seq, f.zip,

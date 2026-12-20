@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.FA.Context
@@ -125,7 +126,6 @@ structure Here (x : TI) : Prop where
 
 /-- Diagram laws. -/
 structure Valid : Prop where
-  stem_zero : D.stem 0 = ⊥
   stem_tagged {x} : p.Index E x → Tagged Z (D.stem x)
   stem_sup {x y} : p.Index E x → p.Index E y →
     D.stem (x ⊔ y) = D.stem x ⊔ D.stem y

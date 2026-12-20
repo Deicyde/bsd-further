@@ -42,7 +42,6 @@ structure Seated (S : Slots Φ) (ext : Φ.Link → Pack F L)
     (r : Realize G F L ℍ) : Prop where
   valid : r.Valid S.M
   H_zero : (r.H 0).Same r.blank
-  V_zero (z) : r.V 0 z = r.blank.tgt
   degree {C : Type} [Fintype C] [Nonempty C] (y) (x : QCol C) :
     D.D (r.letterObj (allH x) (ext y)) = S.h C y x
   pressure {C : Type} [Fintype C] [Nonempty C] (c : C → Cfg G ι)

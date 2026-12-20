@@ -3,6 +3,7 @@ module
 public import OAI.NumberTheory.BSD.RADCOM.C10.PreRaw.TestFreeze
 import OAI.NumberTheory.BSD.RADCOM.C09.Chart.PressureStack
 import OAI.NumberTheory.BSD.RADCOM.Pressure.Optimizer
+import OAI.NumberTheory.BSD.RADCOM.C10.PreRaw.IntervalTheorems
 
 /-!
 # Vertical spectator law
@@ -15,7 +16,6 @@ public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Chart
 open Sheet OAI.NumberTheory.HeckeWeil.AR C10.Transfer
 
-variable [IntervalTheorems]
 variable {G : Sheet} [G.Ab] [G.Tensor] [G.Rectangle] [G.Length] [G.Biexact]
   [G.ProductLength] [G.Complete] {S T R : Shell G}
 
@@ -42,14 +42,10 @@ theorem Boxed.cyl_of_pressure {d : Chart S ℝ} {e : Chart T ℝ}
     peel := ⟨Ob.src_id _, (X.tgt_id).trans (P.eta_box _ _)⟩
     iso := X.iso_id
     left := wd l
-    left_top := hd.full l
     left_le := hd.le
-    right_bot := he.bot r
     right_top := he.full r
     right_le := he.le
     joint := wf k
-    joint_top := hf.full k
-    joint_le := hf.le
     rect hx hy := by
       rw [cid (h.reg_mul hx hy)]
       exact ⟨h.reg_mul hx hy, (h.deg_mul hx hy).trans (by rw [z hy,mul_zero,add_zero])⟩
@@ -64,7 +60,7 @@ theorem Boxed.cyl_of_pressure {d : Chart S ℝ} {e : Chart T ℝ}
       exact hp l r nn reg t }
   have reg := hf.sup (h.reg_mul ha hb') (h.reg_mul ha' hb)
   have le : a*b' ⊔ a'*b ≤ a'*b' := sup_le (mul_le_mul_left la _) (mul_le_mul_right lb _)
-  have inside := IntervalTheorems.freezesInside freeze la lb ha ha' hb hb'
+  have inside := freeze.inside la lb ha ha' hb hb'
     Pens.empty_nonneg (by simp) (by simp) (-t)
   rw [Pens.map_empty,strip,cid reg,cid (h.reg_mul ha' hb'),
     (wf k).feasible.PBetween_empty reg le, (wd l).feasible.PBetween_empty ha la,
@@ -85,8 +81,6 @@ variable {E : Engine} (L : Letter E)
 variable {I J K : Type} [Fintype I] [Fintype J] [Fintype K]
 variable [Nonempty I] [Nonempty J] [Nonempty K]
 variable [DecidableEq I] [DecidableEq J] [DecidableEq K]
-
-variable [Transfer.IntervalTheorems]
 
 theorem quad_test (A : (L.W I).Col) (x) :
     (L.quadD A x).Same (L.testD A x.cov) :=

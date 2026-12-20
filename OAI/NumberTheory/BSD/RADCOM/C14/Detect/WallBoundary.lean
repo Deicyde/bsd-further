@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C14.Detect.WallTest
 public import OAI.NumberTheory.BSD.RADCOM.Mix.Core
@@ -48,7 +49,6 @@ theorem on_horizontal (s) : (WallDom.horizontal .E s).On s where
     apply hA.add
     rw [Rat.cast_smul_eq_qsmul]
     exact (((HMat.Step.sq hv.integral.coeff).width hv.cols.sq).rat_smul r)
-  valid := HMat.Width.on
   cols := QMat.HorizontalRay.cols
   ne := QMat.HorizontalRay.ne
 
@@ -63,7 +63,7 @@ theorem orth_packet (he : b.slots = ∅) {f : Step T.E} (fv : f.Valid b.mark)
   have hm : f.wall.multiplier T.E .E = f.m :=
     Wall.multiplier_mk T.E .E _ _ _
   rw [packet_eq M fv hf, short, Mix.short, (M.mult_on ..).orth_ker,
-    M.mult_marker hf he fv.adm,
+    Mix.Core.mult_marker (M := M) hf he fv.adm,
     WallRep.im, WallRep.into, wt, W.hwalls_d _ _ _ _ (pd hf.sub he),
     hm, wt, sub_add_cancel]
 

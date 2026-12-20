@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.Exact.UI.Late
@@ -29,7 +30,7 @@ theorem scale_ker (f : F.WeakRF P) (r : R.WeakRF P) (e : F.ρ = c * R.ρ) (B : B
     rw [z,mul_zero] at e
     rw [r.ρ_eq_zero_iff.mp z,f.ρ_eq_zero_iff.mp e,k,mul_zero]
   apply mul_right_cancel₀ z
-  rw [deg_evalKer_prop f r,e]
+  rw [KD.prop f r,e]
   ring
 
 end

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Productive
 public import OAI.NumberTheory.BSD.RADCOM.C02.Book.Stage
@@ -21,7 +22,6 @@ structure Engine where
 
 /-- The same separator threshold `D₀` for all engines we use. -/
 structure Engine.Ok (s : Engine) (D₀ : ℕ → ℕ) : Prop where
-  field : Tape.FieldOK s.field
   refined : s.stage.Refined
   productive : C02.Productive s.field (fun v x => ‖v.2 x‖) (fun _ => True) D₀ s.stage
   book : s.stage.Paged

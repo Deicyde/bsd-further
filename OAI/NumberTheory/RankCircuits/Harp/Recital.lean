@@ -96,10 +96,6 @@ theorem recital (h : z.StageRow r t X) : z.Recital gS r t X := h.plays zone_gS
 
 theorem clock (h : z.StageRow r t X) : |t| ≤ clockCap := h.recital.clock
 
-theorem railed (h : z.StageRow r t X) : X.box rail := by
-  obtain ⟨_,_,b⟩ := (h.plays (show Zone registerScale by trop)).fits
-  exact b.mono (by rtrop)
-
 private theorem bassTiny {u : ℝˢ} (h : u ≺ₐ[S] 1) : bass.Tiny u := by trop
 
 theorem bassRow (h : z.StageRow r t X) :

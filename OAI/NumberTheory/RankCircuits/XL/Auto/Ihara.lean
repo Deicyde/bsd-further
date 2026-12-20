@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Auto.PrimeCusp
@@ -99,7 +100,6 @@ lemma vanish (h : SLFixed q s) (d : Diagnostic p t) (l : Localized p t s) :
 end SLFixed
 
 theorem ihara : Ihara where
-  vanish d _ _ l h := SLFixed.vanish h d l
   inject := by
     intro p t d q s u l hs hu e
     have h : SLFixed q s :=

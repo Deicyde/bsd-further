@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Wall.Det
 public import OAI.NumberTheory.BSD.RADCOM.C04.Wall.Subsys
@@ -79,11 +80,9 @@ class WallTheory : Prop extends WallDetTheory where
 namespace WallRep
 
 alias Strip.cover := WallTheory.strip_cover
-alias Strip.markCover := WallTheory.strip_markCover
 alias Strip.detect := WallTheory.detect
 
 alias Hom.isStd_of_mono := WallTheory.of_mono
-alias Hom.markCover_of_mono := WallTheory.markCover_of_mono
 alias Hom.triangle_of_mono := WallTheory.triangle_of_mono
 
 end WallRep

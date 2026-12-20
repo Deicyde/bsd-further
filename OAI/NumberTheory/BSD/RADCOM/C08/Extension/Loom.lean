@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C12.Diag.Bare
 public import OAI.NumberTheory.BSD.RADCOM.C03.Strong.Comp
@@ -66,8 +67,6 @@ structure Arrow (X X' : D.C.Ob) (f F : D.C.Arr) : Prop where
   eta : D.η.arr F = p.base.id * D.η.arr f
 
 structure Sound : Prop where
-  slot : D.Bundle p.slot
-  placed {A B X} : p.lifts A B X → Placed A B
   bundle {A B X} : p.lifts A B X → D.Bundle X
   eta {A B X} : p.lifts A B X → D.η.ob X = p.base * A.base
   degree {A B X} : p.lifts A B X → D.d X = p.bill (D.r (B 1)) (D.d (B 1))

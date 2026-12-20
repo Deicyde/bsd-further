@@ -179,7 +179,6 @@ public theorem laws [FreeUl U] : Laws F L where
   base_shift P t := by
     change D.η.ob ((D.place none).line t * P.tgt) = _
     rw [D.η.ob_mul (D.η.dom_all _) (D.η.dom_all _), ((D.place none).isLine t).eta, one_mul]
-  line_zero := line_zero_pf
   line_add := line_add_pf
   shift_zero P := by simp only [shift, line_zero_pf, one_mul]
   shift_add P s t := by simp only [shift, line_add_pf, mul_assoc]

@@ -3,7 +3,9 @@
 module
 
 public import OAI.NumberTheory.RankCircuits.Flags.Mesh
-public import OAI.NumberTheory.RankCircuits.Tally.X
+public import OAI.NumberTheory.RankCircuits.Tally.Arithmetic
+public import OAI.NumberTheory.RankCircuits.Cash.L.NSA
+public import OAI.NumberTheory.RankCircuits.XTrop.Residue
 
 @[expose] public section
 noncomputable section

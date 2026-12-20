@@ -95,14 +95,6 @@ class Rules (S : Scene) (p : Nat.Primes) : Prop where
   quiet_hit {α : Type} {w : World S p α} (f) (l : WLabel S) :
     w.QuietThrough f l.k → ∃ d > 0, w.Hit l 0 d f
 
-  /-- Quiet observed through joint residues of tuple. -/
-  quiet_residue {α ι X : Type} [Finite α] {w : World S p α} :
-    w.Forward → ∀ (x : ι → α → ℤ) (k : ι → ℕ),
-      (∀ i, w.QuietThrough (fun j => x i j) (k i)) →
-      ∀ z : α → X,
-      (∀ j j', (∀ i, x i j ≡ x i j' [ZMOD ((p.val : ℤ)^(k i))]) → z j = z j') →
-      w.Quiet z
-
 
   /-- Quiet observed from A projections of integral payloads mod residue. -/
   quiet_mod {α ι X : Type} [Finite α] {w : World S p α} :

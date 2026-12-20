@@ -196,7 +196,6 @@ of individual sites. -/
 structure Tower (Ω : Samples) where
   site : Tower.Idx → SiteGeo Ω
   ext {i j} (h : i ≤ j) : Ext (site i) (site j)
-  ext_refl (i) : ext (le_refl i) = .refl _
   ext_trans {i j k} (h : i ≤ j) (h' : j ≤ k) : (ext h).trans (ext h') = ext (h.trans h')
   absorb {D C : Type} [Fintype D] [Fintype C] {a : D ↪ C} {i : Tower.Idx}
       {G : Geo (Ω.power C) (a : D → C)} (e : Ext ((site i).word a) G) :

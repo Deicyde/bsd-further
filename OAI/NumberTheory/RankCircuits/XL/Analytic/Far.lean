@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Analytic.Orbit
@@ -174,7 +175,7 @@ lemma order_D : (expansion 1 discriminant).orderTop = ((1 : ℤ) : WithTop ℤ) 
     rw [he, show (1 : ℤ) = ↑(1 : ℕ) by rfl, LaurentSeries.coeff_coe_powerSeries,
       discriminant_qExpansion_coeff_one]
     exact one_ne_zero
-  · have h := weakD.has.zero_iff.mp zeroD
+  · have h := weakD.has.zero_iff.mp discriminant_isZeroAtImInfty
     cases e : (expansion 1 discriminant).orderTop with
     | top => exact le_top
     | coe i =>
@@ -285,24 +286,6 @@ lemma far_const_le (c) : far (constX c) ≤ 1 := by
   by_cases h : c = 0
   · simp [h]
   exact (far_const h).le
-
-lemma j_surj : Function.Surjective j := by
-  intro c
-  by_contra! h
-  let x := jX - constX c
-  have hm := sub_mem jX_full (constX_mem_full 1 c)
-  have hp : 1 < far x := by
-    by_contra! e
-    have h' := (far_nonarch x (constX c)).trans (max_le e (far_const_le _))
-    rw [show x + constX c = jX from sub_add_cancel .., far_jX] at h'
-    exact (not_le.mpr (notch_gt _)) h'
-  have hx : Light x⁻¹ := (jX_light.sub (.const c)).inv (by
-    intro τ
-    rw [jX_light.face_sub (.const c), face_const, face_jX]
-    exact sub_ne_zero.mpr (h τ))
-  obtain ⟨d, hd⟩ := hx.constant_level_one (inv_mem hm)
-    (by rw [map_inv₀]; exact inv_le_one_of_one_le₀ hp.le)
-  exact (not_le.mpr hp) (by simpa only [map_inv₀, hd, inv_inv] using far_const_le d⁻¹)
 
 end FieldChart
 end OAI.NumberTheory.RankCircuits.XL.Analytic

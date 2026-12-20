@@ -386,9 +386,7 @@ theorem slotLaw : F.SlotLaw where
   dist_slotKer := h.dist_slotKer
   slotKer_congr := h.slotKer_congr
   slotKer_res := h.slotKer_res
-  map_slotKer_res := h.map_slotKer_res
   map_slotKer_rad := h.map_slotKer_rad
-  slotKer_hom := h.slotKer_hom
 
 end Basis
 end OAI.NumberTheory.BSD.RADCOM.PhaseRF

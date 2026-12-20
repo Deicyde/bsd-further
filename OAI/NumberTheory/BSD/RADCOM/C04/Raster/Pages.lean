@@ -62,7 +62,6 @@ def sourceShape (n : ℕ) : Shape (Fin s.p.g) where
 
 lemma sourceShape_valid (n) : (s.sourceShape n).Valid where
   pos _ := s.Rpos
-  dvd _ := (eventually_dvd_n 8 (by decide)).mono fun _ h => dvd_mul_of_dvd_left h _
   tendsto _ := tendsto_const_nhds.congr fun i => by
     simp [sourceShape, mul_div_cancel_left₀, (n_pos_real i).ne']
 
@@ -124,7 +123,6 @@ variable {r : Frame s.p.g}
 
 lemma targetShape_valid (hr : r.Valid) (m n) : (s.targetShape r m n).Valid where
   pos := hr.apos
-  dvd j := (eventually_floor_sub (hr.apos j) (hr.arat j) m).mono fun _ h => h.1
   tendsto j := by
     have ht := (tendsto_const_nhds (x := r.a j)).sub (tendsto_const_div_n (8 * m))
     rw [sub_zero] at ht

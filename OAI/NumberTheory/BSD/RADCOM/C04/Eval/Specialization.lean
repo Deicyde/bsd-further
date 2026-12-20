@@ -294,10 +294,6 @@ def pack (v : W.Place) : v.EvalPack where
   L := length
   local_full ω _ := ω.val.state.loc_local_iff
   cont := continuous_length v
-  sep := by
-    intro ω₁ ω₂ h
-    rw [length_obj, length_obj] at h
-    exact Subtype.ext (ext_local h)
   average hx u := average_length hx u
   tape ω := fun hs => (point ω).tape hs
   bundle_mul ω := fun ha hx => (point ω).bundle ha hx

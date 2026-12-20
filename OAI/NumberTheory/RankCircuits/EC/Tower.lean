@@ -19,10 +19,7 @@ def inflate (E : Base) (D : ℕ) (h : E.C ≤ D) : Base :=
     bad_le := fun p hp => (E.bad_le p hp).trans h
     dense := fun v =>
       let ⟨P,hp,d⟩ := E.dense v
-      ⟨P,hp,d.trans (by exact_mod_cast h)⟩
-    sep := fun p hp g P ne ht =>
-      (one_div_le_one_div_of_le (by exact_mod_cast E.C_pos)
-        (by exact_mod_cast h)).trans (E.sep p hp g P ne ht) }
+      ⟨P,hp,d.trans (by exact_mod_cast h)⟩ }
 
 namespace Tune
 

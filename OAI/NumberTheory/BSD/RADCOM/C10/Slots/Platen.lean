@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C10.Slots.Record
 public import OAI.NumberTheory.BSD.RADCOM.C10.Slots.RunOK
@@ -46,8 +47,6 @@ structure Presses (S : Slots Φ) : Prop extends r.Coherent S.M where
     (S.h C y x).FullOn (S.host C y).full
   deg_nonpos {C : Type} [Fintype C] [Nonempty C] {y x U} :
     (S.h C y x).Reg U → (S.h C y x).deg U ≤ 0
-  deg_host {C : Type} [Fintype C] [Nonempty C] (y) (x : QCol C) :
-    (S.h C y x).deg (S.host C y).full = 0
   exact_P {C D : Type} [Fintype C] [Fintype D] [Nonempty C] [Nonempty D]
       (a : D ↪ C) (i) (y : Φ.Link) {κ : Type} [Fintype κ] (x : QCol D)
       {b : Pens κ ((p.prog i).Tpl C y.src)} :

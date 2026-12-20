@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.D.RigTasks
 public import OAI.NumberTheory.BSD.RADCOM.C07.B.VMark.Seed
@@ -195,7 +196,7 @@ public theorem supplyThm
       insert_axis := ins
       q, m
       marked j := (tower j).2.1
-      armed j := ⟨(tower j).1.vmark_strong (tower j).2.1, axes j⟩
+      armed j := ⟨(tower j).1.vmark_strong (tower j).2.1⟩
       wake
       iso j := (tower j).2.2.1
       intertwine j := (tower j).2.2.2

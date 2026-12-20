@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Tower.Width
 
@@ -67,7 +68,6 @@ structure Valid : Prop where
   y : Function.Injective M.Y
   z : Function.Injective M.Z
   yz : Disjoint M.Ys M.Zs
-  mu : Function.Injective (Function.uncurry M.mu)
   notMem : M.vl ∉ M.refs
   disjoint : Disjoint M.markers M.free
   color : ∀ j ∈ M.all, color j = .E

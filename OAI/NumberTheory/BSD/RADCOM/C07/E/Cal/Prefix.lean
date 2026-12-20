@@ -17,6 +17,7 @@ import OAI.NumberTheory.BSD.RADCOM.C07.B.LegalAPI
 import OAI.NumberTheory.BSD.RADCOM.Pencil.Cut.Bundle
 import OAI.NumberTheory.BSD.RADCOM.C04.Slot.LawMap
 import OAI.NumberTheory.BSD.RADCOM.Cat.Length.ProductTopology
+import OAI.NumberTheory.BSD.RADCOM.Pencil.Cut.Rank
 
 public section
 noncomputable section
@@ -24,36 +25,6 @@ noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.PhaseV
 
 open Sheet Cones Filter Topology
-
-section
-variable {T : Tower} {C : Sheet} {X : HMat ℕ → C.Cut}
-
--- Repeating a private lemma in C06.Frame.Flat.
-lemma flat_limit [C.Length] [C.Ranked] {P : Pen T C} {x : ℕ → HMat ℕ → C.Cut}
-    (hx : ∀ n, P.FlatCut (x n))
-    (hl : ∀ ⦃w⦄, w ∈ P.dom → Tendsto (fun n => x n w) atTop (𝓝 (X w))) :
-    P.FlatCut X := by
-  have hm (f : C.Arr) {w} (hw : w ∈ P.dom) :
-      Tendsto (fun n => f.map (x n w)) atTop (𝓝 (f.map (X w))) :=
-    f.continuous_map.continuousAt.tendsto.comp (hl hw)
-  have hc (f : C.Arr) {w} (hw : w ∈ P.dom) :
-      Tendsto (fun n => f.comap (x n w)) atTop (𝓝 (f.comap (X w))) :=
-    f.continuous_comap.continuousAt.tendsto.comp (hl hw)
-  refine { le := fun hu => le_of_tendsto' (hl hu) (fun n => (hx n).le hu)
-           action := fun hu hv hs => le_of_tendsto_of_tendsto' (hm _ hu) (hl hv)
-             (fun n => (hx n).action hu hv hs)
-           detect := ?_, generate := ?_ }
-  · intro w d s t hu hv hd hp
-    unfold Pen.Detect
-    exact le_of_tendsto_of_tendsto'
-      ((hc (P.map w (w+d) s) hv).inf_nhds (hc (P.map w (w+d) t) hv))
-      (hl hu) (fun n => (hx n).detect hu hv hd hp)
-  · intro w d s t hu hv hw hd hp
-    unfold Pen.Generate
-    exact le_of_tendsto_of_tendsto' (hl hw)
-      ((hm (P.map (w+d) (w+d+d) s) hv).sup_nhds (hm (P.map (w+d) (w+d+d) t) hv))
-      (fun n => (hx n).generate hu hv hw hd hp)
-end
 
 variable {T : Tower} [T.CoreBridge] {W : Coh} [W.Coords] {P : GoodSet}
   [W.RRegular P] {G : QGroup} {v : PhaseV T W P G} {z : Finset ℕ} {c : ℝ}
@@ -224,7 +195,7 @@ lemma limit (hf : f ≤ B.profile) {g : ℕ → Profile G} (hm : Monotone g)
     tendsto_atTop_ciInf (fun i j hij => h.anti_aux (l i) (l j) (hm hij) ha) (by bddDefault)
   suffices Law f ∧ Set.EqOn (K f) X (F).dom from
     ⟨this.1, fun A ha => this.2 ha ▸ lim A ha⟩
-  refine h.from_dp (flat_limit (fun n => (l n).flat) lim) ?_
+  refine h.from_dp (Pen.flat_limit (fun n => (l n).flat) lim) ?_
   intro A C ha hc
   apply tendsto_nhds_unique (lim _ (h.dp_subset (ha.add_union hc)))
   simp_rw [fun n => (l n).dp ha hc]

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Wall.Defs
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Pullback.Defs
@@ -67,7 +68,6 @@ structure Freeze (D : WallDom) (p : Wall J) (W' : WallRep C J)
 /-- Stabilizing (without prior quotient). -/
 structure Stabilize (D : WallDom) (r : Wall J) (W' : WallRep C J)
     (f : HMat ℕ → C.Arr) : Prop extends W.Hom D W' f where
-  inverts : W'.Inverts D r
   iso {A} : D.Valid A → ∀ᶠ n : ℕ in atTop, (f (A + n • r.wt)).Iso
 
 end OAI.NumberTheory.BSD.RADCOM.WallRep

@@ -31,7 +31,6 @@ structure RPack where
 class RRegular : Prop extends W.KD P where
   sd {F G : W.C.RF} : F.IsRF P → G.IsRF P → ∀ i,
     W.d (F.obj i) * G.ρ = W.d (G.obj i) * F.ρ
-  balanced {F : W.C.RF} {U} : F.IsRF P → W.Balanced F U → (F.sub U).IsRF P
   right {F : W.C.RF} {A} : F.IsRF P → W.Neutral A → (F.right A).IsRF P
   pack : Nonempty (W.RPack P)
 

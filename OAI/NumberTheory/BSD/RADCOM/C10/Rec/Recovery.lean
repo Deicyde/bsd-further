@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C10.Var.Service
@@ -162,13 +163,12 @@ lemma Model.exists_contact (hr : r.Model h A) (ha : ∀ d, (h (unitCol d)).Reg A
     ((Finset.sum_le_sum (fun i _ => hm (unitCol i))).antisymm ht) d (Finset.mem_univ _)
 
 lemma Model.complete (hr : r.Model h A) (ha : ∀ d, (h (unitCol d)).Reg A) :
-    (∀ x, (h x).Reg A) ∧
-      ∃ Q, r.Limit A Q ∧ ∀ x, Q.quad x = (h x).deg A := by
+    ∃ Q, r.Limit A Q ∧ ∀ x, Q.quad x = (h x).deg A := by
   obtain ⟨Q, hl, hc⟩ := hr.exists_contact ha
   have hreg (x) := (hl.minor hr x).1
   have hz : (h 0).deg A = 0 :=
     (hr.nonpos (hreg 0)).antisymm (by simpa using hc.minor 0)
-  refine ⟨hreg, Q, hl, hc.eq hz ?_⟩
+  refine ⟨Q, hl, hc.eq hz ?_⟩
   intro E _ _ M
   obtain ⟨Q', -, hc'⟩ := (hr.reprobe M).exists_contact (fun _ => hreg _)
   exact ⟨Q', hc'⟩
@@ -176,7 +176,7 @@ lemma Model.complete (hr : r.Model h A) (ha : ∀ d, (h (unitCol d)).Reg A) :
 lemma recovery (hr : r.Law R host) : r.Recovery R host := by
   have hq {A} (ha : R.OK A) :
       r.Limit A (R.q A) ∧ ∀ x, (R.q A).quad x = (R.h x).deg A := by
-    obtain ⟨Q, hl, he⟩ := ((hr.model ha.visible).complete (fun _ => ha.reg _)).2
+    obtain ⟨Q, hl, he⟩ := (hr.model ha.visible).complete (fun _ => ha.reg _)
     rw [Reading.q_eq he]
     exact ⟨hl, he⟩
   have hin : R.Law host := {
@@ -191,7 +191,6 @@ lemma recovery (hr : r.Law R host) : r.Recovery R host := by
     toLaw := hin
     ok := hr.ok
     deg := hr.deg
-    of_axes := fun ha ha' => ⟨ha, ((hr.model ha).complete ha').1⟩
     recover := ?_
   }
   intro A ha

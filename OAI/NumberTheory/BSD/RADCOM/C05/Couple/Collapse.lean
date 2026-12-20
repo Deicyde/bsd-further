@@ -267,7 +267,7 @@ end Roof
 
 public theorem collapse [AtomAPI]
     [SectionsTheory] [VolumeTheory] : Collapse where
-  trail hp := ⟨World.tail _ _ hp.pad_sub,hp.pad_kind⟩
+  trail hp := ⟨World.tail _ _ hp.pad_sub⟩
   padded {_} _ {_} _ {Y} _ {p} hp {n} {W} runs := by
     let r : Roof Y := {
       W := W

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Trop.Tactic
@@ -75,9 +76,6 @@ public def proveMeta (hook : Hook) (config : Config) (auto : Bool) (goal : Expr)
   let mctx ← getMCtx
   if (proof.findLevelMVar? fun u => (mctx.findLevelDecl? u).isNone).isSome then
     throwError "xtrop: unresolved level metavariables"
-  if config.check then
-    Meta.check proof
-    unless ← isDefEq (← inferType proof) goal do throwError "xtrop: invalid proof type"
   return proof
 
 public def evalXTropWith (hook : Hook) : Tactic := fun stx => withMainContext do

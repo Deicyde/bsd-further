@@ -55,8 +55,8 @@ lemma rat_deg (hv : b.Row v) {s t : ℚ} (ht : 0 ≤ t)
   have hle' := hs.sub.energy_mono hf.sub (sub_le_sub_left
     (smul_le_smul_of_nonneg_right hle v.sq_nonneg) _)
   rw [M.packet_rat P hv ht hf]
-  have i := M.integral hf (hv.good P ht)
-  have m := M.wall_mono P hv ht hf
+  have i := Action.integral (M := M) hf (hv.good P ht)
+  have m := Transfer.wall_mono (M := M) P hv ht hf
   unfold wallMult at m ⊢
   have r := i.reg_map i.left.reg_full
   rw [Arr.map_full i.on.src, Coh.Place.reg_shift] at r

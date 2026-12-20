@@ -65,8 +65,6 @@ def helm : Board z.Spect X where
 
 lemma seat_eq (P) : K.helm.seat P = K.spin (z.hitch p P) := rfl
 
-@[legal] theorem legal_helm : Legal (@helm z) := by unfold helm; legal
-
 lemma covers : K.helm.Covers (fun _ => True) where
   cheap := fun _ => trivial
   add _ _ := by rw [seat_eq,z.hitch_add,K.spin_add (z.hitch_ok ..) (z.hitch_ok ..)]; rfl
@@ -132,14 +130,11 @@ def gun : Dial z.Spect X := ⟨fun k => K.wind T (T.rock k), by legal⟩
 def mast : Dial z.Spect X := ⟨fun k => K.wind T (uniform (T.flag k)), by legal⟩
 def yaw : Dial z.Spect X := ⟨fun k => K.wind T (T.pivot k), by legal⟩
 
-@[legal] theorem legal_gun : Legal (@gun z T) := by unfold gun; legal
 
 variable {m : ℕˢ} (x : HP z.Spect (HFin m))
 
 abbrev roll (k : Steps z) := K.helm.move (K.gun T) x k
 abbrev swing (w) := K.helm.glide (K.gun T) x w
-
-@[legal] theorem legal_roll : Legal (@roll z T) := by unfold roll; legal
 
 lemma trio : Trio K.helm (K.gun T) (K.mast T) (K.yaw T) :=
   (K.rigged T).trio T _ _ _ (fun _=>rfl) (fun _=>rfl) (fun _=>rfl)

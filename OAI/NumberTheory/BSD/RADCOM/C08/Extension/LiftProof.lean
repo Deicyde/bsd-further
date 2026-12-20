@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C08.Extension.Lift
 public import OAI.NumberTheory.BSD.RADCOM.C12.Diag.BareTheory
@@ -46,8 +47,6 @@ theorem cap {A B X} (h : p.Lifts Φ c A B X) : (ℓ).Cap A B X := by
   exact meet.invoice hp pure hg price
 
 theorem sound : (ℓ).Sound where
-  slot := hp.bundle
-  placed := Spool.Lifts.placed
   bundle := Spool.Lifts.bundle
   eta h := Spool.Lifts.eta h hp
   degree := Spool.Lifts.degree hp

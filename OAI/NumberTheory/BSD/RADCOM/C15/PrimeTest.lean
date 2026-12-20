@@ -90,7 +90,8 @@ private lemma dies_align {z x : Post a} {P Q : HMat ℕ} {w n : ℚ} {U X}
   change s.Dies _ (s.v.bar s.h (M.obj z.fr P) U ⊛ s.v.bar s.h (M.obj x.fr Q) X) _
   rw [← s.normal.toExtended.bar_mul s.pos.le zu xx,
     ← M.obj_add a.apart.fr hz.ok hx.ok]
-  exact s.dies_bar (hz.allows_br hx a.apart he ez (by simpa)) (a.bracket hz hx he ez ex)
+  exact s.dies_bar (hz.allows_br hx a.apart he ez (by simpa))
+    (Alignment.align_bracket a hz hx he ez ex)
 
 omit [W.Zonal] [BackAPI] [BackLocal] [M.Laws] [M.Action] [M.Alignment] [Arithmetic] in
 lemma scale {n : ℚ} (h : 0 ≤ n) : n ≤ s.q.val * n :=

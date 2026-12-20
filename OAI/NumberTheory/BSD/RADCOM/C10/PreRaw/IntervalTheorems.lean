@@ -1,6 +1,6 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C10.PreRaw.Pressure
-import OAI.NumberTheory.BSD.RADCOM.C10.PreRaw.ReplayInside
 import OAI.NumberTheory.BSD.RADCOM.C10.PreRaw.Split
 import OAI.NumberTheory.BSD.RADCOM.Cat.Length.Product
 import OAI.NumberTheory.BSD.RADCOM.Pressure.Optimizer
@@ -172,16 +172,12 @@ lemma seg_uv (ha : D.Reg a) (hb : D.Reg b) (hu : r u) (hv : r v)
   rw [F.strip_hi b huv] at this
   exact this
 
-lemma inside : FreezesInside f D r G := by
+public lemma inside : FreezesInside f D r G := by
   intro a b u v hab huv ha hb hu hv ι _ p hp ht hi t
   exact (F.seg_uv ha hb hu hv hab huv).slack_eq hp (fun i => ⟨ht i,hi i⟩)
     t (x := a) ⟨ha,le_rfl,hab⟩
 
 end Freezes
 end
-
-public theorem intervalTheorems : IntervalTheorems where
-  replayInside := Replays.inside
-  freezesInside := Freezes.inside
 
 end OAI.NumberTheory.BSD.RADCOM.C10.Transfer

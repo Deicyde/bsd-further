@@ -257,19 +257,19 @@ lemma supply [ST.UpgradeService] (w : ℝ) : (F.kernel w).Input R.rotor where
   width_nonneg := le_max_right ..
   ρ_pos := h.ρ_pos
   rank := h.rf.rank_T w
-  visible := h.st.visible w
+  visible := (ST.UpgradeService.law h).visible w
   ker_sup := h.toValid.k.ker_sup w
   len_ker P := by
     change len (F.ker w P) = F.fam.ρ * max (max w 0 - P.mass) 0
     rw [h.interpolates, ← max_sub_sub_right, max_assoc,
       max_eq_right (sub_nonpos.mpr P.mass_nonneg)]
   interpolation := h.interpolation w
-  cheap := h.st.low w
-  dense := h.st.dense.mono (fun _ hP =>
+  cheap := (ST.UpgradeService.law h).low w
+  dense := (ST.UpgradeService.law h).dense.mono (fun _ hP =>
     ⟨hP.lsc, h.toValid.k.reg_ker hP.regular _⟩)
   focus hw z ε hε := by
     have pos : 0 < w := (lt_max_iff.mp hw).resolve_right (lt_irrefl 0)
-    obtain ⟨P, hP, thin, plus, bd⟩ := h.st.focus pos z hε
+    obtain ⟨P, hP, thin, plus, bd⟩ := (ST.UpgradeService.law h).focus pos z hε
     have hr := h.toValid.k.reg_ker hP.regular w
     refine ⟨P, hP.lsc, thin, plus, hr, ?_⟩
     rw [h.toValid.k.h_eq hr, EReal.coe_le_coe_iff, div_le_iff₀' h.ρ_pos] at bd

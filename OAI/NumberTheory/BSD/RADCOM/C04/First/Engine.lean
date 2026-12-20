@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.Slot.BoxDefs
@@ -55,7 +56,6 @@ def Period (P : ℝ) : Prop :=
 
 /-- Hypotheses for maximal rank. -/
 structure Paid : Prop where
-  rho_nonneg : 0 ≤ ρ
   width_pos : 0 < w
   bot : len ⊥ = 0
   mono : Monotone len

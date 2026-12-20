@@ -21,7 +21,7 @@ open NSA Growth
 /-- Collect law classes. Additional price bounds `PricePage` separate. -/
 class Pages {plain : Bool} (z : Plates plain) : Prop extends
   SectionPage z, ColdPage z, FlightPage z, HotPage z, TrayPage z,
-  EdgePage z, MaskPage z, DigitPage z, LensPage z
+  MaskPage z, DigitPage z, LensPage z
 
 /-- System with laws. -/
 structure Trial (plain : Bool) extends Plates plain where

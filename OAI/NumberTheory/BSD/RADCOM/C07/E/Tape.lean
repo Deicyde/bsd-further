@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C07.E.Slot
@@ -188,7 +189,6 @@ theorem separating {ι : Type} [Fintype ι] (B : ι → Box)
 theorem tapeLaw : F.TapeLaw where
   host_ker w P := ⟨h.rf.bundle_T w, h.ker_le w P⟩
   ker_zero := h.ker_zero
-  ker_anti := h.ker_anti
   ker_sup := h.ker_sup
   ker_clip := h.ker_clip
   ker_box := h.ker_box

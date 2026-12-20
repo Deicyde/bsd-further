@@ -62,7 +62,6 @@ def Soft (p : X.End) : Prop := (A.act p).loss A = 0
 variable [Testable I]
 
 @[legal] theorem legal_loss : Legal (loss (X:=X) (I:=I)) := by unfold loss; legal
-@[legal] theorem legal_vol : Legal (vol (X:=X) (I:=I)) := by unfold vol; legal
 
 theorem lift_avg_le {f g : I → G.R}
     (e : ∀ i, f i ≤ g i) (hf : Legal f := by legal) (hg : Legal g := by legal) :
@@ -90,7 +89,6 @@ theorem volume_balance : A.loss B + B.vol = B.loss A + A.vol := by
   abel
 
 @[simp] theorem flat_loss (U V : X.Sub) : (flat I U).loss (flat I V) = U.leak V := by simp [loss]
-@[simp] theorem flat_vol (U : X.Sub) : (flat I U).vol = U.dim := by simp [vol]
 
 theorem roll_loss {π : I ⟶ᵢ I} (bij : Function.Bijective π) :
     (A.roll π).loss (B.roll π) = A.loss B := by
@@ -120,9 +118,6 @@ omit [Testable I] in
 
 theorem trans (l : A.Like B) (r : B.Like D) : A.Like D :=
   ⟨zero_trans l.1 r.1,zero_trans r.2 l.2⟩
-
-theorem vol (h : A.Like B) : A.vol = B.vol := by
-  simpa [h.1,h.2] using volume_balance B A
 
 theorem loss {A' B' : Swatch I X} (a : A.Like A') (b : B.Like B') : A.loss B = A'.loss B' := by
   apply le_antisymm

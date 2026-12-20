@@ -32,36 +32,6 @@ open Sheet C11EC AG
 variable {C : Sheet} [C.Linear KB] {W : C.Ob}
 variable {I : Type} [Fintype I]
 
-namespace GaugeOp.Comm
-
-variable {P : GaugeOp W I} {e : W.End}
-variable (hc : P.Comm e)
-include hc
-
-theorem arr_comm {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq κ]
-    (u : Matrix ι ι P.aff.Fn) (v : Matrix κ κ P.aff.Fn) (f) :
-    (e.cols κ).arr ⊚ P.arr (W.colsStack _) (W.colsStack _) u v f =
-      P.arr (W.colsStack _) (W.colsStack _) u v f ⊚ (e.cols ι).arr :=
-  W.commute_opMat _ _ (fun _ _ => hc.act _)
-
-theorem gaugeCols_comm {ι : Type} [Finite ι] (a : ι → I → Γ) :
-    (e.cols ι).arr ⊚ P.gaugeCols a = P.gaugeCols a ⊚ (e.cols ι).arr := by
-  rw [gaugeCols, Ob.Hom.arr_cols, Ob.colsMap,
-    Sheet.Stack.diag_comp_diag _ _ _ (fun _ => Ob.Hom.on _),
-    Sheet.Stack.diag_comp_diag _ _ _ (fun _ => Ob.Hom.on _)]
-  congr 1
-  funext i
-  exact congrArg Ob.Hom.arr (hc.gauge (a i)).eq
-
-theorem inv_gaugeCols_comm {ι : Type} [Finite ι] (a : ι → I → Γ) :
-    (e.cols ι).arr ⊚ (P.gaugeCols a).inv = (P.gaugeCols a).inv ⊚ (e.cols ι).arr := by
-  have h := P.iso_gaugeCols a
-  refine h.mono.cancel (e.cols _).on.tgt (Arr.tgt_inv _) ?_
-  erw [← Arr.comp_assoc, ← hc.gaugeCols_comm, Arr.comp_assoc, h.comp_inv,
-    Arr.comp_id (e.cols _).on.src, ← Arr.comp_assoc, h.comp_inv, Arr.id_comp (e.cols _).on.tgt]
-
-end GaugeOp.Comm
-
 namespace Moment
 namespace EvalHyp
 
@@ -86,7 +56,7 @@ theorem objIsom (hi : P.Integral d.free W.familyBase) {ι : Type} [Fintype ι] [
       (W.columnShell.embed (W.colsCol ι)) (W.cols ι).id := by
   have hc := h.good.law
   exact (hi.obj hc h.good.full h.good.presentable (fun _ => rfl) he).change_tgt hc
-    ((h.rat.amp hc h.good.full (fun _ => rfl)).isom_id hc (h.colStable _))
+    ((h.rat.amp hc h.good.full (fun _ => rfl)).isom_total hc (h.colStable _))
 
 end EvalHyp
 
@@ -232,19 +202,9 @@ private theorem eval_spec (reg) : (full r P reg).Eval r P reg where
   P_eq _ := rfl
   N_eq _ := rfl
   Y_eq := rfl
-  S_obj _ := Op.eta_obj (W.columnShell.freeStrict reg)
-  Q_obj _ := Op.eta_obj (W.columnShell.freeStrict reg)
   exact _ hd h := by
     subst reg
     exact exact_full r P hs h
-  comm e hc := by
-    refine ⟨fun i => ⟨?_, (hc.arr_comm _ _ _).symm⟩, fun j => ⟨(hc.arr_comm _ _ _).symm, ?_⟩⟩
-    · simp only [full, raw, C11EC.Stack.secArr, C11EC.Stack.entry]
-      rw [← Arr.comp_assoc (Ob.Hom.arr _), hc.gaugeCols_comm, Arr.comp_assoc (P.gaugeCols _),
-        Arr.comp_assoc, hc.arr_comm]
-    · simp only [full, raw, quo]
-      rw [← Arr.comp_assoc (Ob.Hom.arr _), hc.arr_comm, Arr.comp_assoc, Arr.comp_assoc,
-        hc.inv_gaugeCols_comm]
 
 end BuildEvaluator
 

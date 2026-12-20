@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C11.Variation.Cell
 public import OAI.NumberTheory.BSD.RADCOM.C11.Variation.Match
@@ -66,7 +67,6 @@ structure Fit (β : Beta) : Prop where
     (A : (W.word I).Col) : (d.cell A).Fit β
 
 structure Success [Fintype σ] [DecidableEq σ] (β : Beta) (e : QEuler σ) : Prop where
-  symm : e.IsSymm
   cell {I : Type} [Fintype I] [DecidableEq I] [Nonempty I]
     (A : (W.word I).Col) :
     (d.cell A).Success β ((Nat.card A.I : ℝ) • e.word I)

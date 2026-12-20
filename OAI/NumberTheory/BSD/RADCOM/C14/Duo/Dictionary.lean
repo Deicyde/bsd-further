@@ -176,7 +176,6 @@ public lemma cone_dictionary (hh : H.Good) (B w e k) :
 end
 
 public theorem api [BackAPI] [DrumAPI] : API where
-  rect hv _ link := rect_dictionary hv link
   cone hv hh link _ _ _ _ hs hp _ hg _ _ := cone_dictionary hv link hs hp hg hh ..
   sheetwise hv hh := sheetwise hv hh
 

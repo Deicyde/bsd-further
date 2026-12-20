@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.EI.Defs
@@ -42,15 +43,6 @@ def ThresholdBound : Prop :=
               p.k q * (∑ i, c.mass i * ((p.xy q).dot (d.means c i))^2) ≤
             q.sq.dot (d.fd P)
 
-/-- Probe criterion restricted to indicator charges. -/
-def IndicatorBound : Prop :=
-  ∀ {ι : Type} [Fintype ι] {A : ι → L}, (∀ i, d.Reg (A i)) →
-    let f := fun i => indic (A i)
-    ∀ (p q : Probe v) {a b z : ι → ℝ}, Coeff a b z →
-      ∃ u : F L, d.Adm u ∧ (d.side f (p.sq, a)).IsOpt u ∧
-        d.adjust e f (p.sq, a) (q.sq, b) (p.xy q, z) (p.k q) ≤
-          (d.side f (q.sq, b)).fd u
-
 end Deg
 
 /-- Sufficient criteria for EI. -/
@@ -58,12 +50,6 @@ class Energy.AdvancedEI : Prop where
   threshold {B : Blocks} {v : Dims B} {L : Type u} [RankLat L]
     {d : Deg L (Form v)} {e : Euler v} :
     d.ESystem → e.IsSymm → d.ThresholdBound e → d.EIGood e
-  indicator {B : Blocks} {v : Dims B} {L : Type u} [RankLat L]
-    {d : Deg L (Form v)} {e : Euler v} :
-    d.ESystem → e.IsSymm → d.IndicatorBound e → d.EIGood e
-  integral {B : Blocks} [Subsingleton B] {v : Dims B} {L : Type u} [RankLat L]
-    {d : Deg L (Form v)} {e : Euler v} {i : B} :
-    d.ESystem → e.IsSymm → B.κ i = 1 → d.IntegralBound e i → d.EIGood e
 
 namespace Deg
 
@@ -121,11 +107,5 @@ class Energy.GradedEI : Prop where
     {w : ι → {r : ℝ // 0 < r}} {d : ∀ i, Deg (L i) (Form v)} {e : Euler v} :
     (∀ i, (d i).EBase) → (Deg.wprod w d).EIGood e →
     (Deg.wprod w d).HasBonus e (Deg.bonusEuler w d)
-  /-- Weighted product of EI systems. -/
-  wprod {B : Blocks} {v : Dims B}
-    {ι : Type} [Fintype ι] {L : ι → Type u} [∀ i, RankLat (L i)]
-    (w : ι → {r : ℝ // 0 < r}) {d : ∀ i, Deg (L i) (Form v)} {e : ι → Euler v} :
-    (∀ i, (d i).EI (e i)) →
-    (Deg.wprod w d).EI (∑ i, (w i).1 • e i)
 
 end OAI.NumberTheory.BSD.RADCOM

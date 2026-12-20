@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Tally.Normal
@@ -72,10 +73,8 @@ def finishAtomizeSum (t : Op) (f x : Expr) (a : Rewrite) : M Rewrite := do
 def atomizeSum (visit : Expr → M Rewrite) (t : Op) (f : Expr) : M Rewrite :=
   scopedVar t.i fun x => do
     let e ← head (mkApp f x)
-    let a ← if (← cfg).nested then visit e else pure (.rfl e)
-    let a ←
-      if (← cfg).expand then pure <| t.s.trans a (← normalize a.stop)
-      else pure a
+    let a ← visit e
+    let a := t.s.trans a (← normalize a.stop)
     finishAtomizeSum t f x a
 
 def viaPow (s : Scalars) (g y : Expr) (a : Rewrite) : Rewrite :=

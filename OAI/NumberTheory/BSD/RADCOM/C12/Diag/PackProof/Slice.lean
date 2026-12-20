@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C12.Diag.Theory
 import OAI.NumberTheory.BSD.RADCOM.C09.Chart.Slice
@@ -96,16 +97,8 @@ public theorem lawsSliced : Sliced.Laws F L where
     apply D.chart_isom_eq
     rw [← show s.obj = D.η.ob Q.tgt from obj hs]
     exact hs.sliced.unique D.chart_law (D.chart_full.slice D.chart_law (ok hs).ok)
-  price_pull_iff {P Q s x t} hs hx := by
-    obtain ⟨M,i,p⟩ := hs.tight
-    have e : D.deg P.tgt s.lo = D.deg M.tgt s.p.ker :=
-      i.tight.deg_map_mono D.chart_law hs.valid.mono p.ker.reg
-    rw [Slice.pull,i.price_map_iff hs.valid.mono (by rw [← p.on.src]; exact s.p.comap_le_full x), e]
-    exact p.price_comap_iff hs.valid.epi (obj hs ▸ hx)
   pull := pull
   pull_iff := pull_iff
-  push hs a b w := (pull_iff hs (hs.valid.push_le _)).mp (by rwa [hs.valid.pull_push a b])
-  whole := whole
   one := by
     have h := whole (1 : Pack F L)
     rwa [base_one,Slice.whole_one] at h
@@ -117,23 +110,14 @@ public theorem lawsSliced : Sliced.Laws F L where
     let ⟨_,i,p⟩ := hs.tight
     let ⟨_,j,q⟩ := ht.tight
     ⟨hs.valid.mul ht.valid,_,i.mul j,p.mul q⟩
-  shift hs u :=
-    let ⟨_,i,p⟩ := hs.tight
-    ⟨hs.valid,_,i.shift u,p.shift u⟩
   over := over
   unique hs ht := same hs ht hs.valid.same
   congr := congr_sliced
-  same {P Q s t} hs e := by
-    have o := ok hs
-    have ot : P.SliceOK t := ⟨e.tgt,e.host.symm.trans o.host,e.lo ▸ o.lo,e.hi ▸ o.hi⟩
-    have ht := (spec ot).1
-    exact congr_sliced ht (.refl _) (same ht hs e.symm)
 
 variable [Sliced.Laws F L]
 
 public theorem lawsSliceOK : SliceOK.Laws F L where
   sliced h := (spec h).1
-  tgt h := (spec h).1.tgt
   nl h := (spec h).2
   exists_tight {P s} h :=
     let ⟨Q,M,i,p,n⟩ := exists_tight h

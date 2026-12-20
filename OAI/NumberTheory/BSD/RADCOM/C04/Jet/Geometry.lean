@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Jet.Basic
 public import OAI.NumberTheory.BSD.RADCOM.C04.Jet.Measure
@@ -27,10 +28,6 @@ structure Geometry : Prop where
   portrait {P : ι → E.Point KB} {U} (hP : ∀ i, P i ∈ E.rational T.K)
       (hU : IsLowerSet U) (h : ℝ) :
     Portrait T.K h (p.rows P U)
-
-  /-- Exact internal rank. -/
-  rows_ratio (P) {U} (hU : IsLowerSet U) (u) :
-    (p.rows P U u).ratio = p.dim.ratio * (axes p.span).real (Prod.mk u ⁻¹' U)
 
   /-- Ignoring axes irrelevant to an event. -/
   event_congr (w B) {C} {P Q : Labels T E ι} {U I}

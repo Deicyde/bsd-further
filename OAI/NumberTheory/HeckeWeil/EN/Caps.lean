@@ -83,10 +83,6 @@ lemma interpolate {x' : G A} (h' : Lower x' u) (r : I) :
     Lower (chord x x' r) ((1 - (r : ℝ)) * t + r * u) := by
   rw [Lower, ← chord_anchor]; exact h.arrow.chord h'.arrow r
 
-lemma chord {x' : G A} (h' : Lower x' t) (r : I) :
-    Lower (chord x x' r) t := by
-  simpa only [show (1 - (r : ℝ)) * t + r * t = t from by ring] using h.interpolate h' r
-
 lemma dil [Conical G] {r : ℝ} (hr : 0 ≤ r) : Lower (dil r x) (r * t) := by
   rw [Lower, ← dil_anchor hr]; exact h.arrow.dil r
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C14.Drum.External
 public import OAI.NumberTheory.BSD.RADCOM.C14.Drum.Lifting
@@ -36,7 +37,6 @@ def Sends (F G : ℝ → Thread W) (k : W.C.Back.Arr) : Prop :=
 structure WaveProps (d : ℝ) : Prop where
   test {F} : D.Song F → W.TestF (D.T d) (D.wave F d)
   mean {F} : D.Song F → (D.wave F d).mean = D.mean F
-  mono {F G} : D.Song F → D.Song G → F ≤ G → D.wave F d ≤ D.wave G d
   shift {F} : D.Song F → ∀ c, D.wave (bump F c) d = (D.wave F d).shift c
   nn {F} : D.Bright F → (D.wave F d).cut 0 = (W.H (D.T d)).full
   flood {F} : D.Bright F → D.Flood F d (D.wave F d)

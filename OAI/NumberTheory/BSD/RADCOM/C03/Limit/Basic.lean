@@ -158,10 +158,6 @@ theorem inf (h : x.Cut A B) (k : x.Cut A' B') :
     x.Cut (fun i => A i ⊓ A' i) (B ⊓ B') :=
   CutLaws.inf h k
 
-theorem box (h : x.Cut A B) (k : y.Cut A' B') :
-    (x.plus y).Cut (fun i => (x.src i).box (y.src i) (A i) (A' i)) (x.tgt.box y.tgt B B') :=
-  CutLaws.box h k
-
 theorem mul (h : x.Cut A B) (k : y.Cut A' B') :
     (x * y).Cut (fun i => A i * A' i) (B * B') :=
   CutLaws.mul h k
@@ -191,19 +187,5 @@ theorem Cut.eq (h : x.Cut A B) : x.cut A = B := (x.cut_self h.host).unique h
 @[simp] theorem cut_full : x.cut (fun i => (x.src i).full) = x.tgt.full := (Cut.full x).eq
 
 end TLink
-
-namespace Lines
-variable [L.FractionLaws] [L.PlaceLaws]
-variable {v v' : ∀ i, (W i).Place} {w w' : V.Place} (p : L.Lines v w)
-include p
-
-theorem spec_reg {h : ℝ} (hh : 0 ≤ h) (a : L.BLink) {X Y} (hX : a.g.Cut X Y)
-    (dom : ∀ᶠ i in U, (v i).Dom (a.src i) (X i)) (reg : V.Reg a.tgt Y) :
-    (p.red hh a).Cut (fun i => (v i).spec h (a.src i) (X i)) (w.spec h a.tgt Y) :=
-  PlaceLaws.spec_reg p hh a hX dom reg
-
-end Lines
-
-variable (L) [L.FractionLaws] [L.PlaceLaws]
 
 end OAI.NumberTheory.BSD.RADCOM.Coh.Ultra

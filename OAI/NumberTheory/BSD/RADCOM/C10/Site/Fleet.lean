@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C10.Site.Pose
@@ -252,14 +253,12 @@ theorem sites [s.EndpointLaw] : ∃ v : Site s, v.Laws ∧ v.P.err = d.δ := by
       rectT := d.rect
       laws := d.laws
       q_nonneg := d.hit.nonneg
-      q_le := d.hit.le
       off := d.hit.off
       pair_zero := d.hit.helm
       hess I _ _ := by
         change Hess.atZero (d.joint I).mass = (d.joint I).mass 0 • d.data.hess I
         rw [data_hess, euler, mass, smul_inv_smul₀ (pow_pos d.m_pos _).ne']
       budget_pos := hb
-      pair_budget := hu
       joint_budget I _ _ := (d.p.r.row d.T d.η I).budget hm hu
       tight := d.hit.tight }
 

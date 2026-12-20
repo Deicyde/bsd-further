@@ -152,8 +152,6 @@ private lemma arith {ε δ μ ν β w v x r d C H J : ℝ} (hv : 0 ≤ v) (hr : 
   linear_combination he + r*hc + v*hh + hj
 
 private lemma sectionDiag : R.SectionDiag where
-  Γ_ker hT hS := identify hT hS
-  cap_masked hT hS _ _ hX := masked_cap hT hS hX
   lower {A X} hX P hp _ hβ ε hε := by
     have hr : 0 ≤ len X := X.len_nonneg
     obtain ⟨δ, hd, he⟩ : ∃ δ, 0 < δ ∧ δ * len X ≤ ε/2 :=

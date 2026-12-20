@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C13.Cube.Deck.Construct
 public import OAI.NumberTheory.BSD.RADCOM.C07.B.VMark.JointTheory
@@ -172,7 +173,7 @@ lemma Full.relay {V J A F : Pen T D.C} (h : Full M p V A F)
   have law := act.jointLaw (room p).disjoint
   have joint : P.Joint V₀ Z := by
     unfold Z
-    rw [M.pen_marker (apart_frames p).left rfl]
+    rw [Mix.Core.pen_marker (M := M) (apart_frames p).left rfl]
     exact (law.slot_product ..).toJoint
   have a := gen_mixed h.left.toIsMixed
   have j : J.IsMixed ∅ {va} 0 :=

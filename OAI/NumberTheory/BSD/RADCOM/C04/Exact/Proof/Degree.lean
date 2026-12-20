@@ -19,7 +19,7 @@ lemma WeakRF.defect_rel (f : F.WeakRF P) (g : G.WeakRF P) (B w) :
     F.defect B w * G.ρ - G.defect B w * F.ρ =
       W.d (F.S B w) * G.ρ - W.d (G.S B w) * F.ρ := by
   unfold defect
-  linear_combination Coh.deg_evalKer_prop f g B w
+  linear_combination Coh.KD.prop f g B w
 
 lemma sd_of_kd [SlotAffine] (f : F.IsRF P) (g : G.IsRF P) (i : SlotV) :
     W.d (F.obj i) * G.ρ = W.d (G.obj i) * F.ρ := by
@@ -37,6 +37,6 @@ lemma sd_of_kd [SlotAffine] (f : F.IsRF P) (g : G.IsRF P) (i : SlotV) :
     dsimp only
     rw [f.defect_rel g.toWeakRF]
     change W.d (F.S B w) * _ - W.d (G.S B w) * _ = _
-    linear_combination G.ρ * f.degree_slope B v w - F.ρ * g.degree_slope B v w
+    linear_combination G.ρ * SlotAffine.slope f.toSharpRF B v w - F.ρ * SlotAffine.slope g.toSharpRF B v w
 
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Table

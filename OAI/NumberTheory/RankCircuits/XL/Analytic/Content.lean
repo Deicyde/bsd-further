@@ -81,16 +81,13 @@ open FieldChart OAI.NumberTheory.Transcendence.MixedTate.Elliptic
 
 theorem passive [Weighted] : Passive where
   based_fg := based_fg
-  jX_mem := jX_mem
   residue hw _ hf := residue hw hf
-  nontriv_full := nontriv_full
   uniformizer {w} hw {N} hN {K} hK h := by
     have : NeZero N := ⟨by omega⟩
     exact uniformizer hw hN hK h
   finite_support {f} hf {N} hN := by
     have : NeZero N := ⟨hN.ne'⟩
     exact finite_support N hf
-  constant := constant
   gauss_nonarch := gauss_nonarch
   gauss_const := gauss_const
   gauss_value hv _ _ hf := gauss_value hv hf

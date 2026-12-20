@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -25,15 +26,6 @@ lemma layers (X : V.Flag) {a b c : ℝˢ} {ma mb mc}
   · subst a; simp
   ext1 t
   rw [Flag.cut_scale p,Flag.cut_scale q',Flag.cut_scale (mul_pos p q'),show t / b / a = t / (b*a) by ring]
-
-lemma stretch [HIdx S] {B : Board S V} {f : Paint S} {X : V.Flag} (h : B.Striped f X)
-    {b : ℝˢ} (p : 0 < b) {mb} :
-    B.Striped (b • f) (X.scale b mb) := by
-  intro t
-  rw [Flag.cut_scale p, h]
-  congr 2
-  standardize with p
-  ext; simp [div_le_iff₀' p]
 
 lemma nd_dilate (X Y : V.Flag) (a ma) :
     (X.scale a ma).nd (Y.scale a ma) = max (G.res a) 0 * X.nd Y := by
@@ -88,7 +80,7 @@ lemma bite_sorted (F : Cab z) (v : D.Valid s.t) (o) (Z : Bool → _) {c : ℝˢ}
   dsimp only
   rw [topping,v.sorted_eq,Flag.plus_comm,Flag.scale_add,e.wire.send_add,
     layers _ (by norm_num) v.a_pos.le eq (mc:=mc),
-    e.wire.send_striped _ _ (stretch (e.wire.stripe (v.ink o)) (by norm_num)) Z st,
+    e.wire.send_striped _ _ ((e.wire.stripe (v.ink o)).shrink (by norm_num) _) Z st,
     e.wire.send_scale, e.send_ramp, Flag.scale_prod, Flag.add_prod]
 
 lemma bite {p} (n : NS p) {k} (l : Rig F s k)
@@ -102,7 +94,7 @@ lemma bite {p} (n : NS p) {k} (l : Rig F s k)
   dsimp only
   rw [wheat,cookie,Flag.scale_add,Flag.scale_add]
   rw [e.wire.send_add,e.wire.send_add,
-    e.wire.send_striped _ _ (stretch (e.wire.stripe pf) (by xtrop)) Z st,
+    e.wire.send_striped _ _ ((e.wire.stripe pf).shrink (by xtrop) _) Z st,
     layers _ (by xtrop) (by xtrop) eq (mc:=mb),
     e.wire.send_scale _ (z.main.rampX s),e.send_ramp,Flag.scale_prod,
     ← Flag.add_prod,← Flag.add_prod]

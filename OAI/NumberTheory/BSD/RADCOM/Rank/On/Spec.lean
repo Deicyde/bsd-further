@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Rank.On.MonoScale
 public import OAI.NumberTheory.BSD.RADCOM.C03.Lit.Here
@@ -18,7 +19,6 @@ theorem Place.Extended.monoScaleOn [W.Strict] (e : v.Extended) (hd : 0 ≤ d) (a
   lo := v.spec_bot hd a
   hi := v.spec_full hd a
   mono _ hx _ hy := (e.dom ⟨a,hx.2⟩).mono hd (e.dom ⟨a,hy.2⟩)
-  nonneg := mul_nonneg v.pos.le hd
   scale hx := by
     rw [e.charge_spec hd ⟨a,hx.2⟩, W.charge.zero, Cut.len_bot, sub_zero, sub_zero]
 

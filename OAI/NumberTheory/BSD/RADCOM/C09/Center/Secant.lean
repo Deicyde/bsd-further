@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C09.Center.Moving
@@ -282,7 +283,6 @@ lemma eventual_bound {α : Type} {l : Filter α} {r A k} {D : HMat ι}
 
 public theorem solve : S.CenterLaw where
   center_mono B := fun h => hS.center_mono B h
-  loss_mono B _ _ h x _ ht := hS.loss_mono B x ht h
   rate_mono B _ _ h x := hS.rate_mono B x h
   secant_cov B D x _ hs := ⟨hS.sec_down B D x hs,hS.sec_up B D x hs⟩
   deriv_center B D x := hS.deriv B D x

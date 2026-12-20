@@ -63,7 +63,6 @@ private lemma event_flat (h : Series Y p.r U l) (hb : b.DP p.passive)
   have hz : 0 ∈ c.Z.dom := rfl
   have hc : c.Valid (W.gv P (.slot B w)) (p.voter b) :=
     { fine := fine_one
-      card := by simp [c]
       axes := by simp [c]
       grid := by simpa [c, hv.supp]
       nonempty := hne

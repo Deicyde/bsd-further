@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C10.Assembly.Root
@@ -36,7 +37,6 @@ abbrev all (C : Type) [Fintype C] := r.stage (.refl C) 1
 
 /-- A score supplies the derivative under diagonal variation. -/
 structure Score (ξ : r.Ω → ℝ) : Prop where
-  measurable : Measurable ξ
   mem : MemLp ξ 2 r.Ω.μ
   deriv {D C : Type} [Fintype D] [Fintype C] (a : D ↪ C) {Y : s.N.Ob} (U : r.Tpl C Y) (i : D) :
     HasDerivAt (fun t : ℝ => (r.stage a Y).ρ (t • (QMat.unitCol i).cov) U)
@@ -120,13 +120,11 @@ structure Laws : Prop where
   rectT : d.r.Rect d.pair.T
   laws : d.P.Laws
   q_nonneg : 0 ≤ d.P.q
-  q_le : d.P.q ≤ (s.a : ℝ) • 1
   off : (s.a : ℝ) / 55 ≤ ‖d.P.q false true‖
   pair_zero : d.pair.M 0 = d.m • d.P.q
   hess (I : Type) [Fintype I] [Nonempty I] :
     Hess.atZero (d.joint I).mass = (d.joint I).mass 0 • d.P.hess I
   budget_pos : 0 < d.budget
-  pair_budget : d.r.Ω.Budget d.centered d.budget (.refl Bool) d.pair.sample
   joint_budget (I : Type) [Fintype I] [Nonempty I] :
     d.r.Ω.Budget d.centered d.budget (.refl _) (d.joint I).sample
   tight (x : QCol Bool) (t u : ℝ) (ht : 0 ≤ t) (hu : 0 ≤ u) :

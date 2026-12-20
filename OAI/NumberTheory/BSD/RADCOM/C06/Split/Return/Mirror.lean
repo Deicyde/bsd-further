@@ -152,12 +152,6 @@ theorem lift_deg (hw : R.Keep (A.bun x) w) :
 
 variable {z : W.G.Cut}
 
-theorem lift_inf (hw : R.Keep (A.bun x) w) (hz : R.Keep (A.bun x) z) :
-    m.lift x (w ⊓ z) = m.lift x w ⊓ m.lift x z := by
-  obtain ⟨u,hu,rfl⟩ := m.surj hw
-  obtain ⟨v,hv,rfl⟩ := m.surj hz
-  rw [← m.inf (limit_reg hu) (limit_reg hv), m.lift_cut (hu.inf hv), m.lift_cut hu, m.lift_cut hv]
-
 theorem lift_sup (hw : R.Keep (A.bun x) w) (hz : R.Keep (A.bun x) z) :
     m.lift x (w ⊔ z) = m.lift x w ⊔ m.lift x z := by
   obtain ⟨u,hu,rfl⟩ := m.surj hw

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.ST.Services
 public import OAI.NumberTheory.BSD.RADCOM.C07.E.Kernel
@@ -69,10 +70,6 @@ private theorem Prefull.approxLaw (h : F.Prefull R) : Law F where
   layerable := h.layer
   dense := h.dense_test
   visible w := h.vis _ (h.k.host_ker w) (fun _ r => h.k.reg_ker r _) (h.dist_ker_le w)
-  visible_slotKer B w := h.vis _ (h.k.host_slotKer B w) (fun _ r => r.reg ..) (by
-    intro P Q
-    rw [h.k.dist_slotKer, h.haar, Intensity.δ_haar]
-    exact mul_le_mul_of_nonneg_left (dist_inf_right_le ..) h.ρ_pos.le)
   low := h.lowCheap
   focus hw z _ hε := by
     obtain ⟨P, l, r, t, m, c⟩ := (h.sep hw).focus z hε

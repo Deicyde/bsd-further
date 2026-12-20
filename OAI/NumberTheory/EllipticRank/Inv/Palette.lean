@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Inv.Bundle
@@ -82,7 +83,6 @@ structure Palette where
   wt_le : ∑ v, K.wt v ≤ s.l
 
   vol_le (k) : (C.shape k).vol ≤ s.M
-  rate_nn (a) : 0 ≤ rate a
   rate_le (a) : rate a ≤ (s.M : ℝ) ^ 4
   cost_nn (a) : 0 ≤ cost a
   cost_le (a) : cost a ≤ (s.M : ℝ) ^ 4
@@ -90,7 +90,6 @@ structure Palette where
   zero (α : Shape g) (h : α.vol ≤ s.M) : ∃ k : C.Key,
     Nonempty ((C.shape k).Iso α) ∧ rate (.key k) = 0 ∧ cost (.key k) = 0
 
-  src_le {d} (h : accept d) : d.src.vol ≤ s.M
   noise_le {d} (h : accept d) : d.noise.l.size ≤ s.M
   S_le {d} (h : accept d) : |d.S| ≤ (s.M : ℝ) ^ 5
 

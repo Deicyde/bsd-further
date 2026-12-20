@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.AEP.Joint
 
@@ -48,7 +49,6 @@ def fruit : Gourd E V where
   front k := sun h (key k)
   rear k := moon h (key k)
   legal_front := by legal
-  legal_rear := by legal
   red := opack fun k => beacon (key k)
   blue := opack fun k => badge (key k) (cold (key k))
 
@@ -88,16 +88,6 @@ lemma flashed (s : hH X ≤ Q 971) :
     h.chip ((fruit h).emit X) = (fruit h).pos X := by
   rw [emit]
   exact beacon_chip h _ (by trop [(plays X).rate_bounds])
-
-lemma blanked :
-    (fruit h).emit (nilRead (Source E)) = opack (fun _ => blank E) := by
-  rw [emit]
-  have u : rate (isnd (mold (nilRead (Source E)))) ≤ 0 := by
-    apply (plays _).rate_bounds.1.trans
-    standardize; exact (H_of_subsingleton _).le
-  generalize mold _ = c at u ⊢
-  standardize with u
-  exact ite_eq_left u
 
 /-- When entropy deficit short, negative chip gives negative ray. -/
 lemma smoked (s : info (Source E) - hH X ≤ Q 971) :

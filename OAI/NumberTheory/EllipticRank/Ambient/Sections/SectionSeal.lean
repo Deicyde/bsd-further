@@ -45,8 +45,6 @@ def stub [Bound z] : Printing z where
   cut _ _ _ := 0
   arc _ _ _ _ := 0
   legal_vx := by legal
-  legal_vy₂ := by legal
-  legal_vy := by legal
   legal_ev := by legal
   legal_br := by legal
   legal_res := by legal

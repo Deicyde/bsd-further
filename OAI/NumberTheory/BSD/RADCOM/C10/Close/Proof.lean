@@ -57,12 +57,9 @@ theorem exists_cover (a : Cursor A) (ht : Wired ext ext' t ν) (hN : Rig.Flat ν
   obtain ⟨rec', hco, htr⟩ := Inking.limit hp t m a.advance
     (fun q => (B.row q).eval) (fun q => (law q).natural)
   refine ⟨⟨m.tgt, r, rec'⟩, ?_, hr.ready hN hv.blank (.of_forall fun q => (law q).ready)⟩
-  refine Cover.good (ν := ν) a hp ht.law _ hco hv hm ?_ ?_ ?_ (B := B) ?_
+  refine Cover.good (ν := ν) a hp ht.law _ hco hv hm ?_ ?_ (B := B) ?_
   · -- H zero
     exact ((hr.H 0).congr (.of_forall fun q => (law q).H_zero) (.refl _)).unique hr.blank
-  · -- V zero
-    exact fun z => ((hr.V 0 z).congr (.of_forall fun q => (law q).V_zero _)).unique
-      hr.blank.pass
   · intro c
     let l : K.BLink := ⟨_, _, _, hr.obj c⟩
     exact l.neutral (.of_forall fun q => (law q).neutral _)

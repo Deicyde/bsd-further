@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public meta import OAI.NumberTheory.RankCircuits.Trop.Linear
 public meta import OAI.NumberTheory.RankCircuits.Mist.Lower
@@ -18,7 +19,7 @@ private structure Context where
 
 private def context (s : Lower.State) (p : Problem) : Context :=
   let slacks := Array.replicate p.lin.size Box.fixed
-  if Lower.withLinear s then ⟨slacks,#[],s.core⟩
+  if s.linear then ⟨slacks,#[],s.core⟩
   else
     let used := p.lin.foldl (init := Std.HashSet.emptyWithCapacity) fun u r =>
       r.row.foldl (init := u) fun u (i,_) => u.insert i

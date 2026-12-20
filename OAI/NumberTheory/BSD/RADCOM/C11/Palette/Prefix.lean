@@ -76,8 +76,8 @@ public theorem dense_prefix {A B A' B' : D.C.Ob} {b b' : Deg D.G.Cut ℝ}
   apply Measure.dense_of_ae (μ := volume)
   filter_upwards [ae_opt hs ha hb, ae_opt hs ha' hb'] with t h h'
   obtain ⟨h1,h2,h3,h4⟩ := h
-  obtain ⟨h1',h2',-,h4'⟩ := h'
-  refine ⟨h2,h2',?_⟩
+  obtain ⟨h1',-,-,h4'⟩ := h'
+  refine ⟨h2,?_⟩
   intro x ho hx hx'
   obtain ⟨y,my,hy,ey⟩ := h4 x hx
   obtain ⟨z,mz,hz,ez⟩ := h4' x hx'

@@ -29,7 +29,6 @@ variable {F : Face} {τ : ResTest}
 theorem ResTest.Valid.kernelLaw [C.Length] [C.Tensor] [C.Rectangle] [C.ProductLength]
     {D : GridDom} (v : τ.Valid D.Node) (a : D.Valid A) :
     Grid.KernelLaw D (fun W : Grid T C => τ.len W A) where
-  nonneg _ := τ.len_nonneg ..
   iso _ _ i := v.len_iso i a
   sum z w h iso := by
     have s := Grid.stack_stacked StackShape.canon z
@@ -93,14 +92,14 @@ theorem passes (x : K.Ω) (v : s.Valid true (g x)) :
   cuts _ := h.cuts ..
   rk {F A} hf ha := by
     obtain ⟨ge, zero⟩ := K.infinitesimal _ (h.tendsto hf ha)
-    have e := ge.tends x
+    have e := K.tends ge x
     rw [zero] at e
     simpa only [draw, zero_add, sub_add_cancel, Function.comp_def] using
       e.add ((hf.face.continuous_cap.tendsto _).comp ((tendsto_const_nhds (x := A)).add (lift.tendsto x)))
 
 theorem good_rk (hf : s.Node F) (ha : s.Valid true A) :
     K.Good (fun i x => (((R.W i x).grid a).X F A).rk) := by
-  simpa only [sub_add_cancel] using (K.infinitesimal _ (h.tendsto hf ha)).1.add
+  simpa only [sub_add_cancel] using K.good_add (K.infinitesimal _ (h.tendsto hf ha)).1
     (lift.good_comp (hf.face.pleasant_shift A))
 
 theorem good_len (v : τ.Valid s.Node) (ha : s.Valid true A) :

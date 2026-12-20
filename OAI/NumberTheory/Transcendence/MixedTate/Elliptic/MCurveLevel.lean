@@ -85,12 +85,9 @@ lemma weakJ : Weak 1 0 j := by
   rw [j_eq]
   exact (weakE4.pow 3).mul weakDinv
 
-lemma zeroD : IsZeroAtImInfty discriminant := by
-  simpa only [SlashAction.slash_one] using! decays CuspForm.discriminant 1
-
 lemma Weak.clear (hf : Weak 1 k f) : ∃ (n : ℕ) (g : ModularForm 𝒮ℒ (k + 12 * n)),
     ⇑g = f * discriminant ^ n := by
-  obtain ⟨n, hn⟩ := hf.expands.mul_pow weakD.expands zeroD
+  obtain ⟨n, hn⟩ := hf.expands.mul_pow weakD.expands discriminant_isZeroAtImInfty
   exact ⟨n, (hf.mul (weakD.pow n)).bundleOne hn, rfl⟩
 
 open OAI.NumberTheory.Transcendence.Exponential.ME.Modular
@@ -114,7 +111,7 @@ lemma overD : Over R (expansion 1 discriminant) :=
 lemma overDinv : Over R (expansion 1 discriminant⁻¹) := by
   rw [weakD.has.inv.eq]
   refine (overD R).inv_monic (n := 1) ?_ ?_
-  · have h := weakD.has.zero_iff.mp zeroD
+  · have h := weakD.has.zero_iff.mp discriminant_isZeroAtImInfty
     unfold HasOrder
     generalize (expansion 1 discriminant).orderTop = m at h ⊢
     induction m with

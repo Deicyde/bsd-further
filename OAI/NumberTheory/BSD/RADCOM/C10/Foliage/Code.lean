@@ -63,10 +63,8 @@ lemma q_le : h.q x t A p ≤ W.νη.cut ((h.kit x).atom t A) := by
 
 lemma queryLaw [C08.CoreTheory] : h.room.QueryLaw where
   law := h.atomLaw
-  toll_nonneg := toll_nonneg
   toll_zero := toll_zero
   toll_rt := toll_rt
-  indFee_eq _ _ := rfl
   query_le := h.q_le
   query_zero x t A := (h.atom x t A).symm
   query_code x t A p :=

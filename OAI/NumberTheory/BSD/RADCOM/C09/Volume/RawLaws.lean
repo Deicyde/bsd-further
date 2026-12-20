@@ -268,13 +268,12 @@ end Sky
 
 structure IsTest (P Q : ι → Profile G) : Prop where
   below (i : ι) : (Q i).CompactlyBelow (P i)
-  lsc (i : ι) : (Q i).Lsc
 
 lemma exists_tests (P : ι → Profile G) (hp : ∀ i, (P i).Lsc) :
     ∃ Q : ℕ → ι → Profile G, (∀ n, IsTest P (Q n)) ∧
       Tendsto (fun n i => (Q n i).mass) atTop (𝓝 (fun i => (P i).mass)) := by
   choose s hs using fun i => (hp i).exhaust
-  refine ⟨fun n i => s i n, fun n => ⟨fun i => (hs i).below n, fun i => (hs i).lsc n⟩, ?_⟩
+  refine ⟨fun n i => s i n, fun n => ⟨fun i => (hs i).below n⟩, ?_⟩
   exact tendsto_pi_nhds.mpr fun i => Profile.continuous_mass.continuousAt.tendsto.comp (hs i).tendsto
 
 /-- Incoming list at a surviving vertex from a removed vertex `x`. -/

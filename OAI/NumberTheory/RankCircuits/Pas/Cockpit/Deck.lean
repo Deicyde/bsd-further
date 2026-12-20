@@ -45,10 +45,6 @@ instance : AllLegal (Deck z p X) := ⟨fun d => d.legal⟩
   legal_intro I p hp X hX d hd
   exact hd
 
-@[legal] theorem legal_mk : Legal (@Deck.mk z) := by
-  legal_intro I p hp X hX d hd a ha b hb c hc e he f hf
-  exact hd
-
 variable (K : Deck z p X)
 variable {A B : z.main.localMat p}
 
@@ -116,8 +112,6 @@ def retag (j : ℤˢ) : Deck z p X where
   spin_one := by rw [z.main.retag_one,K.spin_one]
   spin_add ha hb := by rw [z.main.retag_add,K.spin_add (ha.retag _) (hb.retag _)]
   spin_mul ha hb := by rw [z.main.retag_mul,K.spin_mul (ha.retag _) (hb.retag _)]
-
-@[legal] theorem legal_retag : Legal (@retag z _) := by unfold retag; legal
 
 lemma retag_spin (j) (A : z.main.localMat p) :
     (K.retag j).spin A = K.spin (z.main.retag j A) := rfl

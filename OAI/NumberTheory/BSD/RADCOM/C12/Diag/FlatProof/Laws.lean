@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C12.Diag.Flat
 public import OAI.NumberTheory.BSD.RADCOM.C12.Diag.Theory
@@ -34,7 +35,7 @@ variable {ι : Type u} {κ : ι → Type v} {Ω : Type w}
 namespace Taut
 
 theorem pass (h : Taut ν P m Q) : L.Pass (fun i => (P i).tgt) m Q.tgt := by
-  refine (h.glue.pass_iff ?_).mp Q.b.pass
+  refine (ν.glue_pass h.glue ?_).mp Q.b.pass
   filter_upwards [h.src] with i hi
   exact (P i).b.pass.congr (hi.mono fun _ => Eq.symm)
 
@@ -162,7 +163,6 @@ theorem taut_flatten_of_pass {A} (hp : L.Pass (fun i => (P i).tgt) m A) :
 public theorem intro_pf [D.Here]
     (fam : Limit.Flatten z (fun _ => V) K L N → Family F N) :
     Flat.Intro F K L N where
-  taut_flatten ν _ _ := taut_flatten_pf ν
   flat_flatten ν _ _ hm ha :=
     have := fam ν
     (taut_flatten_pf ν hm ha).flat_pf
@@ -250,16 +250,13 @@ public theorem laws_pf : Flat.Laws F ν where
   nl h := h.nl_pf
   zero := Taut.zero.flat_pf
   one := Taut.one.flat_pf
-  plus h := h.plus_pf
   mul h := h.mul_pf
   unique h k := h.same_of k (.of_forall fun _ => Same.refl _)
   congr h := h.congr_pf
-  price_iff h := ⟨h.price_split, fun ⟨_,_,cut,ev,lim⟩ => h.price_pf cut ev lim⟩
   price h := h.price_pf
   wit h recov ev := ⟨h.price_pf recov.cut (ev.mono fun _ hi => hi.price) recov.lim⟩
   nl_wit_iff h := h.nl_wit_iff_pf
   graph h := h.graph_pf
-  arr h k a ev := ⟨a.on,h.graph_pf k a.eta (ev.mono fun _ hi => hi.graph)⟩
 
 end Flat
 

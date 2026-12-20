@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Gate.Script
 
@@ -34,7 +35,6 @@ inductive Accept (x : Cast t r) : Coupon (t.cat r) t.roll → Prop
 
 /-- Numeric prerequisites, allowing admission to Inventory. -/
 structure Meets : Prop where
-  rate_nn (s) : 0 ≤ x.rate s
   cost_nn (s) : 0 ≤ x.cost s
   rate_le (s) : x.rate s ≤ (t.I.M : ℝ)^4
   cost_le (s) : x.cost s ≤ (t.I.M : ℝ)^4
@@ -70,7 +70,6 @@ abbrev palette (m : x.Meets) : Palette where
       lcash only [t.G_large,t.I.G_le,t.width_ge,t.width_le,t.ratio_ge,t.ratio_le] unfold [Dial.width]
     | .win j => (t.demand j).src_le
     | .nil a => a.property
-  rate_nn := m.rate_nn
   cost_nn := m.cost_nn
   rate_le := m.rate_le
   cost_le := m.cost_le
@@ -78,9 +77,6 @@ abbrev palette (m : x.Meets) : Palette where
     let b := t.adjust .one a
     let u : t.Stub := ⟨b.code, by rw [Shape.vol_code]; exact h⟩
     exact ⟨.nil u, ⟨b.codeIso.symm⟩,m.nil u⟩
-  src_le h := by cases h with
-    | award j => exact (t.demand j).src_le
-    | pad a h => exact h
   noise_le h := by cases h with
     | award j => exact (t.demand j).noise_le
     | pad => exact Nat.zero_le _

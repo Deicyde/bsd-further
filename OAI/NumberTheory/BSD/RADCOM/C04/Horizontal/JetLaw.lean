@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Horizontal.Jet
 public import OAI.NumberTheory.BSD.RADCOM.C04.Horizontal.UnaryAPI
@@ -33,21 +34,10 @@ open Sheet OAI.NumberTheory.HeckeWeil.AR
 
 /-- Literal unary packet laws on any system with coordinates. -/
 class JetLaw : Prop where
-  jetMat_global (E : Curve) (F : NF) (S : Finset Nat.Primes) (w b : ℝ)
-    {P : E.Point KB} (hp : P ∈ E.rational F) : (E.jetMat F S w P b).Global ⊤
-  jet_eq (W : Coh) [W.Coords] (E : Curve) (t : ℝ) {w b : ℝ}
-    (hb : b ≤ w) (F : NF) (S : Finset Nat.Primes)
-    {P : E.Point KB} (hp : P ∈ E.rational F) :
-    W.jet E t w P b =
-      (W.η.arr (W.unaryIn t w)).map (W.lit.map (E.jetMat F S w P b)).ker
-
   reg_jet (W : Coh) [W.Coords] (E : Curve) (t w : ℝ) (P : E.Point KB) (b : ℝ) :
     W.Reg (W.unary t w) (W.jet E t w P b)
   jet_antitone (W : Coh) [W.Coords] (E : Curve) (t w : ℝ) (P : E.Point KB) :
     Antitone (W.jet E t w P)
-  jet_bot (W : Coh) [W.Coords] (E : Curve) (t : ℝ) (P : E.Point KB)
-    {w b : ℝ} (hb : w ≤ b) :
-    W.jet E t w P b = ⊥
   jet_full (W : Coh) [W.Coords] (E : Curve) (t w : ℝ) (P : E.Point KB)
     {b : ℝ} (hb : b ≤ 0) :
     W.jet E t w P b = (W.η.ob (W.unary t w)).full
@@ -112,7 +102,7 @@ class JetLaw : Prop where
 
 namespace Coh
 
-export JetLaw (jet_eq reg_jet jet_antitone jet_bot jet_full len_jet
+export JetLaw (reg_jet jet_antitone jet_full len_jet
   negative_deg_jet arrow_jet unaryTag_jet len_meets_jet charge_meets_spec_jet
   contact_jet interpolation_jet)
 
@@ -120,9 +110,5 @@ namespace Map
 export JetLaw (map_jet)
 end Map
 end Coh
-
-namespace Curve
-export JetLaw (jetMat_global)
-end Curve
 
 end OAI.NumberTheory.BSD.RADCOM

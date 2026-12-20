@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C11.World.Step
@@ -34,10 +35,6 @@ structure GradeStep (S : Finset TBin) [Nonempty S] (s : ℕ → Sample C β)
   euler (I : Type) [Fintype I] :
     ∫ x, GVal.q β (∑ j, (x j).g) ∂(L.power I).law =
       Fintype.card I * w.e (β.sq (Pi.single 0 1)) (β.sq (Pi.single 1 1))
-
-  unary_euler (p q) :
-    w.e (β.sq p) (β.sq q) = ∫ x, (quadM x.g p * quadM x.g q -
-      (β : ℝ) * (p ⬝ᵥ x.g.mulVec q)^2) ∂L.law
 
   internal (E) : ∃ A : (n : ℕ) → Set (s n).chain.ι,
     w.l.Arr w.l (fun n => ((s n).fil.stack.selector (A n)).arr) (L.proj E)

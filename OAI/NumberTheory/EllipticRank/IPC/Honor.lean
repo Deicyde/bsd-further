@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.IPC.Mask
@@ -99,33 +100,6 @@ lemma AGREEMENT.quote (h : AGREEMENT S m u ws p) : D.Quote m p where
       rw [← watch, ← g.cost _ _ _ ma, ← tr]
       exact h.reads (g.more o) v a (ma.trans o.sub) _ fits x Finset.subset_union_right
         (Dsj.mono_left ma) _ (rest_put Dsj) _ act
-  realization v c fits := by
-    let A := back ws v
-    obtain ⟨T,draw,g,m⟩ := h.state.draw h.ready (h.has v _ fits)
-    obtain ⟨a,x,d,rfl⟩ := Draw.unpair (l := A.slots) (m := (u.play.ctx c).toSlotList) draw
-    rw [Draw.pair_box, Finset.union_subset_iff] at m
-    let f := x.read (u.play.ctx c)
-    have act : Acts u c x f := rfl
-    let r := T.box \ (a.box ∪ x.box)
-    refine ⟨T.τ, widen (tray r) + a.showAt v A, _, f,
-      g.sound.y, act.typed g.sound.toSafe m.2, h.reads g v a m.1 _ fits x m.2 d r rfl f act, ?_⟩
-    intro b fits z mz
-    obtain ⟨y,boxEq,j⟩ := acts_import u b z
-    have s : Supply T.τ.roots y.box := boxEq ▸ import_supply z mz
-    have Dsj := g.sound.toSafe.dis s
-    obtain ⟨w,wb,wa⟩ := j.prod act (Dsj.symm.mono_right m.2)
-
-    have o := T.opens s
-    have tr : (T.plus y.box).τ = T.τ.enlarge z.roots := by rw [τ_plus,boxEq,import_sites]
-    rw [← tr]
-    refine h.reads (g.more o) v a (m.1.trans o.sub) _ fits w ?_ ?_ r ?_ _ wa
-    · rw [wb]
-      exact Finset.union_subset Finset.subset_union_right (m.2.trans o.sub)
-    · rw [wb]
-      exact Finset.disjoint_union_right.mpr ⟨Dsj.mono_left m.1,d⟩
-    · rw [wb, Finset.union_comm y.box, ← Finset.union_assoc]
-      exact rest_put Dsj
-
 end Stage
 end Expedition
 end OAI.NumberTheory.EllipticRank.IPC

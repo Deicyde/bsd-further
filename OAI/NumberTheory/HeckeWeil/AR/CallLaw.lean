@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.AR.Call
@@ -59,7 +60,6 @@ class LawTheory (X : Type*) [WBT X] : Prop where
   displ_abs (x y : X) : (∫ t, |t| ∂displ x y) = d1 x y
   displ_area (x y : X) : (∫ t, t ^ 2 ∂displ x y) = area x y
   integrableOn_call (x y : X) (s : ℝ) : IntegrableOn (call x y) (Ioi s) volume
-  area_le (x y : X) : area x y ≤ dist x y ^ 2
   area_eq_iff {x y : X} (hx : Tight x) : area x y = dist x y ^ 2 ↔ Tight y
   displ_self (x : X) : displ x x = ENNReal.ofReal (rate X) • Measure.dirac 0
   displ_rev (x y : X) : (displ x y).map (fun t => -t) = displ y x
@@ -70,7 +70,7 @@ class LawTheory (X : Type*) [WBT X] : Prop where
   displ_sup (x y : X) (s : ℝ) : displ x (y ⊔ shift x s) = (displ x y).map (max s)
 
 export LawTheory (displ_mass displ_int displ_sq displ_call displ_mean displ_abs displ_area
-  integrableOn_call area_le area_eq_iff displ_self displ_rev displ_shift_right
+  integrableOn_call area_eq_iff displ_self displ_rev displ_shift_right
   displ_chord displ_le displ_inf displ_sup)
 
 attribute [instance] LawTheory.displ_finite

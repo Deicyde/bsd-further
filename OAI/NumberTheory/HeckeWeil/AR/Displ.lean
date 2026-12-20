@@ -167,7 +167,6 @@ lemma theory : LawTheory X where
   displ_area x y := by
     rw [Strike.sq_integral (sq ..), both, integral_const_mul, area]
   integrableOn_call := integrableCall
-  area_le := area_bound
   area_eq_iff := area_exact_iff
   displ_self := self
   displ_rev x y := (unique y x (Strike.rev_int (int ..)) (fun s => (put ..).symm)).symm

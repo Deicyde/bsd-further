@@ -218,13 +218,6 @@ theorem neg (hf : P.Linkable Q f) : P.Linkable Q (-f) := by
   filter_upwards [h] with i h
   exact ⟨h.1.neg,h.2.1.neg,by rw [F.g.arr_negT,h.2.2]⟩
 
-theorem smul {K : Type} [Field K] [W.Linear K] [V.Linear K] [D.Linear K]
-    [F.Linear K] [L.Linear K] (hf : P.Linkable Q f) (k : K) : P.Linkable Q (k • f) := by
-  obtain ⟨x,_,a,h⟩ := hf
-  refine ⟨fun i => k • (x i),_,a.smul k,?_⟩
-  filter_upwards [h] with i h
-  exact ⟨h.1.smul k,h.2.1.smul k,by rw [F.g.arr_smulT,h.2.2]⟩
-
 variable [Pack.Laws F L]
 
 theorem graph (hf : P.Linkable Q f) : P.Graph Q f := by
@@ -284,15 +277,6 @@ theorem inr : Q.Linkable (P + Q) (P.base.inr Q.base) := by
   have h := (zero Q P).pair (id Q)
   rwₒ [pair_zero_left,comp_id] at h
   exact h
-
-theorem line_mono [Shifted L] {u v} (le : u ≤ v) :
-    (line F L u).Linkable (line F L v) 1 := by
-  refine ⟨fun _ => 1,fun _ => 1,Map.UPLink.Arr.one,Eventually.of_forall fun _ => ?_⟩
-  have h := W.integral_id W.bundle_one
-  have k := ((V.place none).mono le).toIntegral
-  rw [W.η.ob_one, Ob.id_one] at h
-  rw [((V.place none).isLine u).eta, Ob.id_one] at k
-  exact ⟨h,k,F.g.arr_one⟩
 
 end Linkable
 end OAI.NumberTheory.BSD.RADCOM.Diag.Pack
@@ -446,11 +430,7 @@ public theorem lawsGraph : Graph.Laws F L where
   copair {P Q R f g} hf hg := by
     have h := graph_comp ((Linkable.id R).copair (Linkable.id R)).graph (graph_plus hf hg)
     rwa [copair_plus hf.on.tgt hg.on.tgt,id_comp hf.on.tgt,id_comp hg.on.tgt] at h
-  smul {_ _ _ _ _ _ _ P _ _} hf k := by
-    have h := graph_comp hf ((Linkable.id P).smul k).graph
-    rwa [comp_smul, comp_id hf.on.src] at h
   shift hf u := by
     simpa only [base_line,Ob.id_one,one_mul,shift] using graph_id_mul (line F L u) hf
-  line_mono le := (Linkable.line_mono le).graph
 
 end OAI.NumberTheory.BSD.RADCOM.Diag.Pack

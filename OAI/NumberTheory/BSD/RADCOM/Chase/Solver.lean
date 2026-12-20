@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public meta import OAI.NumberTheory.BSD.RADCOM.Chase.Parse
 public meta import OAI.NumberTheory.BSD.RADCOM.Chase.Rules
@@ -396,9 +397,8 @@ def run (norm : NormBatch) (p : Expr) (facts : Array Premise) (cfg : Config) : M
   let (_, prog) := genRules w cfg prog
   let t ← isTracingEnabledFor `OAI.NumberTheory.BSD.RADCOM.chase
   if t then showTrace w
-  if w.numVars > cfg.vars then throwError "chase: too many initial element terms"
-  if cfg.delay > 500 then throwError "chase: delay bound too high"
-  let limits : Limits := ⟨cfg.steps, cfg.vars, cfg.delay, t⟩
+  if w.numVars > 250 then throwError "chase: too many initial element terms"
+  let limits : Limits := ⟨20000, 250, 64, t⟩
   prove { w, limits, prog, seeds := seeds w } g
 
 end Solver

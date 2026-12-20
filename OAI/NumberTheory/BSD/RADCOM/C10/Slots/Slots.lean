@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C10.Slots.Reading
 public import OAI.NumberTheory.BSD.RADCOM.C10.Letter
@@ -50,8 +51,6 @@ structure Law : Prop where
       {y : Φ.Link} {ι : Type} [Fintype ι] {p : Pens ι G.Cut} :
     p.Nonneg → (∀ i, S.Vis C y (p.tgt i)) → ∀ x t, ∀ c : ℝ, 0 < c →
       (S.h C y (c • x)).P (p.scale (c^2)) (c^2 * t) = c^2 * (S.h C y x).P p t
-  vis_coeff (C : Type) [Fintype C] [Nonempty C] (y : Φ.Link) {U : N.Cut} :
-    U ≤ y.src.full → S.Vis C y ((Finset.univ.ten fun _ : C => S.M).full * y.cut U)
   vis_map {C : Type} [Fintype C] [Nonempty C] {y z : Φ.Link} {U} {f : N.Arr} :
     (f :ₒ y.src ⟶ z.src) → S.Vis C y U →
       S.Vis C z ((S.M.withCoeff C (y.arr z f)).map U)
