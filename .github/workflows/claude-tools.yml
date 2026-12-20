@@ -1,0 +1,174 @@
+name: Tools
+# Runs analysis programs from scripts/claude/liveness on the objects of a finished full build
+# (run id in scripts/claude/tools-run, artifact `out`).
+on:
+  push:
+    branches: ['claude/tools-run']
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: claude-tools
+  cancel-in-progress: true
+
+jobs:
+  select:
+    name: Select
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      job: ${{ steps.s.outputs.job }}
+      step: ${{ steps.s.outputs.step }}
+      shards: ${{ steps.s.outputs.shards }}
+      kind: ${{ steps.s.outputs.kind }}
+      list: ${{ steps.s.outputs.list }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/claude
+      - id: s
+        run: |
+          read -r job step shards kind < scripts/claude/tools-job
+          echo "kind=${kind:-dead}" >> "$GITHUB_OUTPUT"
+          echo "job=$job" >> "$GITHUB_OUTPUT"
+          echo "step=${step:-1}" >> "$GITHUB_OUTPUT"
+          echo "shards=${shards:-1}" >> "$GITHUB_OUTPUT"
+          echo "list=$(python3 -c "import json,sys; print(json.dumps(list(range(int(sys.argv[1])))))" "${shards:-1}")" >> "$GITHUB_OUTPUT"
+
+  lint:
+    name: Lint ${{ needs.select.outputs.kind }} ${{ matrix.shard }}
+    needs: select
+    if: needs.select.outputs.job == 'lint'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.select.outputs.list) }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install Lean
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --fail --location --retry 3 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.34.1/lean-4.34.1-linux.tar.zst
+          echo '47bf4bbd78f70c2e9670598ab7124d92b6efb7330ff33e5fbb4030f6fd72e4e4  lean.tar.zst' | sha256sum --check
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$PWD/lean-4.34.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib objects
+        run: |
+          for i in 1 2 3; do lake exe cache get > "$RUNNER_TEMP/cache.log" 2>&1 && break; tail -5 "$RUNNER_TEMP/cache.log"; sleep 30; done
+          tail -2 "$RUNNER_TEMP/cache.log"
+      - name: Objects of the full build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          r="$(cat scripts/claude/tools-run)"
+          bash scripts/claude/fetch.sh artifact "${r##*:}" "$RUNNER_TEMP/o"
+          tar -I zstd -xf "$RUNNER_TEMP/o/out.tar.zst"
+          rm -rf "$RUNNER_TEMP/o"
+          find out -name '*.olean' | wc -l
+          df -h / | tail -1
+      - name: Lint
+        env:
+          STEP: ${{ needs.select.outputs.step }}
+          SHARDS: ${{ needs.select.outputs.shards }}
+          SHARD: ${{ matrix.shard }}
+          KIND: ${{ needs.select.outputs.kind }}
+        run: |
+          (cd scripts/claude/lint && lake build 2>&1 | tail -3)
+          lib=DeadSteps; if [ "$KIND" = opens ]; then lib=Opens; fi
+          so="$PWD/scripts/claude/lint/.lake/build/lib/liblint_$lib.so"
+          ls -la "$so"
+          export LEAN_PATH="$PWD/out:$(ls -d "$PWD"/.lake/packages/*/.lake/build/lib/lean | paste -sd:)"
+          python3 scripts/claude/lint/run.py "$so" "$STEP" "$SHARDS" "$SHARD" "$RUNNER_TEMP/lint" "$KIND"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: lint-${{ matrix.shard }}
+          path: ${{ runner.temp }}/lint
+          retention-days: 30
+
+  pack:
+    # tools-job: `pack RUN`.  Puts the objects of a build run that has no `out` artifact into one, so that later
+    # runs fetch them with a single API call.
+    name: Pack the objects of a run
+    needs: select
+    if: needs.select.outputs.job == 'pack'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/claude
+      - name: Objects of the run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ needs.select.outputs.step }}
+        run: |
+          bash scripts/claude/fetch.sh run "$RUN" 'obj-*' "$RUNNER_TEMP/prev"
+          mkdir -p out
+          find "$RUNNER_TEMP/prev" -name '*.tar.zst' | sort > "$RUNNER_TEMP/prev.txt"
+          wc -l < "$RUNNER_TEMP/prev.txt"
+          while read -r f; do tar --zstd -xf "$f" -C out; rm -f "$f"; done < "$RUNNER_TEMP/prev.txt"
+          echo "restored $(find out -name '*.stamp' | wc -l) modules"
+          tar -I 'zstd -T0 -6' -cf "$RUNNER_TEMP/out.tar.zst" out && ls -la "$RUNNER_TEMP/out.tar.zst"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: out
+          path: ${{ runner.temp }}/out.tar.zst
+          compression-level: 0
+          retention-days: 30
+
+  shapes:
+    name: Shapes
+    needs: select
+    if: needs.select.outputs.job == 'shapes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install Lean
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --fail --location --retry 3 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.34.1/lean-4.34.1-linux.tar.zst
+          echo '47bf4bbd78f70c2e9670598ab7124d92b6efb7330ff33e5fbb4030f6fd72e4e4  lean.tar.zst' | sha256sum --check
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$PWD/lean-4.34.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib objects
+        run: |
+          for i in 1 2 3; do lake exe cache get > "$RUNNER_TEMP/cache.log" 2>&1 && break; tail -5 "$RUNNER_TEMP/cache.log"; sleep 30; done
+          tail -2 "$RUNNER_TEMP/cache.log"
+      - name: Objects of the full build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          r="$(cat scripts/claude/tools-run)"
+          bash scripts/claude/fetch.sh artifact "${r##*:}" "$RUNNER_TEMP/o"
+          tar -I zstd -xf "$RUNNER_TEMP/o/out.tar.zst"
+          rm -rf "$RUNNER_TEMP/o"
+          find out -name '*.olean' | wc -l
+          df -h / | tail -1
+      - name: Shapes of statements and definitions
+        run: |
+          (cd scripts/claude/liveness && lake build shapes)
+          export LEAN_PATH="$PWD/out:$(ls -d "$PWD"/.lake/packages/*/.lake/build/lib/lean | paste -sd:)"
+          ulimit -s unlimited || ulimit -s 1000000 || true
+          scripts/claude/liveness/.lake/build/bin/shapes OAI.NumberTheory.BSD.WeakBSD "$RUNNER_TEMP/shapes.txt"
+          wc -l "$RUNNER_TEMP/shapes.txt"
+          zstd -T0 -9 --rm "$RUNNER_TEMP/shapes.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: shapes
+          path: ${{ runner.temp }}/shapes.txt.zst
+          compression-level: 0
+          retention-days: 30
