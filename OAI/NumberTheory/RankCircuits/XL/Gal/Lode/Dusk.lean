@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Gal.Lode.Odd
@@ -7,9 +8,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Gal.Lode
 
 open North Filter
-open scoped Matrix
-
-open Topology
 
 variable {p q : Nat.Primes}
 

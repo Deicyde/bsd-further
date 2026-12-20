@@ -12,8 +12,6 @@ set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 
 namespace OAI.NumberTheory.HeckeWeil.Flats.Speed.Radix
 
-open scoped Classical
-
 @[oom_inline] abbrev Slots (B b : ℕ) := Fin B × Fin b
 
 /-- Slot layout and mixer. -/

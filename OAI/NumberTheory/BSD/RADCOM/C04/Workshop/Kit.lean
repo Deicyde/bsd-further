@@ -16,7 +16,6 @@ noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.First.Workshop
 
 open OAI.NumberTheory.BSD.RADCOM Tape First OAI.NumberTheory.HeckeWeil AR Ent OAI.NumberTheory.RankCircuits NumberField Filter
-open scoped Classical
 
 variable [RecognitionAPI.{1}] [Enhanced]
 variable {F K L : NF} {M : WeightPlan} {d e f : Dim M}

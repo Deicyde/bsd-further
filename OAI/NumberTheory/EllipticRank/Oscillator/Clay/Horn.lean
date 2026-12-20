@@ -12,7 +12,6 @@ set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous Leaf
-open scoped Rack
 
 set_option synthInstance.maxSize 4096
 

@@ -11,11 +11,8 @@ namespace OAI.NumberTheory.RankCircuits.Square
 
 open NSA Growth HX
 set_option synthInstance.maxSize 4096
-open ScaleSeq
 
 namespace Arbor
-
-open Classical
 
 abbrev Card (l r : ℕ) := Σ d : Fin (l+1), Fin (r^d.val)
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Analytic.Zeta.Explicit
@@ -10,8 +11,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Zeta
 
-
-open Set Filter
 
 variable {K : Type*} [Field K] [NumberField K]
 

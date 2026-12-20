@@ -276,7 +276,6 @@ private theorem len_stairs (P : Profile G) (s) :
     rw [m]
     linear_combination e
 
-open Filter Topology in
 theorem len_slotKer (P : Profile G) :
     len (F.slotKer B w P) = F.fam.ρ * (B.mass - F.intensity.m (P ⊓ B.profile)) := by
   rw [← Valid.slotKer_clip]

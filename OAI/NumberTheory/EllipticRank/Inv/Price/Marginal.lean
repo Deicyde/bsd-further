@@ -6,7 +6,6 @@ public import OAI.NumberTheory.EllipticRank.Inv.Price.Blank
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Inv.Palette.Wallet
-open OAI.NumberTheory.RankCircuits.Flow
 
 open Gems
 

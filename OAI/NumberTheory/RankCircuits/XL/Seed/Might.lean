@@ -9,7 +9,6 @@ public import OAI.NumberTheory.RankCircuits.XL.Seed.Leaf
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Seed
-open scoped Classical
 
 open North Gal Filter Topology DirSeries
 

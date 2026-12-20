@@ -10,8 +10,6 @@ public import OAI.NumberTheory.BSD.RADCOM.Cat.Length.ProductDefs
 
 namespace OAI.NumberTheory.BSD.RADCOM.C05
 
-open Sheet
-
 namespace Couple
 
 /-- Standard sheet context for this stage of the proof. -/

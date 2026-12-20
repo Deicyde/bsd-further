@@ -16,7 +16,6 @@ act by morphisms of frozen grids.
 
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C05
-open Sheet
 open scoped Classical
 
 variable {T : Tower} {C : Sheet} {D : GridDom}

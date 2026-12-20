@@ -21,8 +21,6 @@ variable {I J K : Type} {X Y : Space KB} {R : LR KB}
 
 variable [Fintype I] [Fintype J] [Fintype K]
 
-open scoped Matrix
-
 def upperCoeff (T : Matrix I I ℤ) : Matrix I I ℤ :=
   Matrix.of fun i j => if Fintype.equivFin I i < Fintype.equivFin I j then T i j else 0
 

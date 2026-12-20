@@ -16,7 +16,6 @@ including from the sharp estimate.
 @[expose] public section
 noncomputable section
 
-open Filter
 open scoped RealInnerProductSpace Topology
 
 namespace OAI.NumberTheory.BSD.RADCOM.Frames

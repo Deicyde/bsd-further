@@ -202,7 +202,6 @@ theorem unzipTen_assoc :
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Ob
 
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet
-open Arr Cut Ob
 variable {C : Sheet} [C.Tensor] [C.Rectangle] {ι : Type*}
 variable {l : List ι} {s : Finset ι} {X Y : ι → C.Ob} {U V : ι → C.Cut}
 

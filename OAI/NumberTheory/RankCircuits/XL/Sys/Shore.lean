@@ -11,8 +11,6 @@ namespace OAI.NumberTheory.RankCircuits.XL.Sys
 
 open Nat (Primes)
 open North Gal Auto Module Filter
-open scoped Topology
-open Patch
 
 variable {p : Primes}
 

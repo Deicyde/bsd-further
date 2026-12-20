@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.AR.CutLaw
 public import OAI.NumberTheory.BSD.RADCOM.C04.Jet.Rate
@@ -148,8 +149,6 @@ lemma level_sweep (hw : B.mass ≤ w) (C) (hP : Named T P) (hb : 0 ≤ b) (t : �
     (lt_sub_iff_add_lt'.mp h)
 
 end Valid
-
-open Filter Topology
 
 private lemma score {X : Type*} [Flags X] [CutTheory X]
     (g : ℝ → Obj X) (hg : Antitone g)

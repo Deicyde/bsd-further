@@ -13,7 +13,6 @@ namespace OAI.NumberTheory.HeckeWeil.T
 open OAI.NumberTheory.Transcendence Tensor
 open OAI.NumberTheory.ExtendedRiemannHypothesis (View)
 open Filter
-open scoped Classical
 
 variable {K R X : Type} [Field K] [Finite R] [Finite X]
 

@@ -12,7 +12,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Leaf
 open NSA Growth ScaleSeq Igneous
-open scoped Rack
 
 variable {E : EC.Env} {B C P : Obj.{0}}
 

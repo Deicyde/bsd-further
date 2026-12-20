@@ -7,7 +7,6 @@ public import OAI.NumberTheory.RankCircuits.XL.Seed.Ascent
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Seed
-open scoped Classical
 
 /-!
 Completed functional equations, using pairs of entire functions.

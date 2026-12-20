@@ -6,7 +6,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C05.Frames.Axes
 @[expose] public section
 noncomputable section
 
-open Filter
 open scoped RealInnerProductSpace Topology
 
 namespace OAI.NumberTheory.BSD.RADCOM.Frames
@@ -16,7 +15,6 @@ open OAI.NumberTheory.BSD.RADCOM.Gauss OAI.NumberTheory.RankCircuits.Growth
 universe u v w
 
 open Room Arena.Valid
-open scoped Fast
 
 variable {κ : Bool → ℝ}
 

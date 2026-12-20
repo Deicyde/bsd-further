@@ -7,7 +7,6 @@ public import OAI.NumberTheory.EllipticRank.Inv.Game.Excess
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Inv.Palette
-open Gems OAI.NumberTheory.RankCircuits.Flow
 
 variable {P : Palette}
 

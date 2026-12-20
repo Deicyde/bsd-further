@@ -17,8 +17,6 @@ namespace OAI.NumberTheory.HeckeWeil.AR
 
 namespace Rescale
 
-open Filter
-
 section
 variable (c : ℝ) {X Y : Type*}
 

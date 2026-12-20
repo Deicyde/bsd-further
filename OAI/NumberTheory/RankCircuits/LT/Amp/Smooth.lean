@@ -8,8 +8,6 @@ public import OAI.NumberTheory.RankCircuits.LT.Amp.Invariant
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.LT.Amp
 
-open Filter Topology
-
 open MeasureTheory
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]

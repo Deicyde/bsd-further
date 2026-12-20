@@ -14,7 +14,6 @@ import OAI.NumberTheory.BSD.RADCOM.C03.Slope.LawConv
 
 public section
 namespace OAI.NumberTheory.BSD.RADCOM
-open Sheet OAI.NumberTheory.HeckeWeil.AR
 
 variable {W : Coh} [W.Metric] {G : QGroup}
 

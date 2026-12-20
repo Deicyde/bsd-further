@@ -14,7 +14,6 @@ import OAI.NumberTheory.BSD.RADCOM.HMat.Tactic
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C10.Isle.Dial
 open C09
-open scoped RealInnerProductSpace
 
 variable (d : Dial) (s : Kit)
 

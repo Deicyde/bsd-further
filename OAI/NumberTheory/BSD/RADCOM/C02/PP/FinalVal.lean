@@ -12,7 +12,6 @@ open Obj Set
 
 
 open Layout Filter
-open scoped Topology
 
 variable {ι : Type 1} [Nonempty ι] {τ : Type} {X : Tile ι τ}
 variable {A B C D S T Z Z' : Rows ι} {L M N : Layout τ}

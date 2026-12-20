@@ -11,8 +11,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C05.Perm.Signs
 
 noncomputable section
 open MeasureTheory Filter
-open scoped BigOperators ENNReal NNReal RealInnerProductSpace
-open Topology
 
 namespace OAI.NumberTheory.BSD.RADCOM.Gauss
 public section

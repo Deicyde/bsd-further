@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.Analysis.Matrix.MeasurableSpace
@@ -12,8 +13,6 @@ whenever the entry space is Polish.
 -/
 
 @[expose] public section
-
-open TopologicalSpace
 
 instance Matrix.instPolishSpace {ι κ α : Type*} [Countable ι] [Countable κ] [TopologicalSpace α] [PolishSpace α] :
     PolishSpace (Matrix ι κ α) := inferInstanceAs (PolishSpace (ι → κ → α))

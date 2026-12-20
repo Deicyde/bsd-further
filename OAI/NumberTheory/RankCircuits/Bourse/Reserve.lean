@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank changes: sparse contracts.
 public import OAI.NumberTheory.RankCircuits.Bourse.Laplace
@@ -16,8 +17,6 @@ set_option synthInstance.maxSize 4096
 
 namespace Bourse
 open NSA Growth ScaleSeq Igneous Square Harp Leaf Hearth Ramp Tunnel Arena.Pt
-open scoped Rack
-open Cipher
 
 @[internal] def ticket (E : EC.Env) (r : Row) (t : ℝˢ) (j : ℕˢ) :=
   due E (maskP E r t) j

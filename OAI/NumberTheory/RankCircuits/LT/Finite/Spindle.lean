@@ -8,8 +8,6 @@ import Mathlib.Tactic.Group
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.LT
-open XL Auto
-open Filter Topology
 
 namespace Threader
 

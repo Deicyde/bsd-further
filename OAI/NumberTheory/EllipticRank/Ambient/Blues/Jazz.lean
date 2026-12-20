@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Ambient.Blues.AllCast
 public import OAI.NumberTheory.RankCircuits.Frost.Dial
@@ -9,12 +10,10 @@ open OAI.NumberTheory.RankCircuits Square Gate Gems FQ
 set_option synthInstance.maxSize 4096
 
 open NSA HX Growth ScaleSeq
-open scoped Performance
 attribute [local implicit_reducible] HX.Knobs.prod HX.Knobs.pi
 namespace Run
 variable (z : Run)
 
-open Filter HX.Obj
 variable [PrismAPI] [z.toPlayhouse.OffBook]
 variable {s t : Slot} {x y : ℝˢ} {A : z.Col}
 

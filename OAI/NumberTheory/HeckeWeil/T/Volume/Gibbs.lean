@@ -13,7 +13,6 @@ namespace OAI.NumberTheory.HeckeWeil.T
 
 open OAI.NumberTheory.ExtendedRiemannHypothesis (soft)
 open Filter Topology
-open scoped Classical
 
 namespace Gibbs
 

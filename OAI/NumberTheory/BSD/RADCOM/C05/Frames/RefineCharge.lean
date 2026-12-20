@@ -11,8 +11,6 @@ open scoped RealInnerProductSpace Topology
 
 namespace OAI.NumberTheory.BSD.RADCOM.Frames.Arena
 
-open OAI.NumberTheory.BSD.RADCOM.Gauss
-
 universe u v w
 
 open Room Valid

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.Sub
 public import OAI.NumberTheory.BSD.RADCOM.C03.Strict.Sub
@@ -16,8 +17,6 @@ open Sheet Sheet.Ob Sheet.Arr
 
 namespace Draft
 variable {W : Coh} {D : Sheet} [D.Tensor] (R : Draft W D)
-
-open OAI.NumberTheory.HeckeWeil.AR
 
 section
 variable [D.Ab]

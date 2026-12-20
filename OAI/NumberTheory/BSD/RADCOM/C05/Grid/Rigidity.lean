@@ -306,7 +306,6 @@ One-point detection principles.
 namespace OAI.NumberTheory.BSD.RADCOM.C05.Grid
 
 open Sheet
-open scoped Classical
 
 variable {T : Tower} [T.BasicLaws] {C : Sheet} [C.Length] [C.Ranked] [C.Ab] [C.Linear KB]
 variable {k : Kinds} {s : Shape k}

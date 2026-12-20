@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Ambient.Sections.LinePress
 
@@ -9,8 +10,6 @@ open OAI.NumberTheory.RankCircuits Square
 set_option synthInstance.maxSize 4096
 
 open NSA Growth HX ScaleSeq
-open Gate Gems FQ
-open scoped Performance
 set_option allowUnsafeReducibility true
 attribute [local reducible] HX.Knobs.prod HX.Knobs.pi FQ.Input.pair FQ.Input.pairShape FQ.Input.reg
   FQ.Input.many Performance.padWire Performance.rawWire snapshot

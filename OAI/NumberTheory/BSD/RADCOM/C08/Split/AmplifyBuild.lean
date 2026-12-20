@@ -16,7 +16,6 @@ import OAI.NumberTheory.BSD.RADCOM.C08.Split.Placed
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Split
 open Sheet Filter
-open scoped Topology
 
 private theorem spl_descent {C : Sheet} [C.Tensor] [C.Rectangle]
     [C.Length] [C.Ranked] [Splitting C]

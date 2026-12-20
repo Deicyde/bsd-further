@@ -13,7 +13,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Virtual
 
 open Spectrum Set Filter Topology
-open scoped Classical RealInnerProductSpace
 open Real (exp)
 
 variable {S : Scene} {L : Type} [NormedField L]

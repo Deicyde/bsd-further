@@ -30,8 +30,6 @@ end Harp
 
 namespace Archive
 
-open ScaleSeq
-
 variable (z : Archive) [z.Ukulele]
 
 /-- Price used in the **sharp** leakage bound: literal probe at the

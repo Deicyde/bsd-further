@@ -10,8 +10,6 @@ public import OAI.NumberTheory.BSD.RADCOM.HMat.Det
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.WallRep
 
-open Sheet
-
 variable {C : Sheet} {J : Type}
 
 section Standard

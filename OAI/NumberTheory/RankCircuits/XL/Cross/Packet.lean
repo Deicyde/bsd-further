@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Cross.Branches
@@ -7,8 +8,6 @@ public import OAI.NumberTheory.RankCircuits.XL.Cross.Totals
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.XL.Cross
-open Auto
-open scoped OnePoint
 
 open Nat (Primes)
 

@@ -19,7 +19,6 @@ variable (t : Duet K L)
 
 
 open MeasureTheory
-open scoped ENNReal
 
 variable (v : Spot K r)
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Frames.Slot
@@ -26,9 +27,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.Frames
 open OAI.NumberTheory.BSD.RADCOM.Gauss OAI.NumberTheory.RankCircuits.Growth
 
 universe u v w
-
-open Room Arena.Valid
-open scoped Fast
 
 variable {κ : Bool → ℝ}
 

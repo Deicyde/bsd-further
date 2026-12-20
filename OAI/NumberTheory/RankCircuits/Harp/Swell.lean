@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -12,7 +13,6 @@ open Square NSA Growth Igneous Tally
 set_option synthInstance.maxSize 4096
 
 namespace Harp
-open ScaleSeq
 
 variable {E : EC.Env}
 
@@ -48,7 +48,6 @@ namespace Archive
 open Arena Dynamo Harp
 variable (z : Archive) [z.Ukulele]
 
-open ScaleSeq
 variable {z} [z.PitchEngine] {X : z.Z.Pt} {s : Rod z.E} {q t : ℝˢ} {d : ℕˢ}
 
 /-- Given resonance at solo anchors on a prefix, duet costs cohere. -/

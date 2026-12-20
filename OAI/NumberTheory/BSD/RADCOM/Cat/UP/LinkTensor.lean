@@ -11,8 +11,6 @@ public import OAI.NumberTheory.BSD.RADCOM.Cat.Linear.Map
 
 @[expose] public section
 noncomputable section
-open Filter OAI.NumberTheory.HeckeWeil.AR
-open scoped Topology
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet.Map.UPLink
 
 variable {ι : Type*} {U : Ultrafilter ι}
@@ -21,7 +19,6 @@ variable {X Y Z : ∀ i, (C i).Ob}
 variable {A B : ∀ i, (C i).Cut}
 variable {f g : ∀ i, (C i).Arr}
 variable [Small.{1} ι] [UPTheory]
-open Sheet.UP
 variable {D : Sheet} {F : (UP U C).Map D} {l m n p : F.UPLink}
 variable {a b : D.Arr} {u v : D.Cut}
 variable [∀ i, (C i).Reg]

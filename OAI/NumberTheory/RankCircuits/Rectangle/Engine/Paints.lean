@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: fair boat, sparse, mass scaling -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Engine.MarksRoll
@@ -6,8 +7,6 @@ public import OAI.NumberTheory.RankCircuits.Rectangle.Engine.MarksRoll
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Square
-
-open NSA Growth
 
 open NumberField WPrism
 set_option synthInstance.maxSize 4096

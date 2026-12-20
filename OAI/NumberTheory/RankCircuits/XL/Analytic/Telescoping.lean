@@ -15,7 +15,6 @@ namespace FieldChart
 
 open Auto
 open Nat (Primes)
-open OAI.NumberTheory.Transcendence.MixedTate.Elliptic MCurve
 
 variable {M N : ℕ}
 

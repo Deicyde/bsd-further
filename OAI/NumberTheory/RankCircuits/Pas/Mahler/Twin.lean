@@ -6,7 +6,6 @@ public import OAI.NumberTheory.RankCircuits.Pas.Mahler.Matrix
 
 @[expose] public section
 namespace OAI.NumberTheory.RankCircuits.Pas
-open Matrix
 
 abbrev Twin (m : ℕ) := Bool × Fin m
 

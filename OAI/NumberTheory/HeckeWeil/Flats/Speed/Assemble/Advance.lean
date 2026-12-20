@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble.Representation
 
@@ -9,8 +10,6 @@ public import OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble.Representation
 noncomputable section
 
 namespace OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble
-
-open scoped Classical
 
 variable {c : Scale} {π : c.Partition} {a b save reserve : ℕ}
 

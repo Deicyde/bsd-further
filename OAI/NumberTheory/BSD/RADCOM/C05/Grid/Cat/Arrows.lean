@@ -16,7 +16,6 @@ so this closely parallels the `Sheet.Table` API. We adapt those proofs directly
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C05
 open Sheet
-open scoped Classical
 
 variable {T : Tower} {C : Sheet} {D : GridDom}
   {W V : Grid T C} {f g : Face → HMat ℕ → C.Arr}

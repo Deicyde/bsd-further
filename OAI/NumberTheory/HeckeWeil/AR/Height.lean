@@ -16,8 +16,6 @@ four-point bound. Call a point *clean* if of height zero.
 noncomputable section
 namespace OAI.NumberTheory.HeckeWeil.AR
 
-open scoped unitInterval
-
 namespace GoodHeight
 
 variable {ι : Type*} {ν : ι → ℝ}

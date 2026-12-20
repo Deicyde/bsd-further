@@ -20,7 +20,6 @@ noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM
 open Moment Filter
 open Real (exp)
-open scoped Topology
 
 /-- Order-comparable to origin (within additive cost `b`). -/
 structure Collar (X : Plate) (x : X) (b : ℝ) : Prop where

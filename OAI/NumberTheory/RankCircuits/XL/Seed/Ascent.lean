@@ -7,11 +7,9 @@ public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Seed
-open scoped Classical
 
 /-! Growth conditions on vertical strips, and the Archimedean factor. -/
 
-open DirSeries Filter
 open scoped Topology ComplexConjugate
 
 open scoped Real

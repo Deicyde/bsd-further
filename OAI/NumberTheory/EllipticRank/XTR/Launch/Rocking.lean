@@ -67,7 +67,6 @@ theorem jog_step (k : Jog) :
       min_eq_left ((div_le_one (by trop)).mpr (by trop))]
   field_simp [show K ≠ 0 by trop]
 
-open Classical in
 /-- Scalar shift: jog for plus; `-center - jog` for minus. -/
 def offset (G : Scale) [Deep G] (s : Bit) (j k) :=
   if s = plus then jog k else -(point G j + jog k)

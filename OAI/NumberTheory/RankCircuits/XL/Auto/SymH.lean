@@ -16,8 +16,6 @@ namespace OAI.NumberTheory.RankCircuits.XL.Auto
 
 
 open Nat (Primes)
-open Filter
-open scoped Topology
 
 variable (p : Primes) (t : Primes → ℤ_[p])
 

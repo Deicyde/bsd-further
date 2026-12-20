@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 import OAI.NumberTheory.BSD.RADCOM.Cat.Length.Product
 public import OAI.NumberTheory.BSD.RADCOM.C10.Qry.Product
@@ -75,8 +76,6 @@ lemma loss_sum [DecidableEq J] (v : J → ℕ) (F : Finset J → ℝ)
     specialize ih (fun i hi k hk => (ha k hk).trans (hmin i hi))
     rw [Finset.sum_insert hj]
     linarith [hstep S j ⟨hj, hmin, ha⟩]
-
-open scoped Classical
 
 variable [DecidableEq J]
 

@@ -17,7 +17,6 @@ trace and addition identities.
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM
 open Set Filter MeasureTheory OAI.NumberTheory.HeckeWeil.AR
-open scoped Topology
 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
 variable {X : Type*} [Flags X]

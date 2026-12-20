@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Transport.Potential
 
@@ -9,8 +10,6 @@ open NSA Growth HX HX.Obj
 set_option synthInstance.maxSize 4096
 variable {G H : Scale} {κ : HX.Sig G} {C : HX G κ} {κ₂ : HX.Sig H} {E : HX H κ₂}
 variable {V : E.Obj} {O : C.Obj} (v : Vertical ledgerD V O)
-
-open ScaleSeq
 
 namespace Plateau
 variable {v} {tokens : V.Sector → Prop} (p : Plateau v tokens)

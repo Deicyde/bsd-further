@@ -13,7 +13,6 @@ public import OAI.NumberTheory.Transcendence.Arith.Place.Product
 namespace OAI.NumberTheory.HeckeWeil.Flats.Barrier
 
 open OAI.NumberTheory.Transcendence Tensor Arith OAI.NumberTheory.HeckeWeil.T
-open MeasureTheory Filter
 open scoped Classical
 
 variable {k : ℕ} {H : ExactPrice (Point k) ℚ}

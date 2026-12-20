@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -9,8 +10,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Harp
 
 open NSA Growth ScaleSeq Igneous
-
-open Arena Tally
 
 /-- Coldness multiplier. -/
 def cold (t : ℝˢ) := topS.res (hexp (-t))

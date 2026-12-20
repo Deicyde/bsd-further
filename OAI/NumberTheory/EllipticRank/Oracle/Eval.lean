@@ -8,7 +8,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.NSA
 
 universe u v w
-open Growth
 
 namespace Oracle
 variable {full : Prop} (ω : Observer full)

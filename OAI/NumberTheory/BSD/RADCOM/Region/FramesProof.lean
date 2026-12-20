@@ -7,7 +7,6 @@ import OAI.NumberTheory.BSD.RADCOM.HMat.Tactic
 public noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.HMat.RegionProof
-open Filter Topology
 open scoped Quaternion
 
 variable {ι κ η : Type} {I J C D W Z : HMat ι}

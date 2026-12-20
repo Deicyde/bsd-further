@@ -17,7 +17,6 @@ Shrinking width is the same as intersection with the relevant packet.
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.C04.Overlap
-open Filter
 
 /-- Triangle area polynomial, used for 0 ≤ a ≤ t. -/
 def area (t a : ℝ) : ℝ := t*a - a^2/2

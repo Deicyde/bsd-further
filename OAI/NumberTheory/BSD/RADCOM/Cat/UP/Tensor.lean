@@ -20,7 +20,6 @@ denominators in all slots.
 
 noncomputable section
 open Filter OAI.NumberTheory.HeckeWeil.AR
-open scoped Topology
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet.UP
 
 variable {ι : Type*} {U : Ultrafilter ι}

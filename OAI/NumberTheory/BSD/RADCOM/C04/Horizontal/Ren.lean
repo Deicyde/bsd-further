@@ -65,8 +65,6 @@ lemma hpull_cut (ha : A.PD s) (hp : CanPull A P) :
   rw [← W.hpull_comp E (CanPull.diagId ha) (by rw [ha.on.pull_diagId]; exact hp),
     W.hpull_diagId E ha, ha.on.pull_diagId, Arr.comp_id (W.hpull_on ..).src]
 
-open CategoryTheory AG.Space
-
 end OAI.NumberTheory.BSD.RADCOM.Coh
 
 namespace OAI.NumberTheory.BSD.RADCOM.Coh

@@ -15,7 +15,6 @@ set_option synthInstance.maxSize 4096
 
 
 namespace Station
-open Params Chassis Sheets Plates Trial Factory
 
 open RateGrid
 open HX.Obj

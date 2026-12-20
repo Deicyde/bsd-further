@@ -19,11 +19,9 @@ set_option synthInstance.maxSize 4096
 open HX DeskTheory
 
 namespace Boat
-open Params
 set_option linter.unusedSectionVars false
 variable [PrismAPI] (z : Boat) [Fair z] {p : HPrime}
 
-open HX.Obj
 variable {o : Obs z.G} {x y : z.Bit o}
 variable {z} {X Y Z : z.Stage} {K L M N P Q : z.soil p}
 
@@ -51,10 +49,7 @@ lemma Paints.quoMap (h : Paints X Y f N r) (l : f.image U ≤ V)
 
 end Boat
 
-open HX DeskTheory
-
 namespace Boat
-open Params
 set_option linter.unusedSectionVars false
 variable [PrismAPI] (z : Boat) [Fair z] {p : HPrime} {x : ℝˢ}
 

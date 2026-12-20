@@ -12,7 +12,6 @@ namespace OAI.NumberTheory.HeckeWeil.G
 
 namespace Dup
 open OAI.NumberTheory.HeckeWeil.AR Web Filter
-open scoped Topology
 
 variable {F : Frame} {A T : F} {W : Web F}
 

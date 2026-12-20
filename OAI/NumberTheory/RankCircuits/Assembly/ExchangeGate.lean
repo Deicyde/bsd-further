@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 
@@ -9,9 +10,7 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Assembly
 
-open Filter Real
 open NSA Growth
-open scoped Topology
 
 
 open HX HX.Obj

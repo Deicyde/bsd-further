@@ -20,7 +20,6 @@ namespace OAI.NumberTheory.Transcendence.Schanuel.TensorPrice
 open Tensor
 open scoped Classical
 
-open Filter Topology
 open scoped Pointwise
 
 variable {K S S' I X : Type} [Field K]

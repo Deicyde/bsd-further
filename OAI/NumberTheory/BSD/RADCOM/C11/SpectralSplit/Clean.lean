@@ -19,7 +19,6 @@ noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C11.Spectrum.Split
 
 open OAI.NumberTheory.HeckeWeil.AR Set Filter MeasureTheory
-open scoped Topology
 
 variable {L : Type*} [RankLat L] {b d : Deg L ℝ} {s t : ℝ} {x y : L}
 

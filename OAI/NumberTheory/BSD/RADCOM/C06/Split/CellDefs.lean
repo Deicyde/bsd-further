@@ -8,7 +8,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C06.Split.Retention
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Split
-open OAI.NumberTheory.HeckeWeil.AR Sheet
 variable {W : Coh} {P : W.C.Ob} {x y : W.G.Cut}
 
 /-- A regular interval. -/

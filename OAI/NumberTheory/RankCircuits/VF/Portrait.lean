@@ -67,8 +67,6 @@ theorem portrait [SQ.Soundness] (hs : s.Good z.torque.f) :
     z.torque.Portrait s (o.K z.torque.len) (o.Y s) :=
   d.post_portrait (torquePost z) hs
 
-open Tally
-
 theorem sectionCost_bound {x} (wx : Wide x) :
     sectionCost z x (o.K x) ≤ z.main.G.res (Q 4300) := by
   have ma : z.main.G.Mod amplitude := by trop only

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Dusk.ExtendOps
 public import OAI.NumberTheory.BSD.RADCOM.C02.Dusk.Swing
@@ -12,8 +13,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.Dusk
 
 open Filter OAI.NumberTheory.RankCircuits Spectrum Momentum MeasureTheory
 open scoped RealInnerProductSpace Pointwise
-
-open Topology
 
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {S : Scene} {p : Nat.Primes} {α : Type}

@@ -205,8 +205,6 @@ Capacity estimates in the face/shape language.
 
 namespace OAI.NumberTheory.BSD.RADCOM.C05.Shape
 
-open Filter Topology
-
 variable {k : Kinds} {s t : Shape k} {F G P Q : Face} {A B : HMat ℕ} {rw rw' : Bool}
 
 theorem IsFace.isCost (h : s.IsFace F) : s.I.IsCost F.cost :=

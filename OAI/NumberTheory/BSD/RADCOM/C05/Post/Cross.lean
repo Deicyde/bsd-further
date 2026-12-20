@@ -18,7 +18,6 @@ public section
 
 namespace OAI.NumberTheory.BSD.RADCOM.C05
 
-open Sheet
 open scoped Classical
 
 variable {T : Tower} {C : Sheet} {W : World T C}

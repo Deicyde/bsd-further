@@ -11,7 +11,6 @@ import OAI.NumberTheory.HeckeWeil.G.Mix
 namespace OAI.NumberTheory.BSD.RADCOM.C02.Sync
 
 open OAI.NumberTheory.HeckeWeil AR G Filter
-open scoped Topology
 
 open Finset
 open scoped BigOperators

@@ -13,7 +13,6 @@ open OAI.NumberTheory.RankCircuits
 open DeskTheory DeskTheory.Proof
 open Flow (Test Read Ctx)
 open Filter
-open scoped Topology NumberField
 
 namespace Env
 variable {E : Env}

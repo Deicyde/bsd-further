@@ -12,7 +12,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Classic
 
 open OAI.NumberTheory.Transcendence.MixedTate.Modular Filter
-open scoped Real
 
 variable {M : ℕ} [NeZero M] {a : ℕ → ℂ}
 

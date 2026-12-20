@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 import OAI.NumberTheory.BSD.RADCOM.C04.Slot.Split
@@ -118,8 +119,6 @@ end Couple
 end Scene
 
 /-! ## In a weak RF -/
-
-open Coh Sheet Table
 
 variable {W : Coh} [W.Here] [W.TorComplete] {P : GoodSet} {F : W.C.RF}
   (h : F.WeakRF P) {p : Nat.Primes} (hp : p ∈ P) (w : ℝ)

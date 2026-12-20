@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C13.Conservation.Defs
 
@@ -15,8 +16,6 @@ involving quaternionic tests, is separate.
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C13.Conservation
-
-open Sheet
 
 variable {T : Tower} {W : Coh} {d : ℕ}
 

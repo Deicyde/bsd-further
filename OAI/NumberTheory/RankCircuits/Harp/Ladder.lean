@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Harp.Octave
@@ -17,8 +18,6 @@ variable {E : Env} {q b : ℝˢ}
 theorem smul_up (s : Rod E) (i j) :
     octave E j • up s i = up s (i+j) := by
   standardize; rw [pow_add,mul_comm,mul_smul]
-
-open Classical
 
 /-- Highest emitted rung. -/
 @[internal] def peak (E : Env) (q b : ℝˢ) : ℕˢ :=

@@ -21,7 +21,6 @@ noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM
 
 namespace Sheet.Map
-open Arr
 
 variable {C D : Sheet}
 

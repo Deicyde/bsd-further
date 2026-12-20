@@ -12,8 +12,6 @@ public section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Energy.Form
 
-open C11
-
 variable {β : Beta}
 variable {I R : Type} [Fintype I] [DecidableEq I] [Fintype R] [DecidableEq R]
 

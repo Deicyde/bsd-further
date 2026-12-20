@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.Fiber.Glacier.Charts
 /- Following Taylor–Wiles et al. -/
@@ -6,8 +7,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Fiber.Glacier
 open Auto Auto.GL2
 open Nat (Primes)
-open Filter
-open scoped Topology
 
 /-!
 Graph-type reads: principal congruence vectors detected by upper averages.

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Speed.Box.Rotation
 
@@ -16,8 +17,6 @@ passport (array of received packets).
 noncomputable section
 
 namespace OAI.NumberTheory.HeckeWeil.Flats.Speed.Box
-open Stamp
-open scoped Classical
 
 namespace Data
 variable {c : Scale} (g : Data c) (f : Focus c)

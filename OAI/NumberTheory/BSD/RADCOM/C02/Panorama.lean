@@ -19,7 +19,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.Rostrum.Bureau
 
 open OAI.NumberTheory.RankCircuits DeskTheory Spectrum Sharp Real NumberField Fan
 open Filter Topology
-open scoped RealInnerProductSpace
 
 variable {F : Type} [Field F] [NumberField F]
 

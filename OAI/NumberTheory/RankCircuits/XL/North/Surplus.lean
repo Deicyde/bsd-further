@@ -9,7 +9,6 @@ import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
 public section
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.North.Over
-open Function Filter Topology
 
 variable (p : Nat.Primes)
 

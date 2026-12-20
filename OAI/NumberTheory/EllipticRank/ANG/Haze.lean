@@ -10,7 +10,6 @@ noncomputable section
 namespace OAI.NumberTheory.EllipticRank.ANG
 
 open OAI.NumberTheory.RankCircuits Spectrum DeskTheory Wind
-open scoped NumberField
 
 variable {S : Scene} {ι : Type} [Fintype ι]
 variable {α : Type} {p : Nat.Primes}

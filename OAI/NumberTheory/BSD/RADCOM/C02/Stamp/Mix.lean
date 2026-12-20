@@ -8,9 +8,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C02.Stamp.Tour
 
 @[expose] public noncomputable section
 
-open Filter
-open OAI.NumberTheory.BSD.RADCOM.Layout
-
 namespace OAI.NumberTheory.BSD.RADCOM.Stamp
 
 variable {K : Type} [Field K] [CharZero K] {I : Type 1} {S : Setup K I}

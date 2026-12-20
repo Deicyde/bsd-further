@@ -10,7 +10,6 @@ import Mathlib.NumberTheory.NumberField.ClassNumber
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Seed
 open NumberField
-open scoped Classical
 
 /-! Finite ray groups and smooth quotients. -/
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Gal.Polish
@@ -10,8 +11,6 @@ public import OAI.NumberTheory.RankCircuits.XL.Gal.Spray
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.XL.Gal
-
-open North
 
 
 variable {p q : Nat.Primes} {ι : Type}

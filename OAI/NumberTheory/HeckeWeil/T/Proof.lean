@@ -8,7 +8,6 @@ import OAI.NumberTheory.HeckeWeil.T.Volume
 namespace OAI.NumberTheory.HeckeWeil.T
 
 open OAI.NumberTheory.Transcendence.Schanuel
-open scoped Classical
 
 /-- Prices for the table construction and estimates for the separation argument. -/
 public theorem api : API where

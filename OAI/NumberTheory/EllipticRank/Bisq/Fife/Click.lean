@@ -15,7 +15,6 @@ set_option synthInstance.maxSize 4096
 
 variable {z : Archive}
 open Igneous.Radio Ramp
-open scoped Rack
 
 variable {I : NSA.Obj.{0}} [HFinite I] [Nonempty I] [Testable I]
 

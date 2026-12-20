@@ -21,7 +21,6 @@ namespace OAI.NumberTheory.RankCircuits.XL.Analytic
 
 namespace FieldChart
 open UpperHalfPlane OAI.NumberTheory.Transcendence.MixedTate.Elliptic MCurve
-open scoped LaurentSeries
 
 open HahnSeries
 variable {v : AbsoluteValue ℂ ℝ}

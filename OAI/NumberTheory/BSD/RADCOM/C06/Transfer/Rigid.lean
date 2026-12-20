@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.Transfer.StateRight
 public import OAI.NumberTheory.BSD.RADCOM.C04.Packet.Pricing
@@ -13,8 +14,6 @@ import OAI.NumberTheory.BSD.RADCOM.C03.NeutralScale
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.C06.Transfer
-
-open Sheet
 
 variable {W : Coh} [W.Coords] {P : GoodSet} [W.RRegular P] {E : Curve}
 

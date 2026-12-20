@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C02.Market.Buckets.Slices
@@ -15,9 +16,6 @@ noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.TPM.Bucketing
 
 open OAI.NumberTheory.Transcendence.Tensor OAI.NumberTheory.RankCircuits ScoreSector Filter
-open scoped Classical
-
-open Config
 
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {D : Deck E} {K : Type} [Field K] {t : ℕ+}

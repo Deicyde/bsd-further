@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: station refactoring. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Lanes
@@ -9,8 +10,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Square
 
 open NSA Growth
-
-open HX NumberField Classical
 
 namespace Chassis
 variable (z : Chassis)

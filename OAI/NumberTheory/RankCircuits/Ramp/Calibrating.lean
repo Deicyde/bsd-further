@@ -18,7 +18,6 @@ namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous
 
-open Arena.Pt
 variable {g : Scale} {A : Arena g} {V : A.Obj}
 
 namespace Sample

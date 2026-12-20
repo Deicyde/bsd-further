@@ -39,7 +39,6 @@ inductive Packed (A : Assembly ι α)
 | pack (s : Finset ι) (x : α) (h : A.good s x)
 
 open Packed
-open scoped Classical
 
 instance : One A.Packed := ⟨pack _ _ A.unit_good⟩
 

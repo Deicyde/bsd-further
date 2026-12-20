@@ -8,7 +8,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C07.E.Intensity
 
 @[expose] public section
 open Set Filter
-open scoped Topology
 
 namespace OAI.NumberTheory.BSD.RADCOM.Profile
 

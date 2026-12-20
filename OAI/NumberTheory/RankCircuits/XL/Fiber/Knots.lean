@@ -14,7 +14,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Fiber
 
 open Analytic North Silk Auto
-open North.Over
 open Nat (Primes)
 open Analytic.FieldChart (stopDelta stopDelta_eq)
 

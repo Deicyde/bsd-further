@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.LocLen.Defs
 import OAI.NumberTheory.BSD.RADCOM.Cat.LocLen.Basic
@@ -19,8 +20,6 @@ in any sheet with local length, and requires no supply of scalars.
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet
-
-open OAI.NumberTheory.HeckeWeil.AR
 
 variable {C : Sheet} {ι : Type*}
 

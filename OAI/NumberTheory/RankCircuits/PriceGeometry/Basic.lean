@@ -14,7 +14,6 @@ noncomputable section
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis.Price
 
 open OAI.NumberTheory.Transcendence.Tensor OAI.NumberTheory.RankCircuits
-open Filter Topology
 open scoped Classical
 
 variable {S T U K X : Type} [Field K] {v : AbsoluteValue K ℝ}

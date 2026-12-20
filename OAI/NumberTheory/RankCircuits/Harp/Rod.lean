@@ -27,7 +27,6 @@ abbrev Cols (r : Rack) := r.Tile → r.Col → ℤ
 
 abbrev Cord (r : Rack) := r.Tile → r.Axis → ℤ
 
-open Classical in
 def insertCord (a : r.Row) (v : r.Cols) : r.Cord :=
   fun b x => if x.1 = a then v b x.2 else 0
 

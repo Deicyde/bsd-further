@@ -8,8 +8,6 @@ public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.LT.Bank
 
-open Filter Topology
-
 variable {G : Type} [Group G] [TopologicalSpace G]
 variable {ι : Type} {X : ι → Type} [∀ i, Group (X i)] [∀ i, TopologicalSpace (X i)]
 variable (b : Bank G X) {s t : Set ι}

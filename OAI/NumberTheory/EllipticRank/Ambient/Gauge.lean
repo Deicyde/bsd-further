@@ -62,7 +62,6 @@ end Relabel
 
 namespace Playhouse
 variable (z : Playhouse) (v : View)
-open FQ
 
 @[internal] def label (p : HPrime) : (z.input v).P := ★(p)
 

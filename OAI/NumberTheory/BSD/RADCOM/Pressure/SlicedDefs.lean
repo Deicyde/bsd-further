@@ -9,7 +9,6 @@ public import OAI.NumberTheory.BSD.RADCOM.Cat.Slice.Defs
 
 public section
 namespace OAI.NumberTheory.BSD.RADCOM.Deg
-open Sheet
 
 variable {C : Sheet} {V : Type*} [Sub V]
 

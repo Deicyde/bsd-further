@@ -14,7 +14,6 @@ noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM
 
 open Filter MeasureTheory Set
-open scoped ENNReal Topology
 open scoped Classical
 
 namespace Sheet.Ob.Hom
@@ -171,8 +170,6 @@ lemma cut_eq_bot (hs : MeasurableSet s) : L.cut s = ⊥ ↔ L.law s = 0 := by
 lemma cut_eq_full (hs : MeasurableSet s) : L.cut s = X.full ↔ ∀ᵐ x ∂L.law, x ∈ s := by
   rw [← L.cut_univ, L.cut_eq_iff hs .univ, eventuallyEqSet_univ]
   rfl
-
-open scoped symmDiff
 
 lemma gap_cut (hs : MeasurableSet s) (ht : MeasurableSet t) :
     gap (L.cut s) (L.cut t) = L.law.real (s \ t) := by

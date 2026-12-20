@@ -14,7 +14,6 @@ open NSA Growth HX
 set_option synthInstance.maxSize 4096
 
 section
-open HX.Obj
 variable {G : Scale} {κ : Sig G} {C : HX G κ} {o : Obs G}
 variable {X Y Z X' Y' Z' : C.Obj}
 variable {r : Trace X X'} {s : Trace Y Y'} {t : Trace Z Z'}

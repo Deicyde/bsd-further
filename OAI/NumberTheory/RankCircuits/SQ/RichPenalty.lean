@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.SQ.Penalty
 public import OAI.NumberTheory.RankCircuits.Rich.Meet
@@ -11,12 +12,9 @@ set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.SQ
 
 open Growth NSA Tally HX
-open scoped Classical
 
 set_option synthInstance.maxSize 4096
 set_option autoImplicit false
-
-open HX.Obj
 
 variable {G : Scale} {κH : HX.Sig G} {H : HX G κH} [H.Wealth]
   {I : NSA.Obj.{0}} {P : NSA.Obj.{3}}

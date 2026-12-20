@@ -9,7 +9,6 @@ noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Gate
 
 open Wind Housing
-open scoped Classical
 
 /-!
 Each row receives translation from the preceding row. The `fuelSite`

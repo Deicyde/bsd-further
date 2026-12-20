@@ -17,7 +17,6 @@ import OAI.NumberTheory.BSD.RADCOM.C05.Energy.Side
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C11.CAL
 open Energy OAI.NumberTheory.HeckeWeil.AR FrameBridge Filter
-open scoped Topology
 
 variable [SectionBasic]
 

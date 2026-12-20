@@ -11,7 +11,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Classic
 open CongruenceSubgroup ModularForm UpperHalfPlane MatrixGroups
 open OAI.NumberTheory.Transcendence.MixedTate.Modular
-open OAI.NumberTheory.Transcendence.MixedTate.Elliptic.MCurve
 open Auto
 
 def rational : QG →* G := GL2.toGL.toMonoidHom.comp QG.toGL2

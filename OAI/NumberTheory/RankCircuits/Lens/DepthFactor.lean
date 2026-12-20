@@ -92,7 +92,5 @@ theorem depth_eq {p : HPrime} (hp : p ∈ S) :
 
 variable [z.G.Light S]
 
-open Tally
-
 end Station.LensCross
 end OAI.NumberTheory.RankCircuits.Square

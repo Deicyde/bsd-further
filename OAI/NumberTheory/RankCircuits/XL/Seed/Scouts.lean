@@ -72,7 +72,6 @@ lemma prime_gt (n : ℕ) : ∀ᶠ p : Nat.Primes in cofinite, n < p.val :=
   (Set.finite_Iic n).preimage (f := fun p : Nat.Primes ↦ p.val) (fun _ _ _ _ ↦ Subtype.ext)
     |>.subset (fun p h ↦ show p.val ≤ n from not_lt.mp h)
 
-open Topology in
 theorem fillChebot [Scout] : Chebot where
   often g S hs n := by
     obtain ⟨K,f,j,a,m,normal⟩ :=

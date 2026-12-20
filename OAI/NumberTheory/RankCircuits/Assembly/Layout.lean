@@ -12,7 +12,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Assembly
 
 open Filter Real
-open scoped Topology
 
 open Window MeasureTheory
 

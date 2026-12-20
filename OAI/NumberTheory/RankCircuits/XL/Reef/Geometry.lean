@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.Reef.Transport
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
@@ -5,8 +6,6 @@ public import Mathlib.FieldTheory.IsAlgClosed.Basic
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Reef
-
-open WeierstrassCurve
 
 variable {G : Type} [AddCommGroup G]
 

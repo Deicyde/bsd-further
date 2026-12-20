@@ -12,7 +12,6 @@ noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Coh.Book.Enc
 
 open OAI.NumberTheory.HeckeWeil AR Filter MeasureTheory Sheet ProbabilityTheory
-open scoped Topology
 
 variable {C : Sheet} [C.Length] [C.Complete]
 

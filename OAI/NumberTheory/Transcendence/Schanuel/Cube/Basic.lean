@@ -8,9 +8,7 @@ noncomputable section
 
 namespace OAI.NumberTheory.Transcendence.Schanuel.Cube
 
-open Tensor
 open TensorPrice
-open scoped Classical BigOperators
 
 variable {K S : Type} [Field K]
 

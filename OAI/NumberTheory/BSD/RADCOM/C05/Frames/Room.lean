@@ -14,7 +14,6 @@ And their preservation in refinement moves.
 @[expose] public section
 noncomputable section
 
-open Filter
 open scoped RealInnerProductSpace Topology
 
 namespace OAI.NumberTheory.BSD.RADCOM.Frames

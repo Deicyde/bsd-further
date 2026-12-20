@@ -12,7 +12,6 @@ namespace OAI.NumberTheory.HeckeWeil.T
 
 open OAI.NumberTheory.Transcendence Tensor Arith
 open Filter
-open scoped Classical
 
 variable {E K : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [Field K] [NumberField K]

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C04.Diagonal.Kite
@@ -84,8 +85,6 @@ theorem excess_comap (ha : W.Bundle A) (hy : W.Reg B Y)
   rw [gap_eq_sup, sup_comm, gap_eq, inf_of_le_right h] at hv
   unfold Coh.qdeg at *
   linear_combination hc + hi + T * hv
-
-open Topology
 
 variable {E : Curve} {m : Move E} {c d : ℝ}
 

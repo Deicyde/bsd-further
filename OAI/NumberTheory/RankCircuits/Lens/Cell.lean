@@ -114,7 +114,6 @@ theorem Cell.mu_le (c : s.Cell l r) : s.muOn l r ≤ (s.t/s.a) * (r-l) := by
     constructor <;> cash [s.clip_bounds x,s.a_pos]
   cash [bounds l,bounds r,s.t_pos] unfold [nuOn,nu]
 
-open scoped Classical in
 /-- Restrict to a cell of positive width. Outside valid inputs returns s. -/
 @[internal] def trim (s : Slot) (l r : ℝˢ) : Slot :=
   ★(if h : s.a ≤ l ∧ l < r ∧ r ≤ s.b then

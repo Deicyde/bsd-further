@@ -11,7 +11,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C14.NFlag.Basic
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Coh
-open Sheet
 
 variable (W : Coh) [W.Metric]
 

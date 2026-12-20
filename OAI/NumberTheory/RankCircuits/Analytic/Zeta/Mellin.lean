@@ -13,7 +13,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Zeta
 
 open Real Set MeasureTheory NumberField Module
-open scoped ENNReal
 
 variable (K : Type*) [Field K] [NumberField K]
 

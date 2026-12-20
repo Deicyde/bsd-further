@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C02.Market.Fork.Evaluation
@@ -24,8 +25,6 @@ open scoped Classical RealInnerProductSpace
 open Real (exp)
 
 variable {S : Scene} {L : Type} [NormedField L]
-
-open Chip
 
 variable {F : Frame S}
 
@@ -470,8 +469,6 @@ open scoped Classical RealInnerProductSpace
 open Real (exp)
 
 variable {S : Scene} {L : Type} [NormedField L]
-
-open Chip
 
 variable {K α : Type} [Field K] [Finite α] [Nonempty α] {v : K →+* L} {W : XWorld S v α}
   {z w : Sig S L α}

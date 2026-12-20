@@ -15,7 +15,6 @@ noncomputable section
 namespace OAI.NumberTheory.HeckeWeil.AR
 
 namespace ELat
-open scoped ENNReal
 
 variable {X : Type*} [ELat X]
 

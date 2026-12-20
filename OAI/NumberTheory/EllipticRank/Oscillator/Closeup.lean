@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Gobo
 public import OAI.NumberTheory.EllipticRank.Oscillator.Bottle
@@ -19,8 +20,6 @@ theorem bottled_off_scrKey (P : z.k.mat z.Spect z.Spect)
   classical
   rw [Pas.strand_apply, ite_eq_right]
   exact fun e => h (by simp only [e])
-
-open Arena
 
 /-- Lift with zero leak for sufficiently cheap spectator tests. -/
 theorem Gobo.closeup {x : z.Z.Pt} (u : z.Gobo (actorTag z.E) x)

@@ -32,7 +32,6 @@ approximately split.
 
 namespace Dup
 open OAI.NumberTheory.HeckeWeil.AR Web Filter
-open scoped Topology
 
 variable {F : Frame} {A B S T U : F} {W : Web F}
 

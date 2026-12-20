@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.Pit.Pins
 public import OAI.NumberTheory.RankCircuits.XL.Pit.Slim
@@ -8,8 +9,6 @@ namespace OAI.NumberTheory.RankCircuits.XL.Pit
 open North Gal Function
 
 variable {p : Nat.Primes}
-
-open Module
 
 /-- A tame module, presented with a tame level through which inertia acts.
 Continuity on the rest not needed here. -/

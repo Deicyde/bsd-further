@@ -17,7 +17,6 @@ in a telescoping shape.
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Variation
 open OAI.NumberTheory.HeckeWeil.AR OAI.NumberTheory.ShaFiniteness C10 C10.DualVar Filter
-open scoped RealInnerProductSpace Topology
 
 variable {L : Type*} [RankLat L] {D : Type}
 

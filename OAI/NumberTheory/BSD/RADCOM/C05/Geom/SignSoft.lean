@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Geom.SignAction
@@ -11,8 +12,6 @@ import OAI.NumberTheory.ShaFiniteness.Flags.Convex
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet.Stack
 open OAI.NumberTheory.HeckeWeil.AR OAI.NumberTheory.ShaFiniteness
-
-open scoped Classical
 
 variable {C : Sheet} {ι : Type*} [Finite ι] (s : C.Stack ι)
 

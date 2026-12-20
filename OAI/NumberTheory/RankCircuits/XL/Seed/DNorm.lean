@@ -8,15 +8,12 @@ public import Mathlib.RingTheory.FractionalIdeal.Norm
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Seed
 open NumberField
-open scoped Classical
 
 /-! Norms of divisors and indices of lattices. -/
 
 variable {K : Type*} [Field K] [NumberField K]
 
 namespace D
-
-open scoped nonZeroDivisors
 
 def norm (I : D K) : ℚ := FractionalIdeal.absNorm I.fi.val
 

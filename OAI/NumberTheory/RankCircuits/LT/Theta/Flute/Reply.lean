@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.LT.Theta.Flute.Conductor
 public import OAI.NumberTheory.RankCircuits.LT.Base.Reps
@@ -6,8 +7,6 @@ public import OAI.NumberTheory.RankCircuits.LT.Base.Reps
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.LT
 
-open Filter Topology XL Seed North
-open scoped Classical
 variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L]
 variable {r : Row} {p : Nat.Primes}
 

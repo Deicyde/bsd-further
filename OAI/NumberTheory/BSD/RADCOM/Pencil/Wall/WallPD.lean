@@ -37,8 +37,6 @@ end HMat
 
 namespace Pen
 
-open HMat
-
 lemma dpDom_subset_wallDom : dpDom s ⊆ wallDom s :=
   fun _ h => (mem_dpDom.mp h).wallPD
 

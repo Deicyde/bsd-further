@@ -8,8 +8,6 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 @[expose] public section
 noncomputable section
 
-open scoped ComplexConjugate
-
 namespace OAI.NumberTheory.Transcendence
 
 /-- The Tate period (comparison direction Betti homology to de Rham homology). -/

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.LEX.Mix
@@ -12,8 +13,6 @@ namespace OAI.NumberTheory.EllipticRank.LEX
 open OAI.NumberTheory.RankCircuits
 open DeskTheory DeskTheory.Proof
 open Flow (Test Read Ctx)
-open Filter
-open scoped Topology NumberField
 
 namespace Env
 variable {E : Env}

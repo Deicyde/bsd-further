@@ -10,7 +10,6 @@ public import OAI.NumberTheory.BSD.RADCOM.Cat.Weave.Zip
 public section
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet.Weave
 open Arr Ob Finset
-open scoped Classical
 variable {C : Sheet} {ι κ : Type*}
 
 variable [C.Tensor]

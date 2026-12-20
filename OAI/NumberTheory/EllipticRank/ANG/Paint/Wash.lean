@@ -142,8 +142,6 @@ lemma add (h : Wash a k T r d x s) (j : Wash a k T r d y t) :
 
 end Wash
 
-open LEX
-
 lemma tint_lit [WAPI] {E : Studio ι} [IsGalois ℚ E.K]
     {T : SKU E.K A} {c : E.lex.Chart} {f : E.Ω → α} {g : E.Ω → β} {d : DeskTheory.Proof.Station E.C α}
     (h : c.Tints f g d)

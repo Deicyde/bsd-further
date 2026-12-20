@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Frames.RefineCharge
@@ -5,9 +6,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C05.Frames.Tactic
 
 @[expose] public section
 noncomputable section
-
-open Filter
-open scoped RealInnerProductSpace Topology
 
 namespace OAI.NumberTheory.BSD.RADCOM.Frames
 

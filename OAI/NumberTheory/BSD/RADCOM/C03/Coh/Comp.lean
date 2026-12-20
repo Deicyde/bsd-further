@@ -9,7 +9,6 @@ public import OAI.NumberTheory.BSD.RADCOM.Cat.Maps.Ext
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Coh.Map
-open Sheet
 
 variable {U W V Z : Coh} [U.Strict] [W.Strict] [V.Strict] [Z.Strict]
 

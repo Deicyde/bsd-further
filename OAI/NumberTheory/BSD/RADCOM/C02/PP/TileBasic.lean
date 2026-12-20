@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.PP.Tile
 public import OAI.NumberTheory.BSD.RADCOM.C02.PP.MatBasic
@@ -8,9 +9,6 @@ import Mathlib.LinearAlgebra.Matrix.Trace
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.PP
-
-open Layout Moment
-open scoped ENNReal
 
 /-! ## Dimension -/
 

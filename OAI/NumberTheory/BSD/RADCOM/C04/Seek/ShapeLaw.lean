@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Seek.Shape
 public import OAI.NumberTheory.BSD.RADCOM.C04.Seek.SimLaw
@@ -84,8 +85,6 @@ lemma flat (hc : s.Legal c) :
     exact canonical_le_canonical.mpr a.nonneg
   · rw [cut_canonical]
     exact a.has_cut ht
-
-open MeasureTheory
 
 omit h in
 private lemma score_inter (R : ℝ) (a b : Sim E g) (ht : a.box.h = b.box.h) (co : a.c = b.c)

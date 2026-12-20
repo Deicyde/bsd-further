@@ -200,7 +200,6 @@ end OAI.NumberTheory.RankCircuits.Window
 
 namespace OAI.NumberTheory.BSD.RADCOM.C09.Energy
 
-open OAI.NumberTheory.RankCircuits
 variable {G : QGroup} {B : EvalBase} {x a b : ℝ} {u : ℍ} {P Q : Profile G}
 
 def cellBand (x : ℝ) := Band.ofEll x step step_pos step_small
@@ -284,7 +283,6 @@ end OAI.NumberTheory.BSD.RADCOM.C09.Energy
 
 namespace OAI.NumberTheory.BSD.RADCOM.C09.Energy.Angular
 
-open OAI.NumberTheory.RankCircuits
 variable {G : QGroup} {B : EvalBase} {x a b : ℝ} {u : ℍ} {P Q : Profile G}
 
 def Projects (μ : Measure ℍ) : Prop :=
@@ -412,7 +410,6 @@ end OAI.NumberTheory.BSD.RADCOM.C09.Energy
 
 namespace OAI.NumberTheory.BSD.RADCOM.C09.Energy.Angular
 
-open OAI.NumberTheory.RankCircuits
 variable {G : QGroup} {B : EvalBase} {x a b : ℝ} {u : ℍ} {P Q : Profile G}
 variable (R : Rotation B G) (T : Finset B.good)
 
@@ -504,7 +501,6 @@ end OAI.NumberTheory.BSD.RADCOM.C09.Energy.Angular
 
 namespace OAI.NumberTheory.BSD.RADCOM.C09.Energy.Angular
 
-open OAI.NumberTheory.RankCircuits
 variable {μ : Measure ℍ}
 
 lemma trim {D : ℝ} (hd : 0 ≤ D) (hi : Integrable (fun u : ℍ => ‖u‖^2) μ)
@@ -547,7 +543,6 @@ lemma approx (S : Set Nat.Primes) (θ : Nat.Primes → ℝ) (x c : ℝ)
 
 end OAI.NumberTheory.BSD.RADCOM.C09.Energy.Angular
 
-open OAI.NumberTheory.RankCircuits
 namespace OAI.NumberTheory.BSD.RADCOM.C09.Energy
 
 variable {G : QGroup} {B : EvalBase} {P Q : Profile G} {x a b : ℝ} {u : ℍ}
@@ -693,9 +688,6 @@ end OAI.NumberTheory.BSD.RADCOM.C09.Energy
 /-! ## Removing finitely many primes -/
 
 namespace OAI.NumberTheory.RankCircuits.Window
-
-open Filter Set Real
-open scoped Topology
 
 /-- Removing finitely many primes changes only a bounded range of shifts. -/
 public lemma mixed_shrink {S V : Set Nat.Primes} {θ φ : Nat.Primes → ℝ}

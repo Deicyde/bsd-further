@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Auto.Boundary
@@ -22,8 +23,6 @@ open Nat (Primes)
 open Filter
 open scoped Topology
 
-
-open scoped OnePoint
 
 /-- A choice of visible endpoints. -/
 structure Palette (ok : GA → P → Prop) : Prop where

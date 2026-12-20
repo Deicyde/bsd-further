@@ -7,7 +7,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.XTR.Lookup
 open Equiv
-open scoped Classical
 
 /-! Respecting an arbitrary partition. -/
 

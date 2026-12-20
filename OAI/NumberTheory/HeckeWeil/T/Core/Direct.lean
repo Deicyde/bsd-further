@@ -7,7 +7,6 @@ public import OAI.NumberTheory.HeckeWeil.T.Width.Basic
 
 namespace OAI.NumberTheory.HeckeWeil.T
 
-open OAI.NumberTheory.Transcendence Tensor
 open OAI.NumberTheory.ExtendedRiemannHypothesis (View soft)
 open scoped Classical
 

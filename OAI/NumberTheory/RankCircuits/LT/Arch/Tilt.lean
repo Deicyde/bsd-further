@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.LT.Arch.MeasureRest
@@ -13,8 +14,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.LT
 
-open MeasureTheory Set Filter Topology
-open scoped ContDiff ComplexConjugate
 open XL.Auto GL2
 
 namespace Arch

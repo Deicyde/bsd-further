@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Auto.SymH
@@ -15,8 +16,6 @@ namespace OAI.NumberTheory.RankCircuits.XL.Auto
 
 
 open Nat (Primes)
-open Filter
-open scoped Topology
 
 /-- Finite width at fixed level and denominator, and torsion property. -/
 class Width : Prop where

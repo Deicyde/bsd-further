@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Music.Write
 public import OAI.NumberTheory.EllipticRank.XTR.Sigma
@@ -86,7 +87,6 @@ variable {I : NSA.Obj.{0}} [HFinite I]
         (v = indicator s ∧ Preserves g s) ∨
         (v = indicator s (-1) ∧ Preserves g (oppSet s))))
 
-open Classical in
 /-- Target normalized statistic (normal or zero). -/
 def ideal (b : Bit) (a : Key) (v w : Pad p) : ℝˢ :=
   if b = off then Normal.htail (sigma (play v) (play w)) (note a) ^ 2 else 0
@@ -98,7 +98,6 @@ def ideal (b : Bit) (a : Key) (v w : Pad p) : ℝˢ :=
   have h := Sigma.mild (by trop [p.size]) (play_mod v) (play_mod w)
   unfold ideal; split <;> trop
 
-open Classical in
 /-- Statistic of flag pair. -/
 def hear (b : Bit) (a : G.R) (X Y : V.Flag) : G.R :=
   if b = off then X.tail Y a ^ 2 else X.d Y ^ 2

@@ -14,7 +14,6 @@ open Flow (Test)
 open LEX LEX.Env LEX.Env.Trace
 open ANG hiding tap
 open Wind hiding Chart
-open scoped Classical
 
 /-- A good trace/foot pair for entropy estimates. -/
 structure Frame (t : Theater) (r : Shard) where

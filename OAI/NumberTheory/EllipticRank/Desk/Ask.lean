@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Desk.Hit
 public import OAI.NumberTheory.EllipticRank.ScaleOracle
@@ -12,10 +13,8 @@ set_option synthInstance.maxSize 4096
 attribute [local implicit_reducible] Knobs.prod Knobs.pi
 
 namespace Roost
-open FQ
 variable (z : Roost) {x y : ℝˢ} {s : Slot}
 attribute [local implicit_reducible] Params.ports Params.loft Params.basic Params.bigger Params.cuff
-open Flux
 
 lemma lane_bound : receipt.Mod (hlog (hcard z.M.L)) := by
   have p : (1 : ℝˢ) ≤ hcard z.M.L := by trop

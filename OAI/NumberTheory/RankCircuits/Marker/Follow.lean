@@ -7,7 +7,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Igneous
 open EC NSA Growth ScaleSeq
-open Matrix
 
 open MatTrop
 

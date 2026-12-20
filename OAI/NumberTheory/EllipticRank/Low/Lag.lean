@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Low.Ticker
 
@@ -16,8 +17,6 @@ open Obj Cable
 namespace Shoot
 
 variable {r : Reel} {q : Cold r.C} (s : Shoot q) {a b : r.sig.Wire}
-
-open Classical
 
 def Rising (U : Film s.hall a) :=
   ∀ ⦃i j⦄, tick i ≤ tick j → U.frame i ≤ U.frame j

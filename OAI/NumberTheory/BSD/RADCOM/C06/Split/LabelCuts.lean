@@ -103,7 +103,6 @@ public lemma cut_label (hs : MeasurableSet s) : h.label.cut s = u s := by
 end CutData
 
 open Filter MeasurableSpace
-open scoped Topology
 
 variable [C.Ranked] (L : Label X.End α)
 

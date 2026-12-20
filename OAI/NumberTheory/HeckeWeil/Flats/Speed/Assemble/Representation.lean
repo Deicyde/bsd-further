@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble.Level
 
@@ -9,8 +10,6 @@ public import OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble.Level
 noncomputable section
 
 namespace OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble
-
-open scoped Classical
 
 variable {c : Scale}
 

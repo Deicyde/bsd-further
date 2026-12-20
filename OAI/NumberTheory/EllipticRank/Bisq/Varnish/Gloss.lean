@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Bisq.Varnish.Cameo
 public import OAI.NumberTheory.EllipticRank.Bisq.Digest.Form
@@ -12,15 +13,12 @@ open Square Igneous NSA Growth ScaleSeq HX HX.Obj Archive Tally
 set_option synthInstance.maxSize 4096
 
 variable {z : Archive}
-open Igneous.Radio Ramp
-open scoped Rack
 
 variable [z.Ukulele] [z.Paver] [z.PaverOK]
 variable {E : EC.Env}
 
 namespace Relay
 variable [s : Smelt z]
-open Hearth
 
 open Glaze Archive.HaloLights Harp
 

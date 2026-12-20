@@ -11,7 +11,6 @@ public import OAI.NumberTheory.BSD.RADCOM.Cat.Length.Basic
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet.Arr
-open OAI.NumberTheory.HeckeWeil.AR OAI.NumberTheory.ShaFiniteness
 
 variable {C : Sheet} [C.Length] [C.Complete] {X Y Z : C.Ob} {f g : C.Arr}
 

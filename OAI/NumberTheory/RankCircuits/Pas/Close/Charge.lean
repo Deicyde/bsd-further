@@ -11,7 +11,6 @@ open NSA Growth ScaleSeq Square Igneous Freeze HX HX.Obj VF Assembly Pas
 set_option synthInstance.maxSize 4096
 namespace Assembly.Cab
 variable [PlaceAPI]
-open Shore
 variable {z : Archive} {s : Slot} {p : HPrime} {q r : HParam}
 variable {m e : ℕˢ} {t : ℤˢ}
 local notation "Axis" n:max => HP z.Spect (HFin n)

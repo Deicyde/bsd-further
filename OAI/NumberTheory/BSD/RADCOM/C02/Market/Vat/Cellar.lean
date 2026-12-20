@@ -21,7 +21,6 @@ noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Rostrum.Winery
 
 open OAI.NumberTheory.RankCircuits Aero XCfg
-open Filter Topology
 
 variable {K : Type} [Field K] [NumberField K]
 variable {D : Deck} {B : TPM.Board D K} {u : Ultrafilter ℕ+}

@@ -9,7 +9,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Igneous
 open NSA Growth ScaleSeq
-open Matrix
 
 abbrev ScoreVec := Marker ⟶ᵢ ℝˢ
 

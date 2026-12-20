@@ -13,7 +13,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Zeta
 
 open Complex Metric Filter Set
-open scoped Topology
 open OAI.NumberTheory.HeckeWeil.E1
 
 variable (K : Type*) [Field K] [NumberField K] [IsGalois ℚ K]

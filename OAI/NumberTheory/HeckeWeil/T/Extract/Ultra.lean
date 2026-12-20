@@ -12,8 +12,6 @@ public import OAI.NumberTheory.HeckeWeil.T.Extract.Minor
 namespace OAI.NumberTheory.HeckeWeil.T
 
 open OAI.NumberTheory.Transcendence Tensor
-open Filter
-open scoped Classical
 
 variable {E F : Type} [Field F]
 variable {X Y : Type} [Finite X] [Finite Y]

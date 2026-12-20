@@ -224,7 +224,6 @@ theorem NC.continuous_val : Continuous (NC.val : NC X → _) :=
 
 namespace NFlag
 variable {U : C.Cut} {x y z w : C.NFlag} {a b c d : ℝ}
-open Filter
 open scoped Topology unitInterval
 
 theorem left (x : C.NFlag) (a : ℝ) : ContinuousWithinAt x.cut (Set.Iic a) a :=

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C14.Drum.Defs
@@ -7,8 +8,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C07.A.Cell
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.C14
-
-open Sheet
 
 namespace Duo
 

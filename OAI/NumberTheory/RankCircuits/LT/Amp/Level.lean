@@ -9,7 +9,6 @@ public import OAI.NumberTheory.RankCircuits.LT.Amp.Ledger
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.LT.Ade
 
-open Filter Topology
 open XL.Auto GL2
 
 open Amp

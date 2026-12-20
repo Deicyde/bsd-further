@@ -12,8 +12,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.PhaseV
 
-open Sheet
-
 variable {T : Tower} [T.CoreBridge] {W : Coh} [W.Coords]
   {Ps : GoodSet} [W.RRegular Ps] {G : QGroup}
   (v : PhaseV T W Ps G) (z : Finset ℕ) (B : Box) (w : ℝ)

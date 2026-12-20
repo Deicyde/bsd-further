@@ -22,7 +22,6 @@ via an integral arrow. Then:
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C09.Masks
 open Sheet Ob Arr Cut OAI.NumberTheory.HeckeWeil.AR
-open scoped Classical
 
 variable {W : Coh} {G : QGroup} {L : Weaver W G} {I J : Type}
 variable [W.Core] {R : Rotor W G} {T : Kernel W G} {n : ℕ}

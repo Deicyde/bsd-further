@@ -7,7 +7,6 @@ public import OAI.NumberTheory.EllipticRank.Rebase.Contract
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Casting
-open scoped OAI.NumberTheory.EllipticRank.FQ
 open OAI.NumberTheory.RankCircuits Square
 
 open NSA HX Growth ScaleSeq

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Cut.Defs
 public import OAI.NumberTheory.BSD.RADCOM.C03.Coh.Defs
@@ -6,8 +7,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C03.Coh.Defs
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Pen
-
-open Sheet
 
 variable {T : Tower} {W : Coh} (F : Pen T W.C)
 

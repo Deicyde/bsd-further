@@ -11,9 +11,6 @@ public import OAI.NumberTheory.BSD.RADCOM.HMat.Positive
 namespace OAI.NumberTheory.BSD.RADCOM
 open scoped Quaternion
 
-open scoped Topology
-open Filter
-
 variable {ι κ γ : Type}
 
 instance [IsEmpty ι] : Subsingleton (QMat ι κ) :=

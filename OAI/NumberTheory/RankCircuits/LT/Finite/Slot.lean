@@ -11,7 +11,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.LT
 open XL Auto
-open Filter Topology
 
 variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L]
 

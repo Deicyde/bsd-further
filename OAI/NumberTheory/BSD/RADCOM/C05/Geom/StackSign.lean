@@ -12,7 +12,6 @@ import OAI.NumberTheory.BSD.RADCOM.Cat.ImageAdd
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet.Stack
-open OAI.NumberTheory.HeckeWeil.AR OAI.NumberTheory.ShaFiniteness
 
 open scoped Classical
 

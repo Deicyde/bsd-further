@@ -1,11 +1,10 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Gate.Trip.Lineup
 
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Gate
-
-open Gems Apex
 
 open OAI.NumberTheory.RankCircuits DeskTheory DeskTheory.Proof
 open Flow (Test)
@@ -18,7 +17,6 @@ open Theater Frame
 
 open OAI.NumberTheory.RankCircuits.Spectrum
 
-open IPC
 namespace Script.Play
 variable {t : Script} {r : Shard} (q : Play t r)
 

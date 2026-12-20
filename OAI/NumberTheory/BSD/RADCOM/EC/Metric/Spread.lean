@@ -13,8 +13,6 @@ to be defined over the base, using the base-valued points.
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.AG
 
-open CategoryTheory
-
 variable {A B : Type} [CommRing A] [CommRing B] [IsLocalRing A] [IsLocalRing B]
 variable {X Y : Space A}
 

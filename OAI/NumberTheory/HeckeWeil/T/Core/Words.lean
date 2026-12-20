@@ -16,7 +16,6 @@ namespace OAI.NumberTheory.HeckeWeil.T
 open OAI.NumberTheory.Transcendence Tensor
 open OAI.NumberTheory.ExtendedRiemannHypothesis (View soft scaleBot)
 open Filter
-open scoped Classical
 
 lemma nsmul_bot {n : ℕ} (h : 0 < n) : n • (⊥ : WithBot ℝ) = ⊥ := by
   cases n with

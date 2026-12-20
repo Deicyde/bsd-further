@@ -169,7 +169,6 @@ lemma negative_collar {μ : Measure (Z G)}
 end Time
 
 open MeasureTheory
-open scoped ENNReal
 
 lemma two_cores {X : Type*} [TopologicalSpace X] [T2Space X] [CompactSpace X]
     [SecondCountableTopology X] [MeasurableSpace X] [BorelSpace X]

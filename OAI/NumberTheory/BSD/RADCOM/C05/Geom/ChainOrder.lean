@@ -11,7 +11,6 @@ public import OAI.NumberTheory.ShaFiniteness.Flags.Levels
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.FChain
-open OAI.NumberTheory.HeckeWeil.AR OAI.NumberTheory.ShaFiniteness
 
 open Finset
 

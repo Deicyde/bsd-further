@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.Fiber.Glacier.Spec
 public import OAI.NumberTheory.RankCircuits.XL.Fiber.Glacier.Geometry
@@ -10,8 +11,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Fiber
 open Auto North
 open Nat (Primes)
-open Filter
-open scoped Topology
 
 open Glacier
 

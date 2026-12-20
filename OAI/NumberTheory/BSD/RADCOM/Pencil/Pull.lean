@@ -21,8 +21,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Pen
 
-open Sheet
-
 variable {T : Tower} {C : Sheet} {F G : Pen T C}
 variable {S : Finset ℕ} {P : QMat ℕ ℕ}
 variable {b u v : HMat ℕ}

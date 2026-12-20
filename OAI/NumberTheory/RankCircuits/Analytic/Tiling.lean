@@ -17,7 +17,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.HR
 
 open Set MeasureTheory
-open scoped ENNReal
 
 variable {G E : Type*} [NormedAddCommGroup E] [MeasureSpace E]
 

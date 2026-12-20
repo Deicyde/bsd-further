@@ -20,14 +20,11 @@ sites assigned accordingly.
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Braid
 
-open Sheet
 open scoped Quaternion
 
 variable [EvalTheory] {T : Tower} {W : Coh} [W.Coords] {P : GoodSet}
 
 namespace Setup
-
-open OAI.NumberTheory.RankCircuits
 
 variable (Γ : Setup T W P)
 

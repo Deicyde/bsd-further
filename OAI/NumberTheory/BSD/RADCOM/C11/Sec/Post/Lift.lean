@@ -25,8 +25,6 @@ variable {I Λ : Type} [Fintype I] [DecidableEq I] [Fintype Λ]
   {C : Sheet} [C.Linear KB] [C.Length] [C.Complete] {V : C.Ob}
   {g : Grid V I Λ} {A : Atlas I Λ}
 
-open scoped ENNReal
-
 namespace SurfaceData
 
 private lemma antitone_limit (f : ℕ → ℝ → ℝ)

@@ -88,7 +88,6 @@ theorem Still.coherent {s : Station} (h : Still s.k p) (A : s.localMat p) :
   standardize with h
   intro v g σ hg; rw [h v g hg,one_mul]
 
-open HX
 set_option synthInstance.maxSize 4096
 
 theorem flies_integral {s : Station} (h : Still s.k p) (x m)

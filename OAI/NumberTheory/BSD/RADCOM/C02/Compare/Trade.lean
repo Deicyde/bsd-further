@@ -5,7 +5,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C02.Compare.Slide
 @[expose] public noncomputable section
 
 open OAI.NumberTheory.RankCircuits
-open scoped Classical
 
 namespace OAI.NumberTheory.BSD.RADCOM.CT
 open Dusk Fan Rostrum

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.Fiber.Glacier.High
 public import OAI.NumberTheory.RankCircuits.XL.Auto.Fricke
@@ -7,8 +8,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Fiber.Glacier
 open Auto Auto.GL2
 open Nat (Primes)
-open Filter
-open scoped Topology
 
 variable {q : Primes} {n : ℕ}
 variable {M : Type*} [AddCommGroup M] [DistribMulAction GA M] {x : M}

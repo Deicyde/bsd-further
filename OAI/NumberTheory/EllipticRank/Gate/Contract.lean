@@ -5,7 +5,6 @@ public import OAI.NumberTheory.EllipticRank.Gate.Voice
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Gate
-open Gems _root_.OAI.NumberTheory.EllipticRank.Inv
 
 namespace Cast
 

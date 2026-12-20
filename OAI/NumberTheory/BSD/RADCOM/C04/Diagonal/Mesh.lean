@@ -12,7 +12,6 @@ import Mathlib.Tactic.LinearCombination
 public section
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C04.Diagonal
-open Set
 
 variable {a b : ℝ}
 

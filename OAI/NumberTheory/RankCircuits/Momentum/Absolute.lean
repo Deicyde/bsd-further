@@ -13,7 +13,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Momentum
 open MeasureTheory ProbabilityTheory Set Real Filter
-open scoped ENNReal RealInnerProductSpace Topology
 
 private lemma ac_pi {μ ρ : Measure ℝ} [SigmaFinite μ] [SigmaFinite ρ] (h : μ ≪ ρ) (n : ℕ) :
     Measure.pi (fun _ : Fin n => μ) ≪ Measure.pi (fun _ : Fin n => ρ) := by

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Limit.TArr
 
@@ -14,8 +15,6 @@ variable {U : Ultrafilter ι} {W : ι → Coh} {V : Coh} {L : Ultra U W V}
 variable [L.FractionLaws] [L.CutLaws]
 variable {x y z x' y' : L.TLink} {F : ∀ i, (W i).C.Cut} {G : V.C.Cut}
 variable {f g : ∀ i, (W i).C.Arr} {f' g' : V.C.Arr}
-
-open TLink
 
 theorem cfst (h : x.Cut F G) (y : L.TLink) :
     (x.plus y).Cut (fun i => ((x.src i).fst (y.src i)).comap (F i))

@@ -8,8 +8,6 @@ public import Mathlib.Topology.ContinuousMap.Basic
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.LT
 
-open Filter Topology
-
 namespace Amp
 variable {X : Type*} [TopologicalSpace X] {s t : Set X} {f g : X → ℂ}
 

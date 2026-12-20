@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.Transfer.Atom
 import OAI.NumberTheory.BSD.RADCOM.C04.Wall.Domain
@@ -10,8 +11,6 @@ import OAI.NumberTheory.BSD.RADCOM.C04.Wall.Domain
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.C06.Transfer
-
-open Sheet
 
 
 local notation "D" => WallDom.rat

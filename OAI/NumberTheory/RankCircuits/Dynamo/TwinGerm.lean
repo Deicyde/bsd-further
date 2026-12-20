@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Dynamo.AnchorLive
 public import OAI.NumberTheory.RankCircuits.Keelson.Flat
@@ -13,8 +14,6 @@ local notation "𝕜" => topS.R
 local notation "ρ" => topS.res
 
 variable {A : Arena topS} [A.BoxCompact] {E : EC.Env} {V : A.Obj} (D : Instrument E V)
-
-open RP
 
 open Crystal.Deck
 

@@ -10,7 +10,6 @@ public section
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.LT.CFT
 open XL Seed North Filter Topology
-open scoped Classical
 
 attribute [local instance] doneGust
 

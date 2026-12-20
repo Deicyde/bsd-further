@@ -11,7 +11,6 @@ import OAI.NumberTheory.BSD.RADCOM.C05.Geom.ArrFlag
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM
 open Sheet OAI.NumberTheory.HeckeWeil.AR Finset
-open scoped Classical
 variable {C : Sheet} {J : Type}
 
 

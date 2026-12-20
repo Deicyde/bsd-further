@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Virtual.Implement
@@ -11,12 +12,10 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Virtual
 
 open Spectrum Set Filter Topology
-open scoped Classical RealInnerProductSpace
 open Real (exp)
 
 variable {S : Scene} {L : Type} [NormedField L]
 
-open Chip
 variable {K α β : Type} [Field K] {v : K →+* L}
   {t : Test S L α} {z : Sig S L α} {p q : Tape S L α} {f : β → α}
   {ts us : Multiset (Test S L α)} {c : Config S K α}

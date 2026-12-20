@@ -9,7 +9,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C04.Wall.Regular
 
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM
-open Sheet Sheet.Arr Sheet.Ob
 
 variable {J : Type} {C : Sheet}
   {W W' W'' : WallRep C J} {D D' : WallDom}

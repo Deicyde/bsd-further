@@ -119,7 +119,6 @@ lemma resource_contract [Fintype S] {x y : Obj K S}
 open OAI.NumberTheory.EllipticRank.Star.Capacity
 open OAI.NumberTheory.RankCircuits
 open OAI.NumberTheory.ExtendedRiemannHypothesis
-open scoped OAI.NumberTheory.ExtendedRiemannHypothesis
 
 def bank {S : Type} [Fintype S] [Nonempty S] (p : Ice S ℚ) : Spot S where
   q := {

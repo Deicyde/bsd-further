@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Low.SplicePi
 
@@ -57,8 +58,6 @@ theorem both_edge {c : Two → Cable r} (hc : Legal c) (Z) :
     · rcases cases_two i with rfl|rfl
       <;> simp (disch := first | exact west_ne_east | exact west_ne_east.symm | licit) [h,k]
     · simp (disch := first | exact west_ne_east | exact west_ne_east.symm | licit)
-
-open Classical
 
 def laid (a b : Cable r) (i : Two) : Cable r := if i = west then a else b
 @[legal] theorem legal_laid : Legal (@laid r) := by unfold laid; legal

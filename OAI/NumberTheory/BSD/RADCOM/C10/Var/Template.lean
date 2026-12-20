@@ -18,7 +18,6 @@ cost and ambient vertical pressure.
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C10.Walk
 open Filter Topology DualVar Drift OAI.NumberTheory.HeckeWeil.AR
-open scoped RealInnerProductSpace
 
 variable {s : Kit} {Ω : Samples} {D C : Type} {a : D → C}
   [Finite D] {G : Sheet} [G.Length]

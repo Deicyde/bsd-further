@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.XL.Seed.Etch
@@ -7,8 +8,6 @@ public import OAI.NumberTheory.RankCircuits.XL.Seed.Soft
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Seed
-open NumberField
-open scoped Classical
 
 /-- A congruence group with clear H¹ and no kernel for our
 archimedean marking. -/

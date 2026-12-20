@@ -32,8 +32,6 @@ namespace OAI.NumberTheory.Transcendence.TensorRate
 
 namespace DiagonalPrice
 
-open Finset
-
 section Increments
 
 variable {α : Type*} [DecidableEq α] (δ : Finset α → ℝ)

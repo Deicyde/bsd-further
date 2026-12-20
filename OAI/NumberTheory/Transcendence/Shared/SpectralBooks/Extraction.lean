@@ -145,8 +145,6 @@ The signs from moving past fields of the left block total a triangular number.
 
 namespace Fermion
 
-open scoped BigOperators
-
 variable {α k : Type*} [CommRing k]
 
 /-- Scalar contribution of the Wick matchings with no unmatched fields. -/
@@ -249,7 +247,6 @@ section -- Fermion/WickSum
 namespace Fermion
 
 open Filter LaurentPolynomial
-open scoped BigOperators
 
 /-- The energy of the tagged, sorted list agrees with the state's energy. -/
 theorem wordWeight_fieldWord (i : State) (b : Bool) :

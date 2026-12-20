@@ -49,7 +49,6 @@ theorem val_point {n k} (le : k ≤ n) : hval (point n k) = k := by
 
 variable (n : ℕˢ) [G.Small (Span n)] (f : ℕˢ → (V ⟶ₕ V))
 
-open Classical in
 /-- Difference from recurrence, lower unipotent. -/
 def drive : (Πₕ _ : Span n, V) ⟶ₕ (Πₕ _ : Span n, V) :=
   pi (fun i =>

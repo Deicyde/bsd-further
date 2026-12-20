@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.Classic.Tone
 import Mathlib.Analysis.Complex.HasPrimitives
@@ -9,11 +10,8 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.XL.Classic
 open CongruenceSubgroup ModularForm UpperHalfPlane MatrixGroups
-open OAI.NumberTheory.Transcendence.MixedTate.Modular
-open OAI.NumberTheory.Transcendence.MixedTate.Elliptic.MCurve
 
 open Filter Topology
-open scoped Manifold
 
 namespace Tone
 

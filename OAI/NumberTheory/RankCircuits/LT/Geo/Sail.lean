@@ -10,7 +10,6 @@ namespace OAI.NumberTheory.RankCircuits.LT.Geo
 
 
 open XL.Auto
-open scoped Matrix
 
 variable {R S : Type} [CommRing R] [CommRing S]
 

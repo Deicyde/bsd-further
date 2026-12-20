@@ -12,7 +12,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Eul
 open Filter Topology
-open scoped RealInnerProductSpace
 
 /-- Nonempty upper domain of widths. -/
 structure IsCone (s : Finset ℕ) (D : Set (HMat ℕ)) : Prop where

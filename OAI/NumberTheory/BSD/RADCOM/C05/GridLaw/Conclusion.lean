@@ -18,7 +18,6 @@ import OAI.NumberTheory.BSD.RADCOM.Region.Tangent
 
 noncomputable section
 open Filter MeasureTheory OAI.NumberTheory.BSD.RADCOM OAI.NumberTheory.BSD.RADCOM.Gauss Topology Set
-open scoped ENNReal
 open OAI.NumberTheory.BSD.RADCOM.HMat
 open scoped Quaternion
 

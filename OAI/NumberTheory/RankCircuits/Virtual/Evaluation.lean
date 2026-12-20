@@ -20,8 +20,6 @@ open Real (exp)
 
 variable {S : Scene} {L : Type} [NormedField L]
 
-open Chip
-
 variable {K α : Type} [Field K] [Finite α] [Nonempty α] {v : K →+* L} {W : World S v α}
   {z w : Sig S L α}
 

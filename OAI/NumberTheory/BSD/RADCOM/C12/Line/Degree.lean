@@ -23,8 +23,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.AG
 
-open CategoryTheory
-
 variable {A : Type} [CommRing A] {X Y : Space A}
 variable {d e : Line X → ℝ} {D B : Line X}
 

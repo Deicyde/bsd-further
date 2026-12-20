@@ -16,7 +16,6 @@ the single-column frame.
 public section
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Chart
-open Sheet
 
 variable {C : Sheet} {K : Type*} [Field K] [C.Linear K]
 

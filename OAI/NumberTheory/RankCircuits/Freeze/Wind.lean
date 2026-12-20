@@ -29,7 +29,6 @@ theorem Safe.ready (h : Safe u) :
     z.main.ReadyPilot (T.branch u) :=
   ⟨h.price T,Signal.full T h⟩
 
-open HX
 set_option synthInstance.maxSize 4096
 
 namespace Torch
@@ -100,7 +99,6 @@ theorem Cooled.ready (h : Cooled p u) (hp : TestPrime z.E p) (s m) :
     rw [← local_mul,← T.branch_mul,h.mul_inv,T.branch_one,local_one]⟩
 
 namespace Torch
-open HX.Obj.Iso
 
 variable (d : Landing z s p m)
 include d

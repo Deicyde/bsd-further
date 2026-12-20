@@ -20,7 +20,6 @@ noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet.Table
 
 open Ob MeasureTheory Set
-open scoped RankedRing
 
 variable {W : Coh} [W.Here] (F : W.C.RF)
 

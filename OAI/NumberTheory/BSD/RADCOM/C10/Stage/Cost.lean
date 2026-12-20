@@ -15,7 +15,6 @@ Finite penalties are integrable and satisfy the basic inequalities.
 
 public section
 namespace OAI.NumberTheory.BSD.RADCOM.C10
-open MeasureTheory
 
 variable {s : Kit} {Ω : Samples} {D C : Type} {a : D → C}
   {ι : Type} [Fintype ι]

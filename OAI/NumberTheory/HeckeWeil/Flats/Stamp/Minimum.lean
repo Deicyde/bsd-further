@@ -11,7 +11,6 @@ public import OAI.NumberTheory.HeckeWeil.Flats.Stamp.Bundle
 namespace OAI.NumberTheory.HeckeWeil.Flats.Stamp
 
 open OAI.NumberTheory.Transcendence Schanuel TensorPrice
-open scoped Classical
 
 namespace Market
 

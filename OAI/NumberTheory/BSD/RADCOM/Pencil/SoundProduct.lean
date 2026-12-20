@@ -15,7 +15,6 @@ Convenience wrappers. `Fine.prod` in the biexact case;
 
 public section
 namespace OAI.NumberTheory.BSD.RADCOM.Pen
-open Sheet
 variable {T : OAI.NumberTheory.BSD.RADCOM.Tower} {C : Sheet}
 variable [C.Linear KB] [C.Tensor]
 variable {F G : Pen T C} {P Q R : C.Ob → Prop}

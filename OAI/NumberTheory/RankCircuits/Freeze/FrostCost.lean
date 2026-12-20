@@ -31,7 +31,6 @@ theorem Swatch.frost_sep (M : Swatch) (p) : (M.frost p).IsSep := by
   · simp [Mode.IsSep]
 
 namespace Station
-open Params Chassis Sheets Plates Trial Factory
 
 
 variable {z : Station} {M : Swatch}

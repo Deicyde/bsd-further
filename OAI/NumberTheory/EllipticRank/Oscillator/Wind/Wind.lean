@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Cube.Worst
 public import OAI.NumberTheory.EllipticRank.Oscillator.Wind.Dot
@@ -9,7 +10,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous Leaf
-open scoped Rack
 
 set_option synthInstance.maxSize 4096
 
@@ -110,8 +110,6 @@ private theorem rotate {t} (h : t < endTime) (x) :
   standardize with hj h
   push_cast at hj ⊢
   exact slide' _ _ _ _ _ h hj _ _
-
-open Arena.Pt
 
 omit l in
 private theorem offset_pair (t j) (hj : j < 2^depthTap t) :

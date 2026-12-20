@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rich.Supply
 
@@ -9,8 +10,6 @@ set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 
 namespace OAI.NumberTheory.RankCircuits.NSA
 universe u v w
-
-open Extend
 
 private theorem route {I J T : Obj} {D : I → Obj} (h : IsInternal D)
     (r : J ⟶ᵢ I) (g : IsInternal (fun j => D (r j)))

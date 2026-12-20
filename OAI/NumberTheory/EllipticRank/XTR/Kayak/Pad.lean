@@ -12,7 +12,6 @@ variable {G : Scale} {κ : HX.Sig G} {C : HX G κ} {V : C.Obj}
 open HX HX.Obj ScaleSeq OAI.NumberTheory.EllipticRank.SAM
 open Current
 
-open scoped Classical
 abbrev Mask := HFinset Col
 /-- Input randomness and shared padding randomness. -/
 abbrev World := Vertex ×ᵢ Vertex

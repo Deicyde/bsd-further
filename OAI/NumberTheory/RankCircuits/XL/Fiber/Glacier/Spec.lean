@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.Fiber.Glacier.Case
 public import OAI.NumberTheory.RankCircuits.XL.Analytic.Actions
@@ -7,8 +8,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Fiber
 open Auto North
 open Nat (Primes)
-open Filter
-open scoped Topology
 
 /-- Local geometry test goals, on adelic Kummer classes. -/
 class Spec : Prop where

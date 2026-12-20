@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.Pencil.Defs
 
@@ -5,8 +6,6 @@ public import OAI.NumberTheory.BSD.RADCOM.Pencil.Defs
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Pen
-
-open Sheet
 
 /-- A covering column of sections in the sense used for lex
 modules. Universally on such modules, the column is jointly

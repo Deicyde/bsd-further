@@ -10,7 +10,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Assembly
 
 open Filter Real
-open scoped Topology
 open Window MeasureTheory
 
 theorem power_exp {X : ℝ} (hx : 1 ≤ X) (n : ℕ) {r : ℝ} (hn : n ≤ r) :

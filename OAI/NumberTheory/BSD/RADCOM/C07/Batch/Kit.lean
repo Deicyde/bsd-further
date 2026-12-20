@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.Batch.Service
 public import OAI.NumberTheory.BSD.RADCOM.C07.Batch.Stone
@@ -17,8 +18,6 @@ and the pencil systems on which finite runs compute.
 noncomputable section
 set_option autoImplicit false
 namespace OAI.NumberTheory.BSD.RADCOM.Trials
-
-open Sheet Pen Cones Eul
 
 variable {T : Tower} {W : Coh} [W.Coords] {P : GoodSet} [W.RRegular P]
 

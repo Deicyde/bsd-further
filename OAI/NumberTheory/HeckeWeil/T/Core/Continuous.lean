@@ -15,7 +15,6 @@ Apply to operator costs and prices of tensors under entry variation.
 
 namespace OAI.NumberTheory.HeckeWeil.T
 
-open OAI.NumberTheory.Transcendence Tensor
 open OAI.NumberTheory.ExtendedRiemannHypothesis (soft logBot expBot scaleBot)
 open Filter Topology
 open scoped Classical OAI.NumberTheory.ExtendedRiemannHypothesis

@@ -26,7 +26,6 @@ the weights vanish).
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Chart
-open Sheet
 
 variable {G : Sheet} {S : Shell G} {ι : Type*} [Fintype ι]
 

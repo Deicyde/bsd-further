@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.G.Latitude
 public import OAI.NumberTheory.HeckeWeil.AR.Scores
@@ -9,7 +10,6 @@ noncomputable section
 namespace OAI.NumberTheory.HeckeWeil.G
 
 open OAI.NumberTheory.HeckeWeil.AR Filter Web MeasureTheory ProbabilityTheory Set
-open scoped ENNReal
 
 lemma indep_of_Ici {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     [IsProbabilityMeasure μ] {f g : Ω → ℝ} (hf : Measurable f) (hg : Measurable g)
@@ -96,8 +96,6 @@ lemma indep_score_ten {x : W A} {y : W B} {s}
     ← measureReal_congr (h.seen_cut hx a), ← measureReal_congr (h.seen_cut hy b),
     h.measure_seen w, h.measure_seen xu, h.measure_seen yv, len_inf_cut_ten]
   ring
-
-open scoped MeasureTheory
 
 variable [ScoreAPI.{1}] [StrikeAPI] [DisplAPI.{1}]
 

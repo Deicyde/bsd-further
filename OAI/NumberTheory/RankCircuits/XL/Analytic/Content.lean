@@ -17,7 +17,6 @@ namespace OAI.NumberTheory.RankCircuits.XL.Analytic
 
 namespace FieldChart
 
-open Auto
 open Nat (Primes)
 open OAI.NumberTheory.Transcendence.MixedTate.Elliptic MCurve
 

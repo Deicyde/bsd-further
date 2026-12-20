@@ -8,7 +8,6 @@ public import OAI.NumberTheory.EllipticRank.Gate.Script
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Casting
-open OAI.NumberTheory.RankCircuits Square
 
 namespace Scenery
 variable (z : Scenery)

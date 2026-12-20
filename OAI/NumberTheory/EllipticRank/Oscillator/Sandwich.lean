@@ -7,7 +7,6 @@ public section
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.NSA
 
-open Growth
 variable {g : Scale} {I : Obj} [HFinite I] [Nonempty I] [Testable I]
 
 theorem ravg_trap (f : I → g.R) (l : Legal f := by legal) :

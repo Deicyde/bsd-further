@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank: sparse legality.
 
@@ -9,8 +10,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous
-open Leaf
-open scoped Rack
 set_option synthInstance.maxSize 4096
 
 private theorem sum_cost {k n : ℕ} (x : Fin n → ℝ) (y : ℕ → ℝ) (w b : ℝ)

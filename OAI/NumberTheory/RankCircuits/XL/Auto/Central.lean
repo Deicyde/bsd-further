@@ -19,7 +19,6 @@ namespace OAI.NumberTheory.RankCircuits.XL.Auto
 
 open Nat (Primes)
 open Filter
-open scoped Topology
 
 
 lemma exists_res_of_primeHat (H : Subgroup UnitHat)

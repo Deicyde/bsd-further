@@ -6,7 +6,6 @@ public import OAI.NumberTheory.RankCircuits.XL.Seed.Ray
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Seed
-open NumberField
 open scoped Classical
 
 /-! Primitive characters. -/

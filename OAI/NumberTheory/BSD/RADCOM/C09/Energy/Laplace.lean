@@ -18,7 +18,6 @@ moment uniqueness, to invert a continuous function from these values.
 noncomputable section
 
 open Real MeasureTheory Filter Set
-open scoped Topology
 
 namespace OAI.NumberTheory.BSD.RADCOM.C09.Energy
 

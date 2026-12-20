@@ -15,8 +15,6 @@ definitional mismatch of scalar actions in the test LR.
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.AG
 
-open CategoryTheory
-
 variable {A B : Type} [CommRing A] [CommRing B]
 
 namespace LR

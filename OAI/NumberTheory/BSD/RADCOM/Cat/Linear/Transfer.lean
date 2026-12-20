@@ -11,7 +11,6 @@ public import OAI.NumberTheory.BSD.RADCOM.Cat.Linear.Map
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet.Map
 
-open Arr Ob
 universe u v w
 
 variable {C D E : Sheet} {K : Type u} [Field K] {L : Type v} [Field L]

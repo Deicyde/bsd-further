@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Compass.Signal
 
@@ -6,12 +7,9 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Square
 
-open NSA Growth
-
 open NumberField WPrism
 set_option synthInstance.maxSize 4096
 
-open NumberField
 variable {K : Type} [Field K] [NumberField K] {p : Nat.Primes}
   {v : FinEmb K p} {J : ℤ} (P : WPrism v J)
 

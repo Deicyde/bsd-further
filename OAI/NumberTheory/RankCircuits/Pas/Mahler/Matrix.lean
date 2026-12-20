@@ -127,8 +127,6 @@ lemma shiftM_add (s t : ℤ) :
 lemma shiftM_zero (m : ℕ) : shiftM m 0 = 1 := by
   ext i j; rw [shiftM_apply, add_zero, cardPoly_nat, Matrix.one_apply]
 
-open fwdDiff
-
 lemma isMahler_matrix {A : Type*} [AddCommGroup A] (f : ℤ → Matrix ι κ A) :
     IsMahler m f ↔ ∀ i j, IsMahler m (fun x => f x i j) := by
   refine ⟨fun h i j => h.map (entryAddMonoidHom A i j), fun h => ?_⟩

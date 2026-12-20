@@ -15,7 +15,6 @@ thread pairs (`Strung.law`).
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Cones.Loom
-open Sheet OAI.NumberTheory.HeckeWeil.AR
 
 variable {W : Coh} [W.Here] {Ps : GoodSet} {Λ : Type*}
 

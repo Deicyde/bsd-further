@@ -7,8 +7,6 @@ public import OAI.NumberTheory.HeckeWeil.Prism.Feature
 
 namespace OAI.NumberTheory.HeckeWeil.Prism
 
-open T
-
 variable {S A K : Type} [Field K]
 
 /-- Lift a WithBot price. -/

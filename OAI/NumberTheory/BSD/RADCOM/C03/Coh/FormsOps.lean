@@ -136,7 +136,6 @@ end Comm
 end OAI.NumberTheory.BSD.RADCOM.Coh
 
 namespace OAI.NumberTheory.BSD.RADCOM.Coh.Map
-open Sheet
 
 variable {W V : Coh} [W.Strict] [V.Strict] (F : W.Map V)
   {A B C : W.C.Ob} {f : W.G.Arr} {U : W.C.Cut}

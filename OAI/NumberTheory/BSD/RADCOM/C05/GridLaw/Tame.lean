@@ -10,7 +10,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C05.Gauss.Pleasant
 
 noncomputable section
 open Filter MeasureTheory OAI.NumberTheory.BSD.RADCOM OAI.NumberTheory.BSD.RADCOM.Gauss Topology Set
-open scoped ENNReal
 
 namespace OAI.NumberTheory.BSD.RADCOM.HMat
 

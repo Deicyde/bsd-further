@@ -18,7 +18,6 @@ asymptotic API see `Line`.
 noncomputable section
 
 open Filter
-open scoped Topology
 
 namespace OAI.NumberTheory.BSD.RADCOM.Frames
 

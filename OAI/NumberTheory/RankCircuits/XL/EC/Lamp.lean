@@ -10,8 +10,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.XL.EC
 
-open Reef
-
 variable {F : Type} [Field F] [CharZero F]
 
 namespace Rudder

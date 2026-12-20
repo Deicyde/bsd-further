@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.EC.Width.Defs
@@ -13,8 +14,6 @@ public section
 set_option autoImplicit false
 
 namespace OAI.NumberTheory.BSD.RADCOM.Curve
-
-open AG
 
 /-- Finiteness for width sections even on arbitrary axes.
 For positive definite standard width, dimension formula. -/

@@ -12,7 +12,6 @@ import Mathlib.Topology.Algebra.ClopenNhdofOne
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Seed
 open NumberField
-open scoped Classical
 
 open North Filter Topology
 variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L]

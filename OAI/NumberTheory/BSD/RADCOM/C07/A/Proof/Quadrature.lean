@@ -353,8 +353,6 @@ theorem bandValue_split {l r} (hI : I ≤ S.B.band) (s : I.Bin l r) :
       (sup_le_sup le_rfl (S.box_anti sp.right hb)))
   · rw [sup_sup_sup_comm, box, S.law.grid.split_sup hb sp, S.hi, sup_top_eq]
 
-open Filter Topology
-
 public theorem Lower.bound {q : S.Zoom} (h : q.Lower x F) : q.score F ≤ q.value x := by
   have cont : Continuous (fun ε : ℝ =>
       ((1-ε)^2 * q.factor) * (∫ t in ε..1, wt (F t))) := by

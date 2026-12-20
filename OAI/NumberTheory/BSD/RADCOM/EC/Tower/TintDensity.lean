@@ -13,7 +13,6 @@ rectangular substitutions or rows.
 public section
 
 open scoped Quaternion
-open Filter Topology
 
 namespace OAI.NumberTheory.BSD.RADCOM
 

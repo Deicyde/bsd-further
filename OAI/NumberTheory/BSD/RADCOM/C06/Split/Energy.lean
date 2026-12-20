@@ -6,7 +6,6 @@ import Mathlib.Analysis.SpecificLimits.Normed
 
 namespace OAI.NumberTheory.BSD.RADCOM.Split
 open Filter MeasureTheory TopologicalSpace
-open scoped Topology
 noncomputable section
 
 variable {X : Type*} [TopologicalSpace X] [CompactSpace X] [MetrizableSpace X]

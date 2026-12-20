@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.Label.Joint
 
@@ -12,10 +13,7 @@ noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM
 
 open Filter MeasureTheory Set
-open scoped ENNReal Topology
 open scoped Classical
-
-open scoped RankedRing symmDiff
 
 namespace Label
 variable {R S : Type*} [Ring R] [MetricSpace R] [Ring S] [MetricSpace S]

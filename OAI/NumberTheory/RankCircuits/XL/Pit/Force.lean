@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.XL.Pit.Mark
 public import OAI.NumberTheory.RankCircuits.XL.Pit.Dam
@@ -5,12 +6,10 @@ public import OAI.NumberTheory.RankCircuits.XL.Pit.Dam
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Pit
-open North Gal Function
 
 variable {p : Nat.Primes}
 
 namespace Crew
-open Rotor Wash
 
 variable {E : Face p} {R : Rotor E} {ι : Type} (S : Crew R ι)
 variable [Finite ι]

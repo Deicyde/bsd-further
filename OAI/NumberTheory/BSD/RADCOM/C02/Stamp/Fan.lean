@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Stamp.Card
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.View.Basic
@@ -6,9 +7,7 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.View.Basic
 
 open OAI.NumberTheory.Transcendence.Tensor (Plane)
 open OAI.NumberTheory.ExtendedRiemannHypothesis (View)
-open Filter
 open OAI.NumberTheory.HeckeWeil.T
-open scoped Classical
 open OAI.NumberTheory.BSD.RADCOM.Layout
 
 namespace OAI.NumberTheory.BSD.RADCOM.Stamp

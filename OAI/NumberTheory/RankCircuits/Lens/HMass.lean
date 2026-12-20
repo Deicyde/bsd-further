@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Lens.Mass
@@ -8,9 +9,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Square
 open NSA HX Growth
 set_option synthInstance.maxSize 4096
-
-open RateGrid
-open scoped Tally
 
 variable {g G : Scale} {κC : HX.Sig G} {C : HX G κC} {s : Slot}
 

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.LT.Amp.Function
@@ -5,8 +6,6 @@ public import OAI.NumberTheory.RankCircuits.LT.Amp.Function
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.LT.Amp
-
-open Filter Topology
 
 open MeasureTheory
 

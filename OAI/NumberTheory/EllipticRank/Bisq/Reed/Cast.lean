@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Bisq.Reed.Press
 public import OAI.NumberTheory.EllipticRank.Bisq.Reed.Pipe
@@ -14,8 +15,6 @@ set_option synthInstance.maxSize 4096
 
 variable {z : Archive}
 open Igneous.Radio Ramp
-open scoped Rack
-open scoped Bench Kilnbits
 
 namespace Needle
 

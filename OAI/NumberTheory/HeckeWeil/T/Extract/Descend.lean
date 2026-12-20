@@ -10,7 +10,6 @@ public import OAI.NumberTheory.HeckeWeil.T.Extract.Rules
 
 namespace OAI.NumberTheory.HeckeWeil.T
 
-open OAI.NumberTheory.Transcendence Arith
 open scoped Classical
 
 variable {K F X I : Type} [Field K] [Field F] [Finite X]

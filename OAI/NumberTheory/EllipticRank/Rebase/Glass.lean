@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Rebase.Ember
 public import OAI.NumberTheory.EllipticRank.Rebase.Shade
@@ -9,7 +10,6 @@ namespace OAI.NumberTheory.RankCircuits.Square
 
 open NSA Growth HX
 set_option synthInstance.maxSize 4096
-open ScaleSeq
 
 section
 
@@ -34,7 +34,6 @@ theorem Sends.kernel_within (h : Sends r s f f') (hr : Frames r L U) (hs : Frame
 
 end
 
-open HX.Obj
 namespace Span
 attribute [local implicit_reducible] sheets
 variable {z : Plates true} [Rooted z] (b : Span z)

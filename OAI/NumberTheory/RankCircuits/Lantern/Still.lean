@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 -- OAI.NumberTheory.EllipticRank changes: tight Boxed
 public import OAI.NumberTheory.RankCircuits.Lantern.Passive
@@ -29,12 +30,10 @@ end Harp
 
 namespace Archive
 open NSA Growth ScaleSeq Igneous Square Ramp Tunnel Arena.Pt
-open scoped Rack
 set_option linter.unusedSectionVars false
 
 variable (z : Archive) [z.Ukulele] [z.Printer]
 variable {B C : Obj.{0}}
-open Hearth
 
 open Harp
 

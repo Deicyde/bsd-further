@@ -9,7 +9,6 @@ noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Dusk
 
 open OAI.NumberTheory.RankCircuits
-open scoped Classical
 
 variable {S : Scene} {p : Nat.Primes} {A : Type}
   [CommRing A] [Algebra (Cp p) A]

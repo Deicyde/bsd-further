@@ -9,7 +9,6 @@ noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Gate
 open OAI.NumberTheory.RankCircuits DeskTheory DeskTheory.Proof
 open Wind Gems
-open scoped NumberField
 
 namespace Stage
 variable (t : Stage) (r : Shard)

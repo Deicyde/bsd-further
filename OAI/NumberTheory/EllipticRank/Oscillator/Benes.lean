@@ -8,7 +8,6 @@ import OAI.NumberTheory.EllipticRank.XTR.Lookup.Bisect
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Butterfly.Benes
 open Equiv XTR.Lookup
-open scoped Classical
 
 abbrev Box (n : ℕ) := Fin n → Bool
 

@@ -32,7 +32,6 @@ noncomputable section
 
 
 open NumberField IsDedekindDomain
-open scoped Classical
 
 namespace OAI.NumberTheory.Transcendence.Arith
 

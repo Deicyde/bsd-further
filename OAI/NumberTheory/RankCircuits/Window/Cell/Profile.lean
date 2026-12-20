@@ -11,7 +11,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Window
 
 open Filter MeasureTheory Real
-open scoped Topology
 
 
 lemma bank_nonneg (X : ℝ) : 0 ≤ bank X := by unfold bank; positivity

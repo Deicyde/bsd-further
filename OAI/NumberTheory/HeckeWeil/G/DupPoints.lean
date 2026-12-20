@@ -19,7 +19,6 @@ operations by how they work on sufficiently big tapes. See
 
 namespace Dup
 open OAI.NumberTheory.HeckeWeil.AR Web Filter
-open scoped Topology
 
 variable {F : Frame} {A T U : F} {W : Web F}
 

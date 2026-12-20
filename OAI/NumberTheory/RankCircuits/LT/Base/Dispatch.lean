@@ -6,7 +6,6 @@ public section
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.LT
 open XL Seed North Filter Topology
-open scoped Classical
 
 variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] {r : Row}
 namespace Ade

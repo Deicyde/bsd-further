@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble.Representation
 public import OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble.Finish
@@ -10,8 +11,6 @@ public import OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble.Finish
 noncomputable section
 
 namespace OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble
-
-open scoped Classical
 
 /-- At initial height and one tick per block. Use a single public term;
 each block guesses also the call pins, so we have the finish format. -/

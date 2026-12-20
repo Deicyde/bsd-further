@@ -8,8 +8,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C04.FA.Bay
 public section
 namespace OAI.NumberTheory.BSD.RADCOM.C04.FA.Bay
 
-open scoped ENNReal
-
 variable {B : Bay} {x y : B.L}
 
 lemma fin_inf (hx : B.cost x ≠ ⊤) (hy : B.cost y ≠ ⊤) : B.cost (x ⊓ y) ≠ ⊤ :=

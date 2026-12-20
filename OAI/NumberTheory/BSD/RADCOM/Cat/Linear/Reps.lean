@@ -90,6 +90,4 @@ theorem Compatible.tower [∀ i, (C i).Tensor] [∀ i, (C i).Rectangle]
 -- API to avoid repeating the existential and tower construction.
 end ScalarReps
 
-open Sheet.Ob Sheet.Arr
-
 end OAI.NumberTheory.BSD.RADCOM

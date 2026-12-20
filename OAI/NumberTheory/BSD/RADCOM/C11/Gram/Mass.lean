@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C11.Spectrum.Mass
@@ -108,8 +109,6 @@ theorem mass_int (h : IsMass v) (t : I → ℤ) :
   rw [entry_int h, HMat.mat_pull, mul_diag_apply, adj_diag, diag_mul_apply,
     star_intCast, mul_smul, Int.cast_smul_eq_zsmul, Int.cast_smul_eq_zsmul,
     zsmul_eq_mul, zsmul_eq_mul, Int.cast_commute (t j) _, _root_.mul_assoc]
-
-open Energy
 
 theorem mass_int_quad (h : IsMass v) (t : I → ℤ) (x : QCol I) :
     (v (Channel.ofInt t)).quad x =

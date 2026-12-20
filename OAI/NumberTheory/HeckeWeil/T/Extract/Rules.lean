@@ -12,8 +12,6 @@ namespace OAI.NumberTheory.HeckeWeil.T
 
 open OAI.NumberTheory.Transcendence Tensor Arith
 open OAI.NumberTheory.ExtendedRiemannHypothesis (soft)
-open Filter
-open scoped Classical
 
 lemma IsLocal.induction {K F : Type} [Field K] [Field F] [TopologicalSpace F] [ContinuousMul F]
     (ι : K →+* F) (hd : DenseRange ι) {E X Y : Type} {L : Layout E X} {M : Layout E Y}

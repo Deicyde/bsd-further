@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Inv.Lock.Layer
@@ -6,11 +7,9 @@ public import OAI.NumberTheory.EllipticRank.Inv.Lock.ClaimBatch
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Inv.Palette
-open Gems OAI.NumberTheory.RankCircuits.Flow
 
 variable {P : Palette}
 
-open Wallet
 variable {E : P.Extra} {W : Bank E}
 
 namespace Bank

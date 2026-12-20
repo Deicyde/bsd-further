@@ -13,8 +13,6 @@ public section
 
 namespace OAI.NumberTheory.BSD.RADCOM
 
-open Sheet
-
 class PhaseV.OperationTheory : Prop where
   valid_right
     {T : Tower} [T.Laws] {h : Color} {W : Coh} [W.Coords]

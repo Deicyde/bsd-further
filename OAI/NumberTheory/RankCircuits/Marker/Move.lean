@@ -11,7 +11,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Igneous
 open EC NSA Growth ScaleSeq
-open Matrix
 
 structure PaintedPerm (T G : Type*) where
   perm : Equiv.Perm T

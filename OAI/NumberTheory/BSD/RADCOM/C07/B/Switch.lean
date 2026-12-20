@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Quotient.Defs
 public import OAI.NumberTheory.BSD.RADCOM.C03.Lit.Coords
@@ -7,8 +8,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C04.Fan.KernelPart
 public section
 
 namespace OAI.NumberTheory.BSD.RADCOM
-
-open Sheet
 
 universe u
 

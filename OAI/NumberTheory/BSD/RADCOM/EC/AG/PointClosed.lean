@@ -13,8 +13,6 @@ membership is given by equations in the ring. Useful for density arguments.
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.AG
 
-open CategoryTheory Space
-
 variable {A B : Type} [CommRing A] [CommRing B] {X Y : Space A} {R S : LR A}
 
 namespace Space.Sub

@@ -26,7 +26,6 @@ theorem r (p : BPass L F G D b) {u} (hu : u ∈ D) :
   rw [p.tgt hu]
   exact (b u).r.congr' ((p.src hu).mono fun _ e => congrArg _ e.symm)
 
-open Tower in
 theorem ren [T.BasicLaws] (p : BPass L F G G.dom b)
     {S : Finset ℕ} {f : ℕ → ℕ} (hf : ∀ i ∈ S, color (f i) = color i) :
     BPass L (fun i => (F i).ren S f) (G.ren S f) (G.ren S f).dom

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C05.Coupling.Padded
 
@@ -5,8 +6,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C05.Coupling.Padded
 
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C05
-open Filter Sheet
-open scoped Topology
 
 variable {T : Tower} {C : Sheet} [C.Length] [C.Tensor] [C.Linear KB]
 

@@ -15,7 +15,6 @@ variable {ι : Type} [Fintype ι] {E : Studio ι}
 variable {A B D : Type}
 
 open OAI.NumberTheory.RankCircuits DeskTheory DeskTheory.Proof
-open LEX.Env Filter
 
 variable {k : Sector ι} {f : Face ι} {m : ℕ} [NeZero m]
 

@@ -12,7 +12,6 @@ open scoped Classical
 variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] {r : Row}
 namespace Ade
 open MeasureTheory MeasureTheory.Measure
-open scoped ENNReal
 
 open scoped Pointwise
 

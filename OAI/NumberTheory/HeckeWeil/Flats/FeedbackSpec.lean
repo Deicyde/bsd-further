@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.Flats.Scale
@@ -8,8 +9,6 @@ public import Mathlib.Data.ZMod.Basic
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.HeckeWeil.Flats.Scale
-
-open scoped Classical
 
 variable (c : Scale)
 

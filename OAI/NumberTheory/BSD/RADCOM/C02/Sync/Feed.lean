@@ -14,7 +14,6 @@ times. The target room is then vocal and pairing is read exactly.
 namespace OAI.NumberTheory.BSD.RADCOM.C02.Sync
 
 open OAI.NumberTheory.HeckeWeil AR G Filter
-open scoped Topology
 
 variable {F : Frame} [Copies F] {S : Signals F} {σ : Type*} {A : F}
 

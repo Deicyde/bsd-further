@@ -9,7 +9,6 @@ noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Gate
 
 open Housing Wind Gems
-open scoped Classical
 
 theorem Dial.klog (d : Dial) :
     d.k * Real.log 2 = d.width * d.n :=

@@ -17,7 +17,6 @@ noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Sep.Fare
 open OAI.NumberTheory.HeckeWeil T
 open OAI.NumberTheory.Transcendence.Tensor (Plane)
-open scoped Classical
 
 variable (f : Fare) {A B E F : Type}
 

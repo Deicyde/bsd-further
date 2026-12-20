@@ -20,7 +20,6 @@ formulas computed via fresh tests need `[GramTheory]`.
 public section
 namespace OAI.NumberTheory.BSD.RADCOM
 open Sheet Eul
-open scoped RealInnerProductSpace
 
 namespace Eul.Blocks
 variable {s t : Finset ℕ} {P L R J : PSys} (b : Blocks s t P L R)

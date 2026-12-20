@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.ANG.Product
@@ -15,8 +16,6 @@ variable {A B D : Type}
 variable {m : ℕ} [NeZero m]
 variable {k l j : Sector ι}
 variable {x y z : E.Ω → ZMod m}
-
-open Set
 
 variable {I : Type} {S : Finset I} {R : I → Sector ι}
 

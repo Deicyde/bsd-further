@@ -10,7 +10,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Gal.Lode
 
 open North Filter
-open scoped Matrix
 
 open Topology
 

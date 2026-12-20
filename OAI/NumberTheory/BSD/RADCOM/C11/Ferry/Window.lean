@@ -178,7 +178,6 @@ theorem opt (l) {H} (hH : MeasurableSet H) (r : ℝ)
 end Window
 
 section Join
-open CategoryTheory
 variable [C.Tensor] {Y : AG.Space KB} {Z : C.Ob}
 variable {P : Op W X} {R : Op Z Y} {g : C.Arr} {l r : Y ⟶ X}
 

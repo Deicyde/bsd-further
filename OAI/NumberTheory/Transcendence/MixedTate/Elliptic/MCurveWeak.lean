@@ -158,8 +158,6 @@ def Bounded (k : ℤ) (f : ℍ → ℂ) : Prop :=
 def Decays (k : ℤ) (f : ℍ → ℂ) : Prop :=
   ∀ γ : SL(2, ℤ), IsZeroAtImInfty (f ∣[k] γ)
 
-open scoped ModularGroup
-
 lemma leSL (Γ : Subgroup SL(2, ℤ)) : (Γ : Subgroup (GL (Fin 2) ℝ)) ≤ 𝒮ℒ := by
   rintro _ ⟨γ, -, rfl⟩; exact ⟨γ, rfl⟩
 

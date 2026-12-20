@@ -15,7 +15,6 @@ namespace OAI.NumberTheory.BSD.RADCOM.C09
 
 
 open Weaver Sheet Filter Topology OAI.NumberTheory.HeckeWeil.AR
-open scoped Classical
 
 variable {W : Coh} [W.Core] {G : QGroup} {a : ℕ}
 variable {L : Weaver W G} {R : Rotor W G} {S : Sky G a}

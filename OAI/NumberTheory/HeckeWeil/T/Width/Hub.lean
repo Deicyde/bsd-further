@@ -11,7 +11,6 @@ public import OAI.NumberTheory.HeckeWeil.T.Width.Basic
 namespace OAI.NumberTheory.HeckeWeil.T
 
 open OAI.NumberTheory.Transcendence Tensor
-open scoped Classical
 
 lemma dist_hub (u v : ℝ) : dist (hub u) (hub v) = |u - v| := by
   simp [hub, Real.dist_eq]

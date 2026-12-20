@@ -10,8 +10,6 @@ public import OAI.NumberTheory.BSD.RADCOM.Cat.Length.Map
 
 @[expose] public section
 noncomputable section
-open Filter OAI.NumberTheory.HeckeWeil.AR
-open scoped Topology
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet.UP.PreFun
 
 variable {ι : Type*} {U : Ultrafilter ι}

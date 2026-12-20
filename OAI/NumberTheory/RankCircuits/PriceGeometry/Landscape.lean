@@ -10,7 +10,6 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Geo
 open Filter Topology Real OAI.NumberTheory.Transcendence.Tensor
 open Knot
-open scoped Classical
 
 variable {J : Type} {b : ℝ} {f : Grid J → ℝ}
 

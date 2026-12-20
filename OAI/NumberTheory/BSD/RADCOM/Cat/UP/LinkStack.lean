@@ -12,7 +12,6 @@ public import OAI.NumberTheory.BSD.RADCOM.Cat.Stack.Link
 @[expose] public section
 noncomputable section
 open Filter OAI.NumberTheory.HeckeWeil.AR
-open scoped Topology
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet.Map.UPLink
 
 variable {ι : Type*} {U : Ultrafilter ι}

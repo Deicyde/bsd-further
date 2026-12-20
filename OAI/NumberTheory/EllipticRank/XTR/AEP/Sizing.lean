@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.XTR.AEP.Data
 public import OAI.NumberTheory.RankCircuits.Cash.Field
@@ -6,9 +7,6 @@ public import OAI.NumberTheory.RankCircuits.Cash.Field
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.XTR.AEP
-open Equiv
-open scoped Classical
-open Leaf
 
 open Real
 variable {S I : Type} {B : ℕ} {q : ℝ}

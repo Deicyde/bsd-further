@@ -91,7 +91,6 @@ lemma dist_le_iff {a b : Tits X} {r : ℝ} :
     (mul_le_mul_of_nonneg_left h ht.le), fun h => le_of_tendsto (tends ..) ?_⟩
   filter_upwards [eventually_gt_atTop (0 : ℝ)] with t ht using (div_le_iff₀' ht).mpr (h t ht)
 
-open scoped NNReal in
 lemma lipschitz_apply (s : ℝ) :
     LipschitzWith s.toNNReal (fun a : Tits X => a s) := by
   refine LipschitzWith.of_dist_le_mul fun a b => ?_

@@ -6,7 +6,6 @@ public import OAI.NumberTheory.EllipticRank.Housing.MCash
 
 @[expose] public section
 noncomputable section
-open scoped Classical
 namespace OAI.NumberTheory.EllipticRank.Housing
 
 namespace Env.Valid

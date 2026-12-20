@@ -58,7 +58,6 @@ lemma nozzle_cont {y : ℝ} (hy : 0 < y) : ContinuousAt nozzle y := by
   exact (mdifferentiableAt_ofComplex (by simpa using hy)).continuousAt.comp c.continuousAt
 
 variable (E : Echo) {N : ℚ} {s : ℂ}
-open Function.Periodic
 
 private lemma nozzle_mellin (hn : 0 < N) (h : 1 < s.re) :
     mellin (fun t ↦ E.spray (nozzle (t / √(N:ℝ)))) s = completed E 1 N s := by

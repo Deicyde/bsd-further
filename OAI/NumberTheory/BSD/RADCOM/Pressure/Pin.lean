@@ -5,7 +5,6 @@ public import OAI.NumberTheory.BSD.RADCOM.Pressure.Basic
 public section
 namespace OAI.NumberTheory.BSD.RADCOM.Deg
 open OAI.NumberTheory.HeckeWeil.AR Filter Set
-open scoped Topology NNReal
 
 variable {L : Type*} [ValLat L] {D : Deg L ℝ} {x y : L} {t s c : ℝ}
 

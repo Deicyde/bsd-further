@@ -9,9 +9,7 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Assembly
 
-open Filter Real
 open NSA Growth
-open scoped Topology
 
 
 variable {G : Scale} {J : Obj} [Testable J] {f g : J → G.R}

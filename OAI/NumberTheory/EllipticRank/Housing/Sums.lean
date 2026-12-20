@@ -7,7 +7,6 @@ public import Mathlib.SetTheory.Cardinal.Finite
 
 @[expose] public section
 noncomputable section
-open scoped Classical
 namespace OAI.NumberTheory.EllipticRank.Housing
 
 namespace FS

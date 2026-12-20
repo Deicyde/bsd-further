@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Particle.Params
 public import OAI.NumberTheory.EllipticRank.Particle.Tree
@@ -8,8 +9,6 @@ noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Particle
 
 open OAI.NumberTheory.RankCircuits.NSA
-open Finset
-open scoped Classical
 
 namespace Run
 open ShelfModel Oracle

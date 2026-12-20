@@ -20,7 +20,6 @@ namespace Archive
 open Arena Dynamo Harp
 variable (z : Archive) [z.Ukulele]
 
-open Pool
 variable {I A B : NSA.Obj.{0}} {g : Scale}
   {P : Pool z.E I} {X Y : z.Z.Pt}
   {a : QPack z.E I A} {c : A ⟶ᵢ ℝˢ}

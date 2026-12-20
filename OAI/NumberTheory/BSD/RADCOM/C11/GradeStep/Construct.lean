@@ -21,7 +21,6 @@ We get genuine link convergence on events and internal lifts.
 
 namespace OAI.NumberTheory.BSD.RADCOM.C11
 open Sheet Energy MeasureTheory Filter
-open scoped Topology
 
 namespace Sample
 variable {C : Sheet} [C.Ab] [C.Tensor] [C.Length] [C.Complete]

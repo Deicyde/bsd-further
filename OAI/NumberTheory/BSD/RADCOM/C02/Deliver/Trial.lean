@@ -19,7 +19,6 @@ varying hit meters.
 @[expose] public noncomputable section
 
 open OAI.NumberTheory.RankCircuits Bose Filter Topology
-open scoped Classical
 namespace OAI.NumberTheory.BSD.RADCOM.CT.Deliver
 open Dusk
 open Fan Stamp

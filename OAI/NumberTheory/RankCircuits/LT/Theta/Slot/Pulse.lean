@@ -8,7 +8,6 @@ namespace OAI.NumberTheory.RankCircuits.LT
 
 namespace Theta
 
-open Filter Topology XL Seed North
 open scoped Classical
 variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L]
 variable {r : Row} {p : Nat.Primes}

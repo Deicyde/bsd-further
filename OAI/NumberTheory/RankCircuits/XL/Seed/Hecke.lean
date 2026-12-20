@@ -6,12 +6,9 @@ public import OAI.NumberTheory.RankCircuits.XL.Seed.Paint
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Seed
-open NumberField
 open scoped Classical
 
 /-! Primitive Hecke characters and their periodic functions. -/
-
-open scoped ComplexConjugate
 
 @[ext]
 structure Hecke (K : Type) [Field K] [NumberField K] where

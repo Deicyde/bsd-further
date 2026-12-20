@@ -15,8 +15,6 @@ public section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Pen
 
-open Sheet
-
 variable {T : Tower} {C : Sheet} {F G : Pen T C}
   {X Y : HMat ℕ → C.Cut} {u d : HMat ℕ} {s t : T.A} {a : HMat ℕ → C.Arr}
 

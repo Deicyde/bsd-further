@@ -9,7 +9,6 @@ set_option backward.isDefEq.respectTransparency false
 set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.LT
 open XL Seed North Filter Topology
-open scoped Classical
 
 private def equivariant (K : Type) [Field K] (_ : NumberField K) (r : Row) :
     Subalgebra (Ground r) (Emb K → Air r) where

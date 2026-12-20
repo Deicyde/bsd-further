@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Particle.Pin
 public import OAI.NumberTheory.EllipticRank.Particle.Picks
@@ -5,9 +6,6 @@ public import OAI.NumberTheory.EllipticRank.Particle.Picks
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Particle
-
-open Finset
-open scoped Classical
 
 structure Clock where
   e : ℝ

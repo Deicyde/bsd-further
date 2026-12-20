@@ -11,8 +11,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits
 
-open NumberField
-
 variable {p : Nat.Primes} {A : Type*} [NormedCommRing A] [WBase A]
   [NormedAlgebra (Cp p) A] {K : Type} [Field K] [NumberField K]
 

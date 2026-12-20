@@ -21,7 +21,6 @@ See companion files for APIs.
 
 noncomputable section
 open MeasureTheory ProbabilityTheory
-open scoped BigOperators ENNReal NNReal RealInnerProductSpace
 
 namespace OAI.NumberTheory.BSD.RADCOM.Gauss
 

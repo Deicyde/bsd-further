@@ -11,8 +11,6 @@ public import OAI.NumberTheory.HeckeWeil.T.Compare
 namespace OAI.NumberTheory.HeckeWeil.T
 
 open OAI.NumberTheory.Transcendence Tensor
-open Filter Topology
-open scoped Classical
 
 /-- Geometry of Gaussian width. -/
 class WidthRules : Prop where

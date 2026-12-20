@@ -15,7 +15,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.C05.Couple
 
-open Filter Topology
 open scoped Classical
 
 namespace AtomPair

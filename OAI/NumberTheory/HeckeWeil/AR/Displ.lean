@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.AR.StrikeExist
@@ -18,9 +19,6 @@ noncomputable section
 namespace OAI.NumberTheory.HeckeWeil.AR
 
 open Set Filter MeasureTheory
-open scoped ENNReal Topology
-
-open scoped unitInterval
 
 variable {X : Type*} [WBT X]
 

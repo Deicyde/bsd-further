@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Gate.Wave.Effects
 public import OAI.NumberTheory.EllipticRank.Gate.Song.Center
@@ -7,14 +8,12 @@ noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Gate
 
 namespace Theater
-open Gems Apex
 
 open OAI.NumberTheory.RankCircuits DeskTheory
 open Flow (Test)
 open LEX LEX.Env LEX.Env.Trace
 open ANG hiding tap
 open Wind hiding Chart
-open scoped Classical
 open Housing
 
 variable {t : Theater} {r : Shard} (w : t.Mic r)

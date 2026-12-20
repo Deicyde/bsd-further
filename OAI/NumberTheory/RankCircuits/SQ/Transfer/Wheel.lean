@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse). -/
 module
 
@@ -48,8 +49,6 @@ theorem act_agree {x y} (hy : NF.Whole y)
 theorem dial_int (d) :
     z.k.IntegralAt (k.prime i) (z.scalar (k.dial d i)) :=
   (z.ok_scalar (k.dial_whole d i)).integralAt _
-
-open Sampling
 
 def localHue (a : k.reg.panel.hue) (i : k.Rix) : k.node s i ⟶ₕ k.node s i :=
   k.act s i (z.scalar (k.reg.lift a i))

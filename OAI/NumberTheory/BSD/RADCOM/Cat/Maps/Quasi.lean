@@ -21,8 +21,6 @@ F.Total, F.PP and F.Embeds; Sym under F.Sym).
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet.Map
 
-open Arr Ob
-
 variable {C D : Sheet} (F : C.Map D) [F.EssSurj]
 
 def quasiData : D.idMap.LiftData F :=

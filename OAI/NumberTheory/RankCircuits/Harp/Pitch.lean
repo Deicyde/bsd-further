@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- New/changed for OAI.NumberTheory.EllipticRank. -/
 module
 
@@ -48,8 +49,6 @@ theorem playing_pegs (s : z.Venue g Z)
     (e : Loss.Exposed g z.sounds (z.poolLoad P) L) (w) :
     z.Playing g P (L.prox w Z) P.pegs :=
   s.playing (z.mute_pegs P) e w
-
-open IPred
 
 private theorem uncover [HFinite A] [HFinite I]
     (s : z.Venue g Z) (r : P.ConcertPitch g)

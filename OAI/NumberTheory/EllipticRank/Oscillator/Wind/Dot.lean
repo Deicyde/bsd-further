@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Cube.Cut
 
@@ -10,7 +11,6 @@ set_option backward.inferInstanceAs.wrap.reuseSubInstances false
 namespace OAI.NumberTheory.RankCircuits.Ramp
 
 open NSA Growth ScaleSeq Igneous Leaf
-open scoped Rack
 
 set_option synthInstance.maxSize 4096
 
@@ -37,7 +37,6 @@ private theorem halve (x y : V.Pt) (k : ℕˢ) :
     max_eq_left (by cash), min_eq_left (by cash)]
   ring
 
-open Classical in
 theorem bake_dot (a : d ≤ full) (x y : V.Pt) (f : ℕˢ → V.Pt)
     (e : ∀ j < 2^d, f j = if j = 0 then y else x) :
     bake d f = x.seg y (topS.res (((2:ℝˢ)^d)⁻¹)) := by

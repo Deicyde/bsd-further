@@ -52,8 +52,6 @@ theorem sign_cancel {i j : Fin Q} {S : Finset (Fin Q)} (hij : i ≠ j)
     simp only [h, not_lt_of_gt h, ite_true, ite_false] at he ⊢ <;> rw [he] <;> ring
 end Signs
 
-open scoped BigOperators
-
 /-- Ordered exterior basis of degree `b` on `Q` generators. -/
 abbrev Level (Q b : ℕ) := {S : Finset (Fin Q) // S.card = b}
 

@@ -15,7 +15,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C03.Coh.Tensor
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.C09.SoftHard
 open OAI.NumberTheory.HeckeWeil.AR Sheet
-open scoped Classical
 
 -- Internal lemmas: keep uniform core category hypotheses.
 set_option linter.unusedSectionVars false

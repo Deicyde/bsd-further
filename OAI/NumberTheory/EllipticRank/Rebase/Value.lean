@@ -12,7 +12,6 @@ open NSA Growth HX
 set_option synthInstance.maxSize 4096
 
 section
-open HX.Obj
 variable {G : Scale} {κ : Sig G} {C : HX G κ} {o : Obs G}
 variable {X Y Z X' Y' Z' : C.Obj}
 variable {r : Trace X X'} {s : Trace Y Y'} {t : Trace Z Z'}
@@ -32,7 +31,6 @@ theorem Sends.porthole (h : Sends r s f f') (hs : Frames s K V) :
 
 end
 
-open HX.Obj
 namespace Span
 attribute [local implicit_reducible] sheets
 variable {z : Plates true} [Rooted z] (b : Span z)

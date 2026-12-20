@@ -9,7 +9,6 @@ public import OAI.NumberTheory.RankCircuits.Aero.Issue
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.Aero
-open OAI.NumberTheory.Transcendence.Tensor OAI.NumberTheory.ExtendedRiemannHypothesis ScoreSector Bose Device
 open scoped Classical
 
 variable {M : Type*} [AddCommMonoid M] {x y z : M}

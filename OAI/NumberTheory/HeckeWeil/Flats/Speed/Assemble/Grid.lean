@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble.Cell
 public import OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble.Advance
@@ -10,8 +11,6 @@ public import OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble.Advance
 noncomputable section
 
 namespace OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble
-
-open scoped Classical
 
 open OAI.NumberTheory.ExtendedRiemannHypothesis (View)
 

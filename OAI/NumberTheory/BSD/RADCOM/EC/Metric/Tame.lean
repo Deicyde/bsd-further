@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.EC.Metric.Kappa
 public import OAI.NumberTheory.BSD.RADCOM.EC.AG.Line
@@ -16,8 +17,6 @@ will also ask for a rigidified isometry along doubling.
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.AG
-
-open CategoryTheory Space
 
 variable {X Y : Space KB}
 

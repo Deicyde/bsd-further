@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C08.Split.Sync
 public import OAI.NumberTheory.BSD.RADCOM.C08.Split.SyncQuad
@@ -6,8 +7,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C08.Split.SyncQuad
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Split.Exchange
-
-open Filter
 
 /-- Threshold for eligible rows. -/
 structure Threshold where

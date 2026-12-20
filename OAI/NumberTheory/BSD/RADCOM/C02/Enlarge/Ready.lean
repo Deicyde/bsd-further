@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Enlarge.Input
 public import OAI.NumberTheory.BSD.RADCOM.C02.Enlarge.Full
@@ -14,8 +15,6 @@ open OAI.NumberTheory.HeckeWeil G C02 Mark
 
 variable {τ : Type} {α : τ → Type} [∀ t, Fintype (α t)]
   {F : Frame} [Copies F] {S : Signals F} {σ : Type 1}
-
-open scoped Classical
 
 structure Ready (D₀ : ℕ → ℕ) (req : τ → Sep.Request)
     (r : σ → Meter S τ) (pt : ∀ a, Paint (r a).W α) : Prop where

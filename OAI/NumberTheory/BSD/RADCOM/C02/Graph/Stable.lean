@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C02.Graph.Service
 public import OAI.NumberTheory.BSD.RADCOM.C02.Graph.Ultra
@@ -14,8 +15,6 @@ public import OAI.NumberTheory.BSD.RADCOM.C02.Graph.Scale
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Graph
-
-open OAI.NumberTheory.HeckeWeil AR G Filter
 
 theorem service_proof : Service where
   stable _ _ _ _ := {

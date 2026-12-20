@@ -19,7 +19,6 @@ namespace OAI.NumberTheory.RankCircuits.XL.Auto
 
 open Nat (Primes)
 open Filter
-open scoped Topology
 
 /-- A model for ℚp/ℤp as module. -/
 structure DivsModel (p : Primes) where

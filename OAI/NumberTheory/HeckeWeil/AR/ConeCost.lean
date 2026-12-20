@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.AR.ConvexCost
@@ -18,8 +19,6 @@ zero and at `cadd p x`.
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.HeckeWeil.AR
-
-open scoped unitInterval
 
 section
 variable {X : Type*} [Cone X] {f g : X → WithTop ℝ}

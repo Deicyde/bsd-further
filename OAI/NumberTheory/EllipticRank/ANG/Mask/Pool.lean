@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.ANG.Mask.Pallet
@@ -9,10 +10,8 @@ noncomputable section
 namespace OAI.NumberTheory.EllipticRank.ANG
 
 open OAI.NumberTheory.RankCircuits DeskTheory DeskTheory.Proof Spectrum
-open scoped Classical
 open Gate Wind
 open Housing (Axis)
-open Apex
 
 namespace Mask
 

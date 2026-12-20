@@ -20,8 +20,6 @@ public section
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Pen
 
-open Sheet
-
 variable {T : Tower} [T.Laws] {W : Coh} [W.Metric]
 variable {F : Pen T W.C}
 

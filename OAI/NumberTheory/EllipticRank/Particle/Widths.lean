@@ -1,13 +1,10 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Particle.Scatter
 
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Particle
-
-open OAI.NumberTheory.RankCircuits.NSA
-open Finset
-open scoped Classical
 
 namespace Game
 

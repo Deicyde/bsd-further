@@ -8,7 +8,6 @@ noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Moment.Desk
 
 open Filter
-open scoped Topology
 
 variable {X Y : Plate} {D : Desk X Y}
 variable {x x' a : X} {y y' : Y} {J J' K K' : ℝ}

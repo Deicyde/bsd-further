@@ -210,7 +210,6 @@ theorem liftPrice_map (u : U ≤ (v.bred T A).full)
   rwₒ [← Arr.map_comp, ← v.bredArr_comp, i.inv_comp, hf.src, v.bredArr_id,
     Ob.map_id, inf_of_le_left u]
 
-open MeasureTheory
 variable [W.Metric] {x : W.G.Back.NFlag}
 
 end Rate

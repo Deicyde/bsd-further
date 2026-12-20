@@ -13,7 +13,6 @@ import Mathlib.Data.Nat.Factorial.BigOperators
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Permutations
 open scoped BigOperators
-open Real PermCharge
 
 def bits (n : ℕ) := n / 64
 

@@ -11,7 +11,6 @@ import OAI.NumberTheory.RankCircuits.XL.North.Current
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.RankCircuits.XL.Seed
-open scoped Classical
 
 open North Gal Filter
 open scoped ComplexConjugate

@@ -17,7 +17,6 @@ noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Rostrum.Winery
 
 open OAI.NumberTheory.RankCircuits Aero XCfg
-open Filter Topology
 
 open Corner OAI.NumberTheory.Transcendence.Tensor NumberField
 open scoped Classical

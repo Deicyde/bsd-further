@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Ambient.Sections.Audition
 
@@ -6,8 +7,6 @@ noncomputable section
 namespace OAI.NumberTheory.EllipticRank.Casting
 open OAI.NumberTheory.RankCircuits Square Gate Gems FQ
 set_option synthInstance.maxSize 4096
-
-open DeskTheory
 
 namespace Production.Panel
 variable {P : Production} {S : P.Shape} (F : P.Panel S)

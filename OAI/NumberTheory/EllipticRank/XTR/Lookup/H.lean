@@ -7,8 +7,6 @@ public import OAI.NumberTheory.EllipticRank.XTR.Tape
 noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.XTR.Lookup
-open Equiv
-open scoped Classical
 
 open NSA
 variable {A S X Y : Obj.{0}} {m n : ℕˢ}

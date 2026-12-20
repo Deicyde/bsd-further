@@ -13,7 +13,6 @@ public section
 noncomputable section
 
 namespace OAI.NumberTheory.BSD.RADCOM.Pen
-open Sheet
 
 variable {T : Tower} {C D : Sheet} {F : Pen T C} {X : HMat ℕ → C.Cut}
 

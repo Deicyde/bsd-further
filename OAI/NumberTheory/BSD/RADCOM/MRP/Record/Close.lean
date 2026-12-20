@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.MRP.Record.Statement
 import OAI.NumberTheory.BSD.RADCOM.MRP.Record.Laws
@@ -14,11 +15,9 @@ it is bounded via regrading and Cauchy-Schwarz.
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM
 open Sheet OAI.NumberTheory.HeckeWeil.AR Finset
-open scoped Classical
 variable {C : Sheet} {J : Type}
 
 namespace MRP.Display
-open Arr
 variable [C.Tensor] [C.Rectangle] [Fintype J] {Λ : Type} [Fintype Λ]
 variable {t : Test C J} {X : C.Stack Λ} {π : Λ → Equiv.Perm J} {d : Display t X π}
 variable [C.Length] [C.Complete]

@@ -59,7 +59,6 @@ lemma hi_cross :
 end TensorCompat
 
 namespace Semi
-open TensorCompat
 
 omit [W.Strict] [W.TensorCompat] in
 lemma lo_eq (a : W.Semi A s) : W.lo A s = ⊥ := a.bundle.upper_iff_lo.mp a.upper

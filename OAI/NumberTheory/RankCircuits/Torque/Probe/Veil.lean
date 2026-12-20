@@ -23,8 +23,6 @@ set_option synthInstance.maxSize 4096
 
 namespace Rotor
 
-open HX.Obj
-
 variable {z : Archive} {s : Slot} {p : HPrime}
 
 variable [Keeps z]

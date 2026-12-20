@@ -13,7 +13,6 @@ public section
 noncomputable section
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet.Endpt
 open OAI.NumberTheory.HeckeWeil.AR Filter
-open scoped Topology
 
 variable {ι : Type*} {U : Ultrafilter ι}
 variable {C : ι → Sheet} [∀ i, (C i).Length]

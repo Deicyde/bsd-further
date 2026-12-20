@@ -13,7 +13,6 @@ namespace OAI.NumberTheory.RankCircuits
 set_option synthInstance.maxSize 4096
 
 open NSA Growth ScaleSeq Igneous Square Ramp Tunnel Arena.Pt HX Archive Hearth Cipher
-open scoped Rack
 set_option linter.unusedSectionVars false
 
 variable [PlaceAPI] [Rails]

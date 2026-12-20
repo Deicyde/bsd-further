@@ -22,7 +22,6 @@ open scoped Classical
 namespace OAI.NumberTheory.BSD.RADCOM.Flight
 open OAI.NumberTheory.Transcendence.Tensor (Plane)
 open OAI.NumberTheory.HeckeWeil.T
-open ScoreSector
 
 variable {S K R : Type}
 
@@ -50,8 +49,6 @@ variable {F : NF} {M : Tape.WeightPlan} {A : Finset Nat.Primes}
          {c : Camp F M A}
          {τ : Type} {D : Decor τ}
          {B : frame}
-
-open OAI.NumberTheory.HeckeWeil.G
 
 /-- Trivial test, exposing all rows. -/
 abbrev bare (F : NF) (B : frame) : Test F B Unit :=
