@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.C05.Frames.Line
@@ -30,8 +31,7 @@ argument list. Example `gtrop u [hrough, fun n => exactBound n]`.
 * Hints: `u.K` terms, or terms of type ℝ or ℕ → ℝ.
 * Goal, facts, hints are simplified as by `simp only [g_pull]`; you can
   add extra simp lemmas via final `with [..]`.
-* Config after tactic name as for `trop`, plus `+traceGoal` to display
-  the transformed problem. Here the canonDepth default is 0.
+* Config after tactic name as for `trop`. Here the canonDepth default is 0.
 -/
 syntax (name := gtropTac) "gtrop" Lean.Parser.Tactic.optConfig
   ppSpace term:max (" [" term,* "]")?
@@ -43,7 +43,6 @@ meta section
 
 private structure Config extends toTropConfig : OAI.NumberTheory.RankCircuits.Tropic.Config where
   canonDepth := 0
-  traceGoal : Bool := false
 
 private declare_config_elab elabConfig Config
 
@@ -71,14 +70,13 @@ private def liftProof (u p h : Expr) : Expr :=
     else h
   | _ => if realCmp p then ofAll (lam p) (lam h) else h
 
-private def prepArg (u : Expr) (sc : MkSimpContextResult) (traceGoal : Bool)
+private def prepArg (u : Expr) (sc : MkSimpContextResult)
     (a : Expr) : MetaM Expr := do
   let ty ← finish (← inferType a)
   if ← isProp ty then
     let h := liftProof u ty a
     let p ← inferType h
     let (r,_) ← simp p sc.ctx sc.simprocs
-    if traceGoal then logInfo m!"fact: {r.expr}"
     let h ← if let some e := r.proof? then mkEqMP e h else pure h
     mkExpectedTypeHint h r.expr
   else
@@ -89,7 +87,6 @@ private def prepArg (u : Expr) (sc : MkSimpContextResult) (traceGoal : Bool)
         pure (mkApp2 (mkConst ``Line.g) u a)
       else throwError "expected scalar hint"
     let (r,_) ← simp a sc.ctx sc.simprocs
-    if traceGoal then logInfo m!"hint: {r.expr}"
     return r.expr
 
 @[tactic gtropTac]
@@ -107,9 +104,8 @@ public def evalGTrop : Tactic := fun stx => withMainContext do
   let args ← (args.map (·.getElems) |>.getD #[]).mapM fun a => do finish (← elabTerm a none)
   let target ← finish (← g.getType)
   let prf ← do
-    let args ← args.mapM (m := MetaM) (prepArg u sc cfg.traceGoal)
+    let args ← args.mapM (m := MetaM) (prepArg u sc)
     let (r,_) ← simp target sc.ctx sc.simprocs
-    if cfg.traceGoal then logInfo m!"goal: {r.expr}"
     let h ← OAI.NumberTheory.RankCircuits.Tropic.proveMeta {} cfg.toTropConfig false r.expr
       (some (mkApp (mkConst ``Line.K) u)) args
     if let some e := r.proof? then mkEqMPR e h else pure h

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.QMat.Tactic.MatSupport
@@ -48,7 +49,7 @@ private def solveEq (eqns : Array Equation) (rules : List Rule) (d : Difference)
   if d.nf.p.isNil then
     return ap ``Prf.close #[S, d.lhs, d.rhs, d.nf.h]
   let goal := d.nf.p.poly
-  let cert ← search rules d.shape goal (← read).steps
+  let cert ← search rules d.shape goal 400
   unless cert.p.isEmpty do throwError (report (← get) goal cert.p)
   let r ← reconstruct v eqns d.shape cert
   unless r.p.poly == goal do throwError "qmat: internal error: wrong search certificate"
@@ -82,25 +83,22 @@ private def solveCore (target : Expr) (hints : Array Expr) : M Expr := do
 
 /-- Given a QMat equality (or real equality) and hints, construct a proof.
 Requires canonical operations, as for the `qmat` tactic. -/
-def prove (target : Expr) (hints : Array Expr := #[]) (cfg : Config := {}) : MetaM Expr :=
+def prove (target : Expr) (hints : Array Expr := #[]) : MetaM Expr :=
   withNewMCtxDepth do
     let target ← instantiateMVars target
     let hints ← hints.mapM instantiateMVars
-    let p ← ((solveCore target hints) cfg).run' {}
+    let p ← (solveCore target hints).run' {}
     return ShareCommon.shareCommon' (← instantiateMVars p)
 
-declare_config_elab elabConfig Config
-
-syntax (name := tac) &"qmat" optConfig (" [" term,* "]")? : tactic
+syntax (name := tac) &"qmat" (" [" term,* "]")? : tactic
 
 @[tactic tac] def evalQMat : Tactic := fun stx => do
-  let `(tactic| qmat $cfg:optConfig $[[$hs,*]]?) := stx | throwUnsupportedSyntax
+  let `(tactic| qmat $[[$hs,*]]?) := stx | throwUnsupportedSyntax
   let hintTerms := hs.map (·.getElems) |>.getD #[]
   closeMainGoalUsing ``tac fun goal _ => do
-    let config ← elabConfig cfg
     let saved := (← getMCtx).mvarCounter
     let hints ← hintTerms.mapM fun h => elabTerm h none
     for h in hints do
       unless (← filterOldMVars (← getMVars h) saved).isEmpty do
         throwError "qmat: uninstantiated metavariables in hint{indentExpr h}"
-    prove goal hints config
+    prove goal hints

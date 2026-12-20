@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public meta import OAI.NumberTheory.RankCircuits.Cash.L.Front
@@ -8,7 +9,6 @@ namespace OAI.NumberTheory.RankCircuits.Cash.L.Magnitude
 open Lean Proof
 
 structure Settings where
-  splits : Nat := 80
   effort : Nat := 400000
 
 /-- Register a magnitude triangle given x + y = z. -/
@@ -122,7 +122,7 @@ def solve (s : Input) (cfg : Settings) : Register (Except Unsolved Cert) := do
   triangles ps
   trace[lcash] "Magnitude: {(← get).vars.size} vars, {(← get).boxes.size} boxes"
   if (← get).boxes.size > 50000 then throwError "mcash: too many constraints"
-  match ← search lo (← get).boxes.size {} cfg.splits cfg.splits with
+  match ← search lo (← get).boxes.size {} 80 80 with
   | .error c => return .ok c
   | .ok (_, leaf) => return .error leaf
 

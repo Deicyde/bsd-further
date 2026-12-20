@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Housing.MCash.Triangle
@@ -10,7 +11,6 @@ open Lean Meta Proof Parse
 structure Config extends Settings where
   zeta : Bool := true
   expand : Nat := 8
-  checkProof : Bool := false
 
 declare_config_elab elabConfig Config
 def proveMeta (goal : Expr) (cfg : Config := {}) (extras : Array Expr := #[])
@@ -47,7 +47,6 @@ def proveMeta (goal : Expr) (cfg : Config := {}) (extras : Array Expr := #[])
       let pf := Lean.ShareCommon.shareCommon pf
       let pf := mkApp2 (mkConst ``Classical.byContradiction) goal
         (mkLambda `h .default neg (pf.abstract #[x]))
-      if cfg.checkProof then Meta.check pf
       unless ← processPostponed false do throwError "mcash: unresolved universe constraints"
       let pf ← instantiateMVars pf
       if ← hasAssignableMVar pf then throwError "mcash: unresolved metavariables"

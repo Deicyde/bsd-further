@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.Flats.Oom.Engine
@@ -13,10 +14,8 @@ meta section
 
 structure Config where
   hyps : Bool := true
-  active : Bool := false
   zetaDelta : Bool := false
   log : Bool := true
-  val : Bool := true
   model : Bool := false
 
 def Failure.report (f : Failure) (label : String) : MessageData :=
@@ -34,7 +33,7 @@ def inequality (cfg : Config) (hints : Hints) (strict : Bool) (x y : Expr) :
     let f : Fact := ⟨⟨y, x, if strict then .le else .lt⟩, contra⟩
     let mut failure : MessageData := ""
     for log in [true, false] do
-      if (if log then cfg.log else cfg.val) then
+      if !log || cfg.log then
         match ← search d #[f.tmpl log] with
         | .ok pf =>
           return mkApp3 (mkConst name) y x (← mkLambdaFVars #[contra] pf)
@@ -49,7 +48,7 @@ def binary (hints : Hints) (x : Expr) : MetaM Expr := do
 
 def prove (cfg : Config) (extra : Array Expr) (type : Expr) : MetaM Expr :=
   withNewMCtxDepth do
-    let h ← mkHints extra cfg.hyps cfg.active cfg.zetaDelta
+    let h ← mkHints extra cfg.hyps cfg.zetaDelta
     let type ← h.norm (← instantiateMVars type)
     let le := inequality cfg h false
     let lt := inequality cfg h true

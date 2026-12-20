@@ -23,13 +23,9 @@ open Lean Meta
 
 structure Config extends parsing : Parse.Config where
   cash : Bool := false
-  grids : Bool := true
-  integers : Bool := false
   tier : Option Nat := none
   effort : Nat := 300000
   pairs : Nat := 600
-  powLimit : Nat := 6
-  check : Bool := false
 
 structure Hook extends Parse.Hook where
   setup : FieldCtx → Label.Setup := Label.Setup.std

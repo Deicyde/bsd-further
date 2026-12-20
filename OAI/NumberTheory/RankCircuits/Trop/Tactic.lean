@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Trop.Basic
@@ -23,11 +24,6 @@ meta section
 
 public structure Config extends Parse.Config where
   ring : Bool := false
-  powLimit : Nat := 6
-  ringSteps : Nat := 500
-  -- Optional extra sanity check on proof generation (not needed for
-  -- soundness: like other tactic proofs these go through the kernel).
-  check : Bool := false
 
 private declare_config_elab elabConfig Config
 
@@ -60,9 +56,9 @@ private def solve (hook : Parse.Hook) (cfg : Config) (auto : Bool) (goal : Expr)
     else Parse.inferField? cfg.toConfig (goal :: facts.toList.map Prod.fst)
   let some f := f? | throwError "trop: could not infer a linearly ordered field; try `over K`"
   let neg := mkFVar (← mkFreshFVarId)
-  let cutoff := if cfg.ring then min cfg.powLimit 64 else 0
+  let cutoff := if cfg.ring then 6 else 0
   let s ← Parse.run ⟨f,cfg.toConfig,hook⟩ cutoff goal neg facts hints
-  let p := if cfg.ring then Expand.expand s cfg.ringSteps else s.p
+  let p := if cfg.ring then Expand.expand s 500 else s.p
   let some pr ← refute p | throwError "trop: failed to find contradiction"
   let proof := lam #[mkNot goal] (pr.abstract #[neg])
   ensure (mkApp2 (mkConst ``Classical.byContradiction) goal proof)
@@ -74,9 +70,6 @@ public def proveMeta (hook : Parse.Hook) (config : Config) (auto : Bool) (goal :
   let mctx ← getMCtx
   if (proof.findLevelMVar? fun u => (mctx.findLevelDecl? u).isNone).isSome then
     throwError "trop: unresolved level metavariables"
-  if config.check then
-    Meta.check proof
-    unless ← isDefEq (← inferType proof) goal do throwError "trop: invalid proof type"
   return proof
 
 public def evalTropWith (hook : Parse.Hook) : Tactic := fun stx => withMainContext do

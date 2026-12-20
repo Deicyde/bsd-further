@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank (sparse). -/
 module
 
@@ -184,7 +185,8 @@ private theorem error_sum :
     Scale.sum (fun a => u.starError d A (c.see a)) ≤ₐ[k.g.v]
       (c.depth * u.loss d A).val := by
   unfold starError loss
-  tally_xrtrop only [c.cost lx A.paid A.box_base (u.reply_box i (d i)),
+  rw [Scale.sum_add (by legal) (by legal)]
+  xrtrop only [c.cost lx A.paid A.box_base (u.reply_box i (d i)),
     c.cost lx (u.floor_paid pd i) (u.floor_box i) A.box_foot]
 
 include apart sync

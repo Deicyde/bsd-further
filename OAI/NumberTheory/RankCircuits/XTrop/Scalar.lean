@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public meta import OAI.NumberTheory.RankCircuits.XTrop.Scan
 
@@ -146,11 +147,10 @@ partial def parseK (e : Expr) : M Var := do
     let chain ← if c.flags.triggers then NatChain.record (← get).chain e
       else pure (← get).chain
     modify fun s => { s with known := s.known.insert e v, chain }
-    if c.flags.grids then
-      let a ← seed e
-      if !a.empty then
-        let a ← a.elevate parseK
-        labels (·.seed v a)
+    let a ← seed e
+    if !a.empty then
+      let a ← a.elevate parseK
+      labels (·.seed v a)
     return v
 
 end OAI.NumberTheory.RankCircuits.Tropic.X.Scan

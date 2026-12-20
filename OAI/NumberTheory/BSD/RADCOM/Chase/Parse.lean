@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public meta import OAI.NumberTheory.BSD.RADCOM.Chase.Attrs
 public meta import OAI.NumberTheory.BSD.RADCOM.Chase.Diagram
@@ -15,14 +16,7 @@ initialize registerTraceClass `OAI.NumberTheory.BSD.RADCOM.chase
 
 /-- See the tactic documentation. -/
 structure Config where
-  steps : Nat := 20000
-  vars : Nat := 250
-  delay : Nat := 64
-  nodes : Nat := 1200
-  zeta : Bool := true
-  unify : Bool := true
   typing : Bool := false
-  biproducts : Bool := false
   projections : Bool := false
 
 structure Premise where
@@ -77,7 +71,7 @@ def addNode (k : Kind) (e : Expr) : M Idx := do
   let n := Node.mk k e
   if let some i := (← get).d.index[n]? then return i
   let i := (← get).d.nodes.size
-  if i >= (← read).cfg.nodes then throwError "chase node limit"
+  if i >= 1200 then throwError "chase node limit"
   modify fun s => { s with d.nodes := s.d.nodes.push n, d.index := s.d.index.insert n i }
   return i
 
@@ -114,8 +108,7 @@ where
     | n+1, e => do
       match e.getAppFn with
       | .fvar f =>
-        if (← read).cfg.zeta then
-          if let some v ← localVal? f then return ← go n (mkAppN v e.getAppArgs)
+        if let some v ← localVal? f then return ← go n (mkAppN v e.getAppArgs)
         return e
       | .lam .. =>
         if e.isApp then go n e.headBeta else return e
@@ -174,7 +167,7 @@ private def relView (mem ge : Bool) (ty : Expr) : M View := do
     (cast (if mem then `mem_out else if ge then `ge_out else `le_out))
 
 private def view (p : Expr) : M View := do
-  if (← get).props > 8 * (← read).cfg.nodes then throwError "chase: too many propositions"
+  if (← get).props > 8 * 1200 then throwError "chase: too many propositions"
   modify fun s => { s with props := s.props + 1 }
   let some head := p.getAppFn.constName? | return .other
   if p.isAppOfArity ``Eq 3 || p.isAppOfArity ``Ne 3 then
@@ -342,7 +335,6 @@ private def knownApp? (k : Kind) (e : Expr) : M (Option App) := do
 /-- Intern opaque functions modulo definitional equality in each argument
 of a common head. -/
 private def intern (s : Shape) (f : Expr) : M Expr := do
-  if !(← read).cfg.unify then return f
   if let some g := (← get).canonical[(s,f)]? then return g
   let key := (s,f.getAppFn)
   let fs := (← get).fns.getD key []
@@ -400,9 +392,7 @@ private def addApp (i : Idx) (k : Kind) (e : Expr) (a : App) : M Unit := do
     hypothesis (← inferType h) h
 
   -- Bring the whole biproduct structure into play.
-  let cfg := (← read).cfg
   let biprod := match a.op with
-    | .plus => cfg.biproducts
     | .fst | .snd | .inl | .inr => true
     | _ => false
   if biprod then
@@ -441,7 +431,7 @@ private def discoverNode (i : Idx) (k : Kind) (e : Expr) : M Unit := do
         trace[OAI.NumberTheory.BSD.RADCOM.chase] "rule: {name} did not apply on #{i}"
 
 private def discover : M Unit := do
-  for _ in [:(← read).cfg.nodes] do
+  for _ in [:1200] do
     let i := (← get).cursor
     let some n := (← get).d.nodes[i]? | break
     modify fun s => { s with cursor := i+1 }

@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.Flats.Oom.Arithmetic
@@ -235,7 +236,7 @@ def Hints.edges (h : Hints) (x : Expr) (up : Bool) : MetaM (Array Fact) := do
     if let some y ← delta? x then return ← add y
   return out
 
-def mkHints (extra : Array Expr) (hyps : Bool := true) (active : Bool := false)
+def mkHints (extra : Array Expr) (hyps : Bool := true)
     (zetaDelta := false) : MetaM Hints := do
   let mut h : Hints := {
     toNormalizer := ← normalizer zetaDelta
@@ -246,7 +247,7 @@ def mkHints (extra : Array Expr) (hyps : Bool := true) (active : Bool := false)
       unless d.isImplementationDetail do
         if let some (c, _) := cmp? (← instantiateMVars d.type) then
           let c := { c with x := ← h.norm c.x, y := ← h.norm c.y }
-          h := h.insertGround ⟨c, d.toExpr⟩ active
+          h := h.insertGround ⟨c, d.toExpr⟩ false
   for pf in extra.reverse do
     let ty ← h.norm (← instantiateMVars (← inferType pf))
     if let some (c, _) := cmp? ty then h := h.insertGround ⟨c, pf⟩ true

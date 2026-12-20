@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Tally.FoamRules
@@ -203,9 +204,6 @@ syntax foamArgs := optConfig (ppSpace &"only")? (ppSpace "[" term,* "]")?
 scoped syntax (name := foamTac) &"foam" foamArgs (location)? : tactic
 scoped syntax (name := defoamTac) &"defoam" ppSpace term:max foamArgs (location)? : tactic
 
-scoped syntax:max (name := foamTerm) "foam%" foamArgs ppSpace " => " term : term
-scoped syntax:max (name := defoamTerm) "defoam%" ppSpace term:max foamArgs ppSpace " => " term : term
-
 def completeTerm (s : Syntax) (type? : Option Expr := none) : TermElabM Expr := do
   let x ← Term.withSynthesize <| Term.elabTermEnsuringType s type?
   ready x
@@ -254,18 +252,5 @@ def evalFoam : Tactic
   | `(tactic| foam $as:foamArgs $[$loc:location]?) => act none as loc
   | `(tactic| defoam $g $as:foamArgs $[$loc:location]?) => act (some g) as loc
   | _ => throwUnsupportedSyntax
-
-def prove (g? : Option Term) (args : TSyntax ``foamArgs) (p : Syntax) : TermElabM Expr := do
-  let h ← completeTerm p
-  let (ws, sides) ← process g? args #[← inferType h]
-  unless sides.isEmpty do throwError "+side unsupported in foam term"
-  let some w := ws[0]? | throwError "missing foam result"
-  return w.cast h
-
-@[term_elab foamTerm, term_elab defoamTerm]
-def elabFoam : Term.TermElab
-  | `(foam% $as:foamArgs => $p), _ => prove none as p
-  | `(defoam% $g $as:foamArgs => $p), _ => prove (some g) as p
-  | _, _ => throwUnsupportedSyntax
 
 end OAI.NumberTheory.RankCircuits.Foam

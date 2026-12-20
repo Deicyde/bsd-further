@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Tally.Tactic
@@ -13,22 +14,6 @@ public meta section
 namespace OAI.NumberTheory.RankCircuits.Tally.Engine.Pre
 
 open Lean Meta
-
-/-- Tally-specific options; e.g. mixed into `tally_cash`. -/
-structure Options where
-  /-- Distribute products in summands. Disable for just linearity. -/
-  products : Bool := true
-  /-- With `products`, also expand squares in summands. -/
-  square : Bool := true
-  /-- With `products`, also sort monomial factors in summands. -/
-  sort : Bool := true
-  /-- Assume mass 1. -/
-  prob : Bool := false
-  /-- Return used tally side conditions as goals. -/
-  side : Bool := false
-
-def Options.tally (opts : Options) : Engine.Config :=
-  { prob := opts.prob, expand := opts.products, square := opts.square, sort := opts.sort }
 
 /-- Basic head-normalization for reaching summands under aliases. -/
 structure Reveal where
@@ -196,11 +181,11 @@ def sparse (sides : Array MVarId) (pf : Expr) : MetaM (Array MVarId) := do
 
 /-- Tally preprocessing and solver call, returning used tally side goals.
 Solver must not assign outer metavariables. -/
-def proveMeta (solver : Solver) (opts : Options) (r : Reveal) (goal : Expr)
+def proveMeta (solver : Solver) (r : Reveal) (goal : Expr)
     (args : Array Expr) (auto : Bool) : MetaM (Expr × Array MVarId) := do
   let goal ← settled goal
   unless ← isProp goal do throwError "tally: expected a proposition"
-  let ((p,w),sides) ← run default opts.tally do
+  let ((p,w),sides) ← run default { square := true } do
     return (← collect r args auto, ← visit r goal)
   let h ← p.call solver w.stop
   let pf :=
@@ -211,18 +196,14 @@ def proveMeta (solver : Solver) (opts : Options) (r : Reveal) (goal : Expr)
 
 open Elab Tactic
 
-def finish (g : MVarId) (solver : Solver) (opts : Options) (r : Reveal)
+def finish (g : MVarId) (solver : Solver) (r : Reveal)
     (facts : Array Term) (auto : Bool) : TacticM Unit := do
   let args ← facts.mapM fun stx => completeTerm stx
-  let (pf,sides) ← proveMeta solver opts r (← g.getType) args auto
-  unless opts.side do solveSides sides
+  let (pf,sides) ← proveMeta solver r (← g.getType) args auto
+  solveSides sides
   g.checkNotAssigned `tally
   unless ← occursCheck g pf do throwError "tally: occurs check"
   g.assign pf
-  replaceMainGoal (if opts.side then sides.toList else [])
-
-def elabField (k : Term) : TacticM Expr :=
-  Term.withoutErrToSorry do
-    settled (← Term.withSynthesize (Term.elabType k))
+  replaceMainGoal []
 
 end OAI.NumberTheory.RankCircuits.Tally.Engine.Pre

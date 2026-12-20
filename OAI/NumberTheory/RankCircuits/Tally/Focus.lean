@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Tally.Core
@@ -11,14 +12,13 @@ namespace OAI.NumberTheory.RankCircuits.Tally.Engine
 
 open Lean Meta
 
-/-- Look for the leftmost sum (right-product-first with `+right`). -/
+/-- Look for the leftmost sum. -/
 partial def discover? (e : Expr) : M (Option Op) :=
   memo State.discover (fun st v => { st with discover := v }) e do
     let e ← head e
     match ← arith e with
     | .neg x | .bin .div x _ => discover? x
-    | .bin k x y =>
-      let (x,y) := if k == .mul && (← cfg).right then (y,x) else (x,y)
+    | .bin _ x y =>
       if let some t ← discover? x then return some t
       discover? y
     | _ =>
@@ -28,12 +28,8 @@ partial def discover? (e : Expr) : M (Option Op) :=
 /-- When we have a product, try pulling through either factor. -/
 def productChoice (t : Op) (pull : Expr → M (Option Cert)) (x y : Expr) :
     M (Option Cert) := do
-  if (← cfg).right then
-    if let some b ← pull y then return some (t.mulLeft x b)
-    return (← pull x).map (t.mulRight y)
-  else
-    if let some a ← pull x then return some (t.mulRight y a)
-    return (← pull y).map (t.mulLeft x)
+  if let some a ← pull x then return some (t.mulRight y a)
+  return (← pull y).map (t.mulLeft x)
 
 /-- Recognize a multiple of the mass as a sum. Fallback to `force`.
 Does not create side conditions.
@@ -57,9 +53,8 @@ def force (t : Op) (e : Expr) : M Cert := do
   if t.isProb then return ← t.prob e
   if let some a ← multiple? t e then return a
   if (← cfg).prob then return ← t.prob e
-  if (← cfg).normalize then return ← t.normalized e
   throwError "tally: could not pull{indentExpr e}\nas sum for{indentExpr t.op}\n\
-    (mass not one; to pull constants via division by mass use `+normalize`)"
+    (mass not one)"
 
 /-- We encounter another registered sum during focus; maybe go inside
 and (only on finding a sum inside) require `Exchange`. -/

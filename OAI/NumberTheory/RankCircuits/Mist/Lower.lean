@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.RankCircuits.Mist.Rule
 public import OAI.NumberTheory.RankCircuits.Trop.Operations
@@ -26,13 +27,8 @@ structure Key where
   j : Nat
   deriving BEq, Hashable
 
-structure Config where
-  linear : Option Bool := none
-  precision : Nat := 128
-
 structure State where
   p : Problem
-  cfg : Config
   linear : Bool := false
   optional : Array LinearRow := #[]
   cache : Std.HashMap Key Var := {}
@@ -53,7 +49,7 @@ private def cached (op : Name) (i j : Nat) (make : M Var) : M Var := do
   modify fun s => { s with cache := s.cache.insert k v }
   return v
 
-def init (cfg : Config) (f : FieldCtx) : State := {p := Input.init f, cfg}
+def init (f : FieldCtx) : State := {p := Input.init f}
 
 def zero : M Var := return (← get).p.zero
 def one : M Var := return (← get).p.one
@@ -310,14 +306,12 @@ partial def nat (n : Nat) : M Var := cached ``Rule.nat n 0 do
         linear (.add (← log (← nat j)) (← log (← nat r)) y
           (mkApp2 (mkConst ``Rule.log_factor) (mkRawNatLit (j-2)) (mkRawNatLit (r-2))))
     else
-      let p := min (← get).cfg.precision (8192/(n.log2+1))
+      let p := min 128 (8192/(n.log2+1))
       if p > 0 then logBound n p (n^p).log2 y (← log (← nat 2))
   return x
 
-def withLinear (s : State) := s.cfg.linear.getD s.linear
-
 def finish (s : State) : Problem := Input.finalize {
-  s.p with lin := if s.cfg.linear.getD s.linear then s.p.lin ++ s.optional else s.p.lin
+  s.p with lin := if s.linear then s.p.lin ++ s.optional else s.p.lin
 }
 
 end OAI.NumberTheory.RankCircuits.Mist.Lower

@@ -171,17 +171,17 @@ private def process (goal goalNeg : Expr) (facts : Array (Expr × Expr))
   for (p,h) in facts do addFact p h
   let hs : Ks ← hints.foldlM (fun s x => return s.insert (← hint x).idx) {}
   let c ← read
-  for _ in [:c.flags.maxRounds] do
+  for _ in [:4] do
     let todo ← modifyGet fun s => (s.pending,{s with pending := #[]})
     if todo.isEmpty then break
     for task in todo do poll task
   for (p,h) in (← NatChain.facts (← get).chain) do addFact p h
   let s ← get
-  return (← Label.finish s.dag c.setup s.labels c.flags.integers s.extra,hs)
+  return (← Label.finish s.dag c.setup s.labels s.extra,hs)
 
 def run (ctx : Context) (goal goalNeg : Expr) (facts : Array (Expr × Expr))
     (hints : Array Expr) : MetaM (Sheet × Ks) :=
-  let dag := Dag.init ctx.f (min ctx.flags.powLimit 1024)
+  let dag := Dag.init ctx.f 6
   ((process goal goalNeg facts hints ctx).run' { dag }).run' {}
 
 end OAI.NumberTheory.RankCircuits.Tropic.X.Scan
