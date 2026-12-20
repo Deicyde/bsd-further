@@ -1,4 +1,3 @@
-/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.EllipticRank.Oscillator.Gaze.Fruit
 public import OAI.NumberTheory.EllipticRank.Oscillator.Gaze.Crazing
@@ -46,6 +45,12 @@ theorem fruit_snap (h : ∀ j, |x j| ≤ U)
   exact ⟨z,by trop,k⟩
 
 theorem urn_chimes (p : c.Placed) : (c.urn e).Chimes where
+  turn {g F d} r t {b} n := by
+    rw [Pot.shifted,urn_fruit,urn_fruit]
+    refine c.fruit_link (by brief) (by brief) (by brief) (by standardize; rfl) (by trop) (by trop)
+      fun j => ?_
+    rw [← beacon_turn E t]
+    exact blink E r n _ (by trop [stamp_bounds j]) (by trop [stamp_bounds j])
   resonates := by
     obtain ⟨f,place⟩ := p
     refine ⟨f,?_⟩
