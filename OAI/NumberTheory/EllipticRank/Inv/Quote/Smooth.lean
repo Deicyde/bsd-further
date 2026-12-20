@@ -1,4 +1,3 @@
-/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.EllipticRank.Inv.Quote.Expect
@@ -142,9 +141,7 @@ theorem linearize {s : Multiset ι} (h : s.card ≤ 2 * P.s.T) :
 
     rw [Multiset.map_cons,Multiset.sum_cons,← Multiset.singleton_add,add_comm _ s]
     have b : s.card ≤ 2 * P.s.T := by omega
-    have c : (s.card : ℝ) / (P.s.T : ℝ)^6 ≤ 2 * P.s.T / (P.s.T : ℝ)^6 :=
-      div_le_div_of_nonneg_right (by exact_mod_cast b) (by positivity)
-    pay [c,ih b,w.step j b]
+    pay [b,ih b,w.step j b]
 
 /-- Near additivity on short bags. -/
 theorem additive {s : Multiset ι} (h : s.card ≤ 2 * P.s.T) :
@@ -181,11 +178,7 @@ theorem telescope :
 theorem batch :
     |w.k * (w.ray.map fun i => w.marg {i}).sum - w.cost (w.k • w.ray)| ≤
       w.k / (P.s.T : ℝ)^2 := by
-  have a : |w.k * w.marg w.ray - w.k * (w.ray.map fun i => w.marg {i}).sum| ≤
-      w.k * (2 / (P.s.T : ℝ)^3) := by
-    rw [← mul_sub,abs_mul,Nat.abs_cast]
-    exact mul_le_mul_of_nonneg_left (w.additive w.size) (Nat.cast_nonneg _)
-  pay [w.telescope,a,w.lo]
+  pay (products := 2) [w.telescope,w.additive w.size,w.lo]
 
 end Window
 end OAI.NumberTheory.EllipticRank.Inv.Palette
