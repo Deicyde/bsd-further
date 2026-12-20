@@ -38,7 +38,7 @@ theorem grain :
     mup m,mup t,mup f,?_⟩
   simpa [H_eq] using mup (show 1 ≤ s.R from one_le_pow₀ f)
 
-theorem H_pos : 0 < s.H := by grains s.grain
-theorem B_pos : 0 < s.B := by grains s.grain [s.B_ge]
+theorem H_pos : 0 < s.H := by mcash only [s.grain]
+theorem B_pos : 0 < s.B := by mcash only [s.grain, s.B_ge]
 
 end OAI.NumberTheory.EllipticRank.Inv.Scale

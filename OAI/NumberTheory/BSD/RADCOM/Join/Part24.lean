@@ -1074,15 +1074,15 @@ theorem Join.Diag.BareTheory.{u} : Diag.BareTheory.{u} :=
     Diag.provideSlide
 
 theorem Join.C10.Spine : @C10.Spine Sheet.upTheory :=
-  from_providers C10.spine Sheet.upTheory C10.queryService C10.Kernel.service C10.Sweep.service
-    C10.PP.theory C10.Room.signalStep tensorPressureTheory C10.Room.recoveryStep
+  from_providers C10.spine Sheet.upTheory C10.queryService C10.Sweep.service
+    C10.Room.signalStep tensorPressureTheory C10.Room.recoveryStep
     C10.firstVarService C10.Wing.rotorService C10.returnService C10.wingLiftService
     C10.recoveryService C10.freezeService C10.endpointService C10.varService
     C10.Isle.provideSites C10.slotTheory Join.Coh.Limit.Theory Diag.outerTheorem
     Join.Diag.Pack.Theory C10.makeLens Coh.Limit.FlattenProof.flattenTheory Join.Diag.BareTheory
     C10.makeBatch C10.inking C10.hasCollages Coh.chartTheory C10.Close.closeBatches
     C10.hasPortfolios C10.Geo.Seed.hasTowers Diag.flatTheory C10.harnessTheory C10.platen
-    C10.Spectator.service C10.gatewayService C10.Transfer.intervalTheorems C10.assembly
+    C10.Spectator.service C10.gatewayService C10.assembly
     Variation.matcher Variation.auditBound Variation.variational Variation.knotTheorem
     Variation.finiteBalance Energy.advancedEI Variation.calc_service Variation.amplification
     C11.StageA.goodStep C11.WordGrid.install_service C11.Choose.selection MRP.recordLaws

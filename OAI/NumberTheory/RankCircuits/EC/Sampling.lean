@@ -153,7 +153,7 @@ structure Flat (d : ℤ) (z : Z) (f : Z → ℂ) : Prop where
   sec : E.T.Sec d z f
 
 def Fills {ι : Type*} (X : ι → Z) (d : ℤ) (z : Z) : Prop :=
-  ∃ f, E.Flat w d z f ∧ ∀ i, w.v (f (X i)) / E.weight w d z (X i) = 1
+  ∃ f, E.Flat d z f ∧ ∀ i, w.v (f (X i)) / E.weight w d z (X i) = 1
 
 lemma fills_add {ι : Type*} (X : ι → Z) {d' z'}
     (h : E.Fills w X d z) (h' : E.Fills w X d' z') : E.Fills w X (d+d') (z+z') := by

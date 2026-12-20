@@ -110,7 +110,7 @@ class Laws : Prop where
     Flat ν P m Q → Flat ν P' m' Q' → m.Arr m' f g →
     (∀ᶠ i in U, (P i).Graph (P' i) (f i)) → Q.Graph Q' g
 
-export Laws (zero one mul unique congr price_iff price wit nl_wit_iff graph arr)
+export Laws (zero one mul unique congr price wit nl_wit_iff graph)
 
 end Flat
 

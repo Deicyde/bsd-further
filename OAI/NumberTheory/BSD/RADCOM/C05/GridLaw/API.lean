@@ -48,13 +48,6 @@ theorem eq (hf : C.Good f) (x) {r : ℝ}
     (h : Tendsto (fun k ↦ f (C.index k) (C.draw k)) (C.u x) (𝓝 r)) :
     C.lim f x = r := tendsto_nhds_unique (C.tends hf x) h
 
-theorem measurable (hf : C.Good f) : Measurable (C.lim f) := C.measurable hf
-
-theorem integrable (hf : C.Good f) : Integrable (C.lim f) C.μ := C.integrable hf
-
-theorem tends_avg (hf : C.Good f) :
-    Tendsto (fun i ↦ (D i).avg (f i)) l (𝓝 (avg C.μ (C.lim f))) :=
-  C.tends_avg hf
 
 theorem transfer (hf : C.Good f) {F : C.Ω → ℝ}
     (h : ∀ x, Tendsto (fun k ↦ f (C.index k) (C.draw k)) (C.u x) (𝓝 (F x))) :
